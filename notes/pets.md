@@ -17,6 +17,7 @@
 - Dash: level 30 / 40 / 50
 
 ## Status
+- 2026-11-17: Missy stabled at Jaelysia (Auberdine). Active pet is now **Switchboard**, level 14 Cat (likely a Moonstalker), with Growl 2 and Faster Attack V. Plan: learn Bite (and Claw) from it, then train them. Web dropped because it's spider-only and the user doesn't like spiders.
 - Missy (Spider, level 14): knows only Growl 2, Great Stamina 2 and Natural Armor 2. Needs Bite and Web.
 - Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
 
