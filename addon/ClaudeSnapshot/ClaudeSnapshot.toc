@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Claude Snapshot
+## Notes: Dumps character stats/gear/location/quests/etc plus visited vendors/trainers to SavedVariables so Claude Code can read them. Saved on /reload or logout. /snap to force.
+## Version: 0.2.0
+## SavedVariables: ClaudeSnapshotDB
+
+Ids.lua
+ClaudeSnapshot.lua
+Catalog.lua

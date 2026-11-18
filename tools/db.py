@@ -1,0 +1,683 @@
+#!/usr/bin/env python3
+"""Query the local WoW Forever database (QuestieDB + Auctionator), rebuilt automatically.
+
+Usage:
+  tools/db.py npc <name|id>                  NPC info, spawn coords, quests it gives/ends
+  tools/db.py find <service> [zone]          services: trainer[:<class/prof>] vendor[:<text>] repair
+                                             innkeeper flight stable banker auctioneer
+                                             or any text matched against NPC titles ("Fishing Supplies")
+  tools/db.py near [zone x y]                services near me (default: my snapshot location)
+  tools/db.py quest <name|id>                quest details, givers w/ coords, chain, rewards, done?
+  tools/db.py quests-in <zone> [min [max]]   quests starting in a zone that I can take (faction/class/
+                                             level filtered; done ones marked). --all to show done too
+  tools/db.py item <name|id>                 item sources (drops/vendors/quests) + AH price
+  tools/db.py ah <name|id>                   auction price + daily history
+  tools/db.py train [class] [levels-ahead]   class spells to learn now/soon, costs, prereqs (WhatsTraining)
+  tools/db.py weapons                        weapon skills for my class + which weapon master teaches each
+  tools/db.py recipes <profession> [min [max]]  recipes near my skill: source, cost, vendors, quests
+  tools/db.py trainer <name|id>              full training list recorded when I opened that trainer
+  tools/db.py vendor <name|id>               full inventory recorded when I opened that vendor
+  tools/db.py sells <item>                   who sells an item (recorded vendors + Questie + WhatsTraining)
+  tools/db.py sql "<SELECT ...>"             raw query (tables: npcs npc_spawns objects object_spawns
+                                             quests quest_givers items item_sources ah_prices zones)
+Options: --faction A|H (default: from character data), --all
+"""
+import json
+import math
+import os
+import sqlite3
+import sys
+from datetime import date, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_db  # noqa: E402
+
+FLAGS = {"vendor": 4, "flight": 8, "trainer": 16, "innkeeper": 128, "banker": 256, "auctioneer": 4096,
+         "stable": 8192, "repair": 16384}
+FLAG_NAMES = {4: "vendor", 8: "flight master", 16: "trainer", 128: "innkeeper", 256: "banker",
+              4096: "auctioneer", 8192: "stable master", 16384: "repair", 2: "quests"}
+RACE_BITS = {"Human": 1, "Orc": 2, "Dwarf": 4, "NightElf": 8, "Night Elf": 8, "Scourge": 16, "Undead": 16,
+             "Tauren": 32, "Gnome": 64, "Troll": 128}
+CLASS_BITS = {"WARRIOR": 1, "PALADIN": 2, "HUNTER": 4, "ROGUE": 8, "PRIEST": 16, "SHAMAN": 64, "MAGE": 128,
+              "WARLOCK": 256, "DRUID": 1024}
+SCAN_DAY_0 = date(2020, 1, 1)
+
+
+def money(c):
+    if c is None:
+        return "?"
+    c = int(c)
+    g, s, cc = c // 10000, c // 100 % 100, c % 100
+    return " ".join(p for p in (f"{g}g" if g else "", f"{s}s" if s else "", f"{cc}c" if cc or not (g or s) else "") if p)
+
+
+def connect():
+    db = build_db.DB_PATH
+    if not os.path.exists(db) or any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.sources()):
+        build_db.build(quiet=True)
+    elif any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.snapshot_sources()):
+        build_db.refresh_snapshot()
+    con = sqlite3.connect(db)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+# ---------------------------------------------------------------- player context
+
+def player():
+    """Best-effort player info from ClaudeSnapshot, falling back to AutoBiographer."""
+    p = {}
+    try:
+        import char
+        data, _ = char.load()
+        s = data.get(data.get("_last")) or {}
+        b, loc = s.get("basics", {}), s.get("location", {})
+        p = {"class": b.get("class"), "race": b.get("race"), "level": b.get("level"), "money": b.get("money"),
+             "faction": (b.get("faction") or "")[:1] or None, "zone": loc.get("zone"), "mapID": loc.get("mapID"),
+             "x": loc.get("x"), "y": loc.get("y"), "completed": set(s["completedQuests"]) if isinstance(s.get("completedQuests"), list) else set()}
+        spells = s.get("spells") if isinstance(s.get("spells"), dict) else {}
+        p["spellbook"] = {x for tab in spells.values() if isinstance(tab, list) for x in tab}
+        p["skills"] = {k["name"]: k.get("rank") for k in (s.get("skills") or []) if isinstance(k, dict) and k.get("name")}
+        p["char"] = data.get("_last")
+    except SystemExit:
+        pass
+    except Exception:
+        pass
+    try:
+        import bio
+        d, _ = bio.load(None)
+        done = {e.get("QuestId") for e in d.get("AUTOBIOGRAPHER_EVENTS_CHAR") or [] if e.get("Type") == 12}
+        p["completed"] = (p.get("completed") or set()) | done
+        if not p.get("class"):
+            acct = os.path.join(build_db.WOW, "WTF", "Account")
+            for a in os.listdir(acct):
+                f = os.path.join(acct, a, "SavedVariables", "AutoBiographer.lua")
+                if os.path.exists(f):
+                    from char import Parser
+                    ent = Parser(open(f, encoding="utf-8", errors="replace").read()).assignments()
+                    chars = ent.get("AUTOBIOGRAPHER_CHARACTERS", {}).get("Entries", {})
+                    c = max(chars.values(), key=lambda c: c.get("LastSeen", 0)) if chars else {}
+                    p.update({"class": c.get("Class"), "race": c.get("Race"), "level": c.get("Level"),
+                              "faction": (c.get("FactionName") or "")[:1], "zone": c.get("Zone")})
+    except SystemExit:
+        pass
+    except Exception:
+        pass
+    return p
+
+
+# ---------------------------------------------------------------- lookups
+
+def zone_id(con, text):
+    if text is None:
+        return None
+    if str(text).isdigit():
+        return int(text)
+    rows = con.execute("""SELECT z.id, z.name, (SELECT count(*) FROM npc_spawns s WHERE s.zone_id=z.id) n
+                          FROM zones z WHERE z.name LIKE ? ORDER BY (lower(z.name)=lower(?)) DESC, n DESC""",
+                       (f"%{text.replace(chr(39), '_')}%", text)).fetchall()
+    return rows[0]["id"] if rows else None
+
+
+def zone_name(con, zid):
+    r = con.execute("SELECT name FROM zones WHERE id=?", (zid,)).fetchone()
+    return r["name"] if r else f"zone {zid}"
+
+
+def spawn_str(con, table, col, id_, limit=4):
+    rows = con.execute(f"SELECT zone_id, x, y FROM {table} WHERE {col}=? ORDER BY zone_id", (id_,)).fetchall()
+    if not rows:
+        return "no known spawn"
+    out = [f"{zone_name(con, r['zone_id'])} ({r['x']:.1f}, {r['y']:.1f})" if r["x"] >= 0 else f"{zone_name(con, r['zone_id'])} (instance)"
+           for r in rows[:limit]]
+    return "; ".join(out) + (f"; +{len(rows) - limit} more" if len(rows) > limit else "")
+
+
+def flags_str(f):
+    return ", ".join(n for b, n in FLAG_NAMES.items() if (f or 0) & b)
+
+
+def faction_ok(row_faction, fac):
+    return not fac or row_faction is None or fac in (row_faction or "")
+
+
+def by_name_or_id(con, table, q, extra_order=""):
+    if str(q).isdigit():
+        return con.execute(f"SELECT * FROM {table} WHERE id=?", (int(q),)).fetchall()
+    return con.execute(f"SELECT * FROM {table} WHERE name LIKE ? ORDER BY (lower(name)=lower(?)) DESC, length(name) {extra_order} LIMIT 15",
+                       (f"%{q}%", q)).fetchall()
+
+
+def giver_str(con, kind, gid):
+    if kind == "npc":
+        n = con.execute("SELECT name FROM npcs WHERE id=?", (gid,)).fetchone()
+        return f"{n['name'] if n else '?'} [npc {gid}] @ {spawn_str(con, 'npc_spawns', 'npc_id', gid, 2)}"
+    if kind == "object":
+        n = con.execute("SELECT name FROM objects WHERE id=?", (gid,)).fetchone()
+        return f"{n['name'] if n else '?'} [object {gid}] @ {spawn_str(con, 'object_spawns', 'object_id', gid, 2)}"
+    n = con.execute("SELECT name FROM items WHERE id=?", (gid,)).fetchone()
+    return f"item {n['name'] if n else '?'} [{gid}]"
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_npc(con, q, p):
+    rows = by_name_or_id(con, "npcs", q)
+    if not rows:
+        return print(f"No NPC matching {q!r}")
+    if len(rows) > 1 and not str(q).isdigit() and rows[0]["name"].lower() != q.lower():
+        print("Multiple matches: " + "; ".join(f"{r['name']} [{r['id']}]" for r in rows) + "\n")
+    for r in rows[:3]:
+        lvl = r["min_level"] if r["min_level"] == r["max_level"] else f"{r['min_level']}-{r['max_level']}"
+        print(f"## {r['name']}" + (f" <{r['subname']}>" if r["subname"] else "") + f" [npc {r['id']}]")
+        print(f"- Level {lvl}, friendly to: {r['faction'] or 'hostile'}" + (f", functions: {flags_str(r['flags'])}" if flags_str(r['flags']) else ""))
+        print(f"- Location: {spawn_str(con, 'npc_spawns', 'npc_id', r['id'], 8)}")
+        for role in ("start", "end"):
+            qs = con.execute("""SELECT q.id, q.name, q.level FROM quest_givers g JOIN quests q ON q.id=g.quest_id
+                                WHERE g.kind='npc' AND g.giver_id=? AND g.role=?""", (r["id"], role)).fetchall()
+            if qs:
+                print(f"- {'Starts' if role == 'start' else 'Ends'}: " + "; ".join(
+                    f"{x['name']} [{x['id']}, lvl {x['level']}]{' (done)' if x['id'] in p.get('completed', ()) else ''}" for x in qs))
+        drops = con.execute("""SELECT i.id, i.name FROM item_sources s JOIN items i ON i.id=s.item_id
+                               WHERE s.kind='npc_drop' AND s.source_id=? LIMIT 15""", (r["id"],)).fetchall()
+        if drops:
+            print("- Drops (quest/notable items Questie tracks): " + ", ".join(f"{d['name']} [{d['id']}]" for d in drops))
+        sells = con.execute("""SELECT i.id, i.name FROM item_sources s JOIN items i ON i.id=s.item_id
+                               WHERE s.kind='vendor' AND s.source_id=? LIMIT 30""", (r["id"],)).fetchall()
+        if sells:
+            print("- Sells (partial; Questie only tracks quest-relevant vendor items): " + ", ".join(f"{d['name']} [{d['id']}]" for d in sells))
+        print()
+
+
+def service_filter(service):
+    kind, _, text = service.partition(":")
+    kind = kind.lower()
+    if kind in FLAGS:
+        return FLAGS[kind], text or None
+    return None, service
+
+
+def cmd_find(con, service, zone, p, fac):
+    flag, text = service_filter(service)
+    sql = """SELECT n.id, n.name, n.subname, n.flags, n.faction, s.zone_id, s.x, s.y FROM npcs n
+             JOIN npc_spawns s ON s.npc_id=n.id WHERE 1=1"""
+    args = []
+    if flag:
+        sql += " AND (n.flags & ?)"
+        args.append(flag)
+    if text:
+        sql += " AND n.subname LIKE ?"
+        args.append(f"%{text}%")
+    zid = zone_id(con, zone) if zone else None
+    if zone and zid is None:
+        return print(f"Unknown zone {zone!r}")
+    if zid:
+        sql += " AND s.zone_id=?"
+        args.append(zid)
+    rows = [r for r in con.execute(sql + " ORDER BY s.zone_id, n.name", args) if faction_ok(r["faction"], fac)]
+    print(f"## {service}" + (f" in {zone_name(con, zid)}" if zid else "") + f" ({len(rows)} spawns, faction filter: {fac or 'none'})")
+    seen = set()
+    for r in rows[:80]:
+        if (r["id"], r["zone_id"]) in seen:
+            continue
+        seen.add((r["id"], r["zone_id"]))
+        print(f"- {zone_name(con, r['zone_id'])} ({r['x']:.1f}, {r['y']:.1f}): {r['name']}" + (f" <{r['subname']}>" if r["subname"] else "") + f" [npc {r['id']}]")
+
+
+def cmd_near(con, args, p, fac):
+    if len(args) >= 3:
+        zid, x, y = zone_id(con, " ".join(args[:-2])), float(args[-2]), float(args[-1])
+    else:
+        zid = zone_id(con, args[0]) if args else None
+        if zid is None and p.get("mapID"):
+            r = con.execute("SELECT area_id FROM uimap WHERE uimap_id=?", (p["mapID"],)).fetchone()
+            zid = r["area_id"] if r else None
+        if zid is None and p.get("zone"):
+            zid = zone_id(con, p["zone"])
+        x, y = (p.get("x"), p.get("y")) if not args else (None, None)
+    if zid is None:
+        return print("Don't know where you are; pass a zone (and optionally x y)")
+    rows = [r for r in con.execute("""SELECT n.id, n.name, n.subname, n.flags, n.faction, s.x, s.y FROM npcs n
+                                      JOIN npc_spawns s ON s.npc_id=n.id WHERE s.zone_id=? AND (n.flags & ?)""",
+                                   (zid, sum(FLAGS.values()))) if faction_ok(r["faction"], fac) and r["faction"]]
+    if x is not None:
+        rows.sort(key=lambda r: math.hypot(r["x"] - x, r["y"] - y))
+    print(f"## Services in {zone_name(con, zid)}" + (f" nearest to ({x}, {y})" if x is not None else ""))
+    for r in rows[:40]:
+        d = f" [{math.hypot(r['x'] - x, r['y'] - y):.1f} away]" if x is not None else ""
+        print(f"- ({r['x']:.1f}, {r['y']:.1f}){d} {r['name']}" + (f" <{r['subname']}>" if r["subname"] else "") + f": {flags_str(r['flags'] & ~2)}")
+
+
+def quest_takeable(q, p, fac):
+    races, classes = (q["races"] or 0) & 0xFFFF, (q["classes"] or 0)
+    if races and p.get("race") and RACE_BITS.get(p["race"]) and not races & RACE_BITS[p["race"]]:
+        return False
+    if races and fac and not p.get("race"):
+        if fac == "A" and not races & (1 | 4 | 8 | 64):
+            return False
+        if fac == "H" and not races & (2 | 16 | 32 | 128):
+            return False
+    if classes and p.get("class") in CLASS_BITS and not classes & CLASS_BITS[p["class"]]:
+        return False
+    return True
+
+
+def cmd_quest(con, q, p):
+    rows = by_name_or_id(con, "quests", q)
+    if not rows:
+        return print(f"No quest matching {q!r}")
+    if len(rows) > 1 and not str(q).isdigit():
+        print("Matches: " + "; ".join(f"{r['name']} [{r['id']}, lvl {r['level']}]" for r in rows) + "\n")
+    for r in rows[:2 if len(rows) > 1 and rows[0]["name"] == rows[1]["name"] else 1]:
+        done = r["id"] in p.get("completed", ())
+        print(f"## {r['name']} [quest {r['id']}]" + (" (DONE)" if done else ""))
+        print(f"- Level {r['level']}, requires {r['req_level']}" + ("" if quest_takeable(r, p, p.get("faction")) else "  (NOT available to your race/class)"))
+        if r["objectives_text"]:
+            print(f"- Objective: {r['objectives_text']}")
+        for role in ("start", "end"):
+            for g in con.execute("SELECT kind, giver_id FROM quest_givers WHERE quest_id=? AND role=?", (r["id"], role)):
+                print(f"- {'Start' if role == 'start' else 'Turn in'}: {giver_str(con, g['kind'], g['giver_id'])}")
+        for label, col in (("Requires (one of)", "pre_single"), ("Requires all", "pre_group")):
+            if r[col]:
+                ids = json.loads(r[col])
+                print(f"- {label}: " + "; ".join(
+                    f"{(con.execute('SELECT name FROM quests WHERE id=?', (i,)).fetchone() or {'name': '?'})['name']} [{i}]"
+                    + (" ✓" if i in p.get("completed", ()) else "") for i in ids))
+        if r["next_quest"]:
+            n = con.execute("SELECT name FROM quests WHERE id=?", (r["next_quest"],)).fetchone()
+            print(f"- Next in chain: {n['name'] if n else '?'} [{r['next_quest']}]")
+        prev = con.execute("SELECT id, name FROM quests WHERE next_quest=?", (r["id"],)).fetchall()
+        if prev:
+            print("- Previous in chain: " + "; ".join(f"{x['name']} [{x['id']}]" for x in prev))
+        rewards = con.execute("""SELECT i.id, i.name FROM item_sources s JOIN items i ON i.id=s.item_id
+                                 WHERE s.kind='quest_reward' AND s.source_id=?""", (r["id"],)).fetchall()
+        if rewards:
+            print("- Item rewards: " + ", ".join(f"{x['name']} [{x['id']}]" for x in rewards))
+        print(f"- https://www.wowhead.com/forever/quest={r['id']}\n")
+
+
+def cmd_quests_in(con, args, p, fac, show_all):
+    nums = [int(a) for a in args if a.isdigit()]
+    zone = " ".join(a for a in args if not a.isdigit())
+    zid = zone_id(con, zone or p.get("zone"))
+    if zid is None:
+        return print(f"Unknown zone {zone!r}")
+    lvl = p.get("level") or 60
+    lo, hi = (nums + [None, None])[:2]
+    lo = lo if lo is not None else max(1, lvl - 5)
+    hi = hi if hi is not None else lvl + 3
+    rows = con.execute("""SELECT DISTINCT q.*, g.kind gkind, g.giver_id FROM quests q JOIN quest_givers g ON g.quest_id=q.id AND g.role='start'
+                          LEFT JOIN npc_spawns ns ON g.kind='npc' AND ns.npc_id=g.giver_id
+                          LEFT JOIN object_spawns os ON g.kind='object' AND os.object_id=g.giver_id
+                          WHERE (ns.zone_id=? OR os.zone_id=?) AND q.req_level <= ? AND q.level BETWEEN ? AND ?
+                          ORDER BY q.level, q.name""", (zid, zid, hi, lo, hi)).fetchall()
+    done_set = p.get("completed", set())
+    out, seen = [], set()
+    for r in rows:
+        if r["id"] in seen or not quest_takeable(r, p, fac):
+            continue
+        seen.add(r["id"])
+        done = r["id"] in done_set
+        if done and not show_all:
+            continue
+        pre = json.loads(r["pre_single"]) if r["pre_single"] else []
+        pre_all = json.loads(r["pre_group"]) if r["pre_group"] else []
+        locked = (pre and not any(i in done_set for i in pre)) or (pre_all and not all(i in done_set for i in pre_all))
+        tag = " (DONE)" if done else (" (needs prereq)" if locked else "")
+        out.append(f"- [{r['level']}] {r['name']} [{r['id']}]{tag}: from {giver_str(con, r['gkind'], r['giver_id'])}")
+    print(f"## Quests starting in {zone_name(con, zid)}, level {lo}-{hi}" + ("" if show_all else ", not yet done") + f" ({len(out)})")
+    print("\n".join(out))
+    print("\n(Done-ness comes from AutoBiographer turn-ins and the snapshot's completed list; quests done before"
+          " either tracked you may show as not done.)")
+
+
+def ah_line(con, item_id):
+    rows = con.execute("SELECT * FROM ah_prices WHERE item_id=?", (item_id,)).fetchall()
+    if not rows:
+        return None
+    r = rows[0]
+    day = SCAN_DAY_0 + timedelta(days=r["last_day"]) if r["last_day"] is not None else "?"
+    return f"{money(r['min_price'])} (last seen {day}, {r['available']} available)"
+
+
+def cmd_item(con, q, p):
+    rows = by_name_or_id(con, "items", q)
+    if not rows:
+        return print(f"No item matching {q!r} in QuestieDB (it mostly tracks quest-related items; try wowhead)")
+    if len(rows) > 1 and not str(q).isdigit():
+        print("Matches: " + "; ".join(f"{r['name']} [{r['id']}]" for r in rows) + "\n")
+    r = rows[0]
+    print(f"## {r['name']} [item {r['id']}]  https://www.wowhead.com/forever/item={r['id']}")
+    if r["ilvl"]:
+        print(f"- ilvl {r['ilvl']}, requires level {r['req_level']}")
+    ah = ah_line(con, r["id"])
+    if ah:
+        print(f"- AH: {ah}")
+    if r["start_quest"]:
+        print(f"- Starts quest [{r['start_quest']}]")
+    for kind, label in (("vendor", "Sold by"), ("npc_drop", "Dropped by"), ("object_drop", "Found in"),
+                        ("item_drop", "Contained in"), ("quest_reward", "Reward from")):
+        src = con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind=?", (r["id"], kind)).fetchall()
+        if not src:
+            continue
+        print(f"- {label} ({len(src)}):")
+        for s in src[:12]:
+            sid = s["source_id"]
+            if kind in ("vendor", "npc_drop"):
+                n = con.execute("SELECT name, faction FROM npcs WHERE id=?", (sid,)).fetchone()
+                if kind == "vendor" and n and not faction_ok(n["faction"], p.get("faction")):
+                    continue
+                print(f"  - {n['name'] if n else '?'} [npc {sid}] @ {spawn_str(con, 'npc_spawns', 'npc_id', sid, 2)}")
+            elif kind == "object_drop":
+                n = con.execute("SELECT name FROM objects WHERE id=?", (sid,)).fetchone()
+                print(f"  - {n['name'] if n else '?'} [object {sid}] @ {spawn_str(con, 'object_spawns', 'object_id', sid, 2)}")
+            elif kind == "quest_reward":
+                n = con.execute("SELECT name, level FROM quests WHERE id=?", (sid,)).fetchone()
+                print(f"  - {n['name'] if n else '?'} [quest {sid}, lvl {n['level'] if n else '?'}]")
+            else:
+                n = con.execute("SELECT name FROM items WHERE id=?", (sid,)).fetchone()
+                print(f"  - {n['name'] if n else '?'} [item {sid}]")
+
+
+def cmd_ah(con, q):
+    if str(q).isdigit():
+        rows = con.execute("SELECT a.*, i.name FROM ah_prices a LEFT JOIN items i ON i.id=a.item_id WHERE a.item_id=?", (int(q),)).fetchall()
+    else:
+        rows = con.execute("""SELECT a.*, i.name FROM ah_prices a JOIN items i ON i.id=a.item_id WHERE i.name LIKE ?
+                              ORDER BY (lower(i.name)=lower(?)) DESC, length(i.name) LIMIT 20""", (f"%{q}%", q)).fetchall()
+    scan = con.execute("SELECT v FROM meta WHERE k='ah_last_full_scan'").fetchone()
+    if scan:
+        from datetime import datetime
+        print(f"(Last full AH scan: {datetime.fromtimestamp(int(scan['v'])):%Y-%m-%d %H:%M}; prices come from your Auctionator scans only)")
+    if not rows:
+        return print(f"No AH data for {q!r} (not seen in your scans, or not in QuestieDB's item names; try the item ID)")
+    for r in rows:
+        hist = json.loads(r["history"] or "{}")
+        h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}" for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
+        print(f"- {r['name'] or r['item_key']} [{r['item_id']}]: {money(r['min_price'])} now, {r['available']} up; history: {h}")
+
+
+# ---------------------------------------------------------------- training / recipes / vendors
+
+FACTION_FULL = {"A": "Alliance", "H": "Horde"}
+RACE_IDS = {"Human": 1, "Orc": 2, "Dwarf": 3, "NightElf": 4, "Night Elf": 4, "Scourge": 5, "Undead": 5,
+            "Tauren": 6, "Gnome": 7, "Troll": 8}
+
+
+def spell_label(con, sid):
+    r = con.execute("SELECT name, subtext FROM spell_names WHERE id=?", (sid,)).fetchone()
+    if not r:
+        return None
+    return f"{r['name']} ({r['subtext']})" if r["subtext"] else r["name"]
+
+
+def item_label(con, iid):
+    if not iid:
+        return None
+    r = con.execute("SELECT name FROM items WHERE id=? UNION ALL SELECT name FROM item_names WHERE id=?", (iid, iid)).fetchone()
+    return r["name"] if r else None
+
+
+def names_resolved(con):
+    return con.execute("SELECT count(*) FROM spell_names").fetchone()[0] > 500
+
+
+def _norm_spell(label):
+    """'Hunter's Mark (Rank 1)' -> ("hunter's mark", 1); 'Parry (Passive)' -> ("parry", None)."""
+    import re
+    m = re.match(r"^(.*?)(?: \((.*)\))?$", label or "")
+    name, sub = m.group(1).strip().lower(), m.group(2) or ""
+    rank = re.search(r"Rank (\d+)", sub)
+    return name, int(rank.group(1)) if rank else None
+
+
+def is_known(label, book):
+    """Is this spell (possibly missing its rank) in the spellbook?"""
+    if not book or not label:
+        return False
+    if label in book:
+        return True
+    name, rank = _norm_spell(label)
+    for entry in book:
+        en, er = _norm_spell(entry)
+        if en == name and (rank is None and er in (None, 1) or rank == er):
+            return True
+    return False
+
+
+def race_ok(races_json, p):
+    if not races_json or not p.get("race"):
+        return True
+    return RACE_IDS.get(p["race"]) in json.loads(races_json)
+
+
+def cmd_train(con, args, p, fac):
+    cls = (args[0].upper() if args and not args[0].isdigit() else None) or p.get("class")
+    if not cls:
+        return print("Don't know your class; pass one: tools/db.py train hunter")
+    lvl = p.get("level") or 1
+    ahead = next((int(a) for a in args if a.isdigit()), 4)
+    resolved = names_resolved(con)
+    book = p.get("spellbook") or set()
+    pets = {r["spell_id"] for r in con.execute("SELECT spell_id FROM pet_abilities WHERE class=?", (cls,))}
+    rows = con.execute("SELECT * FROM class_spells WHERE class=? AND level<=? ORDER BY level, cost", (cls, lvl + ahead)).fetchall()
+    print(f"## {cls.title()} training up to level {lvl + ahead} (you are {lvl})")
+    if not resolved:
+        print("(Many spell names aren't resolved yet; they fill in after one /reload with the updated addon. Unnamed spells can't be checked against your spellbook until then.)")
+    now_cost, shown = 0, 0
+    for r in rows:
+        if r["faction"] and fac and r["faction"] != FACTION_FULL.get(fac):
+            continue
+        if not race_ok(r["races"], p):
+            continue
+        label = spell_label(con, r["spell_id"]) or f"spell {r['spell_id']}"
+        if is_known(label, book):
+            continue  # already known
+        if resolved and r["level"] < lvl - 10:
+            continue  # very old ranks you probably skipped on purpose; still listed in the trainer
+        reqs = ""
+        if r["required_ids"]:
+            need = [spell_label(con, i) or f"spell {i}" for i in json.loads(r["required_ids"])]
+            missing = [n for n in need if not is_known(n, book)]
+            if missing and resolved:
+                reqs = f" (needs {', '.join(missing)})"
+        if r["required_talent"]:
+            reqs += f" (needs talent {spell_label(con, r['required_talent']) or r['required_talent']})"
+        tag = " [pet trainer]" if r["spell_id"] in pets else ""
+        when = "NOW" if r["level"] <= lvl else f"lvl {r['level']}"
+        if r["level"] <= lvl and not reqs:
+            now_cost += r["cost"] or 0
+        print(f"- {when}: {label}{tag}, {money(r['cost'])}{reqs}  [spell {r['spell_id']}]")
+        shown += 1
+    qs = con.execute("SELECT * FROM quest_spells WHERE class=? AND level<=?", (cls, lvl + ahead)).fetchall()
+    qs = [q for q in qs if race_ok(q["races"], p)]
+    if qs:
+        print("- Learned from quests:")
+        for q in qs:
+            label = spell_label(con, q["spell_id"]) or f"spell {q['spell_id']}"
+            if is_known(label, book):
+                continue
+            qids = json.loads(q["quests"] or "[]")
+            qn = "; ".join(f"{(con.execute('SELECT name FROM quests WHERE id=?', (i,)).fetchone() or {'name': '?'})['name']} [{i}]"
+                           + (" (done)" if i in p.get("completed", ()) else "") for i in qids)
+            print(f"  - {label} (lvl {q['level']}, {zone_name(con, q['area'])}): quest {qn}")
+    if shown == 0:
+        print("- Nothing new in range.")
+    print(f"\nCost of everything learnable right now: {money(now_cost)} (you have {money(p.get('money'))})" if now_cost else "")
+
+
+def cmd_weapons(con, p, fac):
+    cls = p.get("class")
+    book = p.get("spellbook") or set()
+    print(f"## Weapon skills{' for ' + cls.title() if cls else ''} (trainers for {FACTION_FULL.get(fac, 'both factions')})")
+    for w in con.execute("SELECT * FROM weapon_skills ORDER BY name"):
+        if cls and cls not in json.loads(w["classes"]):
+            continue
+        trainers = con.execute("SELECT * FROM weapon_trainers WHERE skill_id=? AND (? IS NULL OR faction=?)",
+                               (w["skill_id"], FACTION_FULL.get(fac), FACTION_FULL.get(fac))).fetchall()
+        where = "; ".join(f"{t['name']} ({zone_name(con, t['zone_id'])} {t['x']}, {t['y']})" for t in trainers) or "no trainer listed"
+        known = " (known)" if w["name"] in book else ""
+        extra = f", requires level {w['level']}" if w["level"] else ""
+        cost = f", {money(w['cost'])}" if w["cost"] else ""
+        print(f"- {w['name']}{known}{extra}{cost}: {where}")
+    print("\n(Costs aren't in WhatsTraining's data except Polearms; open the trainer once and `tools/db.py trainer <name>` will show real prices.)")
+
+
+def cmd_recipes(con, args, p, fac):
+    nums = [int(a) for a in args if a.isdigit()]
+    prof = " ".join(a for a in args if not a.isdigit())
+    r = con.execute("SELECT profession_id, profession FROM recipes WHERE profession LIKE ? LIMIT 1", (f"%{prof}%",)).fetchone()
+    if not r:
+        return print(f"Unknown profession {prof!r}")
+    rank = (p.get("skills") or {}).get(r["profession"])
+    lo, hi = (nums + [None, None])[:2]
+    if lo is None:
+        lo, hi = (max(1, rank - 10), rank + 25) if rank is not None else (1, 300)
+    elif hi is None:
+        lo, hi = lo, lo + 25
+    print(f"## {r['profession']} recipes, skill {lo}-{hi}" + (f" (you have {rank})" if rank is not None else ""))
+    for x in con.execute("SELECT * FROM recipes WHERE profession_id=? AND skill BETWEEN ? AND ? ORDER BY skill", (r["profession_id"], lo, hi)):
+        name = spell_label(con, x["spell_id"]) or item_label(con, x["creates"]) or f"spell {x['spell_id']}"
+        src = x["sources"] or "trainer"
+        bits = [f"[{x['skill']}] {name}", f"from {src}"]
+        if x["cost"]:
+            bits.append(money(x["cost"]))
+        if x["teach"]:
+            bits.append(f"recipe item {item_label(con, x['teach']) or x['teach']} [{x['teach']}]")
+        if x["vendors"]:
+            vs = [v for v in json.loads(x["vendors"]) if not v.get("faction") or not fac or v["faction"] == FACTION_FULL.get(fac)]
+            if vs:
+                bits.append("sold by " + "; ".join(
+                    f"{(con.execute('SELECT name FROM npcs WHERE id=?', (v['npc'],)).fetchone() or {'name': '?'})['name']} ({spawn_str(con, 'npc_spawns', 'npc_id', v['npc'], 1)})" for v in vs))
+        if x["quests"]:
+            qs = [q for q in json.loads(x["quests"]) if not q.get("faction") or not fac or q["faction"] == FACTION_FULL.get(fac)]
+            if qs:
+                bits.append("quest " + "; ".join(f"{(con.execute('SELECT name FROM quests WHERE id=?', (q['id'],)).fetchone() or {'name': '?'})['name']} [{q['id']}]" for q in qs[:2]))
+        if x["reputation"]:
+            bits.append("needs reputation")
+        print("- " + ", ".join(bits))
+
+
+def find_seen(con, table, q):
+    if str(q).isdigit():
+        return con.execute(f"SELECT * FROM {table} WHERE npc_id=?", (int(q),)).fetchall()
+    return con.execute(f"SELECT * FROM {table} WHERE name LIKE ? ORDER BY length(name)", (f"%{q}%",)).fetchall()
+
+
+def cmd_vendor(con, q, p):
+    rows = find_seen(con, "vendors_seen", q)
+    if not rows:
+        print(f"Haven't recorded {q!r}'s inventory yet (open their shop once with the updated addon). Questie's partial data:\n")
+        return cmd_npc(con, q, p)
+    for v in rows[:3]:
+        print(f"## {v['name']} [npc {v['npc_id']}]: {v['zone']} / {v['subzone']} ({v['x']}, {v['y']}), recorded {v['seen_at']}")
+        for it in con.execute("SELECT * FROM vendor_items WHERE npc_id=?", (v["npc_id"],)):
+            stock = f", {it['available']} in stock" if it["available"] not in (None, -1) else ""
+            stack = f" per {it['stack']}" if it["stack"] and it["stack"] > 1 else ""
+            alt = f" + {it['costs']}" if it["costs"] else ""
+            print(f"- {it['name']} [{it['item_id']}]: {money(it['price'])}{stack}{alt}{stock}")
+
+
+def cmd_sells(con, q, p, fac):
+    items = by_name_or_id(con, "items", q)
+    ids = [r["id"] for r in items] or ([int(q)] if str(q).isdigit() else [])
+    seen = con.execute(f"""SELECT vi.*, vs.name vname, vs.zone, vs.x, vs.y, vs.seen_at FROM vendor_items vi
+                           JOIN vendors_seen vs ON vs.npc_id=vi.npc_id
+                           WHERE vi.name LIKE ? OR vi.item_id IN ({','.join('?' * len(ids)) or 'NULL'})""",
+                       [f"%{q}%"] + ids).fetchall()
+    print(f"## Who sells {q!r}")
+    found = len(seen)
+    for s in seen:
+        print(f"- {s['vname']} ({s['zone']} {s['x']}, {s['y']}): {s['name']} {money(s['price'])}  [recorded {s['seen_at']}]")
+    for iid in ids[:3]:
+        for s in con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind='vendor'", (iid,)):
+            n = con.execute("SELECT name, faction FROM npcs WHERE id=?", (s["source_id"],)).fetchone()
+            if n and faction_ok(n["faction"], fac):
+                found += 1
+                print(f"- {n['name']} [npc {s['source_id']}] @ {spawn_str(con, 'npc_spawns', 'npc_id', s['source_id'], 2)}  [Questie]")
+        for rec in con.execute("SELECT vendors FROM recipes WHERE teach=? AND vendors IS NOT NULL", (iid,)):
+            for v in json.loads(rec["vendors"]):
+                if not v.get("faction") or not fac or v["faction"] == FACTION_FULL.get(fac):
+                    n = con.execute("SELECT name FROM npcs WHERE id=?", (v["npc"],)).fetchone()
+                    found += 1
+                    print(f"- {n['name'] if n else '?'} [npc {v['npc']}] @ {spawn_str(con, 'npc_spawns', 'npc_id', v['npc'], 2)}  [WhatsTraining]")
+    if not found:
+        print("- No vendor known in local data (may be drop/quest only; check `tools/db.py item` or Wowhead Forever).")
+
+
+def cmd_trainer(con, q, p):
+    rows = find_seen(con, "trainers_seen", q)
+    if not rows:
+        print(f"Haven't recorded {q!r}'s training list yet (open their trainer window once with the updated addon).")
+        wt = con.execute("SELECT ws.name FROM weapon_trainers wt JOIN weapon_skills ws ON ws.skill_id=wt.skill_id WHERE wt.name LIKE ? OR wt.npc_id=?",
+                         (f"%{q}%", int(q) if str(q).isdigit() else -1)).fetchall()
+        if wt:
+            print("WhatsTraining says they teach: " + ", ".join(r["name"] for r in wt))
+        return
+    for t in rows[:2]:
+        print(f"## {t['name']} [npc {t['npc_id']}]: {t['zone']} ({t['x']}, {t['y']}), recorded {t['seen_at']}")
+        chars = [r["char"] for r in con.execute("SELECT DISTINCT char FROM trainer_services WHERE npc_id=?", (t["npc_id"],))]
+        ch = p.get("char") if p.get("char") in chars else (chars[0] if chars else None)
+        group = None
+        for s in con.execute("SELECT * FROM trainer_services WHERE npc_id=? AND char=? ORDER BY rowid", (t["npc_id"], ch)):
+            if s["grp"] != group:
+                group = s["grp"]
+                if group:
+                    print(f"### {group}")
+            status = {"available": "CAN LEARN", "unavailable": "not yet", "used": "known"}.get(s["status"], s["status"])
+            req = f", lvl {s['level']}" if s["level"] else ""
+            req += f", {s['skill']} {s['skill_rank']}" if s["skill"] else ""
+            print(f"- {s['name']}{' (' + s['rank'] + ')' if s['rank'] else ''}: {money(s['cost'])}{req} [{status}]")
+        print(f"(status as of {ch})")
+
+
+def main(argv):
+    fac = None
+    show_all = "--all" in argv
+    argv = [a for a in argv if a != "--all"]
+    if "--faction" in argv:
+        i = argv.index("--faction")
+        fac = argv[i + 1][:1].upper()
+        del argv[i : i + 2]
+    if not argv:
+        sys.exit(__doc__)
+    con = connect()
+    p = player()
+    fac = fac or p.get("faction")
+    cmd, rest = argv[0], argv[1:]
+    q = " ".join(rest)
+    if cmd == "npc":
+        cmd_npc(con, q, p)
+    elif cmd == "find":
+        cmd_find(con, rest[0], " ".join(rest[1:]) or None, p, fac)
+    elif cmd == "near":
+        cmd_near(con, rest, p, fac)
+    elif cmd == "quest":
+        cmd_quest(con, q, p)
+    elif cmd == "quests-in":
+        cmd_quests_in(con, rest, p, fac, show_all)
+    elif cmd == "item":
+        cmd_item(con, q, p)
+    elif cmd == "ah":
+        cmd_ah(con, q)
+    elif cmd == "train":
+        cmd_train(con, rest, p, fac)
+    elif cmd == "weapons":
+        cmd_weapons(con, p, fac)
+    elif cmd == "recipes":
+        cmd_recipes(con, rest, p, fac)
+    elif cmd == "vendor":
+        cmd_vendor(con, q, p)
+    elif cmd == "sells":
+        cmd_sells(con, q, p, fac)
+    elif cmd == "trainer":
+        cmd_trainer(con, q, p)
+    elif cmd == "sql":
+        for r in con.execute(q):
+            print(dict(r))
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

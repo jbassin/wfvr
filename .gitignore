@@ -1,0 +1,4 @@
+# generated: rebuilt by tools/build_db.py / caches from tooltip.py & beasts.py
+data/
+__pycache__/
+*.pyc

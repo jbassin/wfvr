@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Read the ClaudeSnapshot addon's SavedVariables and print character info.
+
+Usage:
+  tools/char.py                  # summary (basics, location, stats, gear)
+  tools/char.py binds [search]   # key bindings (defaults included), e.g. `binds pet`
+  tools/char.py <section> ...    # gear, stats, bags, bank, talents, skills,
+                                 # rep, quests, spells, pet, buffs, location, all
+  tools/char.py json [section]   # raw JSON
+  tools/char.py --char Name-Realm ...  # pick a character (default: last captured)
+  tools/char.py chars            # list captured characters
+"""
+import json
+import os
+import re
+import sys
+import time
+
+WOW = os.environ.get("WOW_DIR", "/mnt/c/blizzard_games/World of Warcraft/_forever_")
+ACCOUNT_GLOB = os.path.join(WOW, "WTF", "Account")
+
+
+def find_sv():
+    for acct in sorted(os.listdir(ACCOUNT_GLOB)):
+        p = os.path.join(ACCOUNT_GLOB, acct, "SavedVariables", "ClaudeSnapshot.lua")
+        if os.path.exists(p):
+            return p
+    sys.exit("ClaudeSnapshot.lua not found. Is the addon installed, and have you /reload'ed or logged out since?")
+
+
+# ---------------------------------------------------------------- Lua literal parser
+
+TOKEN = re.compile(
+    r"""\s*(?:
+      (?P<comment>--[^\n]*)
+    | (?P<str>"(?:\\.|[^"\\])*")
+    | (?P<num>-?(?:0x[0-9a-fA-F]+|\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+))
+    | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
+    | (?P<punct>[{}\[\]=,;])
+    )""",
+    re.X,
+)
+ESC = {"n": "\n", "t": "\t", "r": "\r", "\\": "\\", '"': '"', "'": "'", "\n": "\n"}
+
+
+def unescape(s):
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s):
+            n = s[i + 1]
+            if n.isdigit():
+                m = re.match(r"\d{1,3}", s[i + 1 :]).group()
+                out.append(chr(int(m)))
+                i += 1 + len(m)
+                continue
+            out.append(ESC.get(n, n))
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def tokenize(text):
+    pos = 0
+    for m in TOKEN.finditer(text):
+        if m.start() != pos and text[pos : m.start()].strip():
+            raise ValueError(f"unexpected text at {pos}: {text[pos:pos+40]!r}")
+        pos = m.end()
+        kind = m.lastgroup
+        if kind == "comment":
+            continue
+        yield kind, m.group(kind)
+
+
+class Parser:
+    def __init__(self, text):
+        self.toks = list(tokenize(text))
+        self.i = 0
+
+    def peek(self, k=0):
+        return self.toks[self.i + k] if self.i + k < len(self.toks) else (None, None)
+
+    def next(self):
+        t = self.toks[self.i]
+        self.i += 1
+        return t
+
+    def expect(self, v):
+        t = self.next()
+        if t[1] != v:
+            raise ValueError(f"expected {v!r}, got {t!r}")
+
+    def value(self):
+        kind, v = self.next()
+        if kind == "str":
+            return unescape(v[1:-1])
+        if kind == "num":
+            return int(v, 16) if v.lower().startswith(("0x", "-0x")) else (float(v) if any(c in v for c in ".eE") else int(v))
+        if kind == "name":
+            return {"true": True, "false": False, "nil": None}[v]
+        if v == "{":
+            return self.table()
+        raise ValueError(f"unexpected token {v!r}")
+
+    def table(self):
+        arr, d, idx = [], {}, 1
+        while self.peek()[1] != "}":
+            if self.peek()[1] == "[":
+                self.next()
+                k = self.value()
+                self.expect("]")
+                self.expect("=")
+                d[k] = self.value()
+            elif self.peek()[0] == "name" and self.peek(1)[1] == "=":
+                k = self.next()[1]
+                self.next()
+                d[k] = self.value()
+            else:
+                d[idx] = self.value()
+                idx += 1
+            if self.peek()[1] in (",", ";"):
+                self.next()
+        self.next()
+        # pure 1..n integer keys -> list
+        if d and all(isinstance(k, int) for k in d) and sorted(d) == list(range(1, len(d) + 1)):
+            return [d[k] for k in range(1, len(d) + 1)]
+        return d
+
+    def assignments(self):
+        out = {}
+        while self.i < len(self.toks):
+            name = self.next()[1]
+            self.expect("=")
+            out[name] = self.value()
+        return out
+
+
+def load():
+    path = find_sv()
+    with open(path, encoding="utf-8", errors="replace") as f:
+        data = Parser(f.read()).assignments().get("ClaudeSnapshotDB", {})
+    return data, path
+
+
+# ---------------------------------------------------------------- formatting
+
+QUALITY = {0: "poor", 1: "common", 2: "uncommon", 3: "rare", 4: "epic", 5: "legendary"}
+SLOT_ORDER = ["Head", "Neck", "Shoulder", "Back", "Chest", "Shirt", "Tabard", "Wrist", "Hands", "Waist",
+              "Legs", "Feet", "Finger1", "Finger2", "Trinket1", "Trinket2", "MainHand", "OffHand", "Ranged", "Ammo"]
+
+
+def money(c):
+    c = int(c or 0)
+    return f"{c // 10000}g {c // 100 % 100}s {c % 100}c"
+
+
+def item(e):
+    q = QUALITY.get(e.get("quality"), "?")
+    bits = [f"{e.get('name')} [id {e.get('id')}]", q]
+    if e.get("ilvl"):
+        bits.append(f"ilvl {e['ilvl']}")
+    if e.get("count") and e["count"] > 1:
+        bits.append(f"x{e['count']}")
+    if e.get("durability"):
+        bits.append(f"dur {e['durability']}")
+    return ", ".join(bits)
+
+
+def pct(v):
+    return f"{v:.2f}%" if isinstance(v, (int, float)) else "?"
+
+
+def show_basics(s):
+    b = s.get("basics", {})
+    age = time.time() - b.get("capturedEpoch", 0)
+    print(f"## {b.get('name')}-{b.get('realm')}: level {b.get('level')} {b.get('raceLocalized')} {b.get('classLocalized')} ({b.get('faction')})")
+    print(f"- XP {b.get('xp')}/{b.get('xpMax')}" + (f", rested {b['rested']}" if b.get("rested") else ""))
+    print(f"- Money {money(b.get('money'))}" + (f", guild <{b['guild']}> ({b.get('guildRank')})" if b.get("guild") else ""))
+    print(f"- HP {b.get('hp')}, {b.get('powerType')} {b.get('power')}")
+    print(f"- Captured {b.get('capturedAt')} ({age/3600:.1f}h ago, via {s.get('reason')}); client {b.get('clientVersion')}.{b.get('clientBuild')}")
+
+
+def show_location(s):
+    l = s.get("location", {})
+    coords = f" ({l['x']}, {l['y']})" if "x" in l else ""
+    sub = f" / {l['subzone']}" if l.get("subzone") else ""
+    print(f"## Location\n- {l.get('zone')}{sub}{coords}, mapID {l.get('mapID')}\n- Hearth: {l.get('hearth')}")
+
+
+def show_stats(s):
+    st = s.get("stats", {})
+    print("## Stats")
+    prim = st.get("primary", {})
+    print("- " + ", ".join(f"{k} {v.get('effective')}" for k, v in prim.items()))
+    print(f"- Armor {st.get('armor')}, AP {st.get('attackPower')}, RAP {st.get('rangedAttackPower')}")
+    print(f"- Crit melee {pct(st.get('meleeCrit'))}, ranged {pct(st.get('rangedCrit'))}; hit +{st.get('meleeHit')}% melee / +{st.get('spellHit')}% spell")
+    print(f"- Dodge {pct(st.get('dodge'))}, parry {pct(st.get('parry'))}, block {pct(st.get('block'))}")
+    md, rd = st.get("meleeDamage") or {}, st.get("rangedDamage") or {}
+    if md:
+        print(f"- Melee {md.get('min', 0):.0f}-{md.get('max', 0):.0f} @ {st.get('mainhandSpeed') or 0:.2f}s")
+    if rd and rd.get("speed"):
+        print(f"- Ranged {rd.get('min', 0):.0f}-{rd.get('max', 0):.0f} @ {rd.get('speed'):.2f}s")
+    sd = st.get("spellDamage") or {}
+    if any(sd.values()) or st.get("healing"):
+        print(f"- Spell power: " + ", ".join(f"{k} {v}" for k, v in sd.items()) + f"; healing {st.get('healing')}")
+    res = {k: v for k, v in (st.get("resist") or {}).items() if k != "Armor" and v}
+    if res:
+        print("- Resists: " + ", ".join(f"{k} {v}" for k, v in res.items()))
+
+
+def show_gear(s):
+    eq = s.get("equipment", {})
+    print("## Equipment")
+    for slot in SLOT_ORDER:
+        if slot in eq:
+            print(f"- {slot}: {item(eq[slot])}")
+
+
+def show_bags(s, key="bags"):
+    bags = s.get(key) or {}
+    if key == "bank":
+        print(f"## Bank (captured {s.get('bankCapturedAt')})")
+    else:
+        print("## Bags")
+    for bag, info in sorted(bags.items(), key=lambda kv: int(kv[0])):
+        items = info.get("items") or []
+        print(f"- Bag {bag} ({len(items)}/{info.get('slots')})")
+        for e in items:
+            print(f"  - {item(e)}")
+
+
+def show_talents(s):
+    t = s.get("talents", {})
+    lvl = (s.get("basics") or {}).get("level") or 0
+    spent = sum(tab.get("points") or 0 for tab in t.get("tabs") or [])
+    avail = max(0, lvl - 9)  # 1 point per level from 10 (classic rule; verify for Forever)
+    unspent = t.get("unspent") if t.get("unspent") is not None else f"~{avail - spent} (estimated)"
+    print(f"## Talents ({t.get('system', 'classic')}{', ' + t['configName'] if t.get('configName') else ''}): {spent} spent, unspent {unspent}")
+    for tab in t.get("tabs") or []:
+        print(f"- {tab.get('name')}: {tab.get('points')} pts")
+        for x in sorted(tab.get("talents") or [], key=lambda x: (x.get("y") or x.get("tier") or 0, x.get("x") or x.get("column") or 0)):
+            pos = f" (tier {x['tier']})" if x.get("tier") else (f" [spell {x['spellId']}]" if x.get("spellId") else "")
+            print(f"  - {x['name']} {x['rank']}/{x['max']}{pos}")
+
+
+def show_skills(s):
+    print("## Skills")
+    for x in s.get("skills") or []:
+        print(f"- [{x.get('category')}] {x['name']} {x.get('rank')}/{x.get('max')}")
+
+
+def show_rep(s):
+    print("## Reputation")
+    for x in s.get("reputation") or []:
+        print(f"- [{x.get('category')}] {x['name']}: {x.get('standingText')} ({(x.get('value') or 0) - (x.get('min') or 0)}/{(x.get('max') or 0) - (x.get('min') or 0)})")
+
+
+def show_quests(s):
+    print("## Quest log")
+    for q in s.get("quests") or []:
+        done = " (COMPLETE)" if q.get("complete") in (1, True) else ""
+        print(f"- [{q.get('zone')}] {q.get('title')} (lvl {q.get('level')}, id {q.get('id')}){done}")
+        for o in q.get("objectives") or []:
+            print(f"  - {'x' if o.get('done') else ' '} {o.get('text')}")
+
+
+def show_spells(s):
+    print("## Spellbook")
+    for tab, spells in (s.get("spells") or {}).items():
+        print(f"- {tab}: " + ", ".join(spells))
+
+
+def show_pet(s):
+    p = s.get("pet")
+    print("## Pet")
+    if not p:
+        print("- none out")
+        return
+    print(f"- {p.get('name')}: level {p.get('level')} {p.get('family')}, XP {p.get('xp')}/{p.get('xpMax')}"
+          + (f", loyalty: {p['loyalty']}" if p.get("loyalty") else "") + (f", {p['happiness']}" if p.get("happiness") else ""))
+    if p.get("trainingPoints") is not None:
+        print(f"- Training points: {p.get('trainingPoints')} available, {p.get('trainingPointsSpent')} spent")
+    if p.get("spells"):
+        print("- Knows: " + ", ".join(p["spells"]))
+    if p.get("actionBar"):
+        print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}" for b in p["actionBar"]))
+
+
+def show_binds(s, search=None):
+    rows = s.get("bindings") or []
+    if not isinstance(rows, list) or not rows:
+        print("## Key bindings\n- none captured yet (needs the updated addon + /reload)")
+        return
+    q = (search or "").lower()
+    print(f"## Key bindings{' matching ' + repr(search) if search else ''}")
+    cat = None
+    for b in rows:
+        text = f"{b.get('name')} {b.get('command')} {b.get('keys')} {b.get('category')}".lower()
+        if q and q not in text:
+            continue
+        if b.get("category") != cat:
+            cat = b.get("category")
+            print(f"### {cat}")
+        print(f"- {b.get('keys')}: {b.get('name')}")
+
+
+def show_buffs(s):
+    print("## Buffs\n- " + (", ".join(s.get("buffs") or []) or "none"))
+
+
+SECTIONS = {
+    "basics": show_basics, "location": show_location, "stats": show_stats, "gear": show_gear,
+    "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
+    "skills": show_skills, "rep": show_rep, "quests": show_quests, "spells": show_spells,
+    "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
+}
+JSON_KEYS = {"gear": "equipment", "rep": "reputation"}
+
+
+def main(argv):
+    data, path = load()
+    char = data.get("_last")
+    if "--char" in argv:
+        i = argv.index("--char")
+        char = argv[i + 1]
+        del argv[i : i + 2]
+    if argv[:1] == ["chars"]:
+        for k in data:
+            if not str(k).startswith("_"):
+                print(k)
+        return
+    snap = data.get(char)
+    if not snap:
+        sys.exit(f"no snapshot for {char!r}; have: {[k for k in data if not str(k).startswith('_')]}")
+    for sec, v in snap.items():
+        if isinstance(v, dict) and "_error" in v:
+            print(f"(warning: section {sec} errored in-game: {v['_error']})", file=sys.stderr)
+    if argv[:1] == ["json"]:
+        sec = argv[1] if len(argv) > 1 else None
+        print(json.dumps(snap.get(JSON_KEYS.get(sec, sec)) if sec else snap, indent=1))
+        return
+    if argv[:1] == ["binds"]:
+        show_binds(snap, " ".join(argv[1:]) or None)
+        return
+    wanted = argv or ["basics", "location", "stats", "gear"]
+    if wanted == ["all"]:
+        wanted = list(SECTIONS)
+    for w in wanted:
+        if w not in SECTIONS:
+            sys.exit(f"unknown section {w}; choose from {', '.join(SECTIONS)}, all, json, chars")
+        SECTIONS[w](snap)
+        print()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

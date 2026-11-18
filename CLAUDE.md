@@ -1,0 +1,134 @@
+# WoW Forever playthrough hub
+
+This folder is for looking things up and tracking my **World of Warcraft: Forever** playthrough. Most of what happens here is searching, answering questions, and planning (routes, gear, talents, professions), not writing code.
+
+## READ FIRST: which game version this is
+
+I play **World of Warcraft: Forever**. Treat it as its own game. It is **not** retail and **not** Classic Era/Anniversary/SoD/Hardcore Classic.
+
+| | WoW Forever | Classic Era / Anniversary | Retail (The War Within / Midnight etc.) |
+|---|---|---|---|
+| Released | Nov 4, 2026 | 2019 / 2024 | ongoing |
+| Level cap | **60, permanently** | 60 | 80+ |
+| Client version | **1.60.x** (product `wowf`, interface **16001**, addon game type `camelot`) | 1.15.x (interface 115xx) | 11.x / 12.x |
+| Install folder | `_forever_` | `_classic_era_` | `_retail_` |
+| Content | Vanilla zones, some revamped, plus new ones: **Mount Hyjal, Riverglades, Shen'dralas, Zephras Isle**, Dalaran in Alterac Mountains; 1000+ new quests; new raids (Barrow Deeps, Hyjal Summit); Onyxia returns | Original 2004–06 content | Modern |
+| Systems | Reworked talents/abilities for all 9 classes, **dual spec at 40 (50g)**, Legacy points (account-wide, replaces achievements), Camping, reagent bags, weekly quests, early professions, new race **Skyborne**, 6 new race/class combos | Original 1.12 systems | Modern |
+
+How this affects answers:
+- **Never assume vanilla/Classic Era numbers are still right** for talents, abilities, quest rewards, drop locations, or item stats. Forever changed a lot. If the only source I find is Classic Era, **say so explicitly** ("Classic Era data, may differ in Forever").
+- **Never use retail info** (Dragonflight/TWW talents, modern zones, M+, etc.) unless I specifically ask about retail.
+- Many item, quest, and NPC IDs are new and high (e.g. 280000+). Questie and other Classic addons may be missing them.
+- If you aren't sure whether something changed in Forever, look it up. Don't guess.
+- **Don't state keybinds or UI navigation from memory** (e.g. "press Shift+P"). Look up my real bindings with `tools/char.py binds <search>`; the snapshot includes defaults. Forever's UI mixes Classic and modern clients and differs from both. Describe the window by name, or say it's unverified. For questions about what's in a window (pet abilities, talents, bags), read the snapshot instead of sending me to look.
+
+## Where to search (in priority order)
+
+1. **Wowhead Forever**: `https://www.wowhead.com/forever/...` (items, quests, NPCs, guides, blue tracker). Make sure the URL path has `/forever/`. `/classic/` is Classic Era and bare `wowhead.com` is retail.
+2. **warcraft.wiki.gg**: patch notes (`/wiki/Patch_1.60`, `/wiki/1.60.1`) and API docs. Check that a page is about Forever and not Classic or retail.
+3. Blizzard news (`worldofwarcraft.blizzard.com/news`), Blizzard Watch, Warcraft Tavern `/forever/`, Mobalytics `wow-forever`.
+4. Classic Era sources (wowhead `/classic/`, classicdb) are **fallbacks only**, and label anything that comes from them.
+
+Since the game is new (Nov 2026), web info is thin and changes fast. Prefer recent sources and mention dates when they matter.
+
+## My character's live data
+
+The **ClaudeSnapshot** addon (source in `addon/ClaudeSnapshot/`) saves my character's state to SavedVariables. Read it with:
+
+```
+tools/char.py                 # summary: basics, location, stats, gear
+tools/char.py quests          # also: gear stats bags bank talents skills rep spells pet buffs location
+tools/char.py all
+tools/char.py json [section]  # raw data
+tools/char.py chars           # list snapshotted characters; --char Name-Realm to choose one
+```
+
+- WoW only writes to disk on **/reload, logout, or exiting the game**. The summary shows when the snapshot was taken. If it's stale and the question depends on current state (location, quests, bags), ask me to type **`/snap`** in game (captures and reloads).
+- The bank is only captured while the bank window is open.
+- When I ask "what should I do next", "is this an upgrade", etc., **check the snapshot first** so you don't have to ask me about my level, class, or gear.
+- After editing the addon, run `lua5.3 tools/test_addon.lua addon/ClaudeSnapshot/ClaudeSnapshot.lua` and `lua5.3 tools/test_catalog.lua addon/ClaudeSnapshot`. The machine has Python 3.10, so nested same-type quotes inside f-strings are a syntax error. It's a smoke test against a stubbed WoW API. WoW itself runs Lua 5.1, so avoid 5.2+ features like `goto`, integer division `//`, and bitwise operators. Then run `tools/install-addon.sh` to copy it into the game (Windows can't follow WSL symlinks), then `/reload`.
+- If a section shows `_error`, a WoW API call probably differs in Forever. Fix it in the addon and look up the API on warcraft.wiki.gg.
+
+## My character's history (AutoBiographer)
+
+The AutoBiographer addon records what has happened to my character over time: every quest turned in, deaths, first kills, items, spells learned, zones discovered, and per-level stats. Read it with:
+
+```
+tools/bio.py                      # summary + per-level table (time per level, quests, kills, XP sources)
+tools/bio.py done <title|id>      # have I already turned in this quest?
+tools/bio.py quests [search]      # every quest turned in, with location
+tools/bio.py timeline [N] [type]  # recent events; type: quest level death kill item equip spell zone skill rep
+tools/bio.py deaths | kills [N] | gear | zones
+```
+
+Use it for questions like "have I done X", "what killed me", "how fast am I leveling", "where was I". It only knows about things since it was installed (tracking started 2026-11-15, level 6). It's written to disk at the same times as the snapshot (/reload, logout, exit).
+
+## World lookups: NPCs, trainers, vendors, quests, items, AH prices (`tools/db.py`)
+
+`data/wow.sqlite` is built from two local sources. **Check here before searching the web** for "where is X" questions:
+- **QuestieDB** (a Forever-specific build, including Forever's new quests, NPCs and zones): NPC spawn coordinates, titles and functions (trainer/vendor/flight/inn/etc.), quest givers and turn-ins, prerequisites, chains, item drop/vendor/reward sources.
+- **Auctionator** price database: the minimum buyout and quantity from *my own* AH scans, with daily history for the last ~21 days. It is only as fresh as my last scan, which the output shows. There is no live AH access.
+
+The database rebuilds itself whenever either addon's files change.
+
+```
+tools/db.py near                       # services nearest my current snapshot location
+tools/db.py near darkshore 37 44       # ...or anywhere
+tools/db.py find trainer:hunter        # also trainer:leatherworking, vendor, repair, flight, innkeeper,
+tools/db.py find vendor:fishing ashenvale  #   stable, banker, auctioneer, or free text on NPC titles
+tools/db.py npc <name|id>
+tools/db.py quest <name|id>            # givers + coords, prereqs (✓ if done), chain, rewards, wowhead link
+tools/db.py quests-in [zone] [min max] # quests I can pick up there, filtered by faction/race/class/level, minus done ones
+tools/db.py item <name|id>             # sources + AH price
+tools/db.py ah <name|id>
+tools/db.py sql "SELECT ..."           # ad-hoc; see the docstring in tools/db.py for tables
+```
+
+Training, recipes and shops:
+
+```
+tools/db.py train [levels-ahead]       # class spells to learn now/soon with costs and prereqs; hides known spells
+tools/db.py weapons                    # weapon skills for my class and which weapon master teaches each
+tools/db.py recipes leatherworking     # recipes near my skill: trainer/vendor/drop/quest, cost, where
+tools/db.py trainer <name>             # full training list recorded when I last opened that trainer
+tools/db.py vendor <name>              # full inventory and prices recorded when I last opened that vendor
+tools/db.py sells <item>               # who sells it: recorded vendors + Questie + WhatsTraining
+```
+
+- Class spells, weapon masters and recipes come from **WhatsTraining**'s Forever data (`tools/wt_export.lua` loads its Lua files directly). It stores only spell IDs, so the addon looks the names up in game. Until it has, some show as "spell 12345".
+- **Vendor and trainer records** come from the ClaudeSnapshot addon. It saves the full list every time I open a vendor or trainer window, so this data is exact for Forever but only covers NPCs I've visited. If one isn't recorded, fall back to Questie, WhatsTraining or Wowhead.
+- If WhatsTraining updates, run `python3 tools/gen_addon_ids.py` to regenerate the ID list (`Ids.lua`), then reinstall the addon.
+
+Item stats: `tools/tooltip.py <item id> [...]` (or `--json`) fetches Forever tooltips from Wowhead's tooltip API, cached for 7 days in `data/tooltips/`. Use it for stats, DPS, required level and vendor sell price. Regular Wowhead item pages draw their tooltips with JavaScript, so WebFetch can't see the stats. From Python: `import tooltip; tooltip.get(id)`. For "is this a good deal", compare the AH price with the item's vendor sell price and with similar items. An item listed near its vendor price is almost risk-free to buy.
+
+Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities and the level each rank needs. `tools/beasts.py find <family> [min max]` finds beasts of that family near my faction.
+
+### What each web source can and can't do (learned the hard way)
+- **Wowhead normal pages** (`wowhead.com/forever/...`): WebFetch sees no tooltip or tab data because it's drawn with JavaScript, and `curl` gets a CloudFront 403. Use them only for guides and article text.
+- **Wowhead tooltip API** (`nether.wowhead.com/forever/tooltip/{item|npc|spell}/<id>`): works. Items give stats, DPS, required level and sell price. NPCs give level, type and **creature family**. Spells give rank, required level and description. Wrapped by `tools/tooltip.py`.
+- **forever.warcraftdb.com**: a single-page app, so WebFetch sees nothing. Its JSON API at `/api/data/node/<type>/<id>` and `/api/data/node/<type>/<id>/tab/<tab>?page=1` works. The user has OK'd scripting against it. It's useful for pet families (`pet-family/<id>` → `abilities` tab), spells (`ranks` tab) and NPC loot (`loot` tab).
+- **Nothing lists which abilities an individual NPC casts**: not Wowhead, warcraftdb or Questie. For "which beast teaches X", infer from family plus level (a beast needs at least the rank's level) and say it's inferred. The user confirms in game by watching what it casts.
+- **warcraft.wiki.gg**: WebFetch works for reading articles; `?action=raw` via curl is blocked.
+- **mobalytics.gg**: WebFetch gets a 403.
+
+Caveats:
+- Coordinates are zone-map percentages (same as the in-game map and Questie).
+- Questie only tracks items it cares about: quest items, vendor items for quests, notable drops. Use Wowhead Forever for general loot tables and full vendor inventories.
+- Faction filtering defaults to my character's faction. Override with `--faction A|H`.
+- "Done" status combines AutoBiographer turn-ins with the snapshot's `completedQuests` (the server's full list, available once `/snap` has run with the updated addon).
+
+## Paths
+
+- Game: `/mnt/c/blizzard_games/World of Warcraft/_forever_/`
+- AddOns: `.../_forever_/Interface/AddOns/`
+- Account SavedVariables: `.../_forever_/WTF/Account/865991840#1/SavedVariables/`
+- Per-character SavedVariables: `.../WTF/Account/865991840#1/<realm-id>/<Name-Realm>/SavedVariables/`
+- Other addons with useful data (Lua tables, can be parsed with `tools/char.py`'s `Parser`): Syndicator (inventory across alts), AutoBiographer (per-character event/leveling history), Questie / QuestieTrace, Auctionator (AH prices), WhatsTraining, ForeverLevelingBiS.
+
+## Version control
+
+This is a **jj (Jujutsu) repo**, colocated with git. Use `jj`, not `git`, for history and changes: `jj status`, `jj diff`, `jj log`, `jj describe -m "..."`, `jj new`. The working copy is always a change and is snapshotted automatically, so there's no staging step. Describe or commit only when I ask. `data/` (SQLite DB and tooltip caches) is gitignored and regenerates itself, so don't commit it.
+
+## Notes
+
+`notes/` holds anything worth keeping between sessions: plans, goals, research results, decisions. Put durable findings there, not just in chat. **Check `notes/` before re-researching something** (e.g. `notes/pets.md` covers pet abilities and where to learn Web and Bite). When a piece of research takes several steps, turn it into a script in `tools/` and record what each source can and can't do in the section above.

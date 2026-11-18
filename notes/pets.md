@@ -1,0 +1,24 @@
+# Hunter pets (Jubal)
+
+## How pet abilities work in Forever (as researched 2026-11-17)
+- Active abilities (Bite, Web, Dash, ...): the hunter learns them by taming a beast that knows the ability and fighting with it until chat confirms it's learned. Then they're taught to any pet via **Beast Training** with training points. Source: Warcraft Tavern's Forever pet guides.
+- Passive abilities (Growl, Great Stamina, Natural Armor, resistances): bought from Pet Trainers.
+- A family's own abilities are **not** automatic at a pet level. Missy (level 14 Spider) had neither Bite nor Web.
+- Newly tamed pets start at Rebellious loyalty with few or even negative training points. Feeding them and killing mobs raises loyalty and training points.
+- Forever's addon API has no `GetPetLoyalty` or `GetPetTrainingPoints` (both came back nil), so the snapshot can't show them.
+
+## Spider family (from `tools/beasts.py abilities spider`)
+- Bite: ranks at level 1 / 8 / 16 / 24 / 32 / 40 / 48 / 56
+- Web (new in Forever; roots and deals Nature damage over 4 sec; 20 Focus, 40 sec cooldown): ranks at level 12 / 24 / 36 / 48 / 60
+- Dash: level 30 / 40 / 50
+
+## Status
+- Missy (Spider, level 14): knows only Growl 2, Great Stamina 2 and Natural Armor 2. Needs Bite and Web.
+- Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
+
+## Where to learn Web 1 / Bite 2 (Alliance side, level 12+)
+- **Lady Sathrah** (npc 7319), level 12 rare, northern Teldrassil around (39–42, 25). Also drops Silvery Spinnerets for *Tears of the Moon*. Best bet.
+- Moss Stalker (12–13) and Mist Creeper (13–14), northern Silverpine Forest around (35, 8–15).
+- Deepmoss Hatchling (14), Stonetalon Mountains (53.3, 73.8). These only appear in small numbers.
+- Level 10–11 spiders (Giant Webwood Spider, Befouled Webwood, Forest Lurker) can teach Bite 2 but are probably too low for Web 1.
+- That a given spider *casts* Web is inferred from its level. No source lists NPC abilities, so confirm in game.
