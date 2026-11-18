@@ -16,6 +16,7 @@
 - Taming needs no current pet: dismissing isn't enough, so stable or abandon the current one first. Up to 2 stable slots, buyable from a Stable Master (Warcraft Tavern / Icy Veins / Mobalytics Forever guides, Nov 2026). Nearest stable: Jaelysia, Auberdine (37.4, 44.3).
 
 ## Switchboard (Cat) skill plan (2026-11-17, hunter and pet both level 15)
+- 2026-11-17: **Hunter learned Claw 2** from a level 12 Thistle Bear (confirmed by the user).
 - **Faster Attack I–VII / Slower Attack II–III** is a fixed innate attack-speed passive on each beast. It can't be trained. Switchboard's V is good, so keep it. Source: Timesaver Forever guide, a boosting sales page, so not neutral.
 - Actives: **the beast you learn from doesn't have to be a cat**. In Classic, cats almost never teach Claw or Bite (Petopia: Ghost Saber Claw 3 is the only cat source below 40; Moonstalker Runts teach only Cower). Claw comes from bears, crabs and owls; Bite from wolves, spiders and crocolisks. Classic Era data. Forever moved some levels (Moonstalker Runt was 10-11 in Classic, now 16-17), so confirm in the combat log.
   - Claw 2 (Darkshore): Thistle Bear 11-12 (all over, ~44, 30), Tide Crawler 13-14 (coast ~41, 25).
@@ -34,7 +35,8 @@
 ## Status
 - 2026-11-17: Missy stabled at Jaelysia (Auberdine). Active pet is now **Switchboard**, level 14 Cat (likely a Moonstalker), with Growl 2 and Faster Attack V. It knows no Bite or Claw, so it **can't teach them**. Plan: stable it, tame a temporary cat seen casting Claw/Bite (e.g. a Moonstalker in Darkshore), fight until learned, abandon that one, then teach Claw/Bite to Switchboard via Beast Training. Web dropped because it's spider-only and the user doesn't like spiders.
 - Missy (Spider, level 14): knows only Growl 2, Great Stamina 2 and Natural Armor 2. Needs Bite and Web.
-- Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
+- **Don't rely on WhatsTraining's `WT_LearnedPetAbilities` to tell whether the hunter learned an ability.** On 2026-11-17 it was missing Claw 2 even though the hunter had learned it, probably because it only updates when the Beast Training window opens. To check, look in the Beast Training window or for the "learned" chat message.
+- Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`, may be stale): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
 
 ## Where to learn Web 1 / Bite 2 (Alliance side, level 12+)
 - **Lady Sathrah** (npc 7319), level 12 rare, northern Teldrassil around (39–42, 25). Also drops Silvery Spinnerets for *Tears of the Moon*. Best bet.
