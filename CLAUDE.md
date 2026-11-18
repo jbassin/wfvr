@@ -109,7 +109,7 @@ Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities
 - **Wowhead normal pages** (`wowhead.com/forever/...`): WebFetch sees no tooltip or tab data because it's drawn with JavaScript, and `curl` gets a CloudFront 403. Use them only for guides and article text.
 - **Wowhead tooltip API** (`nether.wowhead.com/forever/tooltip/{item|npc|spell}/<id>`): works. Items give stats, DPS, required level and sell price. NPCs give level, type and **creature family**. Spells give rank, required level and description. Wrapped by `tools/tooltip.py`.
 - **forever.warcraftdb.com**: a single-page app, so WebFetch sees nothing. Its JSON API at `/api/data/node/<type>/<id>` and `/api/data/node/<type>/<id>/tab/<tab>?page=1` works. The user has OK'd scripting against it. It's useful for pet families (`pet-family/<id>` → `abilities` tab), spells (`ranks` tab) and NPC loot (`loot` tab).
-- **Nothing lists which abilities an individual NPC casts**: not Wowhead, warcraftdb or Questie. For "which beast teaches X", infer from family plus level (a beast needs at least the rank's level) and say it's inferred. The user confirms in game by watching what it casts.
+- **Which beast teaches which pet ability**: Wowhead, warcraftdb and Questie don't list it. **Petopia's Classic list does** (WebFetch `https://www.wow-petopia.com/classic/abilities.php` and ask for the full table for that rank). It's Classic Era data, so label it and have the user confirm in the combat log. **Never infer this from family plus level.** Families don't predict it: in Classic, cats almost never teach Claw, bears and crabs do.
 - **warcraft.wiki.gg**: WebFetch works for reading articles; `?action=raw` via curl is blocked.
 - **mobalytics.gg**: WebFetch gets a 403.
 
