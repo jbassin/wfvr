@@ -127,7 +127,9 @@ Caveats:
 
 ## Version control
 
-This is a **jj (Jujutsu) repo**, colocated with git. Use `jj`, not `git`, for history and changes: `jj status`, `jj diff`, `jj log`, `jj describe -m "..."`, `jj new`. The working copy is always a change and is snapshotted automatically, so there's no staging step. Describe or commit only when I ask. `data/` (SQLite DB and tooltip caches) is gitignored and regenerates itself, so don't commit it.
+This is a **jj (Jujutsu) repo**, colocated with git. Use `jj`, not `git`, for history and changes: `jj status`, `jj diff`, `jj log`, `jj describe -m "..."`, `jj new`. The working copy is always a change and is snapshotted automatically, so there's no staging step.
+
+**Commit on your own judgment. Don't wait to be asked.** When a coherent piece of work is done and tested (a new tool, an addon fix, a notes update, a CLAUDE.md change), run `jj commit -m "<summary>"` (it describes the current change and starts a new empty one). Keep commits focused: one logical change each, with a short imperative summary line and a body if it's useful. Commit before starting unrelated work, so unrelated changes don't end up in the same commit. Don't commit half-finished or broken work. Pushing anywhere still needs my OK, and there's no remote at the moment. `data/` (SQLite DB and tooltip caches) is gitignored and regenerates itself, so don't commit it.
 
 ## Notes
 
