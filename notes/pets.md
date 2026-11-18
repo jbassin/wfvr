@@ -17,7 +17,12 @@
 
 ## Switchboard (Cat) skill plan (2026-11-17, hunter and pet both level 15)
 - **Faster Attack I–VII / Slower Attack II–III** is a fixed innate attack-speed passive on each beast. It can't be trained. Switchboard's V is good, so keep it. Source: Timesaver Forever guide, a boosting sales page, so not neutral.
-- Actives (learn from a wild cat, then Beast Training): Claw and Bite rank 3 need a level 16+ beast. At level 16, tame a level 16 Moonstalker Runt (Darkshore, 16–17) that casts them; this skips rank 2. That a level 16 cat has rank 3 is inferred. Dash and Prowl come at 30.
+- Actives: **the beast you learn from doesn't have to be a cat**. In Classic, cats almost never teach Claw or Bite (Petopia: Ghost Saber Claw 3 is the only cat source below 40; Moonstalker Runts teach only Cower). Claw comes from bears, crabs and owls; Bite from wolves, spiders and crocolisks. Classic Era data. Forever moved some levels (Moonstalker Runt was 10-11 in Classic, now 16-17), so confirm in the combat log.
+  - Claw 2 (Darkshore): Thistle Bear 11-12 (all over, ~44, 30), Tide Crawler 13-14 (coast ~41, 25).
+  - Claw 3: Den Mother 18-19, single spawn (51.5, 38.3); Ghost Saber 19-20 (~59, 20).
+  - Bite 2: Webwood Silkspinner 8-9 / Giant Webwood Spider 10-11 (Teldrassil). Bite 3: Ghostpaw Runner wolf 19-20 (Ashenvale ~25, 52).
+  - Beast Lore (level 24, 72s) shows a beast's abilities in Classic. It's on Forever's trainer list; unverified whether it shows abilities.
+  - Source: wow-petopia.com/classic/abilities.php
 - Passives the hunter already knows (no gold needed, just training points): Great Stamina 2 and Natural Armor 2 (rank 3 at 18). Growl 3 at 20 (pet trainer). Resistances not needed for leveling.
 - Training point budget is unknown: the Forever API has no GetPetTrainingPoints. Check the Beast Training window.
 
