@@ -622,7 +622,8 @@ local function capture(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
   local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt,
-    stable = prev.stable, stableCapturedAt = prev.stableCapturedAt, sectionAge = {} }
+    stable = prev.stable, stableCapturedAt = prev.stableCapturedAt,
+    beastTraining = prev.beastTraining, sectionAge = {} }
   local now = date("%Y-%m-%d %H:%M:%S")
   for _, s in ipairs(SECTIONS) do
     local name, fn = s[1], s[2]

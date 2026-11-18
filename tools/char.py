@@ -285,12 +285,27 @@ def show_stable(s):
         print(f"  - slot {p.get('slot')}: {p.get('name')}, level {p.get('level')} {p.get('family')}{extra}{abil}")
 
 
+def show_beast_training(s):
+    bt = s.get("beastTraining")
+    if not bt:
+        print("- Beast Training (abilities the hunter has learned): not captured yet (open the Beast Training window once)")
+        return
+    rows = bt.get("services") or []
+    pet = f", pet out: {bt['pet']}" if bt.get("pet") else ""
+    print(f"- Beast Training (abilities the hunter has learned; captured {bt.get('capturedAt')}{pet}):")
+    for r in rows:
+        name = r.get("name", "?") + (f" ({r['rank']})" if r.get("rank") else "")
+        extra = f", needs pet level {r['level']}" if r.get("level") else ""
+        print(f"  - {name}: {r.get('status')}{extra}")
+
+
 def show_pet(s):
     p = s.get("pet")
     print("## Pet")
     if not p:
         print("- none out")
         show_stable(s)
+        show_beast_training(s)
         return
     print(f"- {p.get('name')}: level {p.get('level')} {p.get('family')}, XP {p.get('xp')}/{p.get('xpMax')}"
           + (f", loyalty: {p['loyalty']}" if p.get("loyalty") else "") + (f", {p['happiness']}" if p.get("happiness") else ""))
@@ -301,6 +316,7 @@ def show_pet(s):
     if p.get("actionBar"):
         print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}" for b in p["actionBar"]))
     show_stable(s)
+    show_beast_training(s)
 
 
 def show_binds(s, search=None):

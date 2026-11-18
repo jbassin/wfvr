@@ -56,6 +56,23 @@ handlers(nil, "MERCHANT_SHOW"); flush()
 handlers(nil, "TRAINER_SHOW"); flush()
 handlers(nil, "PLAYER_ENTERING_WORLD"); flush()
 
+-- Beast Training: trainer window with no NPC, trainer type Pet
+Enum = { TrainerType = { Pet = 2 } }
+C_Trainer = { GetTrainerType=function() return 2 end }
+function UnitExists(u) return u == "pet" end
+local realGuid = UnitGUID
+UnitGUID = function() return nil end
+services = { { "Claw", "Rank 2", "available", 0, 8 }, { "Growl", "Rank 2", "used", 0, 10 } }
+-- swap the services table the stubs read
+function GetTrainerServiceInfo(i) local s = services[i] return s[1], s[2], s[3] end
+function GetTrainerServiceCost(i) return services[i][4] end
+function GetTrainerServiceLevelReq(i) return services[i][5] end
+function GetNumTrainerServices() return #services end
+handlers(nil, "TRAINER_SHOW"); flush()
+UnitGUID = realGuid
+local bt = ClaudeSnapshotDB["Jubal-Bell"].beastTraining
+print("beast training:", #bt.services, bt.services[1].name, bt.services[1].rank, bt.pet)
+
 local v = ClaudeSnapshotDB._vendors[11867]
 print("vendor:", v.name, v.zone, v.x, v.y, #v.items, v.items[2].name, v.items[2].price)
 local t = ClaudeSnapshotDB._trainers[11867].byChar["Jubal-Bell"]

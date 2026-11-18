@@ -134,10 +134,9 @@ end
 
 local FILTERS = { "available", "unavailable", "used" }
 
-local function captureTrainer()
-  local npc = npcIdFromGuid(UnitGUID("npc"))
-  if not npc then return end
-  -- show every service (including ones not yet learnable), then restore the player's filters
+-- Read every service in the open trainer window (including ones not yet learnable),
+-- then restore the player's filters.
+local function readServices()
   local saved = {}
   if GetTrainerServiceTypeFilter and SetTrainerServiceTypeFilter then
     for _, f in ipairs(FILTERS) do
@@ -170,7 +169,36 @@ local function captureTrainer()
   for f, was in pairs(saved) do
     if not was then try(SetTrainerServiceTypeFilter, f, 0) end
   end
+  return services
+end
 
+-- Forever's Beast Training (the hunter spell) opens the trainer window with no NPC,
+-- listing the pet abilities the hunter has learned (WhatsTraining relies on the same thing).
+-- Saved per character as ClaudeSnapshotDB[char].beastTraining.
+local function isBeastTraining()
+  local ok = C_Trainer and C_Trainer.GetTrainerType and Enum and Enum.TrainerType and Enum.TrainerType.Pet
+  return ok and try(C_Trainer.GetTrainerType) == Enum.TrainerType.Pet
+end
+
+local function captureBeastTraining()
+  local services = readServices()
+  if #services == 0 then return end
+  local key = charKey()
+  ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
+  ClaudeSnapshotDB[key].beastTraining = {
+    capturedAt = date("%Y-%m-%d %H:%M:%S"),
+    pet = UnitExists and UnitExists("pet") and UnitName("pet") or nil,
+    services = services,
+  }
+end
+
+local function captureTrainer()
+  local npc = npcIdFromGuid(UnitGUID("npc"))
+  if not npc then
+    if isBeastTraining() then captureBeastTraining() end
+    return
+  end
+  local services = readServices()
   if #services == 0 then return end
   local loc = whereAmI()
   local trainers = db("_trainers")
