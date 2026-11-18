@@ -4,6 +4,7 @@
 - Active abilities (Bite, Web, Dash, ...): the hunter learns them by taming a beast that knows the ability and fighting with it until chat confirms it's learned. Then they're taught to any pet via **Beast Training** with training points. Source: Warcraft Tavern's Forever pet guides.
 - Learning an ability from a tamed beast is a **random chance each time the beast uses it**, not a timer. Classic Era players report anything from a few casts to ~20 minutes of fighting; no Forever-specific rate published (searched 2026-11-17). Teaching it to a pet afterward via Beast Training is instant.
 - Passive abilities (Growl, Great Stamina, Natural Armor, resistances): bought from Pet Trainers.
+- Each individual beast knows its own set of abilities; two beasts of the same family can differ. Watch a wild beast fight (combat log) before taming it to learn something.
 - A family's own abilities are **not** automatic at a pet level. Missy (level 14 Spider) had neither Bite nor Web.
 - Newly tamed pets start at Rebellious loyalty with few or even negative training points. Feeding them and killing mobs raises loyalty and training points.
 - Forever's addon API has no `GetPetLoyalty` or `GetPetTrainingPoints` (both came back nil), so the snapshot can't show them.
@@ -18,7 +19,7 @@
 - Dash: level 30 / 40 / 50
 
 ## Status
-- 2026-11-17: Missy stabled at Jaelysia (Auberdine). Active pet is now **Switchboard**, level 14 Cat (likely a Moonstalker), with Growl 2 and Faster Attack V. Plan: learn Bite (and Claw) from it, then train them. Web dropped because it's spider-only and the user doesn't like spiders.
+- 2026-11-17: Missy stabled at Jaelysia (Auberdine). Active pet is now **Switchboard**, level 14 Cat (likely a Moonstalker), with Growl 2 and Faster Attack V. It knows no Bite or Claw, so it **can't teach them**. Plan: stable it, tame a temporary cat seen casting Claw/Bite (e.g. a Moonstalker in Darkshore), fight until learned, abandon that one, then teach Claw/Bite to Switchboard via Beast Training. Web dropped because it's spider-only and the user doesn't like spiders.
 - Missy (Spider, level 14): knows only Growl 2, Great Stamina 2 and Natural Armor 2. Needs Bite and Web.
 - Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
 
