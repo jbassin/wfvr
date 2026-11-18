@@ -121,6 +121,17 @@ Caveats:
 - Faction filtering defaults to my character's faction. Override with `--faction A|H`.
 - "Done" status combines AutoBiographer turn-ins with the snapshot's `completedQuests` (the server's full list, available once `/snap` has run with the updated addon).
 
+## Before giving me a plan that costs real playtime
+
+If following a plan would take me more than ~15 minutes (grinding, taming, farming, a long trip), do this first:
+
+1. **List the assumptions it depends on** ("this pet knows Claw", "this mob drops X", "this quest is available to me").
+2. **Check each one** against the snapshot, `tools/db.py`, notes, or a source. Mark each one *verified (how)*, *Classic Era data*, or *inferred/unverified*.
+3. **Put a fail-fast check early in the plan**: something I'll see in the first few minutes that shows it's working ("the combat log shows Claw", "chat says you learned it", "the first 5 kills drop it"), and what to do if I don't see it.
+4. If an assumption can't be verified, say so in the first line of the answer, not buried at the end.
+
+This exists because of 2026-11-17: I lost hours trying to learn Claw/Bite from a pet the snapshot already showed didn't know them.
+
 ## Paths
 
 - Game: `/mnt/c/blizzard_games/World of Warcraft/_forever_/`
