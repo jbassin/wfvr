@@ -145,7 +145,7 @@ CREATE TABLE quests(id INTEGER PRIMARY KEY, name TEXT, req_level INT, level INT,
 CREATE TABLE quest_givers(quest_id INT, role TEXT, kind TEXT, giver_id INT); -- role start|end, kind npc|object|item
 CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, ilvl INT, req_level INT, class INT, subclass INT,
                    start_quest INT, teaches_spell INT);
-CREATE TABLE item_sources(item_id INT, kind TEXT, source_id INT); -- kind npc_drop|object_drop|item_drop|vendor|quest_reward
+CREATE TABLE item_sources(item_id INT, kind TEXT, source_id INT); -- kind npc_drop|object_drop|item_drop|vendor|quest_reward|quest_objective|quest_source_item
 CREATE TABLE ah_prices(item_key TEXT PRIMARY KEY, item_id INT, min_price INT, last_day INT, available INT, history TEXT);
 CREATE TABLE meta(k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE class_spells(class TEXT, level INT, spell_id INT, cost INT, required_ids TEXT, required_talent INT,
@@ -236,6 +236,18 @@ def build_questie(con):
             json.dumps(r.get(13)) if r.get(13) else None, json.dumps(r.get(12)) if r.get(12) else None,
             r.get(11), json.dumps(r.get(18)) if r.get(18) else None, r.get(27),
             json.dumps(r.get(26)) if r.get(26) else None, json.dumps({k: v for k, v in r.items()}, default=str)))
+        # objectives: {1 creatures, 2 objects, 3 items: [[itemId, text], ...], ...}; also
+        # requiredSourceItems (21). Indexed so `db.py item` can say which quests need an item.
+        needed = set()
+        obj = r.get(10)
+        items_obj = (obj.get(3) or obj.get("3")) if isinstance(obj, dict) else (obj[2] if isinstance(obj, list) and len(obj) > 2 else None)
+        for o in items_obj or []:
+            iid = o[0] if isinstance(o, list) and o else o
+            if isinstance(iid, int):
+                needed.add(iid)
+        con.executemany("INSERT INTO item_sources VALUES (?,?,?)", ((i, "quest_objective", qid) for i in needed))
+        con.executemany("INSERT INTO item_sources VALUES (?,?,?)",
+                        ((i, "quest_source_item", qid) for i in (r.get(21) or []) if isinstance(i, int) and i not in needed))
         # startedBy / finishedBy: [npcIds, objectIds, itemIds]; NPC/object givers are also
         # recorded from the NPC/object side, so only add item starters here.
         for role, f in (("start", 2), ("end", 3)):

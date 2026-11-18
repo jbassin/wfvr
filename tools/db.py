@@ -274,6 +274,10 @@ def cmd_quest(con, q, p):
         print(f"- Level {r['level']}, requires {r['req_level']}" + ("" if quest_takeable(r, p, p.get("faction")) else "  (NOT available to your race/class)"))
         if r["objectives_text"]:
             print(f"- Objective: {r['objectives_text']}")
+        need = con.execute("""SELECT i.id, i.name FROM item_sources s JOIN items i ON i.id=s.item_id
+                              WHERE s.kind='quest_objective' AND s.source_id=?""", (r["id"],)).fetchall()
+        if need:
+            print("- Collect: " + ", ".join(f"{x['name']} [{x['id']}]" for x in need))
         for role in ("start", "end"):
             for g in con.execute("SELECT kind, giver_id FROM quest_givers WHERE quest_id=? AND role=?", (r["id"], role)):
                 print(f"- {'Start' if role == 'start' else 'Turn in'}: {giver_str(con, g['kind'], g['giver_id'])}")
@@ -355,6 +359,16 @@ def cmd_item(con, q, p):
         print(f"- AH: {ah}")
     if r["start_quest"]:
         print(f"- Starts quest [{r['start_quest']}]")
+    # What the item is FOR. Check this before calling anything junk.
+    for kind, label in (("quest_objective", "NEEDED FOR quest"), ("quest_source_item", "Used by quest")):
+        for s in con.execute("""SELECT q.id, q.name, q.level, q.req_level FROM item_sources s JOIN quests q ON q.id=s.source_id
+                                WHERE s.item_id=? AND s.kind=?""", (r["id"], kind)):
+            done = " (DONE)" if s["id"] in p.get("completed", ()) else ""
+            print(f"- {label}: {s['name']} [quest {s['id']}, lvl {s['level']}, req {s['req_level']}]{done}")
+    cls = {0: "Consumable", 2: "Weapon", 4: "Armor", 5: "Reagent", 7: "Trade Goods", 9: "Recipe", 12: "Quest",
+           15: "Miscellaneous"}.get(r["class"])
+    if cls:
+        print(f"- Questie item class: {cls} (the live game may differ; the snapshot's bag 'type' field is authoritative)")
     for kind, label in (("vendor", "Sold by"), ("npc_drop", "Dropped by"), ("object_drop", "Found in"),
                         ("item_drop", "Contained in"), ("quest_reward", "Reward from")):
         src = con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind=?", (r["id"], kind)).fetchall()

@@ -112,6 +112,8 @@ Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities
 - **mobalytics.gg**: WebFetch gets a 403.
 
 Caveats:
+- **Before calling an item junk or "vendor it"**: check the bag snapshot's `type`/`subtype` (the live game's classification; Forever reclassified some Classic grey items as Quest items), and check that `tools/db.py item` shows no "NEEDED FOR quest" line. Questie's item class can be stale (it calls Small Furry Paw "Miscellaneous", but the game says "Quest" because of a Darkmoon Faire turn-in). If you're unsure, check warcraftdb's `objective-of` tab (`/api/data/node/item/<id>/tab/objective-of?page=1`).
+- **Don't pipe a lookup query through `head`** when the answer could be any row. A truncated SQL result once hid the one quest that mattered.
 - Coordinates are zone-map percentages (same as the in-game map and Questie).
 - Questie only tracks items it cares about: quest items, vendor items for quests, notable drops. Use Wowhead Forever for general loot tables and full vendor inventories.
 - Faction filtering defaults to my character's faction. Override with `--faction A|H`.
