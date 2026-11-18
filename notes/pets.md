@@ -3,6 +3,7 @@
 ## How pet abilities work in Forever (as researched 2026-11-17)
 - Active abilities (Bite, Web, Dash, ...): the hunter learns them by taming a beast that knows the ability and fighting with it until chat confirms it's learned. Then they're taught to any pet via **Beast Training** with training points. Source: Warcraft Tavern's Forever pet guides.
 - Learning an ability from a tamed beast is a **random chance each time the beast uses it**, not a timer. Classic Era players report anything from a few casts to ~20 minutes of fighting; no Forever-specific rate published (searched 2026-11-17). Teaching it to a pet afterward via Beast Training is instant.
+- **Each rank is learned separately** from a beast that knows *that* rank. Learning Claw 1 does not lead to Claw 2. Sources: explicit in Classic (EU Blizzard forum "Classic Hunter Pet Ranks"); for Forever, the author of Warcraft Tavern's Forever guide says to "tame a new pet who has Bite rank 2" (checked 2026-11-17). Skipping straight to rank 2 works in Classic but isn't confirmed for Forever.
 - Passive abilities (Growl, Great Stamina, Natural Armor, resistances): bought from Pet Trainers.
 - **Before planning to learn an ability from a pet, check `tools/char.py pet` shows the pet knows it.** (On 2026-11-17 a plan to learn Claw/Bite from Switchboard skipped this check and wasted hours.)
 - Each individual beast knows its own set of abilities; two beasts of the same family can differ. Watch a wild beast fight (combat log) before taming it to learn something.
