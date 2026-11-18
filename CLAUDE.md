@@ -101,6 +101,8 @@ tools/db.py sells <item>               # who sells it: recorded vendors + Questi
 
 Item stats: `tools/tooltip.py <item id> [...]` (or `--json`) fetches Forever tooltips from Wowhead's tooltip API, cached for 7 days in `data/tooltips/`. Use it for stats, DPS, required level and vendor sell price. Regular Wowhead item pages draw their tooltips with JavaScript, so WebFetch can't see the stats. From Python: `import tooltip; tooltip.get(id)`. For "is this a good deal", compare the AH price with the item's vendor sell price and with similar items. An item listed near its vendor price is almost risk-free to buy.
 
+Boats/zeppelins: `tools/boats.py [dock]` gives each route's cycle time, computed from Forever's client taxi-path data (wago.tools DB2 CSVs, which work and are cached in `data/wago/`). Dock waits are exact; sailing times assume Classic's ship speed. See `notes/travel.md`.
+
 Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities and the level each rank needs. `tools/beasts.py find <family> [min max]` finds beasts of that family near my faction.
 
 ### What each web source can and can't do (learned the hard way)
