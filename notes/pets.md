@@ -35,7 +35,7 @@
 ## Status
 - 2026-11-17: Missy stabled at Jaelysia (Auberdine). Active pet is now **Switchboard**, level 14 Cat (likely a Moonstalker), with Growl 2 and Faster Attack V. It knows no Bite or Claw, so it **can't teach them**. Plan: stable it, tame a temporary cat seen casting Claw/Bite (e.g. a Moonstalker in Darkshore), fight until learned, abandon that one, then teach Claw/Bite to Switchboard via Beast Training. Web dropped because it's spider-only and the user doesn't like spiders.
 - Missy (Spider, level 14): knows only Growl 2, Great Stamina 2 and Natural Armor 2. Needs Bite and Web.
-- **Don't rely on WhatsTraining's `WT_LearnedPetAbilities` to tell whether the hunter learned an ability.** On 2026-11-17 it was missing Claw 2 even though the hunter had learned it, probably because it only updates when the Beast Training window opens. To check, look in the Beast Training window or for the "learned" chat message.
+- **Don't rely on WhatsTraining's `WT_LearnedPetAbilities` to tell whether the hunter learned an ability.** On 2026-11-17 it was missing Claw 2 even though the hunter had learned it, probably because it only updates when the Beast Training window opens. To check, use `tools/char.py pet`. It shows the Beast Training list the addon recorded the last time the window was opened. If that's stale, look in the Beast Training window or for the "learned" chat message.
 - Hunter has learned (from WhatsTraining's `WT_LearnedPetAbilities`, may be stale): Growl 1–2, Great Stamina 1–2, Natural Armor 1–2.
 
 ## Where to learn Web 1 / Bite 2 (Alliance side, level 12+)
