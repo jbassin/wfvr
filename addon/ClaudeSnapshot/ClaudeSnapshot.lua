@@ -621,7 +621,8 @@ local MAY_BE_EMPTY = { pet = true, buffs = true, quests = true }
 local function capture(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
-  local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt, sectionAge = {} }
+  local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt,
+    stable = prev.stable, stableCapturedAt = prev.stableCapturedAt, sectionAge = {} }
   local now = date("%Y-%m-%d %H:%M:%S")
   for _, s in ipairs(SECTIONS) do
     local name, fn = s[1], s[2]
@@ -648,16 +649,60 @@ local function captureBank()
   ClaudeSnapshotDB[key].bankCapturedAt = date("%Y-%m-%d %H:%M:%S")
 end
 
+-- Stabled pets. Only readable while the Stable Master window is open.
+-- Classic API: GetStablePetInfo(i) -> icon, name, level, family, loyalty (0 = current pet).
+-- Modern API: C_StableInfo.GetStablePetInfo(i) -> table. Try both; Forever is a hybrid.
+local function captureStable()
+  local pets = {}
+  local slots = try(GetNumStableSlots)
+  local SI = C_StableInfo
+  local maxIndex = math.max(slots or 0, 5)
+  for i = 1, maxIndex do
+    local e
+    local info = SI and try(SI.GetStablePetInfo, i)
+    if type(info) == "table" and info.name then
+      e = { slot = i, name = info.name, level = info.level, family = info.familyName or info.type,
+            specialization = info.specialization, abilities = info.abilities }
+    else
+      local r = tryPack(GetStablePetInfo, i)
+      if r and r[2] then
+        e = { slot = i, name = r[2], level = r[3], family = r[4], loyalty = r[5] }
+      end
+    end
+    if e then
+      -- modern abilities come back as spell IDs; turn them into names
+      if type(e.abilities) == "table" then
+        local names = {}
+        for _, id in ipairs(e.abilities) do
+          local si = C_Spell and try(C_Spell.GetSpellInfo, id)
+          table.insert(names, (type(si) == "table" and si.name) or ("spell " .. tostring(id)))
+        end
+        e.abilities = names
+      end
+      table.insert(pets, e)
+    end
+  end
+  local key = charKey()
+  ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
+  ClaudeSnapshotDB[key].stable = { slots = slots, pets = pets }
+  ClaudeSnapshotDB[key].stableCapturedAt = date("%Y-%m-%d %H:%M:%S")
+end
+
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_LOGOUT")
 f:RegisterEvent("PLAYER_LEVEL_UP")
 f:RegisterEvent("BANKFRAME_OPENED")
 f:RegisterEvent("PLAYERBANKSLOTS_CHANGED")
+f:RegisterEvent("PET_STABLE_SHOW")
+f:RegisterEvent("PET_STABLE_UPDATE")
 local tickerStarted = false
 f:SetScript("OnEvent", function(_, event)
   if event == "BANKFRAME_OPENED" or event == "PLAYERBANKSLOTS_CHANGED" then
     captureBank()
+  elseif event == "PET_STABLE_SHOW" or event == "PET_STABLE_UPDATE" then
+    -- slot data can lag the event slightly
+    C_Timer.After(0.5, function() pcall(captureStable) end)
   elseif event == "PLAYER_ENTERING_WORLD" then
     -- capture once things settle so position/quest/talent data are populated,
     -- then keep refreshing so the logout write has good data even if logout APIs are flaky

@@ -63,3 +63,11 @@ C_SpecializationInfo.GetTalentInfo = function() return nil end
 C_Traits.GetNodeInfo = function() return nil end
 handlers(nil, "PLAYER_LOGOUT")
 print("after flaky logout, talents kept:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].talents.tabs[1].talents[1] ~= nil)
+-- stable: Classic-style API
+function GetNumStableSlots() return 1 end
+function GetStablePetInfo(i) if i == 1 then return "icon", "Missy", 14, "Spider", "Loyalty Level 1" end end
+handlers(nil, "PET_STABLE_SHOW")
+local st = ClaudeSnapshotDB[ClaudeSnapshotDB._last].stable
+print("stable:", st.slots, #st.pets, st.pets[1].name, st.pets[1].family)
+SlashCmdList.CLAUDESNAP("noreload")
+print("stable kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].stable.pets[1].name)

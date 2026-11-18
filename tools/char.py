@@ -272,11 +272,25 @@ def show_spells(s):
         print(f"- {tab}: " + ", ".join(spells))
 
 
+def show_stable(s):
+    st = s.get("stable")
+    if not st:
+        print("- Stable: not captured yet (open the Stable Master window once)")
+        return
+    pets = st.get("pets") or []
+    print(f"- Stable (captured {s.get('stableCapturedAt')}, {st.get('slots')} slots bought):" + ("" if pets else " empty"))
+    for p in pets:
+        extra = f", loyalty: {p['loyalty']}" if p.get("loyalty") else ""
+        abil = f"; knows {', '.join(p['abilities'])}" if p.get("abilities") else ""
+        print(f"  - slot {p.get('slot')}: {p.get('name')}, level {p.get('level')} {p.get('family')}{extra}{abil}")
+
+
 def show_pet(s):
     p = s.get("pet")
     print("## Pet")
     if not p:
         print("- none out")
+        show_stable(s)
         return
     print(f"- {p.get('name')}: level {p.get('level')} {p.get('family')}, XP {p.get('xp')}/{p.get('xpMax')}"
           + (f", loyalty: {p['loyalty']}" if p.get("loyalty") else "") + (f", {p['happiness']}" if p.get("happiness") else ""))
@@ -286,6 +300,7 @@ def show_pet(s):
         print("- Knows: " + ", ".join(p["spells"]))
     if p.get("actionBar"):
         print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}" for b in p["actionBar"]))
+    show_stable(s)
 
 
 def show_binds(s, search=None):
