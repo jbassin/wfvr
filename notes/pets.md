@@ -7,6 +7,8 @@
 - Newly tamed pets start at Rebellious loyalty with few or even negative training points. Feeding them and killing mobs raises loyalty and training points.
 - Forever's addon API has no `GetPetLoyalty` or `GetPetTrainingPoints` (both came back nil), so the snapshot can't show them.
 
+- Abilities are family-restricted: forever.warcraftdb.com lists **Web only under Spider** (checked all 18 families on 2026-11-17). A non-spider pet can't use Web even if the hunter has learned it.
+
 ## Spider family (from `tools/beasts.py abilities spider`)
 - Bite: ranks at level 1 / 8 / 16 / 24 / 32 / 40 / 48 / 56
 - Web (new in Forever; roots and deals Nature damage over 4 sec; 20 Focus, 40 sec cooldown): ranks at level 12 / 24 / 36 / 48 / 60
