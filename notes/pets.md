@@ -9,6 +9,8 @@
 
 - Abilities are family-restricted: forever.warcraftdb.com lists **Web only under Spider** (checked all 18 families on 2026-11-17). A non-spider pet can't use Web even if the hunter has learned it.
 
+- Taming needs no current pet: dismissing isn't enough, so stable or abandon the current one first. Up to 2 stable slots, buyable from a Stable Master (Warcraft Tavern / Icy Veins / Mobalytics Forever guides, Nov 2026). Nearest stable: Jaelysia, Auberdine (37.4, 44.3).
+
 ## Spider family (from `tools/beasts.py abilities spider`)
 - Bite: ranks at level 1 / 8 / 16 / 24 / 32 / 40 / 48 / 56
 - Web (new in Forever; roots and deals Nature damage over 4 sec; 20 Focus, 40 sec cooldown): ranks at level 12 / 24 / 36 / 48 / 60
