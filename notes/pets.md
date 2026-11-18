@@ -15,6 +15,12 @@
 
 - Taming needs no current pet: dismissing isn't enough, so stable or abandon the current one first. Up to 2 stable slots, buyable from a Stable Master (Warcraft Tavern / Icy Veins / Mobalytics Forever guides, Nov 2026). Nearest stable: Jaelysia, Auberdine (37.4, 44.3).
 
+## Switchboard (Cat) skill plan (2026-11-17, hunter and pet both level 15)
+- **Faster Attack I–VII / Slower Attack II–III** is a fixed innate attack-speed passive on each beast. It can't be trained. Switchboard's V is good, so keep it. Source: Timesaver Forever guide, a boosting sales page, so not neutral.
+- Actives (learn from a wild cat, then Beast Training): Claw and Bite rank 3 need a level 16+ beast. At level 16, tame a level 16 Moonstalker Runt (Darkshore, 16–17) that casts them; this skips rank 2. That a level 16 cat has rank 3 is inferred. Dash and Prowl come at 30.
+- Passives the hunter already knows (no gold needed, just training points): Great Stamina 2 and Natural Armor 2 (rank 3 at 18). Growl 3 at 20 (pet trainer). Resistances not needed for leveling.
+- Training point budget is unknown: the Forever API has no GetPetTrainingPoints. Check the Beast Training window.
+
 ## Spider family (from `tools/beasts.py abilities spider`)
 - Bite: ranks at level 1 / 8 / 16 / 24 / 32 / 40 / 48 / 56
 - Web (new in Forever; roots and deals Nature damage over 4 sec; 20 Focus, 40 sec cooldown): ranks at level 12 / 24 / 36 / 48 / 60
