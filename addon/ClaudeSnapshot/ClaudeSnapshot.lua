@@ -1016,12 +1016,35 @@ capture = function(reason)
   return snap
 end
 
+-- Bank containers. Forever uses retail-style bank tabs (Syndicator stores them as bankTabs):
+-- C_Bank.FetchPurchasedBankTabIDs(Enum.BankType.X) gives their container IDs. Fall back to the
+-- classic layout (-1 = main bank, 6-12 = bank bags; 5 is the player's reagent bag).
+local function bankContainers(bankType)
+  local ids = {}
+  local BT = Enum and Enum.BankType and Enum.BankType[bankType]
+  if BT and C_Bank and C_Bank.FetchPurchasedBankTabIDs then
+    for _, id in ipairs(try(C_Bank.FetchPurchasedBankTabIDs, BT) or {}) do table.insert(ids, id) end
+  end
+  if bankType == "Character" then
+    if #ids == 0 then ids = { 6, 7, 8, 9, 10, 11, 12 } end
+    table.insert(ids, 1, -1)
+  end
+  return ids
+end
+
+-- Only readable while the bank is open; refreshed on every bag change until it closes
+-- (moving items in/out of a bank tab fires BAG_UPDATE*, not PLAYERBANKSLOTS_CHANGED).
 local function captureBank()
   local key = charKey()
+  local now = date("%Y-%m-%d %H:%M:%S")
   ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
-  -- -1 = main bank slots, 6-12 = bank bag slots (5 is the player's reagent bag in Forever)
-  ClaudeSnapshotDB[key].bank = captureBags({ -1, 6, 7, 8, 9, 10, 11, 12 })
-  ClaudeSnapshotDB[key].bankCapturedAt = date("%Y-%m-%d %H:%M:%S")
+  ClaudeSnapshotDB[key].bank = captureBags(bankContainers("Character"))
+  ClaudeSnapshotDB[key].bankCapturedAt = now
+  local acct = bankContainers("Account")
+  if #acct > 0 and (not (C_Bank and C_Bank.CanViewBank) or try(C_Bank.CanViewBank, Enum.BankType.Account)) then
+    ClaudeSnapshotDB._accountBank = captureBags(acct)
+    ClaudeSnapshotDB._accountBankCapturedAt = now
+  end
 end
 
 -- Stabled pets. Only readable while the Stable Master window is open.
@@ -1147,16 +1170,31 @@ end
 
 local f = CreateFrame("Frame")
 -- pcall each: registering an event this client doesn't know throws and would abort the file
-for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "PLAYERBANKSLOTS_CHANGED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE" }) do
+for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED", "BAG_UPDATE_DELAYED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE" }) do
   if not pcall(f.RegisterEvent, f, ev) then
     ClaudeSnapshotDB._badEvents = ClaudeSnapshotDB._badEvents or {}
     ClaudeSnapshotDB._badEvents[ev] = true
   end
 end
 local tickerStarted = false
+local bankOpen, bankPending = false, false
+local function refreshBankSoon()
+  if bankPending then return end
+  bankPending = true
+  C_Timer.After(0.5, function()
+    bankPending = false
+    if bankOpen then pcall(captureBank) end
+  end)
+end
 f:SetScript("OnEvent", function(_, event)
-  if event == "BANKFRAME_OPENED" or event == "PLAYERBANKSLOTS_CHANGED" then
-    captureBank()
+  if event == "BANKFRAME_OPENED" then
+    bankOpen = true
+    pcall(captureBank)
+    refreshBankSoon() -- tab contents can lag the event slightly
+  elseif event == "BANKFRAME_CLOSED" then
+    bankOpen = false
+  elseif event == "PLAYERBANKSLOTS_CHANGED" or event == "BAG_UPDATE_DELAYED" then
+    if bankOpen then refreshBankSoon() end
   elseif event == "PET_STABLE_SHOW" or event == "PET_STABLE_UPDATE" then
     -- slot data can lag the event slightly
     C_Timer.After(0.5, function() pcall(captureStable) end)

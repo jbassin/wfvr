@@ -136,3 +136,19 @@ local s5 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
 local bows for _, k in ipairs(s5.skills) do if k.name == "Bows" then bows = k end end
 print("weapon skill:", bows and bows.category, bows and bows.rank, bows and bows.max)
 print("other traits:", #s5.otherTraits, s5.otherTraits[1].name)
+-- bank: tabs from C_Bank, refreshed on BAG_UPDATE_DELAYED only while open
+Enum = Enum or {}; Enum.BankType = { Character = 0, Account = 2 }
+C_Bank = { FetchPurchasedBankTabIDs = function(bt) if bt == 0 then return { 6 } end return {} end }
+local bankItems = { [6] = { "|cnIQ1:|Hitem:2318::::|h[Light Leather]|h|r" } }
+C_Container = { GetContainerNumSlots = function(b) if b == 6 then return 48 elseif b == -1 then return 32 end return 0 end,
+  GetContainerItemInfo = function(b, slot) local l = bankItems[b] and bankItems[b][slot]; if l then return { hyperlink = l, stackCount = 20 } end end }
+handlers(nil, "BANKFRAME_OPENED")
+local bk = ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank
+print("bank tab 6:", bk["6"] and bk["6"].slots, bk["6"] and #bk["6"].items, bk["-1"] and bk["-1"].slots)
+bankItems[6] = {}  -- withdraw everything
+handlers(nil, "BAG_UPDATE_DELAYED")
+print("after withdraw, tab 6 items:", #ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank["6"].items)
+handlers(nil, "BANKFRAME_CLOSED")
+bankItems[6] = { "|cnIQ1:|Hitem:2318::::|h[Light Leather]|h|r" }
+handlers(nil, "BAG_UPDATE_DELAYED")
+print("closed: not recaptured:", #ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank["6"].items == 0)

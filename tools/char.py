@@ -228,7 +228,17 @@ def show_gear(s):
 def show_bags(s, key="bags"):
     bags = s.get(key) or {}
     if key == "bank":
-        print(f"## Bank (captured {s.get('bankCapturedAt')})")
+        at = s.get("bankCapturedAt")
+        stale = ""
+        try:
+            from datetime import datetime
+            snap_at = (s.get("basics") or {}).get("capturedAt")
+            if at and snap_at and datetime.strptime(at, "%Y-%m-%d %H:%M:%S") < datetime.strptime(snap_at, "%Y-%m-%d %H:%M:%S"):
+                stale = (" -- OLDER than the rest of the snapshot: items may have moved since. "
+                         "Only refreshed while the bank window is open")
+        except ValueError:
+            pass
+        print(f"## Bank (captured {at}){stale}")
     else:
         print("## Bags")
     for bag, info in sorted(bags.items(), key=lambda kv: int(kv[0])):
