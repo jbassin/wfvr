@@ -8,6 +8,7 @@ Updated 2026-11-18 23:15. Jubal, level 17, in Auberdine (hearth on cooldown unti
 - [x] Reading Room [97234]: Roy Lewells (38.8, 62.4), turn in to Donyal Tovald (75.0, 30.1)
 - [x] Leatherworking: Journeyman trained, Embossed Leather Gloves learned (skill 65/150 on 11-18)
 - [x] Leatherworking 65->85 (done, 85/150): Embossed Leather Gloves the whole way. `tools/craftplan.py leatherworking 85` says yellow gloves still cost less per point than orange belts: ~26 crafts, 78 Light Leather, 52 Coarse Thread, ~27s
+- [ ] Buy ~70 Coarse Thread from Gorbold (Auberdine, 38.1, 41.2) at 9c
 - [x] Learned Fine Leather Belt; it's the plan's next recipe (85->107)
 
 ## Next time in Stormwind
@@ -21,7 +22,8 @@ Updated 2026-11-18 23:15. Jubal, level 17, in Auberdine (hearth on cooldown unti
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt
 - [ ] The Tower of Althalaxx [967]: turn in to Delgren (26.2, 38.7)
 - [ ] Trek to Ashenvale [990]: turn in to Raene (36.6, 49.6)
-- [ ] Open a Kalimdor flight map (records flight paths)
+- [x] Kalimdor flight map captured (11-18): you know only Auberdine and Rut'theran Village
+- [ ] Get the Astranaar flight path: Daelyshia (34.4, 48.0), right by Raene
 
 ## On level-up
 - [ ] Talents: level 17 point went into Deadly Aspects (4/5). Next: Deadly Aspects 5/5 or Lethal Attacks (+1% crit/rank)
