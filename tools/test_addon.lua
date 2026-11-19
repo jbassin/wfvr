@@ -125,3 +125,14 @@ print("quest choice:", s4.questDetails[1].choices[1].name, s4.questDetails[1].ch
 local nsc = 0 for _ in pairs(ClaudeSnapshotDB._namespaces) do nsc = nsc + 1 end
 print("namespaces:", nsc, ClaudeSnapshotDB._namespaces.C_Traits ~= nil)
 print("spellDetails type:", type(s4.spellDetails))
+C_SkillInfo = { GetNumSkillLines = function() return 2 end, GetSkillLineInfo = function(i)
+  if i == 1 then return { skillName = "Weapon Skills", isHeader = true } end
+  return { skillName = "Bows", skillRank = 75, skillMaxRank = 80 } end }
+C_PetInfo = { GetPetFoodTypes = function() return { "Meat", "Fish" } end }
+C_Traits.GetConfigsByType = function(ty) if ty == 3 then return { 7, 99 } end end
+C_Traits.GetConfigInfo = function(id) return { name = id == 99 and "Legacy" or "Main", treeIDs = { 100 + id } } end
+SlashCmdList.CLAUDESNAP("noreload")
+local s5 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+local bows for _, k in ipairs(s5.skills) do if k.name == "Bows" then bows = k end end
+print("weapon skill:", bows and bows.category, bows and bows.rank, bows and bows.max)
+print("other traits:", #s5.otherTraits, s5.otherTraits[1].name)

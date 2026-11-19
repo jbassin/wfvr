@@ -40,6 +40,21 @@ local function tryPack(f, ...)
   return pack(pcall(f, ...))
 end
 
+-- copy an unknown API result into SavedVariables-safe plain data
+local function dump(v, depth)
+  depth = depth or 0
+  if type(v) ~= "table" then
+    if type(v) == "function" or type(v) == "userdata" then return nil end
+    return v
+  end
+  if depth > 3 then return "<deep>" end
+  local o = {}
+  for k, x in pairs(v) do
+    if type(k) == "string" or type(k) == "number" then o[k] = dump(x, depth + 1) end
+  end
+  return o
+end
+
 local function charKey()
   local name = UnitName("player")
   local realm = GetRealmName()
@@ -390,6 +405,26 @@ local function captureSkills()
       end
     end
   end
+  -- Forever: C_SkillInfo (weapon skills, languages, ...)
+  local SI = C_SkillInfo
+  if SI and SI.GetNumSkillLines and SI.GetSkillLineInfo then
+    if SI.ExpandSkillHeader then for i = 1, 40 do try(SI.ExpandSkillHeader, i) end end
+    local header
+    for i = 1, (try(SI.GetNumSkillLines) or 0) do
+      local r = tryPack(SI.GetSkillLineInfo, i)
+      local t = r and r[1]
+      if type(t) == "table" then
+        local name = t.skillName or t.name
+        if t.isHeader or t.header then header = name
+        elseif name then
+          table.insert(out, { name = name, category = header, rank = t.skillRank or t.rank, max = t.skillMaxRank or t.maxRank,
+                              mod = t.skillModifier or t.modifier, raw = dump(t) })
+        end
+      elseif r and type(t) == "string" then
+        if r[2] then header = t else table.insert(out, { name = t, category = header, rank = r[4], max = r[7], temp = r[5], mod = r[6] }) end
+      end
+    end
+  end
   -- classic skill list (also weapon skills) when available
   local n = try(GetNumSkillLines) or 0
   local header
@@ -544,7 +579,12 @@ local function capturePet()
   p.loyalty = try(GetPetLoyalty)
   local tp, spent = try(GetPetTrainingPoints)
   p.trainingPoints, p.trainingPointsSpent = tp, spent
-  local diet = tryPack(GetPetFoodTypes)
+  local diet = tryPack(C_PetInfo and C_PetInfo.GetPetFoodTypes or GetPetFoodTypes)
+  if diet and type(diet[1]) == "table" then
+    local t = diet[1]; diet = { n = #t }; for i, v in ipairs(t) do diet[i] = v end
+  end
+  local pt = C_PetInfo and C_PetInfo.GetPetTalentTree and tryPack(C_PetInfo.GetPetTalentTree)
+  if pt and pt.n > 0 then p.talentTreeRaw = dump(pt) end
   if diet and diet.n > 0 then
     p.diet = {}
     for i = 1, diet.n do if diet[i] then table.insert(p.diet, diet[i]) end end
@@ -726,12 +766,10 @@ local function spellDesc(id)
 end
 
 -- The whole talent tree, taken or not, with descriptions (Forever reworked every tree).
-local function captureTalentTree()
-  if not (C_ClassTalents and C_Traits) then return nil end
-  local configId = try(C_ClassTalents.GetActiveConfigID)
+local function captureConfigTree(configId)
   local config = configId and try(C_Traits.GetConfigInfo, configId)
   if not (config and config.treeIDs) then return nil end
-  local out = { configId = configId, trees = {} }
+  local out = { configId = configId, name = config.name, type = config.type, trees = {} }
   for _, treeId in ipairs(config.treeIDs) do
     local nodes = {}
     for _, nodeId in ipairs(try(C_Traits.GetTreeNodes, treeId) or {}) do
@@ -743,8 +781,13 @@ local function captureTalentTree()
           local e = try(C_Traits.GetEntryInfo, configId, entryId)
           local def = e and e.definitionID and try(C_Traits.GetDefinitionInfo, e.definitionID)
           local sid = def and (def.spellID or def.overriddenSpellID)
+          local desc = spellDesc(sid)
+          if not desc and C_Traits.GetTraitDescription then
+            desc = try(C_Traits.GetTraitDescription, entryId, math.max(node.activeRank or 0, 1))
+            if desc == "" then desc = nil end
+          end
           table.insert(n.entries, { id = entryId, spellId = sid, name = (sid and spellName(sid)) or (def and def.overrideName),
-                                    desc = spellDesc(sid), max = e and e.maxRanks })
+                                    desc = desc, max = e and e.maxRanks })
         end
         if node.visibleEdges then
           n.unlocks = {}
@@ -754,6 +797,28 @@ local function captureTalentTree()
       end
     end
     out.trees[tostring(treeId)] = nodes
+  end
+  return out
+end
+
+local function captureTalentTree()
+  if not (C_ClassTalents and C_Traits) then return nil end
+  return captureConfigTree(try(C_ClassTalents.GetActiveConfigID))
+end
+
+-- Every other trait config the game has (Forever's Legacy points may be one).
+local function captureOtherTraits()
+  if not (C_Traits and C_Traits.GetConfigsByType) then return nil end
+  local active = C_ClassTalents and try(C_ClassTalents.GetActiveConfigID)
+  local out, seen = {}, {}
+  for ty = 0, 12 do
+    for _, id in ipairs(try(C_Traits.GetConfigsByType, ty) or {}) do
+      if id ~= active and not seen[id] then
+        seen[id] = true
+        local t = captureConfigTree(id)
+        if t then t.configType = ty; table.insert(out, t) end
+      end
+    end
   end
   return out
 end
@@ -901,6 +966,7 @@ local SECTIONS = {
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
   { "talentTree", captureTalentTree },
+  { "otherTraits", captureOtherTraits },
   { "spellDetails", captureSpellDetails },
   { "questDetails", captureQuestDetails },
   { "macros", captureMacros },
@@ -910,7 +976,7 @@ local SECTIONS = {
 
 -- Some APIs return nothing during logout; keep the last good value instead of
 -- overwriting it with an empty/errored one. (pet/buffs legitimately go empty.)
-local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true, questDetails = true, macros = true }
+local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true, questDetails = true, macros = true, otherTraits = true }
 
 capture = function(reason)
   local key = charKey()

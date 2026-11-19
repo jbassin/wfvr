@@ -412,8 +412,10 @@ def show_tree(s, search=None):
     if not t:
         print("## Talent tree\n- not captured yet (/snap with the updated addon)")
         return
-    for tid, nodes in (t.get("trees") or {}).items():
-        print(f"## Talent tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
+    configs = [t] + list(s.get("otherTraits") or [])
+    for cfg in configs:
+      for tid, nodes in (cfg.get("trees") or {}).items():
+        print(f"## {cfg.get('name') or 'Talent'} tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
         for n in sorted(nodes, key=lambda n: (n.get("y") or 0, n.get("x") or 0)):
             for e in n.get("entries") or []:
                 line = f"- [{n.get('rank')}/{n.get('max')}] {e.get('name')} (row y={n.get('y')}, x={n.get('x')}): {e.get('desc') or ''}"
