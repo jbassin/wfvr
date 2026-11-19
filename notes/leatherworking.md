@@ -1,0 +1,16 @@
+# Leatherworking plan (researched 2026-11-18, skill 45/75, char level 15)
+
+Route source: Wowhead Forever's leveling guide (https://www.wowhead.com/forever/profession-leveling-guides/leatherworking).
+Reagents come from Wowhead Forever spell tooltips (`tooltip.fetch(spell_id, 'spell')`). AH prices are from the 2026-11-17 Auctionator scan.
+
+| Skill | Craft | Reagents each | Notes |
+|---|---|---|---|
+| 45-55 | Cured Light Hide (spell 3816) | Light Hide + Salt | Light Hide costs 1s29 on the AH, Salt 55c. Optional: you can skip it and go straight to gloves |
+| ~45-85 | Embossed Leather Gloves (3756) | 3 Light Leather, 2 Coarse Thread | cheapest per point. Vendors for 71c each |
+| 50 | **Train Journeyman (5s, spell 3104)** | | raises the cap from 75 to 150. Darnassus trainers are at about (64, 21): Darianna/Faldron |
+| 85-100 | Fine Leather Belt (3763) | 6 Light Leather, 2 Coarse Thread | used later in Dark Leather Belt, so keep some |
+| 100-115 | Dark Leather Pants (7135) | 12 Medium Leather, Gray Dye, Fine Thread | |
+| 115-125 | Gray Leather Boots, then Dark Leather Belt | | |
+
+Prices: Light Leather 34c (21k listed), Coarse Thread 9c from Gorbold Steelhand in Auberdine (24c on the AH), Medium Leather 90c, Fine Thread 1s01, Gray Dye 3s89.
+For 1-300 after this, follow the Wowhead route. Its 145-155 step (Toughened Leather Gloves) looks expensive, so check the alternatives first.
