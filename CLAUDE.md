@@ -132,6 +132,10 @@ Caveats:
 - Faction filtering defaults to my character's faction. Override with `--faction A|H`.
 - "Done" status combines AutoBiographer turn-ins with the snapshot's `completedQuests` (the server's full list, available once `/snap` has run with the updated addon).
 
+## "What's next": use `notes/next.md`
+
+`notes/next.md` is the running to-do list. **Start every "what's next" answer from it**, and cross it against the fresh snapshot to tick off what's done. Whenever you recommend something I haven't done yet (a quest to pick up, a purchase, training), add it there, so a later answer can't drop it. The quest log only shows quests I've accepted, never ones I was told to go pick up.
+
 ## Before giving me a plan that costs real playtime
 
 If following a plan would take me more than ~15 minutes (grinding, taming, farming, a long trip), do this first:
