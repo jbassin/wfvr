@@ -344,6 +344,26 @@ def ah_line(con, item_id):
     return f"{money(r['min_price'])} (last seen {day}, {r['available']} available)"
 
 
+def vendor_note(con, item_id, fac=None):
+    """Vendor alternative to the AH, so a vendor-sold item never gets quoted at AH price.
+    Recorded vendor prices (exact) first, else a count of Questie vendors (no price)."""
+    rec = con.execute("""SELECT vi.price, vs.name, vs.zone, vs.x, vs.y FROM vendor_items vi
+                         JOIN vendors_seen vs ON vs.npc_id=vi.npc_id WHERE vi.item_id=? ORDER BY vi.price""",
+                      (item_id,)).fetchall()
+    if rec:
+        best = rec[0]
+        more = f" (+{len(rec) - 1} more recorded)" if len(rec) > 1 else ""
+        return f"VENDOR {money(best['price'])} at {best['name']} ({best['zone']} {best['x']}, {best['y']}){more}"
+    n = 0
+    for s in con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind='vendor'", (item_id,)):
+        npc = con.execute("SELECT faction FROM npcs WHERE id=?", (s["source_id"],)).fetchone()
+        if npc and faction_ok(npc["faction"], fac):
+            n += 1
+    if n:
+        return f"VENDOR: sold by {n} vendor(s) per Questie, price not recorded; run `tools/db.py sells {item_id}`"
+    return None
+
+
 def cmd_item(con, q, p):
     rows = by_name_or_id(con, "items", q)
     if not rows:
@@ -357,6 +377,9 @@ def cmd_item(con, q, p):
     ah = ah_line(con, r["id"])
     if ah:
         print(f"- AH: {ah}")
+    vn = vendor_note(con, r["id"], p.get("faction"))
+    if vn:
+        print(f"- {vn}")
     if r["start_quest"]:
         print(f"- Starts quest [{r['start_quest']}]")
     # What the item is FOR. Check this before calling anything junk.
@@ -409,6 +432,9 @@ def cmd_ah(con, q):
         hist = json.loads(r["history"] or "{}")
         h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}" for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
         print(f"- {r['name'] or r['item_key']} [{r['item_id']}]: {money(r['min_price'])} now, {r['available']} up; history: {h}")
+        vn = r["item_id"] and vendor_note(con, r["item_id"])
+        if vn:
+            print(f"  ** {vn}")
 
 
 # ---------------------------------------------------------------- training / recipes / vendors
