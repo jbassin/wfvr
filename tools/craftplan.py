@@ -116,6 +116,12 @@ def main(argv):
             if it.get("id"):
                 bags[it["id"]] = bags.get(it["id"], 0) + (it.get("count") or 1)
 
+    bank = {}
+    for b in (snap.get("bank") or {}).values():
+        for it in b.get("items") or []:
+            if it.get("id"):
+                bank[it["id"]] = bank.get(it["id"], 0) + (it.get("count") or 1)
+
     con = connect()
     pname = con.execute("SELECT profession FROM recipes WHERE lower(profession)=? LIMIT 1", (prof,)).fetchone()
     if not pname:
@@ -292,13 +298,13 @@ def main(argv):
         print(f"- cap {cap}: train the next {pname} rank at a trainer to go past it"
               + (f" (rank spells at skill {', '.join(str(r[0]) for r in ranks)})" if ranks else ""))
 
-    print("\n## Shopping list (minus what's in your bags)")
+    print(f"\n## Shopping list (minus what's in your bags and bank; bank as of {snap.get('bankCapturedAt') or 'never'})")
     shop_total = 0
     for iid, (n, cnt) in sorted(need.items(), key=lambda kv: kv[1][0]):
-        have = bags.get(iid, 0)
-        buy = max(0, cnt - have)
+        have_b, have_k = bags.get(iid, 0), bank.get(iid, 0)
+        buy = max(0, cnt - have_b - have_k)
         u, where = unit(iid)
-        line = f"- {n} [{iid}]: need {cnt}, have {have}"
+        line = f"- {n} [{iid}]: need {cnt}, have {have_b}" + (f" + {have_k} in bank" if have_k else "")
         if buy:
             c = (u or 0) * buy
             shop_total += c

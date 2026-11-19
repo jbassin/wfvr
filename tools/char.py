@@ -233,9 +233,13 @@ def show_bags(s, key="bags"):
         try:
             from datetime import datetime
             snap_at = (s.get("basics") or {}).get("capturedAt")
-            if at and snap_at and datetime.strptime(at, "%Y-%m-%d %H:%M:%S") < datetime.strptime(snap_at, "%Y-%m-%d %H:%M:%S"):
-                stale = (" -- OLDER than the rest of the snapshot: items may have moved since. "
-                         "Only refreshed while the bank window is open")
+            if at and snap_at:
+                gap = (datetime.strptime(snap_at, "%Y-%m-%d %H:%M:%S") - datetime.strptime(at, "%Y-%m-%d %H:%M:%S")).total_seconds()
+                if gap > 300:
+                    stale = (f" -- {gap / 3600:.1f}h OLDER than the rest of the snapshot: items may have moved since "
+                             "(only refreshed while the bank window is open)")
+                elif gap > 0:
+                    stale = f" ({int(gap)}s before the rest of the snapshot)"
         except ValueError:
             pass
         print(f"## Bank (captured {at}){stale}")
