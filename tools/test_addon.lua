@@ -1,7 +1,7 @@
 -- Usage: lua5.3 tools/test_addon.lua addon/ClaudeSnapshot/ClaudeSnapshot.lua
 -- Minimal fake WoW API to exercise ClaudeSnapshot's pure-Lua logic.
 local handlers
-function CreateFrame() return { RegisterEvent=function() end, SetScript=function(_,_,h) handlers=h end } end
+function CreateFrame() return { RegisterEvent=function(_, ev) if ev == "TRADE_SKILL_UPDATE" then error("Attempt to register unknown event") end end, SetScript=function(_,_,h) handlers=h end } end
 C_Timer = { After=function(_, fn) fn() end, NewTicker=function() end }
 SlashCmdList = {}
 function UnitName() return "Jubal" end

@@ -6,6 +6,19 @@
 
 ClaudeSnapshotDB = ClaudeSnapshotDB or {}
 
+local capture -- defined below; /snap is registered first so it exists even if a later line errors
+SLASH_CLAUDESNAP1 = "/snap"
+SlashCmdList.CLAUDESNAP = function(msg)
+  local ok, err = false, "addon did not finish loading (check for a Lua error on login)"
+  if capture then ok, err = pcall(capture, "manual") end
+  if not ok then
+    print("|cffff5555ClaudeSnapshot error:|r " .. tostring(err) .. " (not reloading)")
+    return
+  end
+  if msg ~= "noreload" then ReloadUI() else print("|cff88ccffClaudeSnapshot:|r captured (will be written on next reload/logout)") end
+end
+
+
 local function passOk(ok, ...)
   if ok then return ... end
   return nil
@@ -899,7 +912,7 @@ local SECTIONS = {
 -- overwriting it with an empty/errored one. (pet/buffs legitimately go empty.)
 local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true, questDetails = true, macros = true }
 
-local function capture(reason)
+capture = function(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
   local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt,
@@ -1059,17 +1072,10 @@ local function captureTradeSkill()
 end
 
 local f = CreateFrame("Frame")
-f:RegisterEvent("PLAYER_ENTERING_WORLD")
-f:RegisterEvent("PLAYER_LOGOUT")
-f:RegisterEvent("PLAYER_LEVEL_UP")
-f:RegisterEvent("BANKFRAME_OPENED")
-f:RegisterEvent("PLAYERBANKSLOTS_CHANGED")
-f:RegisterEvent("PET_STABLE_SHOW")
-f:RegisterEvent("PET_STABLE_UPDATE")
-f:RegisterEvent("TRADE_SKILL_SHOW")
-f:RegisterEvent("TAXIMAP_OPENED")
-f:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
-f:RegisterEvent("TRADE_SKILL_UPDATE")
+-- pcall each: registering an event this client doesn't know throws and would abort the file
+for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "PLAYERBANKSLOTS_CHANGED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE" }) do
+  pcall(f.RegisterEvent, f, ev)
+end
 local tickerStarted = false
 f:SetScript("OnEvent", function(_, event)
   if event == "BANKFRAME_OPENED" or event == "PLAYERBANKSLOTS_CHANGED" then
@@ -1097,9 +1103,3 @@ f:SetScript("OnEvent", function(_, event)
     capture("logout")
   end
 end)
-
-SLASH_CLAUDESNAP1 = "/snap"
-SlashCmdList.CLAUDESNAP = function(msg)
-  capture("manual")
-  if msg ~= "noreload" then ReloadUI() else print("|cff88ccffClaudeSnapshot:|r captured (will be written on next reload/logout)") end
-end
