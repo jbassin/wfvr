@@ -34,3 +34,5 @@ Plan:
 4. Fine Leather Belt from 70 to 85.
 
 Coarse Thread costs 10c and Salt 50c from **Edna Mullby, the Trade Supplier in Stormwind (64.7, 71.3)**. Don't buy them on the AH.
+
+**Superseded 2026-11-18:** use `tools/craftplan.py leatherworking [target]` for the current plan. It reads the recipes you actually know and current prices. At skill 65 it says to keep making gloves to 85 (yellow gloves are still cheaper per point than orange belts), then Fine Leather Belt to ~107.
