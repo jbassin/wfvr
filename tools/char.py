@@ -416,8 +416,15 @@ def show_tree(s, search=None):
     for cfg in configs:
       for tid, nodes in (cfg.get("trees") or {}).items():
         print(f"## {cfg.get('name') or 'Talent'} tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
+        cur = (cfg.get("currency") or {}).get(tid)
+        if cur:
+            print("- points: " + "; ".join(f"{c.get('quantity')} available, {c.get('spent')} spent, max {c.get('maxQuantity')}" for c in (cur.values() if isinstance(cur, dict) else cur) if isinstance(c, dict)))
         for n in sorted(nodes, key=lambda n: (n.get("y") or 0, n.get("x") or 0)):
+            shown = set()
             for e in n.get("entries") or []:
+                if e.get("name") in shown:
+                    continue
+                shown.add(e.get("name"))
                 line = f"- [{n.get('rank')}/{n.get('max')}] {e.get('name')} (row y={n.get('y')}, x={n.get('x')}): {e.get('desc') or ''}"
                 if search and search.lower() not in line.lower():
                     continue

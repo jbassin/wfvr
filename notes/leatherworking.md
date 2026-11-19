@@ -3,6 +3,8 @@
 Route source: Wowhead Forever's leveling guide (https://www.wowhead.com/forever/profession-leveling-guides/leatherworking).
 Reagents come from Wowhead Forever spell tooltips (`tooltip.fetch(spell_id, 'spell')`). AH prices are from the 2026-11-17 Auctionator scan.
 
+**Known recipes (from the in-game capture on 2026-11-18, skill 45):** orange right now: Rugged Leather Pants (5 Light Leather, 5 Coarse Thread), Cured Light Hide, White Leather Jerkin (needs Bleach). Embossed Leather Gloves are *not* known yet; buy them from the trainer. Run `tools/char.py tradeskills leather` for the current colours.
+
 | Skill | Craft | Reagents each | Notes |
 |---|---|---|---|
 | 45-55 | Cured Light Hide (spell 3816) | Light Hide + Salt | Light Hide costs 1s29 on the AH, Salt 55c. Optional: you can skip it and go straight to gloves |

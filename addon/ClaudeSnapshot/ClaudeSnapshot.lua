@@ -406,6 +406,8 @@ local function captureSkills()
     end
   end
   -- Forever: C_SkillInfo (weapon skills, languages, ...)
+  local seen = {}
+  for _, e in ipairs(out) do seen[e.name] = true end
   local SI = C_SkillInfo
   if SI and SI.GetNumSkillLines and SI.GetSkillLineInfo then
     if SI.ExpandSkillHeader then for i = 1, 40 do try(SI.ExpandSkillHeader, i) end end
@@ -416,7 +418,8 @@ local function captureSkills()
       if type(t) == "table" then
         local name = t.skillName or t.name
         if t.isHeader or t.header then header = name
-        elseif name then
+        elseif name and not seen[name] then
+          seen[name] = true
           table.insert(out, { name = name, category = header, rank = t.skillRank or t.rank, max = t.skillMaxRank or t.maxRank,
                               mod = t.skillModifier or t.modifier, raw = dump(t) })
         end
@@ -797,6 +800,11 @@ local function captureConfigTree(configId)
       end
     end
     out.trees[tostring(treeId)] = nodes
+    local cur = C_Traits.GetTreeCurrencyInfo and try(C_Traits.GetTreeCurrencyInfo, configId, treeId, false)
+    if type(cur) == "table" and next(cur) then
+      out.currency = out.currency or {}
+      out.currency[tostring(treeId)] = dump(cur)
+    end
   end
   return out
 end
@@ -1140,7 +1148,10 @@ end
 local f = CreateFrame("Frame")
 -- pcall each: registering an event this client doesn't know throws and would abort the file
 for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "PLAYERBANKSLOTS_CHANGED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE" }) do
-  pcall(f.RegisterEvent, f, ev)
+  if not pcall(f.RegisterEvent, f, ev) then
+    ClaudeSnapshotDB._badEvents = ClaudeSnapshotDB._badEvents or {}
+    ClaudeSnapshotDB._badEvents[ev] = true
+  end
 end
 local tickerStarted = false
 f:SetScript("OnEvent", function(_, event)
