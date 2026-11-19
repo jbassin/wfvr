@@ -407,12 +407,67 @@ def show_misc(s):
         print("## API probe (missing in this client)\n- " + (", ".join(k for k, v in sorted(probe.items()) if v is False) or "nothing missing"))
 
 
+def show_tree(s, search=None):
+    t = s.get("talentTree")
+    if not t:
+        print("## Talent tree\n- not captured yet (/snap with the updated addon)")
+        return
+    for tid, nodes in (t.get("trees") or {}).items():
+        print(f"## Talent tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
+        for n in sorted(nodes, key=lambda n: (n.get("y") or 0, n.get("x") or 0)):
+            for e in n.get("entries") or []:
+                line = f"- [{n.get('rank')}/{n.get('max')}] {e.get('name')} (row y={n.get('y')}, x={n.get('x')}): {e.get('desc') or ''}"
+                if search and search.lower() not in line.lower():
+                    continue
+                print(line.replace("\n", " "))
+
+
+def show_abilities(s, search=None):
+    print("## Abilities (Forever descriptions)")
+    for a in s.get("spellDetails") or []:
+        name = a.get("name") + (f" ({a['sub']})" if a.get("sub") else "")
+        line = f"- [{a.get('tab')}] {name} [spell {a.get('id')}]{' passive' if a.get('passive') else ''}: {(a.get('desc') or '').strip()}"
+        if search and search.lower() not in line.lower():
+            continue
+        print(line.replace("\n", " "))
+
+
+def show_rewards(s, search=None):
+    print("## Quest rewards (quests in log)")
+    for q in s.get("questDetails") or []:
+        if search and search.lower() not in (q.get("title") or "").lower():
+            continue
+        bits = []
+        if q.get("xp"):
+            bits.append(f"{q['xp']} xp")
+        if q.get("money"):
+            bits.append(money(q["money"]))
+        print(f"- {q.get('title')} [{q.get('id')}]" + (f": {', '.join(bits)}" if bits else ""))
+        for c in q.get("choices") or []:
+            print(f"  - choose: {item(c)}")
+        for c in q.get("rewards") or []:
+            print(f"  - also get: {item(c)}")
+
+
+def show_macros(s):
+    print("## Macros")
+    for m in s.get("macros") or []:
+        print(f"- {m.get('name')} ({m.get('scope')}): " + (m.get("body") or "").replace("\n", " | "))
+
+
+def show_addons(s):
+    print("## Addons")
+    for a in s.get("addons") or []:
+        print(f"- {a.get('name')} {a.get('version') or ''}{'' if a.get('loaded') else ' (not loaded)'}")
+
+
 SECTIONS = {
     "basics": show_basics, "location": show_location, "stats": show_stats, "gear": show_gear,
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
     "skills": show_skills, "rep": show_rep, "quests": show_quests, "spells": show_spells,
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
     "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc,
+    "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "macros": show_macros, "addons": show_addons,
 }
 JSON_KEYS = {"gear": "equipment", "rep": "reputation"}
 
@@ -439,8 +494,16 @@ def main(argv):
         sec = argv[1] if len(argv) > 1 else None
         print(json.dumps(snap.get(JSON_KEYS.get(sec, sec)) if sec else snap, indent=1))
         return
-    if argv[:1] == ["tradeskills"] and len(argv) > 1:
-        show_tradeskills(snap, " ".join(argv[1:]))
+    searchable = {"tradeskills": show_tradeskills, "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards}
+    if argv[:1] and argv[0] in searchable and len(argv) > 1:
+        searchable[argv[0]](snap, " ".join(argv[1:]))
+        return
+    if argv[:1] == ["api"]:
+        nsd = data.get("_namespaces") or {}
+        q = " ".join(argv[1:]).lower()
+        for k in sorted(nsd):
+            if not q or q in k.lower() or q in nsd[k].lower():
+                print(f"{k}: {nsd[k]}")
         return
     if argv[:1] == ["binds"]:
         show_binds(snap, " ".join(argv[1:]) or None)

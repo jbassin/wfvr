@@ -105,3 +105,23 @@ handlers(nil, "TAXIMAP_OPENED")
 SlashCmdList.CLAUDESNAP("noreload")
 local s3 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
 print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.basics.hearthCooldown)
+C_Traits.GetNodeInfo = function(_, n) return { ID = n, activeRank = n == 1 and 3 or 0, maxRanks = 5, entryIDs = { 10 + n }, posX = 1, posY = 2, isVisible = true, visibleEdges = { { targetNode = 2 } } } end
+C_Spell.GetSpellDescription = function() return "Increases ranged attack power by 5%." end
+function GetNumMacros() return 1, 0 end
+function GetMacroInfo() return "PetAttack", "icon", "/petattack" end
+C_AddOns = { GetNumAddOns = function() return 1 end, GetAddOnInfo = function() return "Questie", "Questie" end, IsAddOnLoaded = function() return true end, GetAddOnMetadata = function() return "11.0" end }
+C_QuestLog.GetNumQuestLogEntries = function() return 1 end
+C_QuestLog.GetInfo = function() return { questID = 952, title = "Grove of the Ancients" } end
+C_QuestLog.SetSelectedQuest = function() end
+function GetNumQuestLogChoices() return 1 end
+function GetQuestLogChoiceInfo() return "Cap", nil, 1 end
+function GetQuestLogItemLink() return "|cnIQ1:|Hitem:2101::::|h[Cap]|h|r" end
+SlashCmdList.CLAUDESNAP("noreload")
+local s4 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+local tree = s4.talentTree and s4.talentTree.trees["100"]
+print("tree:", tree and #tree, tree and tree[1].entries[1].name, tree and tree[1].entries[1].desc, tree and tree[2].rank)
+print("macro:", s4.macros[1].name, s4.macros[1].body, "addon:", s4.addons[1].name, s4.addons[1].version)
+print("quest choice:", s4.questDetails[1].choices[1].name, s4.questDetails[1].choices[1].blocked and s4.questDetails[1].choices[1].blocked[1])
+local nsc = 0 for _ in pairs(ClaudeSnapshotDB._namespaces) do nsc = nsc + 1 end
+print("namespaces:", nsc, ClaudeSnapshotDB._namespaces.C_Traits ~= nil)
+print("spellDetails type:", type(s4.spellDetails))

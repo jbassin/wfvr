@@ -704,6 +704,149 @@ local function captureApiProbe()
   return out
 end
 
+local function spellDesc(id)
+  if not id then return nil end
+  local d = C_Spell and C_Spell.GetSpellDescription and try(C_Spell.GetSpellDescription, id)
+  if not d or d == "" then d = try(GetSpellDescription, id) end
+  if d == "" then d = nil end
+  return d
+end
+
+-- The whole talent tree, taken or not, with descriptions (Forever reworked every tree).
+local function captureTalentTree()
+  if not (C_ClassTalents and C_Traits) then return nil end
+  local configId = try(C_ClassTalents.GetActiveConfigID)
+  local config = configId and try(C_Traits.GetConfigInfo, configId)
+  if not (config and config.treeIDs) then return nil end
+  local out = { configId = configId, trees = {} }
+  for _, treeId in ipairs(config.treeIDs) do
+    local nodes = {}
+    for _, nodeId in ipairs(try(C_Traits.GetTreeNodes, treeId) or {}) do
+      local node = try(C_Traits.GetNodeInfo, configId, nodeId)
+      if node and node.ID and node.ID ~= 0 then
+        local n = { id = nodeId, x = node.posX, y = node.posY, rank = node.activeRank, max = node.maxRanks,
+                    visible = node.isVisible, entries = {} }
+        for _, entryId in ipairs(node.entryIDs or {}) do
+          local e = try(C_Traits.GetEntryInfo, configId, entryId)
+          local def = e and e.definitionID and try(C_Traits.GetDefinitionInfo, e.definitionID)
+          local sid = def and (def.spellID or def.overriddenSpellID)
+          table.insert(n.entries, { id = entryId, spellId = sid, name = (sid and spellName(sid)) or (def and def.overrideName),
+                                    desc = spellDesc(sid), max = e and e.maxRanks })
+        end
+        if node.visibleEdges then
+          n.unlocks = {}
+          for _, edge in ipairs(node.visibleEdges) do table.insert(n.unlocks, edge.targetNode) end
+        end
+        table.insert(nodes, n)
+      end
+    end
+    out.trees[tostring(treeId)] = nodes
+  end
+  return out
+end
+
+-- Every spellbook ability with its ID and Forever's own description.
+local function captureSpellDetails()
+  local out = {}
+  local SB = C_SpellBook
+  if SB and SB.GetNumSpellBookSkillLines and SB.GetSpellBookItemInfo then
+    local bank = (Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player) or 0
+    for line = 1, (try(SB.GetNumSpellBookSkillLines) or 0) do
+      local info = try(SB.GetSpellBookSkillLineInfo, line)
+      if info and info.name then
+        for i = (info.itemIndexOffset or 0) + 1, (info.itemIndexOffset or 0) + (info.numSpellBookItems or 0) do
+          local it = try(SB.GetSpellBookItemInfo, i, bank)
+          if type(it) == "table" and it.spellID then
+            table.insert(out, { tab = info.name, name = it.name, sub = it.subName ~= "" and it.subName or nil,
+              id = it.spellID, passive = it.isPassive or nil, desc = spellDesc(it.spellID) })
+          end
+        end
+      end
+    end
+    if #out > 0 then return out end
+  end
+  for tab = 1, (try(GetNumSpellTabs) or 0) do
+    local tname, _, offset, num = try(GetSpellTabInfo, tab)
+    for i = (offset or 0) + 1, (offset or 0) + (num or 0) do
+      local _, id = try(GetSpellBookItemInfo, i, "spell")
+      local name, sub = try(GetSpellBookItemName, i, "spell")
+      if id then table.insert(out, { tab = tname, name = name, sub = sub ~= "" and sub or nil, id = id, desc = spellDesc(id) }) end
+    end
+  end
+  return out
+end
+
+-- Quest text and reward choices for quests in the log.
+local function captureQuestDetails()
+  local out = {}
+  if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.SetSelectedQuest) then return out end
+  local prevSel = try(C_QuestLog.GetSelectedQuest)
+  for i = 1, (try(C_QuestLog.GetNumQuestLogEntries) or 0) do
+    local q = try(C_QuestLog.GetInfo, i)
+    if q and not q.isHeader and q.questID then
+      try(C_QuestLog.SetSelectedQuest, q.questID)
+      local d = { id = q.questID, title = q.title, choices = {}, rewards = {} }
+      local _, obj = try(GetQuestLogQuestText)
+      d.objectiveText = obj
+      d.money = try(GetQuestLogRewardMoney)
+      d.xp = try(GetQuestLogRewardXP)
+      for j = 1, (try(GetNumQuestLogChoices, q.questID, true) or try(GetNumQuestLogChoices) or 0) do
+        local name, _, count = try(GetQuestLogChoiceInfo, j)
+        local link = try(GetQuestLogItemLink, "choice", j)
+        table.insert(d.choices, itemEntry(link, count) or { name = name, count = count })
+      end
+      for j = 1, (try(GetNumQuestLogRewards, q.questID) or try(GetNumQuestLogRewards) or 0) do
+        local name, _, count = try(GetQuestLogRewardInfo, j)
+        local link = try(GetQuestLogItemLink, "reward", j)
+        table.insert(d.rewards, itemEntry(link, count) or { name = name, count = count })
+      end
+      table.insert(out, d)
+    end
+  end
+  if prevSel then try(C_QuestLog.SetSelectedQuest, prevSel) end
+  return out
+end
+
+local function captureMacros()
+  local out = {}
+  local nAcct, nChar = try(GetNumMacros)
+  local function add(i, scope)
+    local name, _, body = try(GetMacroInfo, i)
+    if name then table.insert(out, { name = name, scope = scope, body = body }) end
+  end
+  for i = 1, (nAcct or 0) do add(i, "account") end
+  for i = 1, (nChar or 0) do add(120 + i, "character") end
+  return out
+end
+
+local function captureAddons()
+  local out = {}
+  local A = C_AddOns
+  local num = (A and try(A.GetNumAddOns)) or try(GetNumAddOns) or 0
+  for i = 1, num do
+    local name, title = try(A and A.GetAddOnInfo or GetAddOnInfo, i)
+    local loaded = try(A and A.IsAddOnLoaded or IsAddOnLoaded, i)
+    local ver = try(A and A.GetAddOnMetadata or GetAddOnMetadata, i, "Version")
+    if name then table.insert(out, { name = name, version = ver, loaded = loaded and true or false }) end
+  end
+  return out
+end
+
+-- Every C_* namespace in this client, with its function names: shows where
+-- Forever-only systems (Legacy, Camping, ...) live.
+local function captureNamespaces()
+  local out = {}
+  for k, v in pairs(_G) do
+    if type(k) == "string" and k:sub(1, 2) == "C_" and type(v) == "table" then
+      local fns = {}
+      for fk, fv in pairs(v) do if type(fv) == "function" then table.insert(fns, fk) end end
+      table.sort(fns)
+      out[k] = table.concat(fns, " ")
+    end
+  end
+  return out
+end
+
 ---------------------------------------------------------------- driver
 
 local function section(name, f)
@@ -744,12 +887,17 @@ local SECTIONS = {
   { "actionBars", captureActionBars },
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
+  { "talentTree", captureTalentTree },
+  { "spellDetails", captureSpellDetails },
+  { "questDetails", captureQuestDetails },
+  { "macros", captureMacros },
+  { "addons", captureAddons },
   { "bindings", captureBindings },
 }
 
 -- Some APIs return nothing during logout; keep the last good value instead of
 -- overwriting it with an empty/errored one. (pet/buffs legitimately go empty.)
-local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true }
+local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true, questDetails = true, macros = true }
 
 local function capture(reason)
   local key = charKey()
@@ -772,6 +920,12 @@ local function capture(reason)
   end
   ClaudeSnapshotDB[key] = snap
   ClaudeSnapshotDB._last = key
+  -- account-wide, once per client build: the C_* API surface
+  local build = select(2, GetBuildInfo())
+  if ClaudeSnapshotDB._namespacesBuild ~= build then
+    local ok, ns = pcall(captureNamespaces)
+    if ok then ClaudeSnapshotDB._namespaces, ClaudeSnapshotDB._namespacesBuild = ns, build end
+  end
   return snap
 end
 

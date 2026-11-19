@@ -40,6 +40,11 @@ tools/char.py                 # summary: basics, location, stats, gear
 tools/char.py quests          # also: gear stats bags bank talents skills rep spells pet buffs location
                               #       prof bars misc (flight paths, currencies, API probe)
 tools/char.py tradeskills [leather]  # known recipes with skill-up colour + reagents (recorded when a profession window opens)
+tools/char.py tree [search]   # FULL talent tree incl. untaken nodes, with Forever's descriptions
+tools/char.py abilities [search]  # my spellbook with Forever's spell descriptions + IDs
+tools/char.py rewards [quest] # reward choices for quests in my log (with CAN'T USE flags)
+tools/char.py macros | addons
+tools/char.py api [search]    # every C_* namespace/function in Forever's client (find Legacy/Camping APIs)
 tools/char.py all
 tools/char.py json [section]  # raw data
 tools/char.py chars           # list snapshotted characters; --char Name-Realm to choose one
@@ -47,7 +52,7 @@ tools/char.py chars           # list snapshotted characters; --char Name-Realm t
 
 - WoW only writes to disk on **/reload, logout, or exiting the game**. The summary shows when the snapshot was taken. If it's stale and the question depends on current state (location, quests, bags), ask me to type **`/snap`** in game (captures and reloads).
 - The bank is only captured while the bank window is open. Same for recipes (profession window) and flight paths (flight map).
-- Gear in bags/equipment carries `blocked` (the red tooltip lines, e.g. "Mail", "Requires Level 20") and `stats` (real stats incl. random suffixes). **Check `blocked` before calling any item wearable or an upgrade**; `char.py` prints it as CAN'T USE. `prof` lists armor/weapon proficiencies.
+- Gear in bags/equipment carries `blocked` (the red tooltip lines, e.g. "Mail", "Requires Level 20") and `stats` (real stats incl. random suffixes). **Check `blocked` before calling any item wearable or an upgrade**. For talent/ability questions use `tree`/`abilities` (Forever's real text) before any web source; `char.py` prints it as CAN'T USE. `prof` lists armor/weapon proficiencies.
 - When I ask "what should I do next", "is this an upgrade", etc., **check the snapshot first** so you don't have to ask me about my level, class, or gear.
 - After editing the addon, run `lua5.3 tools/test_addon.lua addon/ClaudeSnapshot/ClaudeSnapshot.lua` and `lua5.3 tools/test_catalog.lua addon/ClaudeSnapshot`. The machine has Python 3.10, so nested same-type quotes inside f-strings are a syntax error. It's a smoke test against a stubbed WoW API. WoW itself runs Lua 5.1, so avoid 5.2+ features like `goto`, integer division `//`, and bitwise operators. Then run `tools/install-addon.sh` to copy it into the game (Windows can't follow WSL symlinks), then `/reload`.
 - If a section shows `_error`, a WoW API call probably differs in Forever. Fix it in the addon and look up the API on warcraft.wiki.gg.
