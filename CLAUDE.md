@@ -55,6 +55,7 @@ tools/char.py chars           # list snapshotted characters; --char Name-Realm t
 - Gear in bags/equipment carries `blocked` (the red tooltip lines, e.g. "Mail", "Requires Level 20") and `stats` (real stats incl. random suffixes). **Check `blocked` before calling any item wearable or an upgrade**. For talent/ability questions use `tree`/`abilities` (Forever's real text) before any web source; `char.py` prints it as CAN'T USE. `prof` lists armor/weapon proficiencies.
 - When I ask "what should I do next", "is this an upgrade", etc., **check the snapshot first** so you don't have to ask me about my level, class, or gear.
 - After editing the addon, run `lua5.3 tools/test_addon.lua addon/ClaudeSnapshot/ClaudeSnapshot.lua` and `lua5.3 tools/test_catalog.lua addon/ClaudeSnapshot`. The machine has Python 3.10, so nested same-type quotes inside f-strings are a syntax error. It's a smoke test against a stubbed WoW API. WoW itself runs Lua 5.1, so avoid 5.2+ features like `goto`, integer division `//`, and bitwise operators. Then run `tools/install-addon.sh` to copy it into the game (Windows can't follow WSL symlinks), then `/reload`.
+- **If an answer depends on in-game state the snapshot doesn't have, say so in the answer, then add a capture for it to the addon** (don't guess, and don't send me to look it up if the game can report it).
 - If a section shows `_error`, a WoW API call probably differs in Forever. Fix it in the addon and look up the API on warcraft.wiki.gg.
 
 ## My character's history (AutoBiographer)
