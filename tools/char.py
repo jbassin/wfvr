@@ -165,6 +165,10 @@ def item(e):
         bits.append(f"x{e['count']}")
     if e.get("durability"):
         bits.append(f"dur {e['durability']}")
+    if e.get("stats"):
+        bits.append(" ".join(f"+{v} {k}" for k, v in sorted(e["stats"].items())))
+    if e.get("blocked"):
+        bits.append("**CAN'T USE: " + "; ".join(e["blocked"]) + "**")
     return ", ".join(bits)
 
 
@@ -178,7 +182,10 @@ def show_basics(s):
     print(f"## {b.get('name')}-{b.get('realm')}: level {b.get('level')} {b.get('raceLocalized')} {b.get('classLocalized')} ({b.get('faction')})")
     print(f"- XP {b.get('xp')}/{b.get('xpMax')}" + (f", rested {b['rested']}" if b.get("rested") else ""))
     print(f"- Money {money(b.get('money'))}" + (f", guild <{b['guild']}> ({b.get('guildRank')})" if b.get("guild") else ""))
-    print(f"- HP {b.get('hp')}, {b.get('powerType')} {b.get('power')}")
+    hp = f"{b['hpCurrent']}/{b.get('hp')}" if b.get("hpCurrent") is not None else f"{b.get('hp')} max"
+    print(f"- HP {hp}, {b.get('powerType')} {b.get('power')} max")
+    if b.get("hearthCooldown"):
+        print(f"- Hearthstone on cooldown: {b['hearthCooldown'] // 60} min left")
     print(f"- Captured {b.get('capturedAt')} ({age/3600:.1f}h ago, via {s.get('reason')}); client {b.get('clientVersion')}.{b.get('clientBuild')}")
 
 
@@ -313,6 +320,8 @@ def show_pet(s):
         print(f"- Training points: {p.get('trainingPoints')} available, {p.get('trainingPointsSpent')} spent")
     if p.get("spells"):
         print("- Knows: " + ", ".join(p["spells"]))
+    if p.get("diet"):
+        print("- Eats: " + ", ".join(p["diet"]))
     if p.get("actionBar"):
         print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}" for b in p["actionBar"]))
     show_stable(s)
@@ -337,8 +346,65 @@ def show_binds(s, search=None):
         print(f"- {b.get('keys')}: {b.get('name')}")
 
 
+def _aura(a):
+    if isinstance(a, str):
+        return a
+    t = a.get("name", "?")
+    if a.get("stacks"):
+        t += f" x{a['stacks']}"
+    if a.get("remaining") is not None:
+        r = a["remaining"]
+        t += f" ({r // 60}m{r % 60:02d}s)" if r >= 60 else f" ({r}s)"
+    return t
+
+
 def show_buffs(s):
-    print("## Buffs\n- " + (", ".join(s.get("buffs") or []) or "none"))
+    print("## Buffs\n- " + (", ".join(_aura(a) for a in s.get("buffs") or []) or "none"))
+    if s.get("debuffs"):
+        print("- Debuffs: " + ", ".join(_aura(a) for a in s["debuffs"]))
+
+
+def show_prof(s):
+    p = s.get("proficiencies")
+    print("## Armor/weapon proficiencies")
+    if not p:
+        print("- not captured yet (needs /snap with the updated addon)")
+        return
+    print("- Can use: " + (", ".join(p.get("known") or []) or "?"))
+    print("- Can't use: " + (", ".join(p.get("missing") or []) or "none"))
+
+
+def show_tradeskills(s, search=None):
+    ts = s.get("tradeskills") or {}
+    if not ts:
+        print("## Tradeskills\n- none recorded (open a profession window with the updated addon)")
+        return
+    order = {"optimal": 0, "medium": 1, "easy": 2, "trivial": 3}
+    for name, p in ts.items():
+        if search and search.lower() not in name.lower():
+            continue
+        print(f"## {name} {p.get('rank')}/{p.get('max')} (recipes recorded {p.get('capturedAt')})")
+        for r in sorted(p.get("recipes") or [], key=lambda r: (order.get(r.get("difficulty"), 9), r.get("name") or "")):
+            rg = ", ".join(f"{x.get('count')}x {x.get('name')}" for x in r.get("reagents") or [])
+            avail = f", can make {r['available']}" if r.get("available") else ""
+            print(f"- [{r.get('difficulty')}] {r.get('name')} (creates {r.get('creates')}): {rg}{avail}")
+
+
+def show_bars(s):
+    print("## Action bars")
+    for a in s.get("actionBars") or []:
+        print(f"- slot {a.get('slot')}: {a.get('name') or '?'} ({a.get('kind')} {a.get('id')})")
+
+
+def show_misc(s):
+    fp = s.get("flightPaths")
+    print("## Flight paths known" + (f" (recorded {fp.get('capturedAt')})" if fp else ""))
+    print("- " + (", ".join(fp.get("known")) if fp else "not recorded (open a flight map with the updated addon)"))
+    cur = s.get("currencies") or []
+    print("## Currencies\n- " + (", ".join(f"{c['name']} {c.get('quantity')}" + (f"/{c['max']}" if c.get("max") else "") for c in cur) or "none"))
+    probe = s.get("apiProbe")
+    if probe:
+        print("## API probe (missing in this client)\n- " + (", ".join(k for k, v in sorted(probe.items()) if v is False) or "nothing missing"))
 
 
 SECTIONS = {
@@ -346,6 +412,7 @@ SECTIONS = {
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
     "skills": show_skills, "rep": show_rep, "quests": show_quests, "spells": show_spells,
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
+    "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc,
 }
 JSON_KEYS = {"gear": "equipment", "rep": "reputation"}
 
@@ -371,6 +438,9 @@ def main(argv):
     if argv[:1] == ["json"]:
         sec = argv[1] if len(argv) > 1 else None
         print(json.dumps(snap.get(JSON_KEYS.get(sec, sec)) if sec else snap, indent=1))
+        return
+    if argv[:1] == ["tradeskills"] and len(argv) > 1:
+        show_tradeskills(snap, " ".join(argv[1:]))
         return
     if argv[:1] == ["binds"]:
         show_binds(snap, " ".join(argv[1:]) or None)

@@ -46,6 +46,13 @@ C_QuestLog = { GetAllCompletedQuestIDs=function() return { 952, 940 } end }
 FACTION_STANDING_LABEL6 = "Honored"
 function UnitExists() return false end
 function InCombatLockdown() return false end
+C_TooltipInfo = { GetHyperlink=function() return { lines={ { leftText="Cap", leftColor={r=1,g=1,b=1} }, { leftText="Head", leftColor={r=1,g=1,b=1}, rightText="Mail", rightColor={r=1,g=0.125,b=0.125} } } } end }
+C_Item.GetItemStats = function() return { ITEM_MOD_STAMINA_SHORT=3 } end
+ITEM_MOD_STAMINA_SHORT = "Stamina"
+function IsPlayerSpell(id) return id == 9077 or id == 264 end
+function UnitHealth() return 300 end
+function GetTime() return 100 end
+C_UnitAuras = { GetAuraDataByIndex=function(_, i, f) if i == 1 and f == "HELPFUL" then return { name="Arcane Intellect", spellId=1459, expirationTime=400 } end end }
 date = os.date; time = os.time
 dofile(arg[1])
 handlers(nil, "PLAYER_ENTERING_WORLD")
@@ -71,3 +78,30 @@ local st = ClaudeSnapshotDB[ClaudeSnapshotDB._last].stable
 print("stable:", st.slots, #st.pets, st.pets[1].name, st.pets[1].family)
 SlashCmdList.CLAUDESNAP("noreload")
 print("stable kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].stable.pets[1].name)
+local s2 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+print("blocked:", s2.equipment.Head.blocked and s2.equipment.Head.blocked[1], "stats:", s2.equipment.Head.stats and s2.equipment.Head.stats.Stamina)
+print("prof known:", table.concat(s2.proficiencies.known, ","), "missing has Mail:", table.concat(s2.proficiencies.missing, ","):find("Mail") ~= nil)
+print("buff:", s2.buffs[1].name, s2.buffs[1].remaining, "hpCurrent:", s2.basics.hpCurrent)
+-- tradeskill window (Classic API)
+function GetTradeSkillLine() return "Leatherworking", 45, 75 end
+function GetNumTradeSkills() return 2 end
+function GetTradeSkillInfo(i) if i == 1 then return "Armor", "header" end return "Embossed Leather Gloves", "optimal", 1 end
+function GetTradeSkillItemLink() return "|Hitem:4239::|h[x]|h" end
+function GetTradeSkillNumReagents() return 1 end
+function GetTradeSkillReagentInfo() return "Light Leather", nil, 3, 7 end
+function GetTradeSkillReagentItemLink() return "|Hitem:2318::|h[x]|h" end
+C_Timer.After = function(_, fn) fn() end
+handlers(nil, "TRADE_SKILL_SHOW")
+local lw = ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking
+print("tradeskill:", lw.rank, lw.max, #lw.recipes, lw.recipes[1].name, lw.recipes[1].difficulty, lw.recipes[1].creates, lw.recipes[1].reagents[1].count)
+SlashCmdList.CLAUDESNAP("noreload")
+print("tradeskills kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking ~= nil)
+function GetActionInfo(slot) if slot == 1 then return "spell", 75 end end
+function GetPetFoodTypes() return "Meat", "Fish" end
+function NumTaxiNodes() return 2 end
+function TaxiNodeGetType(i) return i == 1 and "CURRENT" or "NONE" end
+function TaxiNodeName(i) return i == 1 and "Auberdine, Darkshore" or "Astranaar" end
+handlers(nil, "TAXIMAP_OPENED")
+SlashCmdList.CLAUDESNAP("noreload")
+local s3 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.basics.hearthCooldown)

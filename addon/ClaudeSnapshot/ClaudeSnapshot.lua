@@ -33,11 +33,31 @@ local function charKey()
   return (name or "?") .. "-" .. (realm or "?")
 end
 
+local ns_unusable
 local function parseLink(link)
   if not link then return nil end
   local id = tonumber(link:match("item:(%d+)"))
   local name = link:match("%[(.-)%]")
   return id, name
+end
+
+-- Red tooltip lines ("Mail", "Requires Level 20", "Classes: Mage") mean the item
+-- can't be used/equipped by this character. Returns a list of those lines, or nil.
+local function isRed(c)
+  return type(c) == "table" and (c.r or 0) > 0.99 and (c.g or 1) < 0.2 and (c.b or 1) < 0.2
+end
+ns_unusable = function(link)
+  local reasons = {}
+  local TI = C_TooltipInfo
+  local data = TI and TI.GetHyperlink and try(TI.GetHyperlink, link)
+  if type(data) == "table" and type(data.lines) == "table" then
+    for _, line in ipairs(data.lines) do
+      if line.leftText and isRed(line.leftColor) then table.insert(reasons, line.leftText) end
+      if line.rightText and isRed(line.rightColor) then table.insert(reasons, line.rightText) end
+    end
+    return (#reasons > 0) and reasons or false
+  end
+  return nil -- unknown
 end
 
 local function itemEntry(link, count)
@@ -54,6 +74,17 @@ local function itemEntry(link, count)
     e.type = info[6]
     e.subtype = info[7]
     e.equipLoc = info[9]
+  end
+  if e.type == "Armor" or e.type == "Weapon" then
+    -- can this character actually use it? (armor/weapon proficiency, level, class)
+    e.blocked = ns_unusable(link)
+    -- real stats, including random "of the Bear" suffixes Wowhead's base tooltip lacks
+    local stats = try(C_Item and C_Item.GetItemStats or GetItemStats, link)
+    if type(stats) == "table" and next(stats) then
+      local st = {}
+      for k, v in pairs(stats) do st[_G[k] or k] = v end
+      e.stats = st
+    end
   end
   return e
 end
@@ -82,12 +113,19 @@ local function captureBasics()
     guild = guild,
     guildRank = guildRank,
     hp = UnitHealthMax("player"),
+    hpCurrent = UnitHealth and UnitHealth("player"),
     power = UnitPowerMax("player"),
     powerType = select(2, UnitPowerType("player")),
     clientVersion = ver,
     clientBuild = build,
     capturedAt = date("%Y-%m-%d %H:%M:%S"),
     capturedEpoch = time(),
+    hearthCooldown = (function()
+      local st, dur = try(C_Container and C_Container.GetItemCooldown or GetItemCooldown, 6948)
+      if type(st) == "table" then st, dur = st.startTime, st.duration end
+      if st and dur and st > 0 and GetTime then return math.max(0, math.floor(st + dur - GetTime())) end
+      return 0
+    end)(),
   }
 end
 
@@ -493,6 +531,11 @@ local function capturePet()
   p.loyalty = try(GetPetLoyalty)
   local tp, spent = try(GetPetTrainingPoints)
   p.trainingPoints, p.trainingPointsSpent = tp, spent
+  local diet = tryPack(GetPetFoodTypes)
+  if diet and diet.n > 0 then
+    p.diet = {}
+    for i = 1, diet.n do if diet[i] then table.insert(p.diet, diet[i]) end end
+  end
 
   -- pet spellbook (abilities the pet knows, whether or not they're on the pet bar)
   local spells = {}
@@ -524,20 +567,59 @@ local function capturePet()
   return p
 end
 
-local function captureBuffs()
+local function auraList(filter)
   local out = {}
+  local now = GetTime and GetTime() or 0
   for i = 1, 40 do
-    local name
+    local a
     if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
-      local a = try(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
-      name = a and a.name
+      a = try(C_UnitAuras.GetAuraDataByIndex, "player", i, filter)
     else
-      name = try(UnitBuff, "player", i)
+      local r = tryPack(UnitAura or (filter == "HELPFUL" and UnitBuff or UnitDebuff), "player", i, filter)
+      if r and r[1] then a = { name = r[1], applications = r[3], duration = r[5], expirationTime = r[6], spellId = r[10] } end
     end
-    if not name then break end
-    table.insert(out, name)
+    if not (a and a.name) then break end
+    local e = { name = a.name, spellId = a.spellId }
+    if a.applications and a.applications > 1 then e.stacks = a.applications end
+    if a.expirationTime and a.expirationTime > 0 then e.remaining = math.floor(a.expirationTime - now) end
+    table.insert(out, e)
   end
   return out
+end
+
+local function captureBuffs()
+  return auraList("HELPFUL")
+end
+
+local function captureDebuffs()
+  return auraList("HARMFUL")
+end
+
+-- Armor/weapon proficiencies. The spellbook lumps these into "Armor Proficiency",
+-- so test the individual proficiency spells.
+local PROFICIENCIES = {
+  Cloth = 9078, Leather = 9077, Mail = 8737, Plate = 750, Shield = 9116,
+  Bows = 264, Guns = 266, Crossbows = 5011, Thrown = 2567, Wands = 5009,
+  Daggers = 1180, ["Fist Weapons"] = 15590, Staves = 227, Polearms = 200,
+  ["One-Handed Axes"] = 196, ["Two-Handed Axes"] = 197,
+  ["One-Handed Maces"] = 198, ["Two-Handed Maces"] = 199,
+  ["One-Handed Swords"] = 201, ["Two-Handed Swords"] = 202,
+  ["Dual Wield"] = 674,
+}
+local function knows(id)
+  local v = try(IsPlayerSpell, id)
+  if v == nil then v = try(IsSpellKnown, id) end
+  if v == nil and C_SpellBook and C_SpellBook.IsSpellKnown then v = try(C_SpellBook.IsSpellKnown, id) end
+  return v
+end
+local function captureProficiencies()
+  local known, missing = {}, {}
+  for name, id in pairs(PROFICIENCIES) do
+    local k = knows(id)
+    if k == true then table.insert(known, name) elseif k == false then table.insert(missing, name) end
+  end
+  table.sort(known); table.sort(missing)
+  return { known = known, missing = missing }
 end
 
 -- every key binding (defaults included); only bound commands are kept
@@ -576,6 +658,52 @@ local function captureCompletedQuests()
   return ids
 end
 
+-- What's on the action bars (slot -> spell/item/macro name).
+local function captureActionBars()
+  local out = {}
+  for slot = 1, 120 do
+    local kind, id = try(GetActionInfo, slot)
+    if kind then
+      local name
+      if kind == "spell" then name = spellName(id)
+      elseif kind == "item" then name = try(C_Item and C_Item.GetItemNameByID or GetItemInfo, id)
+      elseif kind == "macro" then name = try(GetMacroInfo, id) or try(GetActionText, slot)
+      end
+      table.insert(out, { slot = slot, kind = kind, id = id, name = name or try(GetActionText, slot) })
+    end
+  end
+  return out
+end
+
+-- Currencies (Forever may track Legacy points etc. here).
+local function captureCurrencies()
+  local out = {}
+  local C = C_CurrencyInfo
+  if C and C.GetCurrencyListSize and C.GetCurrencyListInfo then
+    for i = 1, (try(C.GetCurrencyListSize) or 0) do
+      local c = try(C.GetCurrencyListInfo, i)
+      if type(c) == "table" and c.name and not c.isHeader then
+        table.insert(out, { name = c.name, quantity = c.quantity, max = (c.maxQuantity and c.maxQuantity > 0) and c.maxQuantity or nil })
+      end
+    end
+  end
+  return out
+end
+
+-- Which API families exist in this client; tells us why a section comes back empty.
+local function captureApiProbe()
+  local names = { "GetNumSkillLines", "GetSkillLineInfo", "GetProfessions", "IsPlayerSpell", "GetWeaponSkill",
+    "GetCombatRatingBonus", "GetTradeSkillLine", "GetNumTradeSkills", "NumTaxiNodes", "GetPetFoodTypes",
+    "GetActionInfo", "RequestTimePlayed", "GetNumSavedInstances" }
+  local ns2 = { "C_TradeSkillUI", "C_TaxiMap", "C_TooltipInfo", "C_CurrencyInfo", "C_SpellBook", "C_Container",
+    "C_UnitAuras", "C_PlayerInfo", "C_Traits" }
+  local out = {}
+  for _, n in ipairs(names) do out[n] = type(_G[n]) == "function" end
+  for _, n in ipairs(ns2) do out[n] = type(_G[n]) == "table" end
+  out.numSkillLines = try(GetNumSkillLines)
+  return out
+end
+
 ---------------------------------------------------------------- driver
 
 local function section(name, f)
@@ -611,19 +739,24 @@ local SECTIONS = {
   { "spells", captureSpells },
   { "pet", capturePet },
   { "buffs", captureBuffs },
+  { "debuffs", captureDebuffs },
+  { "proficiencies", captureProficiencies },
+  { "actionBars", captureActionBars },
+  { "currencies", captureCurrencies },
+  { "apiProbe", captureApiProbe },
   { "bindings", captureBindings },
 }
 
 -- Some APIs return nothing during logout; keep the last good value instead of
 -- overwriting it with an empty/errored one. (pet/buffs legitimately go empty.)
-local MAY_BE_EMPTY = { pet = true, buffs = true, quests = true }
+local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true }
 
 local function capture(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
   local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt,
     stable = prev.stable, stableCapturedAt = prev.stableCapturedAt,
-    beastTraining = prev.beastTraining, sectionAge = {} }
+    beastTraining = prev.beastTraining, tradeskills = prev.tradeskills, flightPaths = prev.flightPaths, sectionAge = {} }
   local now = date("%Y-%m-%d %H:%M:%S")
   for _, s in ipairs(SECTIONS) do
     local name, fn = s[1], s[2]
@@ -689,6 +822,88 @@ local function captureStable()
   ClaudeSnapshotDB[key].stableCapturedAt = date("%Y-%m-%d %H:%M:%S")
 end
 
+-- Flight paths this character knows. Only readable while the flight map is open.
+local function captureTaxi()
+  local known = {}
+  local TM = C_TaxiMap
+  local mapID = C_Map and try(C_Map.GetBestMapForUnit, "player")
+  if TM and TM.GetAllTaxiNodes and mapID then
+    for _, n in ipairs(try(TM.GetAllTaxiNodes, mapID) or {}) do
+      -- state: 0 current, 1 reachable, 2 unreachable (unknown)
+      if n.name and n.state ~= 2 then table.insert(known, n.name) end
+    end
+  end
+  if #known == 0 and NumTaxiNodes then
+    for i = 1, (try(NumTaxiNodes) or 0) do
+      local t = try(TaxiNodeGetType, i)
+      if t == "CURRENT" or t == "REACHABLE" then table.insert(known, try(TaxiNodeName, i)) end
+    end
+  end
+  if #known == 0 then return end
+  table.sort(known)
+  local key = charKey()
+  ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
+  ClaudeSnapshotDB[key].flightPaths = { known = known, capturedAt = date("%Y-%m-%d %H:%M:%S") }
+end
+
+-- Profession window: every known recipe, its skill-up colour and reagents.
+-- Only readable while the profession window is open.
+local DIFF = { [0] = "optimal", [1] = "medium", [2] = "easy", [3] = "trivial" }
+local function captureTradeSkill()
+  local prof = { recipes = {}, capturedAt = date("%Y-%m-%d %H:%M:%S") }
+  local T = C_TradeSkillUI
+  if T and T.GetAllRecipeIDs and T.GetRecipeInfo then
+    local line = T.GetBaseProfessionInfo and try(T.GetBaseProfessionInfo)
+      or (T.GetChildProfessionInfo and try(T.GetChildProfessionInfo))
+    if type(line) == "table" then
+      prof.name = line.professionName or line.parentProfessionName
+      prof.rank, prof.max = line.skillLevel, line.maxSkillLevel
+    end
+    for _, id in ipairs(try(T.GetAllRecipeIDs) or {}) do
+      local r = try(T.GetRecipeInfo, id)
+      if type(r) == "table" and r.learned then
+        local e = { name = r.name, id = id, difficulty = DIFF[r.relativeDifficulty] or r.relativeDifficulty,
+                    available = r.numAvailable, reagents = {} }
+        local sch = T.GetRecipeSchematic and try(T.GetRecipeSchematic, id, false)
+        if type(sch) == "table" then
+          e.creates = sch.outputItemID
+          for _, slot in ipairs(sch.reagentSlotSchematics or {}) do
+            local rg = slot.reagents and slot.reagents[1]
+            if rg and rg.itemID then
+              local nm = try(C_Item and C_Item.GetItemNameByID or GetItemInfo, rg.itemID)
+              table.insert(e.reagents, { id = rg.itemID, name = nm, count = slot.quantityRequired })
+            end
+          end
+        end
+        table.insert(prof.recipes, e)
+      end
+    end
+  end
+  if #prof.recipes == 0 and GetNumTradeSkills then
+    local name, rank, max = try(GetTradeSkillLine)
+    prof.name, prof.rank, prof.max = name, rank, max
+    for i = 1, (try(GetNumTradeSkills) or 0) do
+      local nm, kind, avail = try(GetTradeSkillInfo, i)
+      if nm and kind ~= "header" and kind ~= "subheader" then
+        local e = { name = nm, difficulty = kind, available = avail, reagents = {} }
+        local link = try(GetTradeSkillItemLink, i)
+        e.creates = link and tonumber(link:match("item:(%d+)"))
+        for j = 1, (try(GetTradeSkillNumReagents, i) or 0) do
+          local rn, _, cnt = try(GetTradeSkillReagentInfo, i, j)
+          local rl = try(GetTradeSkillReagentItemLink, i, j)
+          table.insert(e.reagents, { id = rl and tonumber(rl:match("item:(%d+)")), name = rn, count = cnt })
+        end
+        table.insert(prof.recipes, e)
+      end
+    end
+  end
+  if not prof.name or #prof.recipes == 0 then return end
+  local key = charKey()
+  ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
+  ClaudeSnapshotDB[key].tradeskills = ClaudeSnapshotDB[key].tradeskills or {}
+  ClaudeSnapshotDB[key].tradeskills[prof.name] = prof
+end
+
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_LOGOUT")
@@ -697,6 +912,10 @@ f:RegisterEvent("BANKFRAME_OPENED")
 f:RegisterEvent("PLAYERBANKSLOTS_CHANGED")
 f:RegisterEvent("PET_STABLE_SHOW")
 f:RegisterEvent("PET_STABLE_UPDATE")
+f:RegisterEvent("TRADE_SKILL_SHOW")
+f:RegisterEvent("TAXIMAP_OPENED")
+f:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
+f:RegisterEvent("TRADE_SKILL_UPDATE")
 local tickerStarted = false
 f:SetScript("OnEvent", function(_, event)
   if event == "BANKFRAME_OPENED" or event == "PLAYERBANKSLOTS_CHANGED" then
@@ -704,6 +923,10 @@ f:SetScript("OnEvent", function(_, event)
   elseif event == "PET_STABLE_SHOW" or event == "PET_STABLE_UPDATE" then
     -- slot data can lag the event slightly
     C_Timer.After(0.5, function() pcall(captureStable) end)
+  elseif event == "TAXIMAP_OPENED" then
+    C_Timer.After(0.3, function() pcall(captureTaxi) end)
+  elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_LIST_UPDATE" or event == "TRADE_SKILL_UPDATE" then
+    C_Timer.After(0.3, function() pcall(captureTradeSkill) end)
   elseif event == "PLAYER_ENTERING_WORLD" then
     -- capture once things settle so position/quest/talent data are populated,
     -- then keep refreshing so the logout write has good data even if logout APIs are flaky
