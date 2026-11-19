@@ -93,6 +93,8 @@ tools/db.py ah <name|id>
 tools/db.py sql "SELECT ..."           # ad-hoc; see the docstring in tools/db.py for tables
 ```
 
+**Before quoting where to buy something or what it costs, run `tools/db.py sells <item>`.** Vendor goods (thread, salt, dyes, vials, arrows) are almost always cheaper from a vendor than on the AH. Never say "probably sells it".
+
 Training, recipes and shops:
 
 ```
