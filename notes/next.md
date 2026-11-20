@@ -1,6 +1,6 @@
 # Open to-dos (keep current: add when recommended, remove when the snapshot shows it done)
 
-Updated 2026-11-19 21:50. Jubal, level 17 (13830/17700), in Auberdine. Next zone: Ashenvale/Astranaar (Wetlands quests are mostly 21-22, save it for ~20+). Light Bow, Dark Leather Tunic, Bristlebark Cape and Gray Leather Boots equipped.
+Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Plan: boat to Menethil for 2 turn-ins, then back (hearth ready 22:28) and walk to Ashenvale. Most Wetlands quests are level 21-22, so come back at ~20-21. Light Bow, Dark Leather Tunic, Bristlebark Cape and Gray Leather Boots equipped.
 
 ## Stormwind (before leaving)
 - [x] Philmor's Favor [97220]: Manifest Clerk Philmor (30.5, 28.8), turn in to Elaine Trias (66.6, 73.4)
@@ -19,8 +19,8 @@ Updated 2026-11-19 21:50. Jubal, level 17 (13830/17700), in Auberdine. Next zone
 - [x] The Absent Minded Prospector [729] (turned in 11-19)
 - [x] The Master's Glaive [944] (turned in 11-19)
 - [x] Return to Onu [950] (turned in 11-19)
-- [ ] The Absent Minded Prospector [731] (COMPLETE, 1,950 xp): turn in to Archaeologist Hollee, Auberdine (37.4, 41.8)
-- [ ] It's All Fun and Games Until... [98042]: turn in to Thundris Windweaver, Auberdine (37.4, 40.1)
+- [x] The Absent Minded Prospector [731] and [741] (turned in 11-19)
+- [x] It's All Fun and Games Until... [98042] (turned in 11-19)
 - [ ] Buy Sharp Arrows from Dalmond, Auberdine (37.5, 40.5), 45c per 200 (had 68 on 11-19). Backup: Haljan Oakheart, Astranaar (34.9, 50.9)
 - [ ] Buzzbox 323 [1002]: 4/6 Moonstalker Fang
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt (Moonstalker Sires, south Darkshore ~(43.8, 81.8), on the way to Ashenvale)
@@ -32,8 +32,16 @@ Updated 2026-11-19 21:50. Jubal, level 17 (13830/17700), in Auberdine. Next zone
 - [ ] Pick up in Astranaar: Raene's Cleansing [991] (Raene, 36.6, 49.6), The Zoram Strand [1008] (Shindrell Swiftfire, 34.7, 48.8)
 - [ ] Pick up at Delgren's camp: Bathran's Hair [1010] (Orendil Broadleaf, 26.4, 38.6), plus The Tower of Althalaxx [970] follow-up
 
+## Wetlands / Menethil Harbor
+- [ ] The Absent Minded Prospector [942] (COMPLETE, 1,550 xp): Archaeologist Flagongut (10.8, 60.4)
+- [ ] Unrequited Love [98461] (COMPLETE, 170 xp): Tarrel Rockweaver (11.5, 52.2)
+- [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7)
+- [ ] Follow-ups to take now but do at ~21+: The Absent Minded Prospector [943] (lvl 24, 2,400 xp, Flagongut). In Search of The Excavation Team [305] needs level 21
+- [ ] Menethil quests for later (lvl 22, ~1,750 xp each): Claws from the Deep [279] (Karl Boran 8.3, 58.6), Young Crocolisk Skins [484] (James Halloran 8.6, 55.7), Spoils of War [98197] (Valstag Ironjaw 10.1, 56.9), Alchemical Hazards [98282] (Caitlin Grassman 11.9, 58.8)
+
 ## On level-up
 - [ ] Talents: level 17 point went into Deadly Aspects (4/5). Next: Deadly Aspects 5/5 or Lethal Attacks (+1% crit/rank)
-- [ ] 18: Multi-Shot, Serpent Sting 3, Aspect of the Hawk 2 (48s); Short Ash Bow (AH, ~24s)
+- [x] 18: Multi-Shot, Serpent Sting 3, Aspect of the Hawk 2 trained (Darnassus, 11-19)
+- [ ] Short Ash Bow (AH, ~24s): re-check with `tools/upgrades.py ranged`
 - [ ] 18-19: Claw 3 for Missy (Den Mother / Ghost Saber, Darkshore; Classic data, so watch the combat log for Claw)
 - [ ] Leatherworking past 85: run `tools/craftplan.py leatherworking` again (skinned leather counts once it's in your bags)
