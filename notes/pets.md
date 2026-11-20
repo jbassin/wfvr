@@ -52,3 +52,9 @@
 - **Shadowclaw** (npc 2175), rare Cat, level 13, Darkshore (40.3, 40.5), just east of Auberdine.
 - **Jai'vhanel** (npc 270196), Bird of Prey, level 12, new in Forever: 24 path points around Darkshore (43.5, 57-59), so probably a roamer. Nothing online (searched 2026-11-19); tameability unverified.
 - Common: Ghostpaw Runner (Wolf 19-20) all around west Ashenvale (18-30, 47-55); Ghostpaw Howler (Wolf 23-24, ~54, 71).
+
+## Notable tameables, Wetlands / Loch Modan / Dun Morogh (2026-11-19, `tools/beasts.py find any 10 26 --zone Wetlands --zone "Loch Modan" --zone "Dun Morogh"`)
+- **Ghostfang** (npc 276111), rare Cat, level 10, new in Forever. East Dun Morogh, just inside the pass from Loch Modan. Questie spawns from (74.2, 63.1) up to ~(82, 43). A fan guide (on a boosting site) lists 74.5, 63.2 / 79.5, 43.0 / **80.8, 46.3** (where people tamed it after launch) / 81.7, 55.5, with a ~30 min respawn (German version only). Coat is white or icy blue; sources disagree. Several boosting services sell taming it, so it's in demand. Not the same as Ghostfang Alpha (a wolf in Hyjal).
+- Loch Modan rares: **Kackle** (npc 210107, Crocolisk 15-16, around 49-50, 55-56, roams), **Lord Condar** (npc 14268, Carrion Bird 15-16, east side ~74-78, 67-75), Large Loch Crocolisk (Croc 22, ~59, 31-40), Ol' Sooty (elite Bear 20, 37.9, 63.4). Shanda the Spinner is a spider (19, 78.1, 52.4).
+- Wetlands, later: **Carrodin** (npc 211965, rare Bird of Prey/owl 25) in Thelgen Rock cave ~(45.8, 60.8), entrance above Dun Algaz. It was an elite rune boss in Season of Discovery; Forever's tooltip says Rare, not Elite. Tameability unverified. Mottled Raptor (22-23) right outside Menethil (~23, 60) is the nearest raptor.
+- Stable Master in Menethil: Bethaine Flinthammer (10.5, 59.7).
