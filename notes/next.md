@@ -16,8 +16,11 @@ Updated 2026-11-18 23:15. Jubal, level 17, in Auberdine (hearth on cooldown unti
 - [ ] Business in Auberdine [97894]: skipped. Its follow-up was already done.
 
 ## Darkshore / Ashenvale
-- [ ] The Absent Minded Prospector [729]: turn in to Remtravel (35.7, 83.7)
-- [ ] The Master's Glaive [944]: Scrying Bowl (38.6, 86.2)
+- [x] The Absent Minded Prospector [729] (turned in 11-19)
+- [x] The Master's Glaive [944] (turned in 11-19)
+- [ ] Return to Onu [950]: turn in to Onu, Grove of the Ancients (43.5, 76.3)
+- [ ] It's All Fun and Games Until... [98042]: turn in to Thundris Windweaver, Auberdine (37.4, 40.1)
+- [ ] Buy Sharp Arrows from Dalmond, Auberdine (37.5, 40.5), 45c per 200 (had 68 on 11-19). Backup: Haljan Oakheart, Astranaar (34.9, 50.9)
 - [ ] Buzzbox 323 [1002]: 2/6 Moonstalker Fang
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt
 - [ ] The Tower of Althalaxx [967]: turn in to Delgren (26.2, 38.7)
