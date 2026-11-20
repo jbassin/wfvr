@@ -44,5 +44,6 @@ Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-
 - [ ] Talents: level 17 point went into Deadly Aspects (4/5). Next: Deadly Aspects 5/5 or Lethal Attacks (+1% crit/rank)
 - [x] 18: Multi-Shot, Serpent Sting 3, Aspect of the Hawk 2 trained (Darnassus, 11-19)
 - [ ] Short Ash Bow (AH, ~24s): re-check with `tools/upgrades.py ranged`
+- [ ] Optional tames (see notes/pets.md): Ghost Saber at 19-20 (Cat Figurines, north Darkshore, combine with Mathystra Relics); Mist Howler at 22 (rare wolf, Ashenvale 20.9, 36.9). Stable Missy first: Maluressian, Astranaar (36.5, 50.4)
 - [ ] 18-19: Claw 3 for Missy (Den Mother / Ghost Saber, Darkshore; Classic data, so watch the combat log for Claw)
 - [ ] Leatherworking past 85: run `tools/craftplan.py leatherworking` again (skinned leather counts once it's in your bags)

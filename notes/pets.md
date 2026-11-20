@@ -44,3 +44,11 @@
 - Deepmoss Hatchling (14), Stonetalon Mountains (53.3, 73.8). These only appear in small numbers.
 - Level 10–11 spiders (Giant Webwood Spider, Befouled Webwood, Forest Lurker) can teach Bite 2 but are probably too low for Web 1.
 - That a given spider *casts* Web is inferred from its level. No source lists NPC abilities, so confirm in game.
+
+## Notable tameables, Darkshore / Ashenvale (2026-11-19, `tools/beasts.py find any 12 25 --zone Ashenvale --zone Darkshore`)
+- **Mist Howler** (npc 10644), rare Wolf, level 22: Ashenvale (20.9, 36.9) and (26.8, 18.4), near Maestra's Post. Mobalytics' Forever pet guide lists it. Classic reports: long respawn (anecdotally 12-24 h), and its Terrifying Howl fear can interrupt the tame, so keep re-trying.
+- **Ghost Saber** (npc 3619), Cat, level 19-20, north Darkshore. In Classic it spawns at random when you click a Cat Figurine (~10 clicks on average). Forever's Questie data still has Cat Figurines (objects 13359, 13873) at (56.9-61.2, 15-23), the same ruins as Mathystra Relics. No Forever source confirms the mechanic. Fail-fast: if ~15 figurine clicks spawn nothing, treat it as changed.
+- **Den Mother** (npc 6788), Bear, level 18-19, single spawn at Darkshore (51.5, 38.3). Classic Petopia: teaches Claw 3.
+- **Shadowclaw** (npc 2175), rare Cat, level 13, Darkshore (40.3, 40.5), just east of Auberdine.
+- **Jai'vhanel** (npc 270196), Bird of Prey, level 12, new in Forever: 24 path points around Darkshore (43.5, 57-59), so probably a roamer. Nothing online (searched 2026-11-19); tameability unverified.
+- Common: Ghostpaw Runner (Wolf 19-20) all around west Ashenvale (18-30, 47-55); Ghostpaw Howler (Wolf 23-24, ~54, 71).
