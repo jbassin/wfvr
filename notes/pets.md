@@ -58,3 +58,10 @@
 - Loch Modan rares: **Kackle** (npc 210107, Crocolisk 15-16, around 49-50, 55-56, roams), **Lord Condar** (npc 14268, Carrion Bird 15-16, east side ~74-78, 67-75), Large Loch Crocolisk (Croc 22, ~59, 31-40), Ol' Sooty (elite Bear 20, 37.9, 63.4). Shanda the Spinner is a spider (19, 78.1, 52.4).
 - Wetlands, later: **Carrodin** (npc 211965, rare Bird of Prey/owl 25) in Thelgen Rock cave ~(45.8, 60.8), entrance above Dun Algaz. It was an elite rune boss in Season of Discovery; Forever's tooltip says Rare, not Elite. Tameability unverified. Mottled Raptor (22-23) right outside Menethil (~23, 60) is the nearest raptor.
 - Stable Master in Menethil: Bethaine Flinthammer (10.5, 59.7).
+
+## Zephras Isle tameables: Ursera and Prideclaw (2026-11-19)
+
+- **Ursera = Bear family** (Wowhead NPC tooltips): Scrawny 3-4, Ursera Scavenger 4, Highlands 7-8, Shadowgale 10-11. Rare **Mystmane** lvl 13 bear (conquestcapped guide, 9 Nov: same look, 1.6 attack speed; its spawn theory is unproven).
+- **Prideclaw = Cat family**, lvl 5-6 (tooltip). "Cerulean Prideclaw" (271786) and "Prideclaw Raptor" (252813) have no level, family or spawn data anywhere yet.
+- **Access without a Skyborne pack**: warcraft.wiki.gg/wiki/Zephras_Isle (edited 15 Nov) says "All players, whether or not they've purchased the Skyborne Heroic Pack or other packs, can travel to Zephras". The pack only gates finishing the zone campaign. Not tested in game yet.
+- **Alliance route**: skyship from the north end of Dalaran (Alterac Mountains) to Valanaar's eastern skydock. Not in `tools/boats.py` (no timing data).
