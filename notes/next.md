@@ -33,6 +33,7 @@ Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Pl
 - [ ] Pick up at Delgren's camp: Bathran's Hair [1010] (Orendil Broadleaf, 26.4, 38.6), plus The Tower of Althalaxx [970] follow-up
 
 ## Wetlands / Menethil Harbor
+Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-21 and Fen Dweller 20-26 (~16-19, 41-45), Young Wetlands Crocolisk 21-22, Mottled Raptor 22-23, Wetlands Crocolisk 23-24, Giant Wetlands Crocolisk 25-26 (17.6, 59.9). AVOID Bluegill Raiders 28-29 just south of town (~10.8, 67.6) and Nightveiled Rotheap 31-32 elites (~20.7, 47).
 - [ ] The Absent Minded Prospector [942] (COMPLETE, 1,550 xp): Archaeologist Flagongut (10.8, 60.4)
 - [ ] Unrequited Love [98461] (COMPLETE, 170 xp): Tarrel Rockweaver (11.5, 52.2)
 - [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7)
