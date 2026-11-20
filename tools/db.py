@@ -17,7 +17,8 @@ Usage:
   tools/db.py recipes <profession> [min [max]]  recipes near my skill: source, cost, vendors, quests
   tools/db.py trainer <name|id>              full training list recorded when I opened that trainer
   tools/db.py vendor <name|id>               full inventory recorded when I opened that vendor
-  tools/db.py sells <item>                   who sells an item (recorded vendors + Questie + WhatsTraining)
+  tools/db.py sells <item|id> [--all]        who sells an item, nearest first: your recorded shops (exact price),
+                                             warcraftdb (Forever vendors + listed price), Questie, WhatsTraining
   tools/db.py sql "<SELECT ...>"             raw query (tables: npcs npc_spawns objects object_spawns
                                              quests quest_xp quest_givers items item_sources ah_prices zones)
 Options: --faction A|H (default: from character data), --all
@@ -31,6 +32,8 @@ from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
+import geo  # noqa: E402
+import wcdb  # noqa: E402
 
 FLAGS = {"vendor": 4, "flight": 8, "trainer": 16, "innkeeper": 128, "banker": 256, "auctioneer": 4096,
          "stable": 8192, "repair": 16384}
@@ -384,30 +387,181 @@ def ah_line(con, item_id):
     return f"{money(r['min_price'])} (last seen {day}, {r['available']} available)"
 
 
-def vendor_note(con, item_id, fac=None):
-    """Vendor alternative to the AH, so a vendor-sold item never gets quoted at AH price.
-    Recorded vendor prices (exact) first, else a count of Questie vendors (no price)."""
-    rec = con.execute("""SELECT vi.price, vs.name, vs.zone, vs.x, vs.y FROM vendor_items vi
-                         JOIN vendors_seen vs ON vs.npc_id=vi.npc_id WHERE vi.item_id=? ORDER BY vi.price""",
-                      (item_id,)).fetchall()
-    if rec:
-        best = rec[0]
-        more = f" (+{len(rec) - 1} more recorded)" if len(rec) > 1 else ""
-        return f"VENDOR {money(best['price'])} at {best['name']} ({best['zone']} {best['x']}, {best['y']}){more}"
-    n = 0
-    for s in con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind='vendor'", (item_id,)):
-        npc = con.execute("SELECT faction FROM npcs WHERE id=?", (s["source_id"],)).fetchone()
-        if npc and faction_ok(npc["faction"], fac):
-            n += 1
-    if n:
-        return f"VENDOR: sold by {n} vendor(s) per Questie, price not recorded; run `tools/db.py sells {item_id}`"
-    return None
+def resolve_item(con, q):
+    """(id, name, [(id, name), ...] other matches) for an item name or ID. Looks in QuestieDB, the addon's
+    name cache and recorded shops, so items Questie doesn't track still resolve."""
+    if str(q).isdigit():
+        iid = int(q)
+        n = (con.execute("SELECT name FROM items WHERE id=?", (iid,)).fetchone()
+             or con.execute("SELECT name FROM item_names WHERE id=?", (iid,)).fetchone()
+             or con.execute("SELECT name FROM vendor_items WHERE item_id=?", (iid,)).fetchone())
+        return iid, n["name"] if n else f"item {iid}", []
+    cands = {}
+    for sql in ("SELECT id, name FROM items WHERE name LIKE ?", "SELECT id, name FROM item_names WHERE name LIKE ?",
+                "SELECT item_id id, name FROM vendor_items WHERE name LIKE ?"):
+        for r in con.execute(sql, (f"%{q}%",)):
+            cands.setdefault(r["id"], r["name"])
+    if not cands:
+        return None, None, []
+    order = sorted(cands.items(), key=lambda kv: (kv[1].lower() != q.lower(), len(kv[1]), kv[0]))
+    return order[0][0], order[0][1], order[1:]
+
+
+def vendors_for(con, iid, p, fac, cached_only=False, pins=True):
+    """Every vendor of an item, merged by NPC from: your recorded shops (exact in-game price and stack),
+    warcraftdb (Forever data, listed price before reputation discount; only shops someone has recorded),
+    Questie (Forever build, partial) and WhatsTraining (recipes).
+    Faction-filtered and sorted nearest-first (straight line from the snapshot position).
+    Returns (vendors, warcraftdb_answered, hidden_count)."""
+    V = {}
+
+    def get(npc_id, name):
+        return V.setdefault(npc_id, {"npc_id": npc_id, "name": name, "src": set(), "price": None, "listed": None,
+                                     "stack": None, "stock": None, "costs": None, "tokens": [], "seen_at": None,
+                                     "reactions": {}, "ui_map": None, "zone": None})
+
+    for r in con.execute("""SELECT vi.*, vs.name vname, vs.zone, vs.x, vs.y, vs.seen_at FROM vendor_items vi
+                            JOIN vendors_seen vs ON vs.npc_id=vi.npc_id WHERE vi.item_id=?""", (iid,)):
+        v = get(r["npc_id"], r["vname"])
+        v["src"].add("seen")
+        v.update(price=r["price"], stack=r["stack"], seen_at=r["seen_at"], costs=r["costs"], seen_pos=(r["zone"], r["x"], r["y"]))
+        if r["available"] not in (None, -1):
+            v["stock"] = r["available"]
+    wc = wcdb.sold_by(iid, cached_only)
+    for r in wc or []:
+        v = get(r["npc_id"], r["name"])
+        v["src"].add("warcraftdb")
+        v.update(listed=r["price"], reactions=r["reactions"], ui_map=r["ui_map"], zone=r["zone"])
+        if "seen" not in v["src"]:
+            v.update(stock=r["stock"], tokens=r["tokens"])
+    for s in con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind='vendor'", (iid,)):
+        n = con.execute("SELECT name FROM npcs WHERE id=?", (s["source_id"],)).fetchone()
+        get(s["source_id"], n["name"] if n else "?")["src"].add("Questie")
+    for rec in con.execute("SELECT vendors FROM recipes WHERE teach=? AND vendors IS NOT NULL", (iid,)):
+        for w in json.loads(rec["vendors"]):
+            n = con.execute("SELECT name FROM npcs WHERE id=?", (w["npc"],)).fetchone()
+            v = get(w["npc"], n["name"] if n else "?")
+            v["src"].add("WhatsTraining")
+            v["wt_faction"] = w.get("faction")
+
+    def allowed(v):
+        if not fac:
+            return True
+        if v["reactions"].get(fac) == "Hostile":
+            return False
+        if v["reactions"].get(fac):
+            return True
+        if v.get("wt_faction"):
+            return v["wt_faction"] == FACTION_FULL.get(fac)
+        # warcraftdb often shows only one faction's badge for neutral goblin towns, so Questie's faction wins
+        n = con.execute("SELECT faction FROM npcs WHERE id=?", (v["npc_id"],)).fetchone()
+        if n and n["faction"]:
+            return fac in n["faction"]
+        return not v["reactions"]
+
+    me = geo.world(p.get("x"), p.get("y"), ui_map=p.get("mapID"))
+    out, hidden, pin_fetches = [], 0, 0
+    for v in V.values():
+        if not allowed(v):
+            hidden += 1
+            continue
+        cands = [(zone_name(con, s["zone_id"]), s["x"], s["y"], geo.world(s["x"], s["y"], area=s["zone_id"]))
+                 for s in con.execute("SELECT zone_id, x, y FROM npc_spawns WHERE npc_id=?", (v["npc_id"],))]
+        if not cands and pins and "warcraftdb" in v["src"] and pin_fetches < 20:
+            pin_fetches += 1
+            for m, x, y in wcdb.npc_pins(v["npc_id"], cached_only):
+                a = con.execute("SELECT area_id FROM uimap WHERE uimap_id=?", (m,)).fetchone()
+                cands.append((zone_name(con, a["area_id"]) if a else v["zone"] or f"map {m}", x, y, geo.world(x, y, ui_map=m)))
+        if not cands and v.get("seen_pos") and v["seen_pos"][0]:
+            z, x, y = v["seen_pos"]
+            cands.append((z, x, y, geo.world(x, y, area=zone_id(con, z))))
+        dists = [(geo.distance(me, c[3]), c) for c in cands]
+        best = min(dists, key=lambda dc: (dc[0] is None, dc[0] or 0), default=(None, None))
+        v["dist"], c = best
+        v["dist_txt"] = "" if me is None else geo.yards(v["dist"]) if c and c[3] else "?"
+        if c:
+            v["where"] = f"{c[0]} ({c[1]:.1f}, {c[2]:.1f})" if c[1] >= 0 else f"{c[0]} (instance)"
+        else:
+            v["where"] = f"{v['zone']} (no coordinates)" if v["zone"] else "location unknown"
+        v["sort_zone"] = c[0] if c else v["zone"] or "~"
+        out.append(v)
+    out.sort(key=lambda v: (v["dist"] is None, v["dist"] or 0, "seen" not in v["src"], v["sort_zone"], v["name"] or ""))
+    return out, wc is not None, hidden
+
+
+def item_stack(con, iid):
+    """How many come per purchase (e.g. 200 arrows), from any shop you've recorded selling it, else None."""
+    r = con.execute("SELECT max(stack) s FROM vendor_items WHERE item_id=?", (iid,)).fetchone()
+    return r["s"] if r and r["s"] else None
+
+
+def vendor_price(v, stack=None):
+    """'45c per 200 (in game 11-18)' / '50c per 200' / '?'"""
+    stack = v["stack"] or stack
+    per = f" per {stack}" if stack and stack > 1 else ""
+    if v["price"] is not None:
+        txt = f"{money(v['price'])}{per} (in game {(v['seen_at'] or '')[:10]})"
+    elif v["listed"] is not None:
+        txt = f"{money(v['listed'])}{per}"
+    else:
+        return "price unknown"
+    if v["costs"]:
+        txt += f" + {v['costs']}"
+    elif v["tokens"]:
+        txt += " + tokens"
+    if v["stock"] not in (None, -1):
+        txt += f", limited stock ({v['stock']})"
+    return txt
+
+
+def vendor_line(v, stack=None, wc_ok=True):
+    dist = f"{v['dist_txt']:>15}  " if v["dist_txt"] else ""
+    tag = ""
+    if wc_ok and "warcraftdb" not in v["src"] and "seen" not in v["src"]:
+        # warcraftdb only knows shops someone has recorded, so tell "no data" apart from "shop lacks it"
+        n = wcdb.node("npc", v["npc_id"]) or {}
+        if any(t.get("slug") == "sells" and t.get("count") for t in n.get("tabs") or []):
+            tag = "  [Questie only; warcraftdb's record of this shop lacks it]"
+        elif wcdb.missing("npc", v["npc_id"]):
+            tag = "  [Questie only; warcraftdb has no record of this NPC at all]"
+        else:
+            tag = "  [Questie only; warcraftdb has no shop data for this NPC]"
+    return f"- {dist}{v['name']} [npc {v['npc_id']}] @ {v['where']}: {vendor_price(v, stack)}{tag}"
+
+
+def vendor_note(con, item_id, fac=None, p=None, cached_only=False):
+    """Vendor alternative to the AH, so a vendor-sold item never gets quoted at AH price."""
+    vendors, _, _ = vendors_for(con, item_id, p or {}, fac, cached_only=cached_only, pins=False)
+    if not vendors:
+        return None
+    stack = item_stack(con, item_id)
+    priced = [v for v in vendors if v["price"] is not None or v["listed"] is not None]
+    near = (priced or vendors)[0]
+
+    def at(v):
+        return f"{v['name']} ({v['where']}" + (f", {v['dist_txt']}" if v["dist_txt"] not in ("", "?") else "") + ")"
+    txt = f"VENDOR {vendor_price(near, stack)} at {at(near)}"
+    if vendors[0] is not near and vendors[0]["dist_txt"]:
+        txt += f"; nearer but unconfirmed in Forever: {at(vendors[0])}"
+    if len(vendors) > 1:
+        txt += f"; {len(vendors)} vendors in all"
+    return txt + f"; `tools/db.py sells {item_id}`"
 
 
 def cmd_item(con, q, p):
     rows = by_name_or_id(con, "items", q)
     if not rows:
-        return print(f"No item matching {q!r} in QuestieDB (it mostly tracks quest-related items; try wowhead)")
+        iid, name, _ = resolve_item(con, q)
+        if iid is None:
+            return print(f"No item matching {q!r} in local data (QuestieDB mostly tracks quest-related items); "
+                         "pass the item ID from Wowhead Forever")
+        print(f"## {name} [item {iid}]  https://www.wowhead.com/forever/item={iid}  (not in QuestieDB)")
+        ah = ah_line(con, iid)
+        if ah:
+            print(f"- AH: {ah}")
+        vn = vendor_note(con, iid, p.get("faction"), p)
+        print(f"- {vn}" if vn else "- No vendor sells it (warcraftdb)")
+        return
     if len(rows) > 1 and not str(q).isdigit():
         print("Matches: " + "; ".join(f"{r['name']} [{r['id']}]" for r in rows) + "\n")
     r = rows[0]
@@ -417,7 +571,7 @@ def cmd_item(con, q, p):
     ah = ah_line(con, r["id"])
     if ah:
         print(f"- AH: {ah}")
-    vn = vendor_note(con, r["id"], p.get("faction"))
+    vn = vendor_note(con, r["id"], p.get("faction"), p)
     if vn:
         print(f"- {vn}")
     if r["start_quest"]:
@@ -432,7 +586,7 @@ def cmd_item(con, q, p):
            15: "Miscellaneous"}.get(r["class"])
     if cls:
         print(f"- Questie item class: {cls} (the live game may differ; the snapshot's bag 'type' field is authoritative)")
-    for kind, label in (("vendor", "Sold by"), ("npc_drop", "Dropped by"), ("object_drop", "Found in"),
+    for kind, label in (("npc_drop", "Dropped by"), ("object_drop", "Found in"),
                         ("item_drop", "Contained in"), ("quest_reward", "Reward from")):
         src = con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind=?", (r["id"], kind)).fetchall()
         if not src:
@@ -440,10 +594,8 @@ def cmd_item(con, q, p):
         print(f"- {label} ({len(src)}):")
         for s in src[:12]:
             sid = s["source_id"]
-            if kind in ("vendor", "npc_drop"):
-                n = con.execute("SELECT name, faction FROM npcs WHERE id=?", (sid,)).fetchone()
-                if kind == "vendor" and n and not faction_ok(n["faction"], p.get("faction")):
-                    continue
+            if kind == "npc_drop":
+                n = con.execute("SELECT name FROM npcs WHERE id=?", (sid,)).fetchone()
                 print(f"  - {n['name'] if n else '?'} [npc {sid}] @ {spawn_str(con, 'npc_spawns', 'npc_id', sid, 2)}")
             elif kind == "object_drop":
                 n = con.execute("SELECT name FROM objects WHERE id=?", (sid,)).fetchone()
@@ -456,7 +608,7 @@ def cmd_item(con, q, p):
                 print(f"  - {n['name'] if n else '?'} [item {sid}]")
 
 
-def cmd_ah(con, q):
+def cmd_ah(con, q, p):
     if str(q).isdigit():
         rows = con.execute("SELECT a.*, i.name FROM ah_prices a LEFT JOIN items i ON i.id=a.item_id WHERE a.item_id=?", (int(q),)).fetchall()
     else:
@@ -468,11 +620,11 @@ def cmd_ah(con, q):
         print(f"(Last full AH scan: {datetime.fromtimestamp(int(scan['v'])):%Y-%m-%d %H:%M}; prices come from your Auctionator scans only)")
     if not rows:
         return print(f"No AH data for {q!r} (not seen in your scans, or not in QuestieDB's item names; try the item ID)")
-    for r in rows:
+    for i, r in enumerate(rows):
         hist = json.loads(r["history"] or "{}")
         h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}" for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
         print(f"- {r['name'] or r['item_key']} [{r['item_id']}]: {money(r['min_price'])} now, {r['available']} up; history: {h}")
-        vn = r["item_id"] and vendor_note(con, r["item_id"])
+        vn = r["item_id"] and vendor_note(con, r["item_id"], p.get("faction"), p, cached_only=i >= 3)
         if vn:
             print(f"  ** {vn}")
 
@@ -658,31 +810,31 @@ def cmd_vendor(con, q, p):
             print(f"- {it['name']} [{it['item_id']}]: {money(it['price'])}{stack}{alt}{stock}")
 
 
-def cmd_sells(con, q, p, fac):
-    items = by_name_or_id(con, "items", q)
-    ids = [r["id"] for r in items] or ([int(q)] if str(q).isdigit() else [])
-    seen = con.execute(f"""SELECT vi.*, vs.name vname, vs.zone, vs.x, vs.y, vs.seen_at FROM vendor_items vi
-                           JOIN vendors_seen vs ON vs.npc_id=vi.npc_id
-                           WHERE vi.name LIKE ? OR vi.item_id IN ({','.join('?' * len(ids)) or 'NULL'})""",
-                       [f"%{q}%"] + ids).fetchall()
-    print(f"## Who sells {q!r}")
-    found = len(seen)
-    for s in seen:
-        print(f"- {s['vname']} ({s['zone']} {s['x']}, {s['y']}): {s['name']} {money(s['price'])}  [recorded {s['seen_at']}]")
-    for iid in ids[:3]:
-        for s in con.execute("SELECT source_id FROM item_sources WHERE item_id=? AND kind='vendor'", (iid,)):
-            n = con.execute("SELECT name, faction FROM npcs WHERE id=?", (s["source_id"],)).fetchone()
-            if n and faction_ok(n["faction"], fac):
-                found += 1
-                print(f"- {n['name']} [npc {s['source_id']}] @ {spawn_str(con, 'npc_spawns', 'npc_id', s['source_id'], 2)}  [Questie]")
-        for rec in con.execute("SELECT vendors FROM recipes WHERE teach=? AND vendors IS NOT NULL", (iid,)):
-            for v in json.loads(rec["vendors"]):
-                if not v.get("faction") or not fac or v["faction"] == FACTION_FULL.get(fac):
-                    n = con.execute("SELECT name FROM npcs WHERE id=?", (v["npc"],)).fetchone()
-                    found += 1
-                    print(f"- {n['name'] if n else '?'} [npc {v['npc']}] @ {spawn_str(con, 'npc_spawns', 'npc_id', v['npc'], 2)}  [WhatsTraining]")
-    if not found:
-        print("- No vendor known in local data (may be drop/quest only; check `tools/db.py item` or Wowhead Forever).")
+def cmd_sells(con, q, p, fac, show_all=False, limit=15):
+    iid, name, others = resolve_item(con, q)
+    if iid is None:
+        return print(f"No item matching {q!r} in local data; pass the item ID (from Wowhead Forever) to ask warcraftdb.")
+    vendors, wc_ok, hidden = vendors_for(con, iid, p, fac)
+    print(f"## Who sells {name} [item {iid}]")
+    if others:
+        print("(Other matches: " + "; ".join(f"{n} [{i}]" for i, n in others[:8]) + "; pass an ID to pick one)")
+    if not wc_ok:
+        print("(warcraftdb unreachable and not cached: local data only, which misses many vendors)")
+    if not vendors:
+        return print("- No vendor sells it" + (" (warcraftdb has none)" if wc_ok else "") +
+                     "; probably a drop/quest/crafted item, see `tools/db.py item`.")
+    if p.get("zone") and p.get("x") is not None:
+        print(f"Nearest first, straight-line distance from your snapshot position ({p['zone']} {p['x']}, {p['y']}).")
+    stack = item_stack(con, iid)
+    print("Prices: 'in game' is what the shop charged you; others are warcraftdb's listed price, before reputation discount"
+          + ("." if stack else ", per purchase (stack size is unknown until you open a shop that sells it)."))
+    shown = vendors if show_all else vendors[:limit]
+    for v in shown:
+        print(vendor_line(v, stack, wc_ok))
+    if len(vendors) > len(shown):
+        print(f"(+{len(vendors) - len(shown)} farther away; --all lists them)")
+    if hidden:
+        print(f"({hidden} vendor(s) of the other faction hidden; --faction A|H to switch)")
 
 
 def cmd_trainer(con, q, p):
@@ -739,7 +891,7 @@ def main(argv):
     elif cmd == "item":
         cmd_item(con, q, p)
     elif cmd == "ah":
-        cmd_ah(con, q)
+        cmd_ah(con, q, p)
     elif cmd == "train":
         cmd_train(con, rest, p, fac)
     elif cmd == "weapons":
@@ -749,7 +901,7 @@ def main(argv):
     elif cmd == "vendor":
         cmd_vendor(con, q, p)
     elif cmd == "sells":
-        cmd_sells(con, q, p, fac)
+        cmd_sells(con, q, p, fac, show_all)
     elif cmd == "trainer":
         cmd_trainer(con, q, p)
     elif cmd == "sql":

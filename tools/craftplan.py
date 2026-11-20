@@ -13,7 +13,8 @@ How it works:
 - Skill-up colour thresholds (orange/yellow/green/grey) come from forever.warcraftdb.com's spell API
   (cached in data/warcraftdb/). Chance of a point: 100% below yellow, then (grey - skill)/(grey - yellow),
   which is the Classic formula; Forever may differ slightly.
-- Reagent prices: a recorded vendor price beats the AH (tools/db.py's data); reagents I carry are free.
+- Reagent prices: a recorded vendor price beats the AH (tools/db.py's data), then warcraftdb's listed vendor price
+  (per purchase, before reputation discount) if it's below the AH; reagents I carry are free.
   An intermediate I can craft (e.g. Cured Light Hide) costs the cheaper of buying it or making it.
 - At each skill point it picks the recipe with the lowest expected cost per point; a recipe I'd have to
   learn has its trainer cost spread over the points it can cover.
@@ -28,7 +29,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import char  # noqa: E402
-from db import connect, money  # noqa: E402
+from db import connect, money, player, vendors_for  # noqa: E402
 
 WCDB_CACHE = os.path.join(build_db.ROOT, "data", "warcraftdb")
 WCDB_URL = "https://forever.warcraftdb.com/api/data/node/spell/{}"
@@ -134,6 +135,7 @@ def main(argv):
     stop = min(goal, cap)
 
     latest = con.execute("SELECT max(last_day) FROM ah_prices").fetchone()[0]
+    me = player()
 
     def price(iid):
         """(copper each, where) — vendor beats AH."""
@@ -144,9 +146,18 @@ def main(argv):
             return each, f"vendor {v['name']}"
         a = con.execute("SELECT min_price, last_day FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
         qv = con.execute("SELECT 1 FROM item_sources WHERE item_id=? AND kind='vendor' LIMIT 1", (iid,)).fetchone()
+        # Unvisited vendors: warcraftdb's listed price (cheapest, nearest on ties); no stack size, so per purchase
+        wv = [x for x in vendors_for(con, iid, me, me.get("faction"), pins=False)[0]
+              if x["listed"] is not None and not x["tokens"]]
+        if wv:
+            best = min(wv, key=lambda x: x["listed"])
+            if not (a and a["min_price"] and a["min_price"] < best["listed"]):
+                return best["listed"], f"vendor {best['name']}, {best['where']} (warcraftdb price, not visited)"
         if a and a["min_price"]:
             where = "AH" + ("" if a["last_day"] == latest else " (old scan)")
-            if qv:
+            if wv:
+                where += f"; cheaper than {best['name']}'s {money(best['listed'])} (warcraftdb)"
+            elif qv:
                 where += "; a vendor also sells it (price not recorded: check `tools/db.py sells`)"
             return a["min_price"], where
         if qv:
