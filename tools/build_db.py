@@ -23,6 +23,10 @@ QDB = os.path.join(ADDONS, "QuestieDB")
 QDB_TOC = os.path.join(QDB, "QuestieDB_Forever.toc")
 ZONES_LUA = os.path.join(QDB, "src", "corrections", "enum", "zones.lua")
 UIMAP_LUA = os.path.join(QDB, "support", "Forever", "Zones", "uiMapIdToAreaId.lua")
+# Base quest XP, {questLevel, xp}, in .toc load order: the Classic table, then values observed by
+# QuestieTrace in Forever itself, which override it (and cover most of Forever's new quests).
+XP_DIR = os.path.join(QDB, "support", "Forever", "QuestXP")
+XP_FILES = (("classic", os.path.join(XP_DIR, "xpDB-classic.lua")), ("trace", os.path.join(XP_DIR, "xpDB-traces.lua")))
 
 
 def auctionator_path():
@@ -57,7 +61,7 @@ def wt_files():
 
 def sources():
     """Inputs that need a full rebuild when they change."""
-    return [p for p in [QDB_TOC, auctionator_path()] + wt_files() if p]
+    return [p for p in [QDB_TOC, auctionator_path()] + [f for _, f in XP_FILES if os.path.exists(f)] + wt_files() if p]
 
 
 def snapshot_sources():
@@ -131,6 +135,19 @@ class Store:
 
 # ---------------------------------------------------------------- schema
 
+# Bump when SCHEMA changes so tools/db.py rebuilds an existing database even if no source changed.
+SCHEMA_VERSION = 2
+
+
+def schema_current(db_path=None):
+    try:
+        con = sqlite3.connect(db_path or DB_PATH)
+        row = con.execute("SELECT v FROM meta WHERE k='schema_version'").fetchone()
+        con.close()
+        return row is not None and row[0] == str(SCHEMA_VERSION)
+    except sqlite3.Error:
+        return False
+
 SCHEMA = """
 CREATE TABLE zones(id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE uimap(uimap_id INTEGER PRIMARY KEY, area_id INTEGER);
@@ -142,6 +159,7 @@ CREATE TABLE object_spawns(object_id INT, zone_id INT, x REAL, y REAL);
 CREATE TABLE quests(id INTEGER PRIMARY KEY, name TEXT, req_level INT, level INT, races INT, classes INT,
                     objectives_text TEXT, zone_or_sort INT, next_quest INT, pre_single TEXT, pre_group TEXT,
                     source_item INT, required_skill TEXT, breadcrumb_for INT, rep_reward TEXT, raw TEXT);
+CREATE TABLE quest_xp(quest_id INTEGER PRIMARY KEY, level INT, xp INT, source TEXT); -- base XP; source classic|trace
 CREATE TABLE quest_givers(quest_id INT, role TEXT, kind TEXT, giver_id INT); -- role start|end, kind npc|object|item
 CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT, ilvl INT, req_level INT, class INT, subclass INT,
                    start_quest INT, teaches_spell INT);
@@ -264,6 +282,20 @@ def build_questie(con):
         for kind, f in (("npc_drop", 2), ("object_drop", 3), ("item_drop", 4), ("quest_reward", 6), ("vendor", 14)):
             con.executemany("INSERT INTO item_sources VALUES (?,?,?)", ((iid, kind, s) for s in r.get(f) or []))
     con.execute("INSERT INTO meta VALUES ('questiedb_version', ?)", (st.meta.get("X-BUILD-COMMIT", "?"),))
+    build_quest_xp(con)
+    con.execute("INSERT INTO meta VALUES ('schema_version', ?)", (str(SCHEMA_VERSION),))
+
+
+def build_quest_xp(con):
+    xp = {}
+    for source, path in XP_FILES:
+        if not os.path.exists(path):
+            continue
+        # classic: "  [2] = {30, 2450}, -- ..."; traces: "QuestXP.db[2] = {30, 2450}"
+        for qid, lvl, val in re.findall(r"^\s*(?:QuestXP\.db)?\[(\d+)\]\s*=\s*\{(-?\d+),\s*(-?\d+)\}",
+                                        open(path, encoding="utf-8").read(), re.M):
+            xp[int(qid)] = (int(lvl), int(val), source)
+    con.executemany("INSERT INTO quest_xp VALUES (?,?,?,?)", ((q, *v) for q, v in xp.items()))
 
 
 # ---------------------------------------------------------------- auctionator
@@ -455,7 +487,7 @@ def build(quiet=False):
 if __name__ == "__main__":
     build()
     con = sqlite3.connect(DB_PATH)
-    for t in ("npcs", "npc_spawns", "objects", "quests", "quest_givers", "items", "item_sources", "ah_prices", "zones",
+    for t in ("npcs", "npc_spawns", "objects", "quests", "quest_xp", "quest_givers", "items", "item_sources", "ah_prices", "zones",
               "uimap", "class_spells", "quest_spells", "weapon_trainers", "recipes", "spell_names", "item_names",
               "vendors_seen", "vendor_items", "trainers_seen", "trainer_services"):
         print(t, con.execute(f"SELECT count(*) FROM {t}").fetchone()[0])

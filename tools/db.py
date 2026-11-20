@@ -19,7 +19,7 @@ Usage:
   tools/db.py vendor <name|id>               full inventory recorded when I opened that vendor
   tools/db.py sells <item>                   who sells an item (recorded vendors + Questie + WhatsTraining)
   tools/db.py sql "<SELECT ...>"             raw query (tables: npcs npc_spawns objects object_spawns
-                                             quests quest_givers items item_sources ah_prices zones)
+                                             quests quest_xp quest_givers items item_sources ah_prices zones)
 Options: --faction A|H (default: from character data), --all
 """
 import json
@@ -53,7 +53,8 @@ def money(c):
 
 def connect():
     db = build_db.DB_PATH
-    if not os.path.exists(db) or any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.sources()):
+    if (not os.path.exists(db) or not build_db.schema_current(db)
+            or any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.sources())):
         build_db.build(quiet=True)
     elif any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.snapshot_sources()):
         build_db.refresh_snapshot()
@@ -79,6 +80,7 @@ def player():
         p["spellbook"] = {x for tab in spells.values() if isinstance(tab, list) for x in tab}
         p["skills"] = {k["name"]: k.get("rank") for k in (s.get("skills") or []) if isinstance(k, dict) and k.get("name")}
         p["char"] = data.get("_last")
+        p["questDetails"] = {q["id"]: q for q in s.get("questDetails") or [] if isinstance(q, dict) and q.get("id")}
     except SystemExit:
         pass
     except Exception:
@@ -262,6 +264,24 @@ def quest_takeable(q, p, fac):
     return True
 
 
+def quest_xp(base, qlevel, plevel):
+    """XP for a quest at a given character level: Questie's formula (from cmangos, i.e. Classic rules).
+    Full XP down to 5 levels below you, then 20% less per level (min 10%); nothing at the level cap."""
+    if not base or not qlevel or qlevel <= 0 or base <= 0:
+        return None
+    if plevel and plevel >= 60:
+        return 0
+    mult = min(10, max(1, 2 * (qlevel - (plevel or qlevel)) + 20))
+    xp = base * mult / 10  # rounded even at full XP: matches the quest log (980 -> 975, 365 -> 370)
+    for cap, step in ((100, 5), (500, 10), (1000, 25), (float("inf"), 50)):
+        if xp <= cap:
+            return int(step * ((xp + step // 2) // step))
+
+
+def xp_row(con, qid):
+    return con.execute("SELECT * FROM quest_xp WHERE quest_id=?", (qid,)).fetchone()
+
+
 def cmd_quest(con, q, p):
     rows = by_name_or_id(con, "quests", q)
     if not rows:
@@ -272,6 +292,22 @@ def cmd_quest(con, q, p):
         done = r["id"] in p.get("completed", ())
         print(f"## {r['name']} [quest {r['id']}]" + (" (DONE)" if done else ""))
         print(f"- Level {r['level']}, requires {r['req_level']}" + ("" if quest_takeable(r, p, p.get("faction")) else "  (NOT available to your race/class)"))
+        xr, lvl = xp_row(con, r["id"]), p.get("level")
+        if xr and quest_xp(xr["xp"], xr["level"], lvl) is not None:
+            src = "Forever, from QuestieTrace" if xr["source"] == "trace" else "Classic Era data, may differ in Forever"
+            at = f"{quest_xp(xr['xp'], xr['level'], lvl):,} at your level {lvl}" if lvl else f"{xr['xp']:,}"
+            print(f"- XP: {at} (base {xr['xp']:,}; {src})")
+        else:
+            print("- XP: unknown (not in Questie's XP tables)")
+        live = (p.get("questDetails") or {}).get(r["id"])
+        if live and (live.get("xp") or live.get("money") or live.get("choices") or live.get("rewards")):
+            bits = [f"{live['xp']:,} xp" if live.get("xp") else "", money(live["money"]) if live.get("money") else ""]
+            if live.get("choices"):
+                bits.append("choose one: " + ", ".join(c.get("name") or "?" for c in live["choices"]))
+            if live.get("rewards"):
+                bits.append("also: " + ", ".join(c.get("name") or "?" for c in live["rewards"]))
+            when = f" (as read {live['carriedFrom']})" if live.get("carriedFrom") else ""
+            print("- Your quest log says: " + "; ".join(b for b in bits if b) + when)
         if r["objectives_text"]:
             print(f"- Objective: {r['objectives_text']}")
         need = con.execute("""SELECT i.id, i.name FROM item_sources s JOIN items i ON i.id=s.item_id
@@ -328,10 +364,14 @@ def cmd_quests_in(con, args, p, fac, show_all):
         pre_all = json.loads(r["pre_group"]) if r["pre_group"] else []
         locked = (pre and not any(i in done_set for i in pre)) or (pre_all and not all(i in done_set for i in pre_all))
         tag = " (DONE)" if done else (" (needs prereq)" if locked else "")
-        out.append(f"- [{r['level']}] {r['name']} [{r['id']}]{tag}: from {giver_str(con, r['gkind'], r['giver_id'])}")
+        xr = xp_row(con, r["id"])
+        xp = quest_xp(xr["xp"], xr["level"], lvl) if xr else None
+        xp_s = f" {xp:,} xp" + ("" if xr["source"] == "trace" else "*") if xp is not None else " ? xp"
+        out.append(f"- [{r['level']}] {r['name']} [{r['id']}]{xp_s}{tag}: from {giver_str(con, r['gkind'], r['giver_id'])}")
     print(f"## Quests starting in {zone_name(con, zid)}, level {lo}-{hi}" + ("" if show_all else ", not yet done") + f" ({len(out)})")
     print("\n".join(out))
-    print("\n(Done-ness comes from AutoBiographer turn-ins and the snapshot's completed list; quests done before"
+    print(f"\nXP is for level {lvl} (Questie's tables; * = Classic Era value, not yet seen in Forever).")
+    print("(Done-ness comes from AutoBiographer turn-ins and the snapshot's completed list; quests done before"
           " either tracked you may show as not done.)")
 
 

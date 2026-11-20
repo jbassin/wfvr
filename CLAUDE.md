@@ -86,8 +86,8 @@ tools/db.py near darkshore 37 44       # ...or anywhere
 tools/db.py find trainer:hunter        # also trainer:leatherworking, vendor, repair, flight, innkeeper,
 tools/db.py find vendor:fishing ashenvale  #   stable, banker, auctioneer, or free text on NPC titles
 tools/db.py npc <name|id>
-tools/db.py quest <name|id>            # givers + coords, prereqs (✓ if done), chain, rewards, wowhead link
-tools/db.py quests-in [zone] [min max] # quests I can pick up there, filtered by faction/race/class/level, minus done ones
+tools/db.py quest <name|id>            # givers + coords, prereqs (✓ if done), chain, XP at my level, rewards, wowhead link
+tools/db.py quests-in [zone] [min max] # quests I can pick up there (with XP), filtered by faction/race/class/level, minus done ones
 tools/db.py item <name|id>             # sources + AH price
 tools/db.py ah <name|id>
 tools/db.py sql "SELECT ..."           # ad-hoc; see the docstring in tools/db.py for tables
@@ -132,6 +132,7 @@ Caveats:
 - **Before calling an item junk or "vendor it"**: check the bag snapshot's `type`/`subtype` (the live game's classification; Forever reclassified some Classic grey items as Quest items), and check that `tools/db.py item` shows no "NEEDED FOR quest" line. Questie's item class can be stale (it calls Small Furry Paw "Miscellaneous", but the game says "Quest" because of a Darkmoon Faire turn-in). If you're unsure, check warcraftdb's `objective-of` tab (`/api/data/node/item/<id>/tab/objective-of?page=1`).
 - **Don't pipe a lookup query through `head`** when the answer could be any row. A truncated SQL result once hid the one quest that mattered.
 - Coordinates are zone-map percentages (same as the in-game map and Questie).
+- Quest rewards from Questie: **XP yes** (QuestieDB's `QuestXP` tables give base XP + quest level for ~80% of quests; Forever values observed by QuestieTrace override the Classic ones, which `db.py` marks). The level scaling is Questie's Classic formula and matched the live quest log exactly. **Money: no** (Questie only reads it live). **Items: only "which quests reward this item"**, with no choose-one vs. always-given split. For exact XP, money and reward choices, use the snapshot's quest log capture (`char.py rewards`, also shown by `db.py quest`). It only covers quests in my log.
 - Questie only tracks items it cares about: quest items, vendor items for quests, notable drops. Use Wowhead Forever for general loot tables and full vendor inventories.
 - Faction filtering defaults to my character's faction. Override with `--faction A|H`.
 - "Done" status combines AutoBiographer turn-ins with the snapshot's `completedQuests` (the server's full list, available once `/snap` has run with the updated addon).
