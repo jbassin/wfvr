@@ -3,7 +3,7 @@
 
 Usage:
   tools/beasts.py abilities <family>                 # family's pet abilities + level each rank needs
-  tools/beasts.py find <family> [min [max]] [--zone Z ...] [--all-zones]
+  tools/beasts.py find <family|any> [min [max]] [--zone Z ...] [--all-zones]
                                                      # beasts of that family in a level range (default:
                                                      # within 3 levels below me .. my level) near my faction
   tools/beasts.py families                           # known family names/ids
@@ -113,7 +113,14 @@ def player():
 
 def cmd_find(args):
     fam = args[0]
-    want = fam.lower() if not fam.isdigit() else None
+    if fam.lower() == "any":
+        want = None
+    elif fam.isdigit():  # family id -> the name Wowhead's tooltip prints
+        want = next((k for k, v in FAMILIES.items() if v == int(fam)), None)
+        if want is None:
+            sys.exit(f"Unknown family id {fam}; use `any` and read the family column")
+    else:
+        want = fam.lower()
     nums = [int(a) for a in args[1:] if a.isdigit()]
     zones = [args[i + 1] for i, a in enumerate(args) if a == "--zone" and i + 1 < len(args)]
     p = player()
@@ -147,15 +154,17 @@ def cmd_find(args):
     hits = []
     with cf.ThreadPoolExecutor(4) as ex:
         for r, t in ex.map(check, rows):
-            if t and t.get("family") and (want is None or t["family"].lower() == want):
+            # non-beasts repeat their type ("Demon", "Elemental") where a beast's family goes
+            if t and t.get("type") == "Beast" and t.get("family") and (want is None or t["family"].lower() == want):
                 hits.append((r, t))
     print(f"## {fam.title()} beasts, level {lo}-{hi}" + ("" if zids is None else f", in {len(zids)} zones") + f" ({len(hits)} found)")
     for r, t in sorted(hits, key=lambda h: (h[0]["max_level"], h[0]["name"])):
         where = db.spawn_str(con, "npc_spawns", "npc_id", r["id"], 2)
         tag = f" ({t['classification']})" if t.get("classification") and t["classification"] != "Normal" else ""
-        print(f"- {r['name']} [npc {r['id']}] lvl {r['min_level']}-{r['max_level']}{tag}: {where}")
+        fam_s = f" {t['family']}," if want is None else ""
+        print(f"- {r['name']} [npc {r['id']}]{fam_s} lvl {r['min_level']}-{r['max_level']}{tag}: {where}")
     if hits:
-        print("\nRun `tools/beasts.py abilities " + fam + "` to see which ranks those levels can know.")
+        print("\nRun `tools/beasts.py abilities <family>` to see which ranks those levels can know.")
 
 
 def main(argv):
