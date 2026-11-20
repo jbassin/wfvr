@@ -876,6 +876,10 @@ local function captureQuestDetails()
       d.objectiveText = obj
       d.money = try(GetQuestLogRewardMoney)
       d.xp = try(GetQuestLogRewardXP)
+      -- reward data loads lazily; ask for it so the next periodic capture has it
+      if (d.xp or 0) == 0 and (d.money or 0) == 0 and C_QuestLog.RequestLoadQuestByID then
+        try(C_QuestLog.RequestLoadQuestByID, q.questID)
+      end
       for j = 1, (try(GetNumQuestLogChoices, q.questID, true) or try(GetNumQuestLogChoices) or 0) do
         local name, _, count = try(GetQuestLogChoiceInfo, j)
         local link = try(GetQuestLogItemLink, "choice", j)
@@ -986,6 +990,29 @@ local SECTIONS = {
 -- overwriting it with an empty/errored one. (pet/buffs legitimately go empty.)
 local MAY_BE_EMPTY = { pet = true, buffs = true, debuffs = true, quests = true, currencies = true, questDetails = true, macros = true, otherTraits = true }
 
+-- At logout (and right after login) Forever's quest log keeps titles but reports level 0 and no
+-- rewards. Per quest, keep the last real values instead of saving zeros; `carriedFrom` is when
+-- they were actually read.
+local QUEST_CARRY = { quests = { "level" }, questDetails = { "xp", "money", "choices", "rewards" } }
+local function questUnloaded(name, q)
+  if name == "quests" then return (q.level or 0) == 0 end
+  return (q.xp or 0) == 0 and (q.money or 0) == 0 and isEmpty(q.choices) and isEmpty(q.rewards)
+end
+local function carryQuestFields(name, new, old, oldTime)
+  if type(new) ~= "table" or type(old) ~= "table" or new._error then return end
+  local byId = {}
+  for _, q in ipairs(old) do
+    if type(q) == "table" and q.id then byId[q.id] = q end
+  end
+  for _, q in ipairs(new) do
+    local o = type(q) == "table" and q.id and byId[q.id]
+    if o and questUnloaded(name, q) and not questUnloaded(name, o) then
+      for _, f in ipairs(QUEST_CARRY[name]) do q[f] = o[f] end
+      q.carriedFrom = o.carriedFrom or oldTime or "previous capture"
+    end
+  end
+end
+
 capture = function(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
@@ -996,6 +1023,9 @@ capture = function(reason)
   for _, s in ipairs(SECTIONS) do
     local name, fn = s[1], s[2]
     local val = section(name, fn)
+    if QUEST_CARRY[name] then
+      carryQuestFields(name, val, prev[name], prev.sectionAge and prev.sectionAge[name])
+    end
     local bad = isEmpty(val) or (type(val) == "table" and val._error)
     if bad and not MAY_BE_EMPTY[name] and not isEmpty(prev[name]) and not (type(prev[name]) == "table" and prev[name]._error) then
       snap[name] = prev[name]

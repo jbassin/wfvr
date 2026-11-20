@@ -465,6 +465,8 @@ def show_rewards(s, search=None):
             bits.append(f"{q['xp']} xp")
         if q.get("money"):
             bits.append(money(q["money"]))
+        if q.get("carriedFrom"):
+            bits.append(f"as read {q['carriedFrom']}; the client reported none at the last capture")
         print(f"- {q.get('title')} [{q.get('id')}]" + (f": {', '.join(bits)}" if bits else ""))
         for c in q.get("choices") or []:
             print(f"  - choose: {item(c)}")

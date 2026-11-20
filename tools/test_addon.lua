@@ -122,6 +122,20 @@ local tree = s4.talentTree and s4.talentTree.trees["100"]
 print("tree:", tree and #tree, tree and tree[1].entries[1].name, tree and tree[1].entries[1].desc, tree and tree[2].rank)
 print("macro:", s4.macros[1].name, s4.macros[1].body, "addon:", s4.addons[1].name, s4.addons[1].version)
 print("quest choice:", s4.questDetails[1].choices[1].name, s4.questDetails[1].choices[1].blocked and s4.questDetails[1].choices[1].blocked[1])
+-- logout: titles stay, levels/rewards read as 0 -> keep the last real values per quest
+C_QuestLog.GetInfo = function() return { questID = 952, title = "Grove of the Ancients", level = 15 } end
+function GetQuestLogRewardXP() return 1150 end
+SlashCmdList.CLAUDESNAP("noreload")
+local requested
+C_QuestLog.RequestLoadQuestByID = function(id) requested = id end
+C_QuestLog.GetInfo = function() return { questID = 952, title = "Grove of the Ancients", level = 0 } end
+function GetQuestLogRewardXP() return 0 end
+function GetNumQuestLogChoices() return 0 end
+SlashCmdList.CLAUDESNAP("noreload")
+local sc = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+print("carried:", sc.quests[1].level, sc.questDetails[1].xp, sc.questDetails[1].choices[1] and sc.questDetails[1].choices[1].name,
+  sc.questDetails[1].carriedFrom ~= nil, "requested:", requested)
+GetQuestLogRewardXP = nil
 local nsc = 0 for _ in pairs(ClaudeSnapshotDB._namespaces) do nsc = nsc + 1 end
 print("namespaces:", nsc, ClaudeSnapshotDB._namespaces.C_Traits ~= nil)
 print("spellDetails type:", type(s4.spellDetails))
