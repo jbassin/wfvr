@@ -7,6 +7,9 @@ Usage:
                                              innkeeper flight stable banker auctioneer
                                              or any text matched against NPC titles ("Fishing Supplies")
   tools/db.py near [zone x y]                services near me (default: my snapshot location)
+  tools/db.py mobs [zone [x y]] [--radius R] [--level N]
+                                             hostile mobs + levels, con colour for my level, spawn mix;
+                                             nearest first with x y (radius 15), else whole zone by level
   tools/db.py quest <name|id>                quest details, givers w/ coords, chain, rewards, done?
   tools/db.py quests-in <zone> [min [max]]   quests starting in a zone that I can take (faction/class/
                                              level filtered; done ones marked). --all to show done too
@@ -229,17 +232,26 @@ def cmd_find(con, service, zone, p, fac):
         print(f"- {zone_name(con, r['zone_id'])} ({r['x']:.1f}, {r['y']:.1f}): {r['name']}" + (f" <{r['subname']}>" if r["subname"] else "") + f" [npc {r['id']}]")
 
 
-def cmd_near(con, args, p, fac):
+def where(con, args, p):
+    """(zone id, x, y) from [zone [x y]] args, defaulting to my snapshot location. x/y are None for a whole zone."""
     if len(args) >= 3:
-        zid, x, y = zone_id(con, " ".join(args[:-2])), float(args[-2]), float(args[-1])
-    else:
-        zid = zone_id(con, args[0]) if args else None
-        if zid is None and p.get("mapID"):
-            r = con.execute("SELECT area_id FROM uimap WHERE uimap_id=?", (p["mapID"],)).fetchone()
-            zid = r["area_id"] if r else None
-        if zid is None and p.get("zone"):
-            zid = zone_id(con, p["zone"])
-        x, y = (p.get("x"), p.get("y")) if not args else (None, None)
+        try:
+            return zone_id(con, " ".join(args[:-2])), float(args[-2]), float(args[-1])
+        except ValueError:
+            pass
+    if args:
+        return zone_id(con, " ".join(args)), None, None
+    zid = None
+    if p.get("mapID"):
+        r = con.execute("SELECT area_id FROM uimap WHERE uimap_id=?", (p["mapID"],)).fetchone()
+        zid = r["area_id"] if r else None
+    if zid is None and p.get("zone"):
+        zid = zone_id(con, p["zone"])
+    return zid, p.get("x"), p.get("y")
+
+
+def cmd_near(con, args, p, fac):
+    zid, x, y = where(con, args, p)
     if zid is None:
         return print("Don't know where you are; pass a zone (and optionally x y)")
     rows = [r for r in con.execute("""SELECT n.id, n.name, n.subname, n.flags, n.faction, s.x, s.y FROM npcs n
@@ -251,6 +263,132 @@ def cmd_near(con, args, p, fac):
     for r in rows[:40]:
         d = f" [{math.hypot(r['x'] - x, r['y'] - y):.1f} away]" if x is not None else ""
         print(f"- ({r['x']:.1f}, {r['y']:.1f}){d} {r['name']}" + (f" <{r['subname']}>" if r["subname"] else "") + f": {flags_str(r['flags'] & ~2)}")
+
+
+RANK_TAGS = {1: "elite", 2: "rare elite", 3: "boss", 4: "rare"}
+CON_ORDER = ("red", "orange", "yellow", "green", "gray")
+FOREVER_NPC_MIN_ID = 260000  # Forever's new NPCs; Questie has no faction data for them
+# Questie's Forever spawns include patrol-path points: Nightveiled Rotheap, ONE roaming elite, has 1,145 in Wetlands.
+PATROL_HINT = 300  # this many points in a zone gets a "may be a patrol path" tag
+MIX_CAP = 25  # max points one NPC adds to the spawn mix, so a patroller can't swamp it
+
+
+def gray_level(pl):
+    """Highest mob level that gives no XP (Classic formula; unverified for Forever)."""
+    if pl <= 5:
+        return 0
+    if pl <= 39:
+        return pl - pl // 10 - 5
+    if pl <= 59:
+        return pl - pl // 5 - 1
+    return pl - 9
+
+
+def con_color(ml, pl):
+    d = ml - pl
+    if d >= 5:
+        return "red"
+    if d >= 3:
+        return "orange"
+    if d >= -2:
+        return "yellow"
+    return "green" if ml > gray_level(pl) else "gray"
+
+
+def densest(spawns, cell=10):
+    """Centre of the 10x10 map cell holding the most spawns (a centroid misleads for split camps)."""
+    cells = {}
+    for s in spawns:
+        cells.setdefault((int(s[0] // cell), int(s[1] // cell)), []).append(s)
+    best = max(cells.values(), key=len)
+    return sum(s[0] for s in best) / len(best), sum(s[1] for s in best) / len(best)
+
+
+def cmd_mobs(con, args, p, fac):
+    radius, plevel, rest = 15.0, p.get("level"), []
+    it = iter(args)
+    for a in it:
+        if a == "--radius":
+            radius = float(next(it))
+        elif a == "--level":
+            plevel = int(next(it))
+        else:
+            rest.append(a)
+    zid, x, y = where(con, rest, p)
+    if zid is None:
+        return print("Don't know where you are; pass a zone (and optionally x y)")
+    quest_npcs = {r[0] for r in con.execute("SELECT DISTINCT giver_id FROM quest_givers WHERE kind='npc'")}
+    rows = con.execute("""SELECT n.id, n.name, n.subname, n.min_level, n.max_level, n.rank, n.faction, n.flags, s.x, s.y
+                          FROM npcs n JOIN npc_spawns s ON s.npc_id=n.id
+                          WHERE s.zone_id=? AND s.x >= 0 AND n.min_level > 1""", (zid,)).fetchall()
+    mobs, enemy = {}, []
+    for r in rows:
+        if r["faction"]:  # friendly to someone
+            if fac and fac not in r["faction"]:
+                enemy.append(r)
+            continue
+        if r["id"] in quest_npcs or (r["flags"] or 0) & sum(FLAGS.values()):
+            continue  # unflagged friendlies (mostly Forever NPCs Questie lacks faction data for)
+        m = mobs.setdefault(r["id"], {"row": r, "spawns": []})
+        m["spawns"].append((r["x"], r["y"]))
+    near = x is not None
+    for m in mobs.values():
+        sp = m["spawns"]
+        if near:
+            m["dist"], m["at"] = min((math.hypot(sx - x, sy - y), (sx, sy)) for sx, sy in sp)
+            m["here"] = sum(math.hypot(sx - x, sy - y) <= radius for sx, sy in sp)
+        else:
+            m["at"] = densest(sp)
+    shown = sorted((m for m in mobs.values() if not near or m["dist"] <= radius),
+                   key=lambda m: m["dist"] if near else (m["row"]["min_level"], m["row"]["name"]))
+    where_s = f"within {radius:g} of ({x:.1f}, {y:.1f})" if near else "(whole zone, by level)"
+    print(f"## Mobs in {zone_name(con, zid)} {where_s}" + (f", coloured for level {plevel}" if plevel else ""))
+    if not shown:
+        return print("No hostile NPCs found" + (" in that radius; try --radius 30" if near else ""))
+    if plevel:  # spawn-weighted colour mix, so "is this zone right for me" is one line
+        mix = {}
+        for m in shown:
+            r = m["row"]
+            n = min(m["here"] if near else len(m["spawns"]), MIX_CAP)
+            mid = (r["min_level"] + (r["max_level"] or r["min_level"])) / 2
+            mix[con_color(round(mid), plevel)] = mix.get(con_color(round(mid), plevel), 0) + n
+        tot = sum(mix.values())
+        print("Spawn mix: " + ", ".join(f"{c} {mix[c] * 100 // tot or '<1'}%" for c in CON_ORDER if c in mix) + f" (of {tot} spawns)")
+    for m in shown[:40]:
+        r = m["row"]
+        lo, hi = r["min_level"], r["max_level"] or r["min_level"]
+        lvl = f"{lo}" if lo == hi else f"{lo}-{hi}"
+        col = ""
+        if plevel:
+            c1, c2 = con_color(lo, plevel), con_color(hi, plevel)
+            col = f" {c1}" if c1 == c2 else f" {c1}/{c2}"
+        tags = [t for t in (RANK_TAGS.get(r["rank"]), "new in Forever" if r["id"] >= FOREVER_NPC_MIN_ID else None,
+                            f"{len(m['spawns'])} map points zone-wide, may be a patrol path"
+                            if len(m["spawns"]) >= PATROL_HINT else None) if t]
+        tag = f" ({', '.join(tags)})" if tags else ""
+        sub = f" <{r['subname']}>" if r["subname"] else ""
+        ax, ay = m["at"]
+        if near:
+            loc = f"{m['dist']:4.1f} away, nearest ({ax:.1f}, {ay:.1f}), {m['here']} spawn{'s' * (m['here'] != 1)} in range"
+        else:
+            n = len(m["spawns"])
+            loc = f"{n} spawn{'s' * (n != 1)}, most around ({ax:.1f}, {ay:.1f})"
+        print(f"- lvl {lvl}{col}: {r['name']}{sub}{tag} [npc {r['id']}]: {loc}")
+    if len(shown) > 40:
+        print(f"... {len(shown) - 40} more")
+    if enemy and not near:
+        pts = [(r["x"], r["y"]) for r in enemy]
+        ex, ey = densest(pts)
+        lv = [r["min_level"] for r in enemy] + [r["max_level"] or r["min_level"] for r in enemy]
+        print(f"- Opposing-faction NPCs (towns/guards): {len({r['id'] for r in enemy})}, mostly around ({ex:.1f}, {ey:.1f}), levels {min(lv)}-{max(lv)}")
+    elif enemy:
+        close = [r for r in enemy if math.hypot(r["x"] - x, r["y"] - y) <= radius]
+        if close:
+            c = min(close, key=lambda r: math.hypot(r["x"] - x, r["y"] - y))
+            print(f"- Opposing-faction NPCs in range: {len({r['id'] for r in close})}, nearest {c['name']} at ({c['x']:.1f}, {c['y']:.1f})")
+    print("(Levels: QuestieDB's Forever build; spot-checks matched Wowhead Forever. Colours use Classic's con formula."
+          " Questie lacks faction data for Forever-new NPCs; quest/service NPCs are filtered, but a friendly one could slip through."
+          f" Spawn counts include patrol-path points, so the mix caps each NPC at {MIX_CAP}.)")
 
 
 def quest_takeable(q, p, fac):
@@ -884,6 +1022,8 @@ def main(argv):
         cmd_find(con, rest[0], " ".join(rest[1:]) or None, p, fac)
     elif cmd == "near":
         cmd_near(con, rest, p, fac)
+    elif cmd == "mobs":
+        cmd_mobs(con, rest, p, fac)
     elif cmd == "quest":
         cmd_quest(con, q, p)
     elif cmd == "quests-in":
