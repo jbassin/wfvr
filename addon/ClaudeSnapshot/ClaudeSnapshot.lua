@@ -148,13 +148,25 @@ local function captureBasics()
     clientBuild = build,
     capturedAt = date("%Y-%m-%d %H:%M:%S"),
     capturedEpoch = time(),
-    hearthCooldown = (function()
-      local st, dur = try(C_Container and C_Container.GetItemCooldown or GetItemCooldown, 6948)
-      if type(st) == "table" then st, dur = st.startTime, st.duration end
-      if st and dur and st > 0 and GetTime then return math.max(0, math.floor(st + dur - GetTime())) end
-      return 0
-    end)(),
   }
+end
+
+local HEARTHSTONE = 6948
+
+-- Hearthstone cooldown: start is GetTime() (uptime) seconds, so also store an epoch ready time
+-- that stays meaningful on disk. Fields stay nil if neither cooldown API answers.
+local function hearthCooldown(loc)
+  local st, dur = try(C_Container and C_Container.GetItemCooldown, HEARTHSTONE)
+  if st == nil then st, dur = try(GetItemCooldown, HEARTHSTONE) end
+  if type(st) == "table" then st, dur = st.startTime, st.duration end
+  if type(st) ~= "number" then return end
+  local left = 0
+  -- dur <= 1.5 is just the global cooldown, not the hearthstone's own
+  if st > 0 and type(dur) == "number" and dur > 1.5 and GetTime then
+    left = math.max(0, math.floor(st + dur - GetTime()))
+  end
+  loc.hearthCooldown = left
+  loc.hearthReadyAt = left > 0 and (time() + left) or 0
 end
 
 local function captureLocation()
@@ -165,6 +177,10 @@ local function captureLocation()
     minimapZone = GetMinimapZoneText(),
     hearth = try(GetBindLocation),
   }
+  hearthCooldown(loc)
+  local count = try(C_Item and C_Item.GetItemCount, HEARTHSTONE)
+  if count == nil then count = try(GetItemCount, HEARTHSTONE) end
+  if type(count) == "number" then loc.hasHearthstone = count > 0 end
   if C_Map and C_Map.GetBestMapForUnit then
     local mapID = try(C_Map.GetBestMapForUnit, "player")
     loc.mapID = mapID

@@ -184,8 +184,6 @@ def show_basics(s):
     print(f"- Money {money(b.get('money'))}" + (f", guild <{b['guild']}> ({b.get('guildRank')})" if b.get("guild") else ""))
     hp = f"{b['hpCurrent']}/{b.get('hp')}" if b.get("hpCurrent") is not None else f"{b.get('hp')} max"
     print(f"- HP {hp}, {b.get('powerType')} {b.get('power')} max")
-    if b.get("hearthCooldown"):
-        print(f"- Hearthstone on cooldown: {b['hearthCooldown'] // 60} min left")
     print(f"- Captured {b.get('capturedAt')} ({age/3600:.1f}h ago, via {s.get('reason')}); client {b.get('clientVersion')}.{b.get('clientBuild')}")
 
 
@@ -193,7 +191,25 @@ def show_location(s):
     l = s.get("location", {})
     coords = f" ({l['x']}, {l['y']})" if "x" in l else ""
     sub = f" / {l['subzone']}" if l.get("subzone") else ""
-    print(f"## Location\n- {l.get('zone')}{sub}{coords}, mapID {l.get('mapID')}\n- Hearth: {l.get('hearth')}")
+    print(f"## Location\n- {l.get('zone')}{sub}{coords}, mapID {l.get('mapID')}\n- Hearth: {l.get('hearth')}{hearth_status(l)}")
+
+
+def hearth_status(l):
+    """' (ready)' / ' (cooldown, ready at 22:41, 14m after capture)'; '' if not captured."""
+    bits = []
+    left, ready_at = l.get("hearthCooldown"), l.get("hearthReadyAt")
+    if left is not None:
+        if not left:
+            bits.append("ready")
+        elif ready_at and ready_at <= time.time():
+            bits.append(f"ready now, cooldown ended {time.strftime('%H:%M', time.localtime(ready_at))}")
+        else:
+            after = f"{left // 3600}h {left % 3600 // 60}m" if left >= 3600 else f"{max(1, round(left / 60))}m"
+            at = time.strftime("%H:%M", time.localtime(ready_at)) if ready_at else "?"
+            bits.append(f"cooldown, ready at {at}, {after} after capture")
+    if l.get("hasHearthstone") is False:
+        bits.append("no Hearthstone in bags")
+    return f" ({', '.join(bits)})" if bits else ""
 
 
 def show_stats(s):

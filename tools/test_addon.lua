@@ -52,6 +52,8 @@ ITEM_MOD_STAMINA_SHORT = "Stamina"
 function IsPlayerSpell(id) return id == 9077 or id == 264 end
 function UnitHealth() return 300 end
 function GetTime() return 100 end
+function GetItemCooldown(id) if id == 6948 then return 40, 1800, 1 end end
+function GetItemCount(id) return id == 6948 and 1 or 0 end
 C_UnitAuras = { GetAuraDataByIndex=function(_, i, f) if i == 1 and f == "HELPFUL" then return { name="Arcane Intellect", spellId=1459, expirationTime=400 } end end }
 date = os.date; time = os.time
 dofile(arg[1])
@@ -104,7 +106,7 @@ function TaxiNodeName(i) return i == 1 and "Auberdine, Darkshore" or "Astranaar"
 handlers(nil, "TAXIMAP_OPENED")
 SlashCmdList.CLAUDESNAP("noreload")
 local s3 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
-print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.basics.hearthCooldown)
+print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.location.hearthCooldown, s3.location.hearthReadyAt - os.time(), s3.location.hasHearthstone)
 C_Traits.GetNodeInfo = function(_, n) return { ID = n, activeRank = n == 1 and 3 or 0, maxRanks = 5, entryIDs = { 10 + n }, posX = 1, posY = 2, isVisible = true, visibleEdges = { { targetNode = 2 } } } end
 C_Spell.GetSpellDescription = function() return "Increases ranged attack power by 5%." end
 function GetNumMacros() return 1, 0 end
@@ -166,3 +168,13 @@ handlers(nil, "BANKFRAME_CLOSED")
 bankItems[6] = { "|cnIQ1:|Hitem:2318::::|h[Light Leather]|h|r" }
 handlers(nil, "BAG_UPDATE_DELAYED")
 print("closed: not recaptured:", #ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank["6"].items == 0)
+-- hearthstone: modern C_Container API wins; start 0 = ready; no API = fields omitted
+C_Container.GetItemCooldown = function() return 0, 0, 1 end
+GetItemCount = function() return 0 end
+SlashCmdList.CLAUDESNAP("noreload")
+local hl = ClaudeSnapshotDB[ClaudeSnapshotDB._last].location
+print("hearth ready:", hl.hearthCooldown, hl.hearthReadyAt, "has:", hl.hasHearthstone)
+C_Container.GetItemCooldown, GetItemCooldown, GetItemCount = nil, nil, nil
+SlashCmdList.CLAUDESNAP("noreload")
+hl = ClaudeSnapshotDB[ClaudeSnapshotDB._last].location
+print("hearth no API:", hl.hearthCooldown, hl.hearthReadyAt, hl.hasHearthstone)
