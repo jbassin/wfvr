@@ -5,7 +5,7 @@ Usage:
   tools/char.py                  # summary (basics, location, stats, gear)
   tools/char.py binds [search]   # key bindings (defaults included), e.g. `binds pet`
   tools/char.py <section> ...    # gear, stats, bags, bank, talents, skills,
-                                 # rep, quests, spells, pet, buffs, location, all
+                                 # rep, quests, spells, pet, buffs, location, cvars, all
   tools/char.py json [section]   # raw JSON
   tools/char.py --char Name-Realm ...  # pick a character (default: last captured)
   tools/char.py chars            # list captured characters
@@ -437,6 +437,27 @@ def show_misc(s):
     probe = s.get("apiProbe")
     if probe:
         print("## API probe (missing in this client)\n- " + (", ".join(k for k, v in sorted(probe.items()) if v is False) or "nothing missing"))
+    show_cvars(s)
+
+
+def show_cvars(s):
+    cv = s.get("cvars")
+    if not cv:
+        print("## Settings (CVars)\n- not captured yet (/snap with the updated addon)")
+        return
+    print("## Settings (CVars; 'missing' = this client has no such setting)")
+    for name, v in sorted((cv.get("known") or {}).items(), key=lambda kv: kv[0].lower()):
+        if v is False:
+            print(f"- {name}: missing")
+        else:
+            d = v.get("default")
+            print(f"- {name} = {v.get('value')}" + (f" (default {d})" if d is not None and d != v.get("value") else ""))
+    listed = cv.get("listed")
+    if listed:
+        print("## Other combat-looking CVars the client lists")
+        for name, v in sorted(listed.items(), key=lambda kv: kv[0].lower()):
+            if name not in (cv.get("known") or {}):
+                print(f"- {name} = {v}")
 
 
 def show_tree(s, search=None):
@@ -509,7 +530,7 @@ SECTIONS = {
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
     "skills": show_skills, "rep": show_rep, "quests": show_quests, "spells": show_spells,
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
-    "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc,
+    "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc, "cvars": show_cvars,
     "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "macros": show_macros, "addons": show_addons,
 }
 JSON_KEYS = {"gear": "equipment", "rep": "reputation"}

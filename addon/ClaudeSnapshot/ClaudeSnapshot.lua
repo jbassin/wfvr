@@ -796,6 +796,36 @@ local function captureApiProbe()
   return out
 end
 
+-- Interface/combat settings (CVars). A CVar this client doesn't have is saved as false,
+-- so "Forever has no such option" can be told apart from "it's switched off".
+local CVARS = { "autoRangedCombat", "autoSelfCast", "stopAutoAttackOnTargetChange", "assistAttack",
+  "autoInteract", "autoLootDefault", "autoDismount", "autoDismountFlying", "autoUnshift", "autoClearAFK",
+  "ActionButtonUseKeyDown", "deselectOnClick", "enableMouseoverCast", "softTargetEnemy", "SpellQueueWindow" }
+local function captureCVars()
+  local get = (C_CVar and C_CVar.GetCVar) or GetCVar
+  local getDefault = (C_CVar and C_CVar.GetCVarDefault) or GetCVarDefault
+  local out = { known = {} }
+  for _, name in ipairs(CVARS) do
+    local v = try(get, name)
+    if v == nil then out.known[name] = false
+    else out.known[name] = { value = v, default = try(getDefault, name) } end
+  end
+  -- If the client can list its console commands, also keep every CVar whose name looks
+  -- combat-related, in case Forever renamed one.
+  if type(ConsoleGetAllCommands) == "function" then
+    local found = {}
+    for _, c in ipairs(try(ConsoleGetAllCommands) or {}) do
+      local n = type(c) == "table" and c.command
+      local l = n and n:lower() or ""
+      if l:find("auto") or l:find("attack") or l:find("shot") or l:find("ranged") or l:find("combat") then
+        found[n] = try(get, n) or c.help or true
+      end
+    end
+    out.listed = found
+  end
+  return out
+end
+
 local function spellDesc(id)
   if not id then return nil end
   local d = C_Spell and C_Spell.GetSpellDescription and try(C_Spell.GetSpellDescription, id)
@@ -1013,6 +1043,7 @@ local SECTIONS = {
   { "actionBars", captureActionBars },
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
+  { "cvars", captureCVars },
   { "talentTree", captureTalentTree },
   { "otherTraits", captureOtherTraits },
   { "spellDetails", captureSpellDetails },
