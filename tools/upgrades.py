@@ -239,6 +239,9 @@ def from_tooltip(iid):
            "stats": stats, "src": "wowhead"}
     if t.get("dps"):
         rec["weapon"] = {"dps": t["dps"], "speed": t.get("speed"), "min": t.get("dmg_min"), "max": t.get("dmg_max")}
+    rs = re.search(r"Requires ([A-Z][A-Za-z' -]+?) \((\d+)\)", t.get("text") or "")
+    if rs:  # profession/skill requirement, e.g. "Requires Engineering (100)"
+        rec["reqSkillName"], rec["reqSkillRank"] = rs.group(1), int(rs.group(2))
     if "Random enchantment" in h or "&lt;Random enchantment&gt;" in h:
         rec["randomUnknown"] = True
     return rec
@@ -280,9 +283,14 @@ def current_item(fl, entry):
 
 # ---------------------------------------------------------------- candidates
 
-def usable(item, known, level, ahead, dual_wield):
+def usable(item, known, level, ahead, dual_wield, skills=None):
     if (item.get("reqLevel") or 0) > level + ahead:
         return False
+    if skills is not None and (item.get("reqSkill") or item.get("reqSkillName")):
+        # profession requirement (engineering goggles etc.): need the skill at that rank
+        have = skills.get(item.get("reqSkill")) if item.get("reqSkill") else skills.get(item.get("reqSkillName"))
+        if (have or 0) < (item.get("reqSkillRank") or 0) or have is None:
+            return False
     cls, sub = item.get("class"), item.get("subclass")
     if cls == 4 and sub in ARMOR_PROF:
         return known is None or ARMOR_PROF[sub] in known
@@ -354,6 +362,14 @@ def main(argv):
     known = set(prof.get("known") or []) or None
     dual = known is not None and "Dual Wield" in known
     equip = snap.get("equipment") or {}
+    skills = {}  # skill id and name -> rank, for items that require a profession
+    for sk in snap.get("skills") or []:
+        if isinstance(sk, dict) and sk.get("name"):
+            skills[sk["name"]] = sk.get("rank") or 0
+            if sk.get("id"):
+                skills[sk["id"]] = sk.get("rank") or 0
+    if not skills:
+        skills = None
     learnable = {}  # weapon skill name -> "trainer (zone), cost" for skills my class can learn but hasn't
     if trainable and known is not None:
         con0 = connect()
@@ -407,9 +423,9 @@ def main(argv):
         lo_s, hi_s, best = score_range(fl, it, w, ref)
         cur = [cur_scores.get(s, ({"name": "(empty)"}, 0)) for s in SLOTS[slot][0]] if slot else []
         c_it, c_sc = min(cur, key=lambda x: x[1]) if cur else ({"name": "?"}, 0)
-        ok = usable(it, known, level, 99, dual)
+        ok = usable(it, known, level, 99, dual, skills)
         print(f"\n{it['name']} [{one_item}]: score {lo_s:.1f}" + (f"-{hi_s:.1f} (best: {best})" if best else "")
-              + f", req {it.get('reqLevel')}, {fmt_stats(it)}" + ("" if ok else "  **CAN'T USE (proficiency)**"))
+              + f", req {it.get('reqLevel')}, {fmt_stats(it)}" + ("" if ok else "  **CAN'T USE (proficiency or profession skill)**"))
         print(f"vs worn {c_it.get('name')}: {c_sc:.1f} -> gain {hi_s - c_sc:+.1f}")
         return
 
@@ -433,7 +449,7 @@ def main(argv):
                 continue
             if slot == "mainhand" and it.get("slot") == 22:
                 continue
-            if not usable(it, known_ext, level, ahead, dual):
+            if not usable(it, known_ext, level, ahead, dual, skills):
                 continue
             row = ah.get(int(iid))
             if not row or not row["min_price"]:
