@@ -60,17 +60,18 @@ Target the focus (a macro target change doesn't start Auto Shot, unlike right-cl
 /target focus
 ```
 
-Aspect toggle, Cheetah <-> Hawk (2026-11-21). Classic macros have no aura check, so this is a cast sequence. It gets out of step if an aspect is cast some other way (e.g. the bar button); one extra press fixes that:
+Aspect toggle, Cheetah <-> Hawk. **Verified in Forever 2026-11-21** (user tested; it toggles):
 ```
 #showtooltip
-/castsequence Aspect of the Hawk, Aspect of the Cheetah
+/castsequence !Aspect of the Cheetah, !Aspect of the Hawk
 ```
-Version that can't get out of step: Cheetah out of combat, Hawk in combat or with Shift held (pre-pull):
+(I predicted the `!` would make it stick on an already-active aspect. That was wrong in practice.)
+
+Alternative: Cheetah out of combat, Hawk in combat or with Shift held:
 ```
 #showtooltip
-/cast [combat][mod:shift] Aspect of the Hawk; Aspect of the Cheetah
+/cast [combat][mod:shift] !Aspect of the Hawk; !Aspect of the Cheetah
 ```
-Don't put `!` in the cast-sequence version. It's valid syntax: Blizzard's `CastSequenceManager.lua` (Classic Era UI source, Gethe/wow-ui-source `classic_era`; Forever's may differ) passes `!name` to `CastSpellByName`. But the sequence only moves on after `UNIT_SPELLCAST_SUCCEEDED` for the spell at the current step. `!` skips casting an aspect that's already active, so there's no cast event and the macro sits on that step, doing nothing on every press, until the other aspect is cast some other way. Example: in Cheetah with `/castsequence !Aspect of the Cheetah, !Aspect of the Hawk`, the first press does nothing. The step's spell ID comes from `C_Spell.GetSpellIDForSpellIdentifier("!name")`. If that can't parse the `!`, the sequence would never move on at all (symptom: it always casts the first aspect). `!` does fit the `/cast` version (`!Aspect of the Hawk; !Aspect of the Cheetah`) if recasting an active aspect turns it off in Forever (unverified: press an aspect button twice and see if the buff drops).
 If Forever puts aspects on a stance bar, `[form:N]` would make a true toggle. ClaudeSnapshot now records the stance bar (`tools/char.py buffs`). Check it after the next /snap and record the result here.
 
 ## Settings
