@@ -74,7 +74,7 @@ Target the focus (a macro target change doesn't start Auto Shot, unlike right-cl
 /target focus
 ```
 
-Shoot the focus: targets it (if it's a live enemy) and starts Auto Shot. The `!` stops a second press from turning Auto Shot off. Untested in Forever (2026-11-21). It's built from Forever's /target and /cast code plus the wiki's `!` rule. Retail's /cast has the same `C_Spell.DoesSpellExist(action)` check and `/cast !Spell` works there, so the `!` should get through.
+Shoot the focus: targets it (if it's a live enemy) and starts Auto Shot. The `!` stops a second press from turning Auto Shot off. **Verified in Forever 2026-11-21** (user tested). This also confirms that `/cast !Spell` gets through Forever's `C_Spell.DoesSpellExist` check.
 ```
 #showtooltip Auto Shot
 /target [@focus,harm,nodead] focus
