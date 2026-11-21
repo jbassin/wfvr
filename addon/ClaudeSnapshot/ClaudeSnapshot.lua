@@ -274,15 +274,31 @@ local function containerSlots(bag)
   return try(GetContainerNumSlots, bag) or 0
 end
 
+-- soulbound? (nil when the client can't say)
+local function slotBound(bag, slot)
+  if C_Item and C_Item.IsBound and ItemLocation and ItemLocation.CreateFromBagAndSlot then
+    local loc = try(ItemLocation.CreateFromBagAndSlot, ItemLocation, bag, slot)
+    if loc then
+      local b = try(C_Item.IsBound, loc)
+      if b ~= nil then return b and true or false end
+    end
+  end
+  return nil
+end
+
 local function containerItem(bag, slot)
   if C_Container and C_Container.GetContainerItemInfo then
     local info = try(C_Container.GetContainerItemInfo, bag, slot)
-    if info then return info.hyperlink, info.stackCount end
+    if info then
+      local bound = info.isBound
+      if bound == nil then bound = slotBound(bag, slot) end
+      return info.hyperlink, info.stackCount, bound
+    end
     return nil
   end
   local link = try(GetContainerItemLink, bag, slot)
   local _, count = try(GetContainerItemInfo, bag, slot)
-  return link, count
+  return link, count, slotBound(bag, slot)
 end
 
 local function captureBags(bagList)
@@ -292,8 +308,12 @@ local function captureBags(bagList)
     if n and n > 0 then
       local items = {}
       for slot = 1, n do
-        local link, count = containerItem(bag, slot)
-        if link then table.insert(items, itemEntry(link, count)) end
+        local link, count, bound = containerItem(bag, slot)
+        if link then
+          local e = itemEntry(link, count)
+          if e and bound ~= nil then e.bound = bound and true or false end
+          table.insert(items, e)
+        end
       end
       out[tostring(bag)] = { slots = n, items = items }
     end

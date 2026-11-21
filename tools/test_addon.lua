@@ -157,7 +157,7 @@ Enum = Enum or {}; Enum.BankType = { Character = 0, Account = 2 }
 C_Bank = { FetchPurchasedBankTabIDs = function(bt) if bt == 0 then return { 6 } end return {} end }
 local bankItems = { [6] = { "|cnIQ1:|Hitem:2318::::|h[Light Leather]|h|r" } }
 C_Container = { GetContainerNumSlots = function(b) if b == 6 then return 48 elseif b == -1 then return 32 end return 0 end,
-  GetContainerItemInfo = function(b, slot) local l = bankItems[b] and bankItems[b][slot]; if l then return { hyperlink = l, stackCount = 20 } end end }
+  GetContainerItemInfo = function(b, slot) local l = bankItems[b] and bankItems[b][slot]; if l then return { hyperlink = l, stackCount = 20, isBound = (slot == 1) } end end }
 handlers(nil, "BANKFRAME_OPENED")
 local bk = ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank
 print("bank tab 6:", bk["6"] and bk["6"].slots, bk["6"] and #bk["6"].items, bk["-1"] and bk["-1"].slots)

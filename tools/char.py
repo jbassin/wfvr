@@ -169,6 +169,8 @@ def item(e):
         bits.append(" ".join(f"+{v} {k}" for k, v in sorted(e["stats"].items())))
     if e.get("blocked"):
         bits.append("**CAN'T USE: " + "; ".join(e["blocked"]) + "**")
+    if e.get("bound"):
+        bits.append("soulbound (can't sell on AH/trade)")
     return ", ".join(bits)
 
 
