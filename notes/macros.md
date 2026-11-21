@@ -47,10 +47,13 @@ Feed (change the food line as needed; cats eat meat and fish):
 /use Haunch of Meat
 ```
 
-## Auto Shot from other spells (2026-11-21, unresolved)
-The user sees Hunter's Mark start Auto Shot. In Classic-based clients the CVar `autoRangedCombat` controls whether casting a spell on a target also starts Auto Shot. Turning it off affects every shot, not just Mark. Whether Forever has this CVar is **unverified**. ClaudeSnapshot now records it (`tools/char.py cvars`). Fill in the result here.
+Hunter's Mark on mouseover/focus, without targeting. Right-clicking an enemy starts Auto Shot, and this avoids that. Hover the mob and press it: the mob becomes focus and gets marked, and the target doesn't change. With no hostile under the mouse it marks the existing focus, else the target:
+```
+#showtooltip Hunter's Mark
+/focus [@mouseover,harm,nodead]
+/cast [@focus,harm,nodead][] Hunter's Mark
+```
+Add `/petattack [@focus,harm,nodead][]` as a last line to make it the opener.
 
-Toggle macro (only works if the CVar exists):
-```
-/run local v=GetCVar("autoRangedCombat") if v then v=v=="1" and "0" or "1" SetCVar("autoRangedCombat",v) print("Auto Shot on cast: "..(v=="1" and "ON" or "OFF")) else print("no autoRangedCombat CVar") end
-```
+## Settings
+ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).
