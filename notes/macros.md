@@ -55,5 +55,10 @@ Hunter's Mark on mouseover/focus, without targeting. Right-clicking an enemy sta
 ```
 Add `/petattack [@focus,harm,nodead][]` as a last line to make it the opener.
 
+Target the focus (a macro target change doesn't start Auto Shot, unlike right-click):
+```
+/target focus
+```
+
 ## Settings
 ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).
