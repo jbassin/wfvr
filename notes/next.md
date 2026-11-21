@@ -18,6 +18,7 @@ Updated 2026-11-20 23:10. Jubal hit level 20 (2g 74s) and is heading to Stormwin
 - [ ] Coarse Thread for leatherworking belts: Edna Mullby, Trade Supplier (64.7, 71.3), ~10c. Light Leather for the belts (~68s on the AH) can wait until there's money
 - [ ] Shelf Picked [97237] (lvl 18): follow-up from Donyal Tovald (75.0, 30.1), turn in to Roy Lewells (38.8, 62.4)
 - [ ] Business in Auberdine [97894]: skipped. Its follow-up was already done.
+- [ ] Optional, only if Deadmines is planned (see notes/deadmines.md): pick up Collecting Memories [168] and Oh Brother [167] (Wilder Thistlenettle 70.3, 40.8) and Underground Assault [2040] (Shoni 62.6, 34.1). Tunic of Westfall needs the Westfall Defias Brotherhood chain (Gryan Stoutmantle, Sentinel Hill)
 
 ## Darkshore / Ashenvale
 - [x] The Absent Minded Prospector [729] (turned in 11-19)
