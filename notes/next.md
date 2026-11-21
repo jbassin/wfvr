@@ -21,7 +21,7 @@ Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Pl
 - [x] Return to Onu [950] (turned in 11-19)
 - [x] The Absent Minded Prospector [731] and [741] (turned in 11-19)
 - [x] It's All Fun and Games Until... [98042] (turned in 11-19)
-- [ ] Buy Sharp Arrows from Dalmond, Auberdine (37.5, 40.5), 45c per 200 (had 68 on 11-19). Backup: Haljan Oakheart, Astranaar (34.9, 50.9)
+- [ ] Buy Sharp Arrows from Haljan Oakheart <General Goods>, Astranaar (34.9, 50.9), ~50c per 200 (down to 11 on 11-20). Razor Arrows (same vendor) need level 25
 - [ ] Buzzbox 323 [1002]: 4/6 Moonstalker Fang
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt (Moonstalker Sires, south Darkshore ~(43.8, 81.8), on the way to Ashenvale)
 - [ ] Mathystra Relics [951] (1,950 xp): 0/6, ruins in NORTH Darkshore ~(58-61, 21-26), turn in to Onu (43.5, 76.3). Big detour; optional
