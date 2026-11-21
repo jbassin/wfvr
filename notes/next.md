@@ -29,7 +29,9 @@ Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Pl
 - [ ] Buzzbox 323 [1002]: 4/6 Moonstalker Fang
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt (Moonstalker Sires, south Darkshore ~(43.8, 81.8), on the way to Ashenvale)
 - [ ] Mathystra Relics [951] (1,950 xp): 0/6, ruins in NORTH Darkshore ~(58-61, 21-26), turn in to Onu (43.5, 76.3). Big detour; optional
-- [ ] The Tower of Althalaxx [967]: turn in to Delgren (26.2, 38.7)
+- [x] The Tower of Althalaxx [967]: turn in to Delgren (26.2, 38.7)
+- [ ] The Tower of Althalaxx [970] (in log): Glowing Soul Gem, drops from Dark Strand cultists at Ordil'Aran (30-32, 29-32; died there twice 11-20). Turn in to Delgren (26.2, 38.7)
+- [ ] The Tower of Althalaxx [973] (lvl 24, 1,950 xp, after 970): Ilkrud Magthrull's Tome from Ilkrud Magthrull (lvl 24) at Fire Scar Shrine (25.3, 60.7). The shrine is a demon camp: Lesser Felguards 23-24, Felslayers 22-23, Fel Interlopers 25-28, rare Akkrilus 26 at (25.6, 63.5). Died to a Felguard there at 19 (11-20), so wait until ~22-23
 - [ ] Trek to Ashenvale [990]: turn in to Raene (36.6, 49.6)
 - [x] Kalimdor flight map captured (11-18): you know only Auberdine and Rut'theran Village
 - [ ] Get the Astranaar flight path: Daelyshia (34.4, 48.0), right by Raene
