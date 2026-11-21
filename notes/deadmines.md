@@ -22,7 +22,10 @@ Researched 2026-11-20 at level 20. Sources: Questie (mob levels, quests, XP), Wo
 | First Mate Band [284715] | Mr. Smite 23.6%, BoP, new in Forever | +4 Str +5 Sta (2-piece set with a level 60 ring) | ring slots are empty |
 | Bravo's Armbands [270015] | quest Underground Assault | +3 Str +3 Agi | about equal to Forest Leather Bracers (+5 Agi) |
 
-## Quests (none started as of 2026-11-20; checked the server's completed-quest list)
+## Quests
+**All done as of 2026-11-21** (server's completed-quest list): 168, 167, 2040, 65→166, 214, 92753/92819, plus VanCleef's Unsent Letter 373 → Bazil Thredd 389. Got Tunic of Westfall and First Mate Band. The Stockade Riots [391] (lvl 29) continues into the Stockades.
+
+Original research (2026-11-20):
 From Stormwind, no prerequisites:
 - Collecting Memories [168], 1,350 xp: Wilder Thistlenettle (70.3, 40.8). 4 Miners' Union Cards (rare drops from undead in the tunnels)
 - Oh Brother... [167], 1,550 xp: same NPC. Thistlenettle's Badge
