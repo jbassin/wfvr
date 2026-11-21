@@ -1,6 +1,6 @@
 # Open to-dos (keep current: add when recommended, remove when the snapshot shows it done)
 
-Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Plan: boat to Menethil for 2 turn-ins, then back (hearth ready 22:28) and walk to Ashenvale. Most Wetlands quests are level 21-22, so come back at ~20-21. Light Bow, Dark Leather Tunic, Bristlebark Cape and Gray Leather Boots equipped.
+Updated 2026-11-20 23:10. Jubal hit level 20 (2g 74s) and is heading to Stormwind. Older context from 2026-11-19: level 18 (480/19400), on the Auberdine dock. Plan: boat to Menethil for 2 turn-ins, then back (hearth ready 22:28) and walk to Ashenvale. Most Wetlands quests are level 21-22, so come back at ~20-21. Light Bow, Dark Leather Tunic, Bristlebark Cape and Gray Leather Boots equipped.
 
 ## Stormwind (before leaving)
 - [x] Philmor's Favor [97220]: Manifest Clerk Philmor (30.5, 28.8), turn in to Elaine Trias (66.6, 73.4)
@@ -11,7 +11,11 @@ Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Pl
 - [ ] Buy ~70 Coarse Thread from Gorbold (Auberdine, 38.1, 41.2) at 9c
 - [x] Learned Fine Leather Belt; it's the plan's next recipe (85->107)
 
-## Next time in Stormwind
+## Stormwind trip at level 20 (2026-11-20; AH prices from the 11-18 scan, so rescan)
+- [ ] Hunter trainers (Einris/Thorfin/Ulfir, ~67.5, 36): Aspect of the Cheetah, Arcane Shot 3 (35 -> 50 dmg), Mend Pet 2, Aimed Shot, Freezing Trap. 21s each, 1g 05s total. Track Humanoids (4s) is optional. Skip Dual Wield, Disengage, Distracting Shot 2, Immolation Trap, Mongoose Bite, Scare Beast, Eagle Eye, Eyes of the Beast, and Track Undead
+- [ ] Expert Skinning, 50s, needs 125 (at 132/150): Maris Granger (72.1, 62.2). Eladriel in Darnassus also teaches it
+- [ ] AH: Short Ash Bow [3039] ~24s (the biggest upgrade, 9.21 vs 7.94 dps), Forest Leather Bracers [3202] ~9s, Dark Leather Belt [4249] ~7s, Dark Leather Pants [5961] ~11s, Flying Tiger Goggles [4368] ~5s (empty head slot). Re-run `tools/upgrades.py` after a scan
+- [ ] Coarse Thread for leatherworking belts: Edna Mullby, Trade Supplier (64.7, 71.3), ~10c. Light Leather for the belts (~68s on the AH) can wait until there's money
 - [ ] Shelf Picked [97237] (lvl 18): follow-up from Donyal Tovald (75.0, 30.1), turn in to Roy Lewells (38.8, 62.4)
 - [ ] Business in Auberdine [97894]: skipped. Its follow-up was already done.
 
@@ -47,9 +51,8 @@ Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-
 - [ ] Menethil quests for later (lvl 22, ~1,750 xp each): Claws from the Deep [279] (Karl Boran 8.3, 58.6), Young Crocolisk Skins [484] (James Halloran 8.6, 55.7), Spoils of War [98197] (Valstag Ironjaw 10.1, 56.9), Alchemical Hazards [98282] (Caitlin Grassman 11.9, 58.8)
 
 ## On level-up
-- [ ] Talents: level 17 point went into Deadly Aspects (4/5). Next: Deadly Aspects 5/5 or Lethal Attacks (+1% crit/rank)
+- [x] Talents at 20: Deadly Aspects 5/5, Hawk Eye 3/3, Lethal Attacks 1/5, Focused Fire 2/2
 - [x] 18: Multi-Shot, Serpent Sting 3, Aspect of the Hawk 2 trained (Darnassus, 11-19)
-- [ ] Short Ash Bow (AH, ~24s): re-check with `tools/upgrades.py ranged`
 - [ ] Optional tame NOW: **Ghostfang** (rare Cat 10, new in Forever), east Dun Morogh ~(80.8, 46.3); route Menethil -> Dun Algaz -> Loch Modan -> west into Dun Morogh. Free a stable slot first (Bethaine Flinthammer, Menethil 10.5, 59.7)
 - [ ] Optional tames (see notes/pets.md): Ghost Saber at 19-20 (Cat Figurines, north Darkshore, combine with Mathystra Relics); Mist Howler at 22 (rare wolf, Ashenvale 20.9, 36.9). Stable Missy first: Maluressian, Astranaar (36.5, 50.4)
 - [ ] 18-19: Claw 3 for Missy (Den Mother / Ghost Saber, Darkshore; Classic data, so watch the combat log for Claw)
