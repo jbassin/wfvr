@@ -12,7 +12,7 @@ Updated 2026-11-20 23:10. Jubal hit level 20 (2g 74s) and is heading to Stormwin
 - [x] Learned Fine Leather Belt; it's the plan's next recipe (85->107)
 
 ## Stormwind trip at level 20 (2026-11-20; AH prices from the 11-18 scan, so rescan)
-- [ ] Hunter trainers (Einris/Thorfin/Ulfir, ~67.5, 36): Aspect of the Cheetah, Arcane Shot 3 (35 -> 50 dmg), Mend Pet 2, Aimed Shot, Freezing Trap. 21s each, 1g 05s total. Track Humanoids (4s) is optional. Skip Dual Wield, Disengage, Distracting Shot 2, Immolation Trap, Mongoose Bite, Scare Beast, Eagle Eye, Eyes of the Beast, and Track Undead
+- [ ] Training, done in ASHENVALE instead for the Darnassus Honored 10% discount (verified: Jocaste charged 10s80 where Ulfir in SW charged 12s): Danlaar Nightstride (50.1, 68.0; location is Questie-only, warcraftdb has no pins). Stormwind's three hunter trainers are all Stormwind faction. Train: Aspect of the Cheetah, Arcane Shot 3 (35 -> 50 dmg), Mend Pet 2, Aimed Shot, Freezing Trap. 21s each before the discount, about 95s after it. Track Humanoids (4s) is optional. Skip Dual Wield, Disengage, Distracting Shot 2, Immolation Trap, Mongoose Bite, Scare Beast, Eagle Eye, Eyes of the Beast, and Track Undead
 - [ ] Expert Skinning, 50s, needs 125 (at 132/150): Maris Granger (72.1, 62.2). Eladriel in Darnassus also teaches it
 - [ ] AH: Short Ash Bow [3039] ~24s (the biggest upgrade, 9.21 vs 7.94 dps), Forest Leather Bracers [3202] ~9s, Dark Leather Belt [4249] ~7s, Dark Leather Pants [5961] ~11s, Flying Tiger Goggles [4368] ~5s (empty head slot). Re-run `tools/upgrades.py` after a scan
 - [ ] Coarse Thread for leatherworking belts: Edna Mullby, Trade Supplier (64.7, 71.3), ~10c. Light Leather for the belts (~68s on the AH) can wait until there's money
