@@ -6,6 +6,7 @@ Usage:
   tools/craftplan.py leatherworking 100        # to a target skill
   tools/craftplan.py leatherworking 100 --vendor   # also consider patterns sold by vendors (no rep needed)
   tools/craftplan.py leatherworking --known    # only recipes I already know
+  tools/craftplan.py leatherworking --net      # rank by cost minus what the product vendors for (Wowhead sell price)
 
 How it works:
 - Recipes I know (and their exact reagents) come from the snapshot's tradeskill capture, recorded when the
@@ -95,7 +96,7 @@ def main(argv):
             return True
         return False
 
-    vendor_ok, known_only = flag("--vendor"), flag("--known")
+    vendor_ok, known_only, net = flag("--vendor"), flag("--known"), flag("--net")
     if not argv:
         sys.exit(__doc__)
     prof = argv[0].lower()
@@ -245,6 +246,14 @@ def main(argv):
             del recipes[sid]
         else:
             rc["cost"] = total
+            rc["sell"] = 0
+            if net and rc.get("creates"):
+                try:
+                    import tooltip
+                    rc["sell"] = tooltip.get(int(rc["creates"])).get("sell_price") or 0
+                except Exception:
+                    rc["sell"] = 0
+            rc["eff"] = max(0, total - rc["sell"])  # what a craft really costs if the product is vendored
 
     # greedy plan
     plan, learned = [], set(sid for sid, rc in recipes.items() if rc["known"])
@@ -257,7 +266,7 @@ def main(argv):
             p = chance(rc["th"], s)
             if p <= 0:
                 continue
-            per_point = rc["cost"] / p
+            per_point = rc["eff"] / p
             if sid not in learned:
                 covers = max(1, min(rc["th"][3], stop) - s)
                 per_point += (rc["learn"] or 0) / covers
@@ -300,8 +309,9 @@ def main(argv):
         mats = ", ".join(f"{c}x {n}" for _, n, c in rc["reagents"])
         cost = crafts * rc["cost"]
         total_cost += cost
+        vend = (f"; vendors for {money(rc['sell'])}, so ~{money(crafts * rc['eff'])} net" if rc.get("sell") else "")
         print(f"- {g['from']}->{g['to']}: {rc['name']} x~{crafts} ({colour}; {o}/{y}/{gr}/{x}) [{tag}]  "
-              f"{mats} = {money(rc['cost'])} each, ~{money(cost)}")
+              f"{mats} = {money(rc['cost'])} each, ~{money(cost)}{vend}")
         for iid, n, c in rc["reagents"]:
             need[iid] = (n, need.get(iid, (n, 0))[1] + c * crafts)
     if stop < goal:
