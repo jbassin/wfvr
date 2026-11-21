@@ -74,6 +74,14 @@ Target the focus (a macro target change doesn't start Auto Shot, unlike right-cl
 /target focus
 ```
 
+Shoot the focus: targets it (if it's a live enemy) and starts Auto Shot. The `!` stops a second press from turning Auto Shot off. Untested in Forever (2026-11-21). It's built from Forever's /target and /cast code plus the wiki's `!` rule. Retail's /cast has the same `C_Spell.DoesSpellExist(action)` check and `/cast !Spell` works there, so the `!` should get through.
+```
+#showtooltip Auto Shot
+/target [@focus,harm,nodead] focus
+/cast !Auto Shot
+```
+Not `/startattack`: it calls StartAttack (melee auto-attack), and whether that starts Auto Shot happens inside the game program, so it's unknown.
+
 Aspect toggle, Cheetah <-> Hawk. **Verified in Forever 2026-11-21** (user tested; it toggles):
 ```
 #showtooltip
