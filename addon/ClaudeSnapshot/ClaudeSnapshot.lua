@@ -826,6 +826,24 @@ local function captureCVars()
   return out
 end
 
+-- Stance bar / shapeshift forms. Macro [form:N] / [stance:N] conditionals count these, so this
+-- says whether e.g. hunter aspects can be tested in a macro. Saved as { count = 0 } when none.
+local function captureForms()
+  local n = try(GetNumShapeshiftForms) or 0
+  local out = { count = n, active = try(GetShapeshiftForm), list = {} }
+  for i = 1, n do
+    local r = tryPack(GetShapeshiftFormInfo, i)
+    if r then
+      -- modern clients: icon, active, castable, spellID; 1.12: icon, name, active, castable
+      local e = { index = i }
+      if type(r[2]) == "string" then e.name, e.active, e.castable = r[2], r[3], r[4]
+      else e.active, e.castable, e.spellId = r[2], r[3], r[4]; e.name = e.spellId and spellName(e.spellId) end
+      out.list[#out.list + 1] = e
+    end
+  end
+  return out
+end
+
 local function spellDesc(id)
   if not id then return nil end
   local d = C_Spell and C_Spell.GetSpellDescription and try(C_Spell.GetSpellDescription, id)
@@ -1044,6 +1062,7 @@ local SECTIONS = {
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
   { "cvars", captureCVars },
+  { "forms", captureForms },
   { "talentTree", captureTalentTree },
   { "otherTraits", captureOtherTraits },
   { "spellDetails", captureSpellDetails },

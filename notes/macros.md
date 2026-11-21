@@ -60,5 +60,17 @@ Target the focus (a macro target change doesn't start Auto Shot, unlike right-cl
 /target focus
 ```
 
+Aspect toggle, Cheetah <-> Hawk (2026-11-21). Classic macros have no aura check, so this is a cast sequence. It gets out of step if an aspect is cast some other way (e.g. the bar button); one extra press fixes that:
+```
+#showtooltip
+/castsequence Aspect of the Hawk, Aspect of the Cheetah
+```
+Version that can't get out of step: Cheetah out of combat, Hawk in combat or with Shift held (pre-pull):
+```
+#showtooltip
+/cast [combat][mod:shift] Aspect of the Hawk; Aspect of the Cheetah
+```
+If Forever puts aspects on a stance bar, `[form:N]` would make a true toggle. ClaudeSnapshot now records the stance bar (`tools/char.py buffs`). Check it after the next /snap and record the result here.
+
 ## Settings
 ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).

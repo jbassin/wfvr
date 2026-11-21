@@ -394,6 +394,16 @@ def show_buffs(s):
     print("## Buffs\n- " + (", ".join(_aura(a) for a in s.get("buffs") or []) or "none"))
     if s.get("debuffs"):
         print("- Debuffs: " + ", ".join(_aura(a) for a in s["debuffs"]))
+    f = s.get("forms")
+    if f is None:
+        print("- Stance bar: not captured yet (/snap with the updated addon)")
+    elif not f.get("count"):
+        print("- Stance bar: none (macro [form:N]/[stance:N] can't see aspects)")
+    else:
+        forms = f.get("list") or []
+        forms = sorted(forms.values() if isinstance(forms, dict) else forms, key=lambda e: e.get("index") or 0)
+        print("- Stance bar ([form:N] numbers): " + ", ".join(
+            f"{e.get('index')}={e.get('name') or e.get('spellId')}" + (" (active)" if e.get("active") else "") for e in forms))
 
 
 def show_prof(s):
