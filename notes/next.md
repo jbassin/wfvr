@@ -21,7 +21,11 @@ Updated 2026-11-19 22:00. Jubal, level 18 (480/19400), on the Auberdine dock. Pl
 - [x] Return to Onu [950] (turned in 11-19)
 - [x] The Absent Minded Prospector [731] and [741] (turned in 11-19)
 - [x] It's All Fun and Games Until... [98042] (turned in 11-19)
-- [ ] Buy Sharp Arrows from Haljan Oakheart <General Goods>, Astranaar (34.9, 50.9), ~50c per 200 (down to 11 on 11-20). Razor Arrows (same vendor) need level 25
+- [x] Buy Sharp Arrows from Haljan Oakheart, Astranaar (1,164 on 11-20). Razor Arrows (same vendor) need level 25
+- [ ] Walk to Stonetalon (no flight path yet): Talondeep Path tunnel, Ashenvale entrance ~(42.5, 71) (Classic coords, unverified). Stay clear of the Horde Warsong group/Far Seer Kazragore at Ashenvale (38-40, 66-69). Exit in Stonetalon ~(78, 42)
+  - [ ] On Guard in Stonetalon [1070]: turn in to Kaela Shadowspear, Windshear Crag (59.9, 66.8); take the follow-up [1085]
+  - [ ] Journey to Stonetalon Peak [1056]: turn in to Keeper Albagorm (37.1, 8.1), at the north end of the road
+  - [ ] Get the Stonetalon Peak flight path: Teloren (36.4, 7.2)
 - [ ] Buzzbox 323 [1002]: 4/6 Moonstalker Fang
 - [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt (Moonstalker Sires, south Darkshore ~(43.8, 81.8), on the way to Ashenvale)
 - [ ] Mathystra Relics [951] (1,950 xp): 0/6, ruins in NORTH Darkshore ~(58-61, 21-26), turn in to Onu (43.5, 76.3). Big detour; optional
