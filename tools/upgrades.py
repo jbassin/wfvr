@@ -8,6 +8,8 @@ Usage:
   tools/upgrades.py --budget 50s       # price cap (e.g. 50s, 1g20s, 3000 copper)
   tools/upgrades.py --spec marksmanship --top 8 --stale
   tools/upgrades.py --item 4576        # score one item against what I wear
+  tools/upgrades.py --trainable        # also weapons whose skill my class can still learn (crossbows, guns...),
+                                       #   tagged with the weapon master and cost
 
 Slots: head neck shoulder chest waist legs feet wrist hands finger trinket back mainhand offhand ranged
 
@@ -338,6 +340,7 @@ def main(argv):
     spec = opt("--spec")
     one_item = opt("--item")
     stale = flag("--stale")
+    trainable = flag("--trainable")
     slots = [a.lower() for a in argv] or list(SLOTS)
     for s in slots:
         if s not in SLOTS:
@@ -351,6 +354,21 @@ def main(argv):
     known = set(prof.get("known") or []) or None
     dual = known is not None and "Dual Wield" in known
     equip = snap.get("equipment") or {}
+    learnable = {}  # weapon skill name -> "trainer (zone), cost" for skills my class can learn but hasn't
+    if trainable and known is not None:
+        con0 = connect()
+        fac = (snap.get("basics") or {}).get("faction")  # "Alliance" / "Horde"
+        for r in con0.execute("SELECT skill_id, name, cost, classes FROM weapon_skills"):
+            if r["name"] in known or str(cls).upper() not in json.loads(r["classes"] or "[]"):
+                continue
+            ts = con0.execute("SELECT t.name, t.faction, z.name AS zone FROM weapon_trainers t "
+                              "LEFT JOIN zones z ON z.id = t.zone_id WHERE t.skill_id = ?", (r["skill_id"],)).fetchall()
+            ts = [t for t in ts if not fac or not t["faction"] or t["faction"] == fac] or ts
+            where = "; ".join(f"{t['name']} ({t['zone']})" for t in ts) or "trainer unknown"
+            learnable[r["name"]] = where + (f", {money(r['cost'])}" if r["cost"] else "")
+        known_ext = known | set(learnable)
+    else:
+        known_ext = known
 
     fl = load_flbis()
     spec = spec or flbis_spec(name) or next(iter(fl["weights"].get(cls) or {}), None)
@@ -415,7 +433,7 @@ def main(argv):
                 continue
             if slot == "mainhand" and it.get("slot") == 22:
                 continue
-            if not usable(it, known, level, ahead, dual):
+            if not usable(it, known_ext, level, ahead, dual):
                 continue
             row = ah.get(int(iid))
             if not row or not row["min_price"]:
@@ -452,6 +470,9 @@ def main(argv):
                 two += " (random suffix, stats not in data: check the listing)"
             if it.get("src") == "wowhead":
                 two += " [wowhead]"
+            need = WEAPON_PROF.get(it.get("subclass")) if it.get("class") == 2 else None
+            if need in learnable:
+                two += f" **needs {need} training: {learnable[need]}**"
             gain = f"+{gain_hi:.1f}" if not best else f"{gain_lo:+.1f} to +{gain_hi:.1f} (random suffix; best {best})"
             print(f"- {gain}  {it['name']} [{iid}]  {money(row['min_price'])} ({row['available']} up)  "
                   f"req {req}{when}: {fmt_stats(it)}{two}")
