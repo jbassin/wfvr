@@ -70,6 +70,7 @@ Version that can't get out of step: Cheetah out of combat, Hawk in combat or wit
 #showtooltip
 /cast [combat][mod:shift] Aspect of the Hawk; Aspect of the Cheetah
 ```
+Don't put `!` in the cast-sequence version. `!` skips a spell that's already active, and a cast sequence only moves on after a successful cast. When it's out of step, `!` would leave it stuck on the aspect you already have. `!` does fit the `/cast` version (`!Aspect of the Hawk; !Aspect of the Cheetah`) if recasting an active aspect turns it off in Forever (unverified: press an aspect button twice and see if the buff drops).
 If Forever puts aspects on a stance bar, `[form:N]` would make a true toggle. ClaudeSnapshot now records the stance bar (`tools/char.py buffs`). Check it after the next /snap and record the result here.
 
 ## Settings
