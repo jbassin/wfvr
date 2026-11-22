@@ -8,3 +8,15 @@
 - Legacy talents are reset separately, at the same trainer.
 - Dual spec ("Secondary Talents"): level 40, bought from the class trainer. CLAUDE.md says 50g; games.gg calls 50g the price "most players give".
 - Sources: Forever UI source (GameDialogDefs.lua, Vanilla/EventImplementation.lua); games.gg/world-of-warcraft/guides/wow-forever-respec-cost-how-to-reset-talents-and-get-dual-spec/ (2026-11-16). Icy Veins' Forever respec articles return 403 to WebFetch.
+
+## How Forever's hunter tree unlocks rows (client data, checked 2026-11-21)
+- It's one tree (traits tree 1091) with three sections: BM (left), MM (middle) and Survival (right). Each section has Classic-style row gates: rows 2-7 need **5/10/15/20/25/30 points spent in that section**. Source: wago.tools DB2 for build 1.60.1.70959. TraitCond rows 42813-42838 (SpentAmountRequired 5..30, currency 3820) use gate text SharedString 911, "Spend %d more points in %s Talents"; the %s is the section name.
+- The capstones (Bestial Wrath / Sniper Shot / Lacerating Strikes) need 30 in their section. With every point in BM that's level 39. Each point spent outside BM delays it by one level.
+
+## Current build (level 23, 14 points)
+- BM 10: Deadly Aspects 5/5, Focused Fire 2/2, Improved Revive Pet 2/2, Endurance Training 1/5. This opens BM row 3 (Unleashed Fury).
+- MM 4: Hawk Eye 3/3, Lethal Attacks 1/5.
+- No damage from: Hawk Eye (range only) and Improved Revive Pet (faster, cheaper revives). Improved Revive Pet still counts toward the BM gates.
+- Plan without a reset: levels 24-28 go into Unleashed Fury 5/5 (pet damage, "20%" in the tooltip), then Ferocity at 15 BM.
+- With a reset (about 1g): Deadly Aspects 5, Focused Fire 2, Endurance Training 3, Unleashed Fury 4. The 4 MM points also push Bestial Wrath from level 39 to 43, so a reset any time before 39 fixes that.
+- Forever's talent tooltips (Wowhead and the snapshot) give one number, e.g. "20%". It isn't clear whether that's per rank or at max rank.
