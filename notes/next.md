@@ -1,62 +1,54 @@
 # Open to-dos (keep current: add when recommended, remove when the snapshot shows it done)
 
-Updated 2026-11-20 23:10. Jubal hit level 20 (2g 74s) and is heading to Stormwind. Older context from 2026-11-19: level 18 (480/19400), on the Auberdine dock. Plan: boat to Menethil for 2 turn-ins, then back (hearth ready 22:28) and walk to Ashenvale. Most Wetlands quests are level 21-22, so come back at ~20-21. Light Bow, Dark Leather Tunic, Bristlebark Cape and Gray Leather Boots equipped.
+Updated 2026-11-21 19:15. Jubal is level 22 (18,936/27,300), in Darnassus with 3g 22s. Hearth: Astranaar (ready). Flight paths: Rut'theran, Auberdine, Astranaar, Stonetalon Peak. Missy is level 21 with Claw 2 and Bite 3. All class spells through 22 are trained (Hunter's Mark learned 11-21). **Skip Scorpid Sting** (70s): in Forever it only lowers the target's hit chance by 2% and takes the one sting slot Serpent Sting uses.
 
-## Stormwind (before leaving)
-- [x] Philmor's Favor [97220]: Manifest Clerk Philmor (30.5, 28.8), turn in to Elaine Trias (66.6, 73.4)
-- [x] Gatehouse Goods [97222]: follow-up from Elaine Trias
-- [x] Reading Room [97234]: Roy Lewells (38.8, 62.4), turn in to Donyal Tovald (75.0, 30.1)
-- [x] Leatherworking: Journeyman trained, Embossed Leather Gloves learned (skill 65/150 on 11-18)
-- [x] Leatherworking 65->85 (done, 85/150): Embossed Leather Gloves the whole way. `tools/craftplan.py leatherworking 85` says yellow gloves still cost less per point than orange belts: ~26 crafts, 78 Light Leather, 52 Coarse Thread, ~27s
-- [ ] Buy ~70 Coarse Thread from Gorbold (Auberdine, 38.1, 41.2) at 9c
-- [x] Learned Fine Leather Belt; it's the plan's next recipe (85->107)
+Done since the last update (verified with bio.py and the snapshot): level-20 training, Expert Skinning (142/225), Short Ash Bow and Forest Leather Bracers, the Stonetalon trip (On Guard 1070/1085, Stonetalon Peak flight path, Super Reaper, A Gnome's Respite), Raene's Cleansing 991/1023, Zoram Strand, A Lost Master, Trek to Ashenvale, the Astranaar flight path, Wetlands 942/98461, and the Westfall/Deadmines quests. Buzzbox 323 [1002] isn't in the log anymore and was never turned in, so it was probably abandoned.
 
-## Stormwind trip at level 20 (2026-11-20; AH prices from the 11-18 scan, so rescan)
-- [ ] Training, done in ASHENVALE instead for the Darnassus Honored 10% discount (verified: Jocaste charged 10s80 where Ulfir in SW charged 12s): Danlaar Nightstride (50.1, 68.0; location is Questie-only, warcraftdb has no pins). Stormwind's three hunter trainers are all Stormwind faction. Train: Aspect of the Cheetah, Arcane Shot 3 (35 -> 50 dmg), Mend Pet 2, Aimed Shot, Freezing Trap. 21s each before the discount, about 95s after it. Track Humanoids (4s) is optional. Skip Dual Wield, Disengage, Distracting Shot 2, Immolation Trap, Mongoose Bite, Scare Beast, Eagle Eye, Eyes of the Beast, and Track Undead
-- [ ] Expert Skinning, 50s, needs 125 (at 132/150): Maris Granger (72.1, 62.2). Eladriel in Darnassus also teaches it
-- [ ] Ranged goal: Ranger Bow [3021], req 20, 12.59 dps @2.7 (~+17% Auto Shot, ~+38% per Multi/Aimed Shot over Light Bow). 3g42 on 11-20, 2g80 on 11-18, 2g30 on 11-17, so the price swings; buy when it dips and there's money. Guns (Lil Timmy's Peashooter) would start at skill 1, so skip them
-- [ ] AH: Short Ash Bow [3039] ~19s (stopgap, 9.21 vs 7.94 dps), Forest Leather Bracers [3202] ~16s on 11-20 (a world/chest drop, not craftable).
-- [x] Dark Leather Pants and Belt bought on the AH (11-20), so don't learn those recipes or buy Gray Dye
-- [ ] Coarse Thread for leatherworking belts: Edna Mullby, Trade Supplier (64.7, 71.3), ~10c. Light Leather for the belts (~68s on the AH) can wait until there's money
-- [ ] Shelf Picked [97237] (lvl 18): follow-up from Donyal Tovald (75.0, 30.1), turn in to Roy Lewells (38.8, 62.4)
-- [ ] Business in Auberdine [97894]: skipped. Its follow-up was already done.
-- [x] Deadmines: all quests done 11-21 (Collecting Memories, Oh Brother, Underground Assault, Defias Brotherhood chain to 166, Red Silk Bandanas, Destruction in Deadmines chain, The Unsent Letter → Bazil Thredd). Only The Stockade Riots [391] (lvl 29, Stockades) is left from that chain
+## Now: Darnassus AH (scan 11-21 19:00)
+- [ ] **Precision Bow [8183], 27s 45c** (req 22, 10.96 dps vs Short Ash Bow's 9.21, +0.3% hit; upgrades.py +24.3). It vendors for 24s 26c, so there's almost no risk.
+- [ ] **Shoulders (the slot is empty)**: Bristlebark Amice [14573] 1g, +6 Agi +3 Str (upgrades.py +14.3). Superior Shoulders [9807] starts at ~33s, but only an Agility ("of the Monkey"/"of Agility") roll beats the Amice, so check the suffix
+- [ ] Optional: Toughened Leather Gloves [4253] 41s (+8.1 over Hammerfist), Feet of the Lynx [1121] 1g 29s (+7.2)
+- [ ] Ranged goal later: Ranger Bow [3021], 12.59 dps (+43.7). 3g 30s on 11-21; it has ranged from 2g 30s to 3g 42s. Guns start at skill 1, so skip them
 
-## Darkshore / Ashenvale
-- [x] The Absent Minded Prospector [729] (turned in 11-19)
-- [x] The Master's Glaive [944] (turned in 11-19)
-- [x] Return to Onu [950] (turned in 11-19)
-- [x] The Absent Minded Prospector [731] and [741] (turned in 11-19)
-- [x] It's All Fun and Games Until... [98042] (turned in 11-19)
-- [x] Buy Sharp Arrows from Haljan Oakheart, Astranaar (1,164 on 11-20). Razor Arrows (same vendor) need level 25
-- [ ] Walk to Stonetalon (no flight path yet): Talondeep Path tunnel, Ashenvale entrance ~(42.5, 71) (Classic coords, unverified). Stay clear of the Horde Warsong group/Far Seer Kazragore at Ashenvale (38-40, 66-69). Exit in Stonetalon ~(78, 42)
-  - [ ] On Guard in Stonetalon [1070]: turn in to Kaela Shadowspear, Windshear Crag (59.9, 66.8); take the follow-up [1085]
-  - [ ] Journey to Stonetalon Peak [1056]: turn in to Keeper Albagorm (37.1, 8.1), at the north end of the road
-  - [ ] Get the Stonetalon Peak flight path: Teloren (36.4, 7.2)
-- [ ] Buzzbox 323 [1002]: 4/6 Moonstalker Fang
-- [ ] A Lost Master [986]: 0/5 Fine Moonstalker Pelt (Moonstalker Sires, south Darkshore ~(43.8, 81.8), on the way to Ashenvale)
-- [ ] Mathystra Relics [951] (1,950 xp): 0/6, ruins in NORTH Darkshore ~(58-61, 21-26), turn in to Onu (43.5, 76.3). Big detour; optional
-- [x] The Tower of Althalaxx [967]: turn in to Delgren (26.2, 38.7)
-- [ ] The Tower of Althalaxx [970] (in log): Glowing Soul Gem, drops from Dark Strand cultists at Ordil'Aran (30-32, 29-32; died there twice 11-20). Turn in to Delgren (26.2, 38.7)
-- [ ] The Tower of Althalaxx [973] (lvl 24, 1,950 xp, after 970): Ilkrud Magthrull's Tome from Ilkrud Magthrull (lvl 24) at Fire Scar Shrine (25.3, 60.7). The shrine is a demon camp: Lesser Felguards 23-24, Felslayers 22-23, Fel Interlopers 25-28, rare Akkrilus 26 at (25.6, 63.5). Died to a Felguard there at 19 (11-20), so wait until ~22-23
-- [ ] Trek to Ashenvale [990]: turn in to Raene (36.6, 49.6)
-- [x] Kalimdor flight map captured (11-18): you know only Auberdine and Rut'theran Village
-- [ ] Get the Astranaar flight path: Daelyshia (34.4, 48.0), right by Raene
-- [ ] Pick up in Astranaar: Raene's Cleansing [991] (Raene, 36.6, 49.6), The Zoram Strand [1008] (Shindrell Swiftfire, 34.7, 48.8)
-- [ ] Pick up at Delgren's camp: Bathran's Hair [1010] (Orendil Broadleaf, 26.4, 38.6), plus The Tower of Althalaxx [970] follow-up
+## Darkshore sweep (mobs 19-21, all green/yellow at 22; should reach 23)
+About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darkshore before Ashenvale: most of Ashenvale's remaining quests are against level 23-25 mobs.
+1. [ ] Fly Rut'theran -> Auberdine, then ride south to the Grove of the Ancients
+2. [ ] Pick up **Swelling Forces [98013]** from Arbal (43.6, 76.4) (new in Forever, 1,550 xp: 12 Stormscale Myrmidons, 8 Sorceresses, 6 Warriors, all at Mathystra). Leave The Sleeper Has Awakened for the way out
+3. [ ] **Holy Diver [87760]** (in log): Rod of Deep Dominion from Stormscale Beastmistresses, lvl 19-20, north Darkshore ~(48, 12)
+4. [ ] **Ruins of Mathystra** (58-61, 21-26): Mathystra Relics [951] (in log, 0/6) plus the Swelling Forces kills. Watch for **Baron Marinous** (elite 21, new in Forever, patrols the ruins) and Dark Strand Voidcallers (28-29) at (56, 25.7) on the SW edge. Lady Vespira (rare 22) is there too
+5. [ ] Auberdine: turn in Holy Diver to Gwennyth Bly'Leggonde (36.6, 45.6)
+6. [ ] Grove: turn in Mathystra Relics (Onu 43.5, 76.3) and Swelling Forces (Arbal), then take **The Sleeper Has Awakened [5321]** (Kerlonian 44.4, 76.4, 1,550 xp). The escort ends at Maestra's Post in Ashenvale (27.3, 35.6), right where the Ashenvale list starts. None of its rewards are upgrades: Owlsight Rifle vendors for the most (10s 63c)
+- Skip Gyromast's Retrieval [2098]: the key pieces drop all over Darkshore (south-coast crawlers, Foreststriders, Greymist murlocs)
+- Optional Claw 3 for Missy (see notes/pets.md, Classic data): Den Mother (bear 18-19, single spawn 51.5, 38.3) or Ghost Saber (from Cat Figurines at Mathystra). You need to stable Missy first (Jaelysia, Auberdine 37.4, 44.3). Before taming, check the combat log for Claw
 
-## Wetlands / Menethil Harbor
+## Ashenvale (from Maestra's Post; best at 23+)
+- [ ] The Tower of Althalaxx [970] (in log): Glowing Soul Gem at Ordil'Aran (30-32, 29-32). The mobs there are 18-21 now, green or yellow, so it's safe (you died there twice at 20). Turn in to Delgren (26.2, 38.7)
+- [ ] The Tower of Althalaxx [973] (lvl 24, 1,950 xp, after 970): Ilkrud Magthrull at Fire Scar Shrine (25.3, 60.7). Felguards 23-24, Fel Interlopers 25-28, so do it at 23-24
+- [ ] Bathran's Hair [1010] (Orendil Broadleaf 26.4, 38.6, 775 xp) -> Orendil's Cure [1020] (1,950) -> Pelturas Whitemoon in Astranaar (37.4, 51.8) -> Elune's Tear [1033] (1,750) -> The Ruins of Stardust [1034] (1,850)
+- [ ] Raene's Cleansing [1024] (in log, complete): Shael'dryn at the moonwell (53.5, 46.2). Come from the west, because Ghostpaw Alphas and Crazed Ancients (27-28) sit at (58-59, 41). Its follow-up [1026] is level 27, so leave it for later
+- [ ] An Aggressive Defense [1025] (in log, lvl 24): Foulweald furbolgs 23-25 at (49-57, 60-65)
+- [ ] Culling the Threat [1054] (in log, lvl 25): Dal Bloodclaw (25) at Thistlefur Village (39.6, 36.3), packed with 23-24 furbolgs. Do it at 24+
+- [ ] Elemental Bracers [1016] (lvl 24): Sentinel Velene Starstrike, Silverwind Refuge (49.8, 67.2)
+- [ ] Optional tame: Mist Howler (rare wolf 22, 20.9, 36.9), next to Maestra's Post. Stable Missy first: Maluressian, Astranaar (36.5, 50.4)
+
+## Stonetalon (walk through the Talondeep Path from Ashenvale, or fly to Stonetalon Peak)
+- [ ] Turn in **Ineptitude + Chemicals = Fun [1074]** and **Special Delivery for Gaxim [1077]** (both complete, 825 xp each) to Gaxim Rustfizzle, Windshear Crag (59.5, 67.2). Together they unlock **Covert Ops - Alpha [1079] and Beta [1080]** (2,200 xp each, at the Windshear lumber mill)
+- [ ] Pridewings of Stonetalon [1134] (in log, 1/12): Pridewing Wyverns/Consorts 21-23 at ~(45-47, 45-47). Turn in to Shindrell, Astranaar
+- [ ] Retrieval for Mauren [1078] (in log, lvl 26): 8 Crystalized Scales from Blackened Basilisks 23-24 at (35-46, 44-48). Turn in to Collin Mauren, Stormwind (53.0, 86.6). The reward (a wand) is useless to a hunter, so it's just XP
+- [ ] Also nearby: Further Instructions [1094] (Ziz Fizziks 59.0, 62.6), Gerenzo's Orders [1090] (Piznik 71.9, 60.0, 2,200 xp), Stonetalon Supply Run [86574] (Night Elf Courier 48.7, 39.9, lvl 24, supplies from Pridewing Wyverns, turned in at Stonetalon Peak)
+
+## Elsewhere
+- [ ] "... and that note you found" [79008] (in log, complete, 1,750 xp): turned in at Burned-Out Remains, **The Barrens (46.4, 73.9)**, deep in Horde land. The chain continues with Stepping Stones [79192], then Scramble [79980] at Stonetalon (40.8, 52.6). Needs its own trip plan
+- [ ] Shelf Picked [97237] (lvl 18): Donyal Tovald, Stormwind (75.0, 30.1) -> Roy Lewells (38.8, 62.4)
+- [ ] Researching the Corruption [1275] (lvl 24, Gershala, Auberdine 38.3, 43.0): Blackfathom Deeps-related, so only if you run BFD
+
+## Wetlands / Menethil Harbor (quests are level 21-24 now)
 Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-21 and Fen Dweller 20-26 (~16-19, 41-45), Young Wetlands Crocolisk 21-22, Mottled Raptor 22-23, Wetlands Crocolisk 23-24, Giant Wetlands Crocolisk 25-26 (17.6, 59.9). AVOID Bluegill Raiders 28-29 just south of town (~10.8, 67.6) and Nightveiled Rotheap: ONE level 31-32 elite that patrols the whole zone (dam to coast), mostly at night per guides. Its patrol path passes Tarrel Rockweaver (11.5, 52.2), so look before running there. Later: it drops Rotheap Innards, which Rethiel the Greenwarden (56.4, 40.4) trades for the Malignant Root ring (third-party guides, beta-era; Alliance only).
-- [ ] The Absent Minded Prospector [942] (COMPLETE, 1,550 xp): Archaeologist Flagongut (10.8, 60.4)
-- [ ] Unrequited Love [98461] (COMPLETE, 170 xp): Tarrel Rockweaver (11.5, 52.2)
-- [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7)
-- [ ] Follow-ups to take now but do at ~21+: The Absent Minded Prospector [943] (lvl 24, 2,400 xp, Flagongut). In Search of The Excavation Team [305] needs level 21
-- [ ] Menethil quests for later (lvl 22, ~1,750 xp each): Claws from the Deep [279] (Karl Boran 8.3, 58.6), Young Crocolisk Skins [484] (James Halloran 8.6, 55.7), Spoils of War [98197] (Valstag Ironjaw 10.1, 56.9), Alchemical Hazards [98282] (Caitlin Grassman 11.9, 58.8)
+- [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7) (unverified whether you have it; the 11-21 flight-map capture only covered Kalimdor)
+- [ ] The Absent Minded Prospector [943] (lvl 24, 2,400 xp, Flagongut 10.8, 60.4). In Search of The Excavation Team [305] (needs 21)
+- [ ] Menethil quests (lvl 22, ~1,750 xp each): Claws from the Deep [279] (Karl Boran 8.3, 58.6), Young Crocolisk Skins [484] (James Halloran 8.6, 55.7), Spoils of War [98197] (Valstag Ironjaw 10.1, 56.9), Alchemical Hazards [98282] (Caitlin Grassman 11.9, 58.8)
 
-## On level-up
-- [x] Talents at 20: Deadly Aspects 5/5, Hawk Eye 3/3, Lethal Attacks 1/5, Focused Fire 2/2
-- [x] 18: Multi-Shot, Serpent Sting 3, Aspect of the Hawk 2 trained (Darnassus, 11-19)
-- [ ] Optional tame NOW: **Ghostfang** (rare Cat 10, new in Forever), east Dun Morogh ~(80.8, 46.3); route Menethil -> Dun Algaz -> Loch Modan -> west into Dun Morogh. Free a stable slot first (Bethaine Flinthammer, Menethil 10.5, 59.7)
-- [ ] Optional tames (see notes/pets.md): Ghost Saber at 19-20 (Cat Figurines, north Darkshore, combine with Mathystra Relics); Mist Howler at 22 (rare wolf, Ashenvale 20.9, 36.9). Stable Missy first: Maluressian, Astranaar (36.5, 50.4)
-- [ ] 18-19: Claw 3 for Missy (Den Mother / Ghost Saber, Darkshore; Classic data, so watch the combat log for Claw)
-- [ ] Leatherworking 85->125 (craftplan 11-20, with the recipe capture): Fine Leather Belts to ~105 (vendor them all at 1s25), then Hillman's Shoulders (trainer 5s, needs 105, orange to 130: Cured Medium Hide, 4 Medium Leather, Fine Thread; learn Cured Medium Hide too, 2s). About 1g93 up front, ~50s net if the products are vendored
+## Professions
+- [ ] Leatherworking 102 -> 125: three more Fine Leather Belts to 105, then Hillman's Shoulders (trainer 5s, orange to 130: Cured Medium Hide, 4 Medium Leather, Fine Thread; learn Cured Medium Hide too, 2s). Rerun `tools/craftplan.py leatherworking 125` before buying. Coarse Thread: Gorbold, Auberdine (38.1, 41.2) at 9c, or Edna Mullby, Stormwind (64.7, 71.3)
+- [ ] Skinning 142/225: keep skinning as you go
+- [ ] First Aid is 23/75, unused so far
