@@ -10,7 +10,8 @@ Done since the last update (verified with bio.py and the snapshot): level-20 tra
 - [ ] Optional: Toughened Leather Gloves [4253] 41s (+8.1 over Hammerfist), Feet of the Lynx [1121] 1g 29s (+7.2)
 - [ ] Ranged goal later: Ranger Bow [3021], 12.59 dps (+43.7). 3g 30s on 11-21; it has ranged from 2g 30s to 3g 42s. Guns start at skill 1, so skip them
 
-## Darkshore sweep (mobs 19-21, all green/yellow at 22; should reach 23)
+## Darkshore sweep: DONE 11-21 19:55 (Holy Diver, Mathystra Relics, Swelling Forces, Sleeper Has Awakened; reached level 23 and ended at Maestra's Post). Precision Bow bought and equipped. The shoulder slot is still empty
+(The plan, kept for reference:)
 About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darkshore before Ashenvale: most of Ashenvale's remaining quests are against level 23-25 mobs.
 1. [ ] Fly Rut'theran -> Auberdine, then ride south to the Grove of the Ancients
 2. [ ] Pick up **Swelling Forces [98013]** from Arbal (43.6, 76.4) (new in Forever, 1,550 xp: 12 Stormscale Myrmidons, 8 Sorceresses, 6 Warriors, all at Mathystra). Leave The Sleeper Has Awakened for the way out
