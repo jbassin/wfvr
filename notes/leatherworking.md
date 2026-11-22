@@ -36,3 +36,18 @@ Plan:
 Coarse Thread costs 10c and Salt 50c from **Edna Mullby, the Trade Supplier in Stormwind (64.7, 71.3)**. Don't buy them on the AH.
 
 **Superseded 2026-11-18:** use `tools/craftplan.py leatherworking [target]` for the current plan. It reads the recipes you actually know and current prices. At skill 65 it says to keep making gloves to 85 (yellow gloves are still cheaper per point than orange belts), then Fine Leather Belt to ~107.
+
+## Plan from 102 (2026-11-22, craftplan `--net`, AH scan 11-22 17:15)
+**Stormwind trainer: Simon Tanner, Old Town (71.8, 62.9).** Randal Worth (72.1, 62.8) next to him only teaches up to skill 50 (his recorded list stops there). Simon has Light Leather Pants 4s (70), Cured Medium Hide 2s (75), Hillman's Shoulders 5s (105), Hillman's Cloak 6s (125), Heavy Leather/Heavy Armor Kit (125), the Forever 150 belts (20s each), and Expert (50s at 125). Faldron in Darnassus charges ~10% less.
+
+The cheapest route sells the crafts to a vendor. Products sell for close to what the mats cost:
+| Skill | Craft | Thresholds o/y/g/grey | Mats each | Vendor price |
+|---|---|---|---|---|
+| 102-119 | Light Leather Pants x~28 | 70/100/115/130 | 10 Light Leather, Cured Light Hide, Fine Thread | 5s 99c |
+| 119-125 | Hillman's Shoulders x~6 | 105/130/142/155 | Cured Medium Hide, 4 Medium Leather, Fine Thread | 6s 59c (AH ~10s) |
+| 125-150 | Hillman's Cloak x~26 | 125/145/155/165 | 5 Heavy Leather, 2 Fine Thread | 10s 27c (AH ~13s 87c) |
+
+- The default (non-`--net`) plan (belts, Heavy Leather, Heavy Armor Kits) costs about twice as much net once vendor returns are counted.
+- Hillman's Shoulders (65 armor, +5 Sta, +3 Spi, req 21) score +3.6 in upgrades.py over an empty slot. Bristlebark Amice (+14.3) is better if you buy it.
+- Heavy Leather is cheaper on the AH (2s 08c, 7.7k listed) than crafting it (5 Medium Leather = 3s 90c).
+- Medium Hide jumped to 9s 45c on the AH on 11-22 (usually ~3s). Cure your own skinned ones (2s recipe) rather than buying hides.

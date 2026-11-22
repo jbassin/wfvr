@@ -57,6 +57,6 @@ Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-
 - [ ] Alchemical Hazards [98282] (in log, 0/1 Unruptured Stalker Gland; Caitlin Grassman 11.9, 58.8). Done 11-22: Absent Minded Prospector 943, Excavation Team 305/306, Claws from the Deep, Young Crocolisk Skins, Spoils of War, Digging Through the Ooze, Return the Statuette
 
 ## Professions
-- [ ] Leatherworking 102 -> 125: three more Fine Leather Belts to 105, then Hillman's Shoulders (trainer 5s, orange to 130: Cured Medium Hide, 4 Medium Leather, Fine Thread; learn Cured Medium Hide too, 2s). Rerun `tools/craftplan.py leatherworking 125` before buying. Coarse Thread: Gorbold, Auberdine (38.1, 41.2) at 9c, or Edna Mullby, Stormwind (64.7, 71.3)
+- [ ] **Leatherworking 102 -> 150** (plan 11-22, see notes/leatherworking.md "Plan from 102"): trainer is **Simon Tanner, Old Town (71.8, 62.9)**, not Randal Worth. Learn Light Leather Pants 4s + Cured Medium Hide 2s; pants x~28 to 119 (learn Hillman's Shoulders 5s at 105), shoulders x~6 to 125 (**equip one: shoulder slot is empty**), Hillman's Cloak 6s x~26 to 150 in batches. Sell the pants and cloaks to a vendor. Past 150 needs Expert (50s)
 - [ ] Skinning 142/225: keep skinning as you go
 - [ ] First Aid is 23/75, unused so far
