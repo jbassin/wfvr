@@ -434,8 +434,18 @@ def show_tradeskills(s, search=None):
 
 def show_bars(s):
     print("## Action bars")
+    buttons = s.get("actionButtons") or []
+    keys = {}  # slot -> "KEY (Frame)" for every visible Blizzard button showing that slot
+    for b in buttons:
+        if b.get("slot") and b.get("shown"):
+            keys.setdefault(b["slot"], []).append(f"{b.get('keys') or 'unbound'} ({b.get('frame')})")
+    if not buttons:
+        print("(keys per slot not recorded yet: /snap with the current addon)")
     for a in s.get("actionBars") or []:
-        print(f"- slot {a.get('slot')}: {a.get('name') or '?'} ({a.get('kind')} {a.get('id')})")
+        k = keys.get(a.get("slot"))
+        k = f"  [{'; '.join(k)}]" if k else ("  [not on a visible bar]" if buttons else "")
+        icon = f" icon {a['icon']}" if a.get("icon") else ""
+        print(f"- slot {a.get('slot')}: {a.get('name') or '?'} ({a.get('kind')} {a.get('id')}{icon}){k}")
 
 
 def show_misc(s):

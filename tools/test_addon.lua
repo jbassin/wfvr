@@ -99,6 +99,12 @@ print("tradeskill:", lw.rank, lw.max, #lw.recipes, lw.recipes[1].name, lw.recipe
 SlashCmdList.CLAUDESNAP("noreload")
 print("tradeskills kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking ~= nil)
 function GetActionInfo(slot) if slot == 1 then return "spell", 75 end end
+function GetMacroIcons(t) t[1] = 132369; t[2] = "Ability_Hunter_AimedShot" end
+function GetMacroItemIcons(t) t[1] = 133916 end
+function GetActionTexture(slot) if slot == 1 then return 132369 end end
+ActionButton1 = { action = 1, bindingAction = "ACTIONBUTTON1", IsVisible = function() return true end }
+MultiBarRightButton3 = { action = 27, bindingAction = "MULTIACTIONBAR3BUTTON3", IsVisible = function() return false end }
+function GetBindingKey(cmd) if cmd == "ACTIONBUTTON1" then return "Q", "SHIFT-Q" end end
 function GetPetFoodTypes() return "Meat", "Fish" end
 function NumTaxiNodes() return 2 end
 function TaxiNodeGetType(i) return i == 1 and "CURRENT" or "NONE" end
@@ -106,7 +112,9 @@ function TaxiNodeName(i) return i == 1 and "Auberdine, Darkshore" or "Astranaar"
 handlers(nil, "TAXIMAP_OPENED")
 SlashCmdList.CLAUDESNAP("noreload")
 local s3 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
-print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.location.hearthCooldown, s3.location.hearthReadyAt - os.time(), s3.location.hasHearthstone)
+print("macroIcons:", ClaudeSnapshotDB._macroIcons and ClaudeSnapshotDB._macroIcons.count, ClaudeSnapshotDB._macroIconsBuild ~= nil)
+print("actionbuttons:", #s3.actionButtons, s3.actionButtons[1].frame, s3.actionButtons[1].slot, s3.actionButtons[1].keys, s3.actionButtons[2].frame, s3.actionButtons[2].slot, s3.actionButtons[2].keys, s3.actionButtons[2].shown)
+print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, s3.actionBars[1].icon, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.location.hearthCooldown, s3.location.hearthReadyAt - os.time(), s3.location.hasHearthstone)
 C_Traits.GetNodeInfo = function(_, n) return { ID = n, activeRank = n == 1 and 3 or 0, maxRanks = 5, entryIDs = { 10 + n }, posX = 1, posY = 2, isVisible = true, visibleEdges = { { targetNode = 2 } } } end
 C_Spell.GetSpellDescription = function() return "Increases ranged attack power by 5%." end
 function GetNumMacros() return 1, 0 end
@@ -122,7 +130,7 @@ SlashCmdList.CLAUDESNAP("noreload")
 local s4 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
 local tree = s4.talentTree and s4.talentTree.trees["100"]
 print("tree:", tree and #tree, tree and tree[1].entries[1].name, tree and tree[1].entries[1].desc, tree and tree[2].rank)
-print("macro:", s4.macros[1].name, s4.macros[1].body, "addon:", s4.addons[1].name, s4.addons[1].version)
+print("macro:", s4.macros[1].name, s4.macros[1].body, s4.macros[1].icon, "addon:", s4.addons[1].name, s4.addons[1].version)
 print("quest choice:", s4.questDetails[1].choices[1].name, s4.questDetails[1].choices[1].blocked and s4.questDetails[1].choices[1].blocked[1])
 -- logout: titles stay, levels/rewards read as 0 -> keep the last real values per quest
 C_QuestLog.GetInfo = function() return { questID = 952, title = "Grove of the Ancients", level = 15 } end

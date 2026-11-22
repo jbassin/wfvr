@@ -761,7 +761,38 @@ local function captureActionBars()
       elseif kind == "item" then name = try(C_Item and C_Item.GetItemNameByID or GetItemInfo, id)
       elseif kind == "macro" then name = try(GetMacroInfo, id) or try(GetActionText, slot)
       end
-      table.insert(out, { slot = slot, kind = kind, id = id, name = name or try(GetActionText, slot) })
+      -- icon: fileDataID of what the button shows now (macros: the #showtooltip spell's icon)
+      table.insert(out, { slot = slot, kind = kind, id = id, name = name or try(GetActionText, slot),
+                          icon = try(GetActionTexture, slot) })
+    end
+  end
+  return out
+end
+
+-- Which key fires which action slot: each Blizzard action button knows its live slot
+-- (.action, follows paging) and its binding command (.bindingAction, e.g. MULTIACTIONBAR1BUTTON5).
+local BUTTON_FRAMES = { "ActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton",
+  "MultiBarRightButton", "MultiBarLeftButton", "MultiBar5Button", "MultiBar6Button", "MultiBar7Button" }
+local function captureActionButtons()
+  local out = {}
+  for _, prefix in ipairs(BUTTON_FRAMES) do
+    for i = 1, 12 do
+      local name = prefix .. i
+      local btn = _G[name]
+      if type(btn) == "table" then
+        local slot = btn.action or try(btn.GetAttribute, btn, "action")
+        local cmd = btn.bindingAction
+        local keys = {}
+        local packed = cmd and tryPack(GetBindingKey, cmd)
+        if packed then for k = 1, packed.n do if packed[k] then table.insert(keys, packed[k]) end end end
+        if #keys == 0 then
+          local click = try(GetBindingKey, "CLICK " .. name .. ":LeftButton")
+          if click then keys[1] = click end
+        end
+        table.insert(out, { frame = name, slot = tonumber(slot), command = cmd,
+                            keys = (#keys > 0) and table.concat(keys, ", ") or nil,
+                            shown = try(btn.IsVisible, btn) and true or false })
+      end
     end
   end
   return out
@@ -985,8 +1016,8 @@ local function captureMacros()
   local out = {}
   local nAcct, nChar = try(GetNumMacros)
   local function add(i, scope)
-    local name, _, body = try(GetMacroInfo, i)
-    if name then table.insert(out, { name = name, scope = scope, body = body }) end
+    local name, icon, body = try(GetMacroInfo, i)
+    if name then table.insert(out, { name = name, scope = scope, body = body, icon = icon }) end
   end
   for i = 1, (nAcct or 0) do add(i, "account") end
   for i = 1, (nChar or 0) do add(120 + i, "character") end
@@ -1059,6 +1090,7 @@ local SECTIONS = {
   { "debuffs", captureDebuffs },
   { "proficiencies", captureProficiencies },
   { "actionBars", captureActionBars },
+  { "actionButtons", captureActionButtons },
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
   { "cvars", captureCVars },
@@ -1099,6 +1131,25 @@ local function carryQuestFields(name, new, old, oldTime)
   end
 end
 
+-- Every icon the macro icon picker offers: the same four C calls Blizzard's IconDataProvider
+-- makes (Blizzard_FrameXMLBase/IconDataProvider.lua). Each fills the table it is given with
+-- fileDataIDs (or INTERFACE\ICONS\ file names). The list is fixed per client build.
+local function captureMacroIcons()
+  local function grab(fn)
+    local t = {}
+    try(fn, t)
+    return t
+  end
+  local out = {
+    looseSpell = grab(GetLooseMacroIcons), looseItem = grab(GetLooseMacroItemIcons),
+    spell = grab(GetMacroIcons), item = grab(GetMacroItemIcons),
+  }
+  local n = #out.looseSpell + #out.looseItem + #out.spell + #out.item
+  if n == 0 then return nil end
+  out.count = n
+  return out
+end
+
 capture = function(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
@@ -1128,6 +1179,10 @@ capture = function(reason)
   if ClaudeSnapshotDB._namespacesBuild ~= build then
     local ok, ns = pcall(captureNamespaces)
     if ok then ClaudeSnapshotDB._namespaces, ClaudeSnapshotDB._namespacesBuild = ns, build end
+  end
+  if ClaudeSnapshotDB._macroIconsBuild ~= build then
+    local ok, icons = pcall(captureMacroIcons)
+    if ok and icons then ClaudeSnapshotDB._macroIcons, ClaudeSnapshotDB._macroIconsBuild = icons, build end
   end
   return snap
 end
