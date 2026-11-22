@@ -23,6 +23,7 @@ import csv
 import io
 import os
 import sqlite3
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +37,16 @@ CROP = 0.07
 LISTS = ('looseSpell', 'spell', 'looseItem', 'item')
 
 
+def decode_blp(data):
+    """BLP -> RGBA image. Pillow 9.5 lacks BLP2 encoding 3 (uncompressed BGRA): decode that here."""
+    from PIL import Image
+    if data[:4] == b'BLP2' and data[8] == 3:
+        w, h = struct.unpack('<II', data[12:20])
+        off, size = struct.unpack('<I', data[20:24])[0], struct.unpack('<I', data[84:88])[0]
+        return Image.frombuffer('RGBA', (w, h), data[off:off + size], 'raw', 'BGRA', 0, 1)
+    return Image.open(io.BytesIO(data)).convert('RGBA')
+
+
 class Icons:
     def __init__(self):
         self.st = casc.Storage()
@@ -44,7 +55,7 @@ class Icons:
         self.by_name = {}  # lowercase stem -> fdid
         for r in boats.table(self.build, 'ManifestInterfaceData'):
             if r['FilePath'].lower() == 'interface\\icons\\':
-                stem = os.path.splitext(r['FileName'])[0].lower()
+                stem = os.path.splitext(r['FileName'])[0].strip().lower()
                 fdid = int(r['ID'])
                 self.names[fdid] = stem
                 self.by_name.setdefault(stem, fdid)
@@ -149,7 +160,7 @@ class Icons:
                 failed.append((f, repr(data)))
                 continue
             try:
-                im = Image.open(io.BytesIO(data)).convert('RGBA')
+                im = decode_blp(data)
                 if crop:
                     w, h = im.size
                     im = im.crop((round(w * CROP), round(h * CROP), round(w * (1 - CROP)), round(h * (1 - CROP))))
@@ -228,8 +239,10 @@ def main():
     with open(os.path.join(out, 'index.csv'), 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
         w.writerow(['fileDataID', 'file', 'lists'])
+        bad = {f for f, _ in failed}
         for stem, f in used.items():
-            w.writerow([f, stem + '.png', ' '.join(member[f])])
+            if f not in bad:
+                w.writerow([f, stem + '.png', ' '.join(member[f])])
     report(out, written, skipped, failed, ic.name)
 
 
