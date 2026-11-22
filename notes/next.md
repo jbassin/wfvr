@@ -43,16 +43,16 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] Shelf Picked [97237] (lvl 18): Donyal Tovald, Stormwind (75.0, 30.1) -> Roy Lewells (38.8, 62.4)
 - [ ] Researching the Corruption [1275] (lvl 24, Gershala, Auberdine 38.3, 43.0): Blackfathom Deeps-related, so only if you run BFD
 
-## Now (11-22): city trip from Wetlands, Ironforge first
-- [ ] On the way into Menethil, turn in 4 completed quests (~6,800 xp): In Search of The Excavation Team [306] (Tarrel Rockweaver 11.5, 52.2; Rotheap's patrol passes him), Digging Through the Ooze [470] (Sida 11.8, 58.0), The Absent Minded Prospector [943] (Flagongut 10.8, 60.4), Return the Statuette [286] (Karl Boran 8.3, 58.6)
-- [ ] Open the flight map at Shellei Brondir (9.5, 59.7). That also records your Eastern Kingdoms flight paths, which the addon now keeps per continent. If Ironforge is on the map, fly there (~1.5-2 min). If it isn't, walk via Dun Algaz -> Loch Modan -> Dun Morogh (~10 min with Cheetah from Menethil's road east), and pick up the Thelsamar and Ironforge flight paths on the way
-- [ ] Hearth (Deepwater Tavern) back to Menethil when you're done
+## Now (11-22): city trip from Menethil (4 Wetlands turn-ins done 14:23)
+Eastern Kingdoms flight paths (flight map 11-22 14:25): Menethil, Southshore, Stormwind, Sentinel Hill, Lakeshire. **No Ironforge or Thelsamar**, and Menethil can't route to Stormwind through any of them (client taxi data).
+- [ ] Either walk to Ironforge (~6,600 yd, ~12 min with Cheetah: Wetlands road east, Dun Algaz, Loch Modan, South Gate tunnel, Dun Morogh) and **learn the Thelsamar (33.9, 51.0) and Ironforge (55.5, 47.7) flight paths** so Menethil-Ironforge is a ~2 min flight from then on, or take the boat to Auberdine (via Southshore) then the Stormwind Harbor boat (~10-20 min, depending on boat timing)
+- [ ] **A Friend of the Family [98190]** (complete): Menethil Statuette to Highlord Bolvar Fordragon, Stormwind Keep (80.2, 38.4). Leads to [98191]
+- [ ] While in Stormwind: Shelf Picked [97237] (Donyal Tovald 75.0, 30.1 -> Roy Lewells 38.8, 62.4)
+- [ ] Hearth (Deepwater Tavern) back to Menethil when done
 
 ## Wetlands / Menethil Harbor (quests are level 21-24 now)
 Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-21 and Fen Dweller 20-26 (~16-19, 41-45), Young Wetlands Crocolisk 21-22, Mottled Raptor 22-23, Wetlands Crocolisk 23-24, Giant Wetlands Crocolisk 25-26 (17.6, 59.9). AVOID Bluegill Raiders 28-29 just south of town (~10.8, 67.6) and Nightveiled Rotheap: ONE level 31-32 elite that patrols the whole zone (dam to coast), mostly at night per guides. Its patrol path passes Tarrel Rockweaver (11.5, 52.2), so look before running there. Later: it drops Rotheap Innards, which Rethiel the Greenwarden (56.4, 40.4) trades for the Malignant Root ring (third-party guides, beta-era; Alliance only).
-- [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7) (unverified whether you have it; the 11-21 flight-map capture only covered Kalimdor)
-- [ ] The Absent Minded Prospector [943] (lvl 24, 2,400 xp, Flagongut 10.8, 60.4). In Search of The Excavation Team [305] (needs 21)
-- [ ] Menethil quests (lvl 22, ~1,750 xp each): Claws from the Deep [279] (Karl Boran 8.3, 58.6), Young Crocolisk Skins [484] (James Halloran 8.6, 55.7), Spoils of War [98197] (Valstag Ironjaw 10.1, 56.9), Alchemical Hazards [98282] (Caitlin Grassman 11.9, 58.8)
+- [ ] Alchemical Hazards [98282] (in log, 0/1 Unruptured Stalker Gland; Caitlin Grassman 11.9, 58.8). Done 11-22: Absent Minded Prospector 943, Excavation Team 305/306, Claws from the Deep, Young Crocolisk Skins, Spoils of War, Digging Through the Ooze, Return the Statuette
 
 ## Professions
 - [ ] Leatherworking 102 -> 125: three more Fine Leather Belts to 105, then Hillman's Shoulders (trainer 5s, orange to 130: Cured Medium Hide, 4 Medium Leather, Fine Thread; learn Cured Medium Hide too, 2s). Rerun `tools/craftplan.py leatherworking 125` before buying. Coarse Thread: Gorbold, Auberdine (38.1, 41.2) at 9c, or Edna Mullby, Stormwind (64.7, 71.3)
