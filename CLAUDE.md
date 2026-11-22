@@ -119,6 +119,8 @@ Item stats: `tools/tooltip.py <item id> [...]` (or `--json`) fetches Forever too
 
 Boats/zeppelins: `tools/boats.py [dock]` gives each route's cycle time, computed from Forever's client taxi-path data (wago.tools DB2 CSVs, which work and are cached in `data/wago/`). Dock waits are exact; sailing times assume Classic's ship speed. See `notes/travel.md`.
 
+Icons (Stream Deck etc.): `tools/icons.py macro` exports every icon the macro icon picker offers as PNG into `C:\Users\jbassin\Pictures\WoW Forever Icons\macro\` (the list comes from the addon's once-per-build `_macroIcons` capture of `GetMacroIcons` & co., which are C functions, so only the game knows it). `icons.py search <text>` / `get <name|fdid|spell:X|item:X>`; `--size 144 --crop` makes key-ready images. Pixels come from **`tools/casc.py`**, which reads any client file by fileDataID straight out of the local install (Blizzard's CASC storage, stdlib only, same build as the client). Use it for other client files too (DB2s, art) instead of downloading.
+
 Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities and the level each rank needs. `tools/beasts.py find <family> [min max]` finds beasts of that family near my faction.
 
 ### What each web source can and can't do (learned the hard way)
@@ -130,6 +132,7 @@ Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities
 - **Forever's own UI source** (Blizzard's Lua/XML): `tools/uisrc.py grep|find|cat`, from github.com/Gethe/wow-ui-source branch `forever`. Commits are tagged with the client build, and it matched the client (1.60.1 (71037)) on 2026-11-21. It answers what a slash command, macro command or Blizzard UI function actually does. Anything implemented in C (macro conditional parsing, `/cast !`, TargetUnit) isn't in it; use warcraft.wiki.gg's `MACRO_<command>` / `Macro_conditionals` pages. `--branch classic_era` compares with Classic. The `gh` CLI has bad credentials here, but unauthenticated api.github.com and raw.githubusercontent.com work.
 - **Macros**: before saying how a macro behaves, check `notes/macros.md` ("How macros work") and the sources above. Don't reason it out from general WoW knowledge.
 - **mobalytics.gg**: WebFetch gets a 403.
+- **wago.tools**: besides DB2 CSVs (`/db2/<Table>/csv?build=`), `/api/casc/<fileDataID>` serves raw client files (BLP icons etc.; it normalizes one BLP header flag, pixels identical) and `/api/files?search=` searches the listfile. For more than a handful of files use local `tools/casc.py` instead.
 
 Caveats:
 - **Before calling an item junk or "vendor it"**: check the bag snapshot's `type`/`subtype` (the live game's classification; Forever reclassified some Classic grey items as Quest items), and check that `tools/db.py item` shows no "NEEDED FOR quest" line. Questie's item class can be stale (it calls Small Furry Paw "Miscellaneous", but the game says "Quest" because of a Darkmoon Faire turn-in). If you're unsure, check warcraftdb's `objective-of` tab (`/api/data/node/item/<id>/tab/objective-of?page=1`).
