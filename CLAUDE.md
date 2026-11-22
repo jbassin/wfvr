@@ -119,6 +119,8 @@ Item stats: `tools/tooltip.py <item id> [...]` (or `--json`) fetches Forever too
 
 Boats/zeppelins: `tools/boats.py [dock]` gives each route's cycle time, computed from Forever's client taxi-path data (wago.tools DB2 CSVs, which work and are cached in `data/wago/`). Dock waits are exact; sailing times assume Classic's ship speed. See `notes/travel.md`.
 
+Walking times: add up straight-line legs between waypoints on the road (`tools/geo.py` gives yards across zones). Running with Aspect of the Cheetah measured ~9.3 yd/s. **Multiply mountain passes and switchbacks by ~1.5** and add ~30s per stop; the 11-22 Menethil -> Ironforge run came in 35% over an estimate made without this. No road data exists as a graph; see `notes/travel.md` ("Road data").
+
 Icons (Stream Deck etc.): `tools/icons.py macro` exports every icon the macro icon picker offers as PNG into `C:\Users\jbassin\Pictures\WoW Forever Icons\macro\` (the list comes from the addon's once-per-build `_macroIcons` capture of `GetMacroIcons` & co., which are C functions, so only the game knows it). `icons.py search <text>` / `get <name|fdid|spell:X|item:X>`; `--size 144 --crop` makes key-ready images. Pixels come from **`tools/casc.py`**, which reads any client file by fileDataID straight out of the local install (Blizzard's CASC storage, stdlib only, same build as the client). Use it for other client files too (DB2s, art) instead of downloading.
 
 Hunter pets: `tools/beasts.py abilities <family>` lists a family's pet abilities and the level each rank needs. `tools/beasts.py find <family> [min max]` finds beasts of that family near my faction.
