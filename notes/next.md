@@ -45,7 +45,9 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 
 ## Now (11-22): city trip from Menethil (4 Wetlands turn-ins done 14:23)
 Eastern Kingdoms flight paths (flight map 11-22 14:25): Menethil, Southshore, Stormwind, Sentinel Hill, Lakeshire. **No Ironforge or Thelsamar**, and Menethil can't route to Stormwind through any of them (client taxi data).
-- [ ] Either walk to Ironforge (~6,600 yd, ~12 min with Cheetah: Wetlands road east, Dun Algaz, Loch Modan, South Gate tunnel, Dun Morogh) and **learn the Thelsamar (33.9, 51.0) and Ironforge (55.5, 47.7) flight paths** so Menethil-Ironforge is a ~2 min flight from then on, or take the boat to Auberdine (via Southshore) then the Stormwind Harbor boat (~10-20 min, depending on boat timing)
+- [x] Walked to Ironforge 11-22 (18m20s, see notes/travel.md); got the Thelsamar flight path
+- [ ] **Ironforge flight path: Gryth Thurden, Great Forge (55.5, 47.7). Not in the 15:15 snapshot yet**
+- [ ] (was) Either walk to Ironforge (~6,600 yd, ~12 min with Cheetah: Wetlands road east, Dun Algaz, Loch Modan, South Gate tunnel, Dun Morogh) and **learn the Thelsamar (33.9, 51.0) and Ironforge (55.5, 47.7) flight paths** so Menethil-Ironforge is a ~2 min flight from then on, or take the boat to Auberdine (via Southshore) then the Stormwind Harbor boat (~10-20 min, depending on boat timing)
 - [ ] **A Friend of the Family [98190]** (complete): Menethil Statuette to Highlord Bolvar Fordragon, Stormwind Keep (80.2, 38.4). Leads to [98191]
 - [ ] While in Stormwind: Shelf Picked [97237] (Donyal Tovald 75.0, 30.1 -> Roy Lewells 38.8, 62.4)
 - [ ] Hearth (Deepwater Tavern) back to Menethil when done
