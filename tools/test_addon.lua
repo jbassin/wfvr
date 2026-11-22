@@ -111,6 +111,19 @@ SlashCmdList.CLAUDESNAP("noreload")
 local s3 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
 print("macroIcons:", ClaudeSnapshotDB._macroIcons and ClaudeSnapshotDB._macroIcons.count, ClaudeSnapshotDB._macroIconsBuild ~= nil)
 print("actionbar:", s3.actionBars[1].kind, s3.actionBars[1].name, s3.actionBars[1].icon, "flight:", table.concat(s3.flightPaths.known, ","), "probe skills:", s3.apiProbe.GetNumSkillLines, "hearth:", s3.location.hearthCooldown, s3.location.hearthReadyAt - os.time(), s3.location.hasHearthstone)
+-- Flight maps list only the current continent: a second continent must not erase the first.
+local MAPS = { [1439] = { name = "Darkshore", mapType = 3, parentMapID = 1414 }, [1414] = { name = "Kalimdor", mapType = 2, parentMapID = 947 },
+  [1437] = { name = "Wetlands", mapType = 3, parentMapID = 1415 }, [1415] = { name = "Eastern Kingdoms", mapType = 2, parentMapID = 947 } }
+local here = 1439
+local savedCMap = C_Map
+C_Map = { GetBestMapForUnit = function() return here end, GetMapInfo = function(id) return MAPS[id] end }
+handlers(nil, "TAXIMAP_OPENED")
+here = 1437
+function TaxiNodeName(i) return i == 1 and "Menethil Harbor, Wetlands" or "Ironforge" end
+handlers(nil, "TAXIMAP_OPENED")
+C_Map = savedCMap
+local fpc = ClaudeSnapshotDB[ClaudeSnapshotDB._last].flightPaths
+print("flight per continent:", table.concat(fpc.byContinent["Kalimdor"].known, ","), "|", table.concat(fpc.byContinent["Eastern Kingdoms"].known, ","), "| all:", table.concat(fpc.known, ","), "| older kept:", fpc.byContinent["(older capture, continent not recorded)"] ~= nil)
 C_Traits.GetNodeInfo = function(_, n) return { ID = n, activeRank = n == 1 and 3 or 0, maxRanks = 5, entryIDs = { 10 + n }, posX = 1, posY = 2, isVisible = true, visibleEdges = { { targetNode = 2 } } } end
 C_Spell.GetSpellDescription = function() return "Increases ranged attack power by 5%." end
 function GetNumMacros() return 1, 0 end

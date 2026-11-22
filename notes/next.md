@@ -43,6 +43,11 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] Shelf Picked [97237] (lvl 18): Donyal Tovald, Stormwind (75.0, 30.1) -> Roy Lewells (38.8, 62.4)
 - [ ] Researching the Corruption [1275] (lvl 24, Gershala, Auberdine 38.3, 43.0): Blackfathom Deeps-related, so only if you run BFD
 
+## Now (11-22): city trip from Wetlands, Ironforge first
+- [ ] On the way into Menethil, turn in 4 completed quests (~6,800 xp): In Search of The Excavation Team [306] (Tarrel Rockweaver 11.5, 52.2; Rotheap's patrol passes him), Digging Through the Ooze [470] (Sida 11.8, 58.0), The Absent Minded Prospector [943] (Flagongut 10.8, 60.4), Return the Statuette [286] (Karl Boran 8.3, 58.6)
+- [ ] Open the flight map at Shellei Brondir (9.5, 59.7). That also records your Eastern Kingdoms flight paths, which the addon now keeps per continent. If Ironforge is on the map, fly there (~1.5-2 min). If it isn't, walk via Dun Algaz -> Loch Modan -> Dun Morogh (~10 min with Cheetah from Menethil's road east), and pick up the Thelsamar and Ironforge flight paths on the way
+- [ ] Hearth (Deepwater Tavern) back to Menethil when you're done
+
 ## Wetlands / Menethil Harbor (quests are level 21-24 now)
 Mob levels near Menethil (Questie, matches Wowhead Forever): Bluegill Murloc 20-21 and Fen Dweller 20-26 (~16-19, 41-45), Young Wetlands Crocolisk 21-22, Mottled Raptor 22-23, Wetlands Crocolisk 23-24, Giant Wetlands Crocolisk 25-26 (17.6, 59.9). AVOID Bluegill Raiders 28-29 just south of town (~10.8, 67.6) and Nightveiled Rotheap: ONE level 31-32 elite that patrols the whole zone (dam to coast), mostly at night per guides. Its patrol path passes Tarrel Rockweaver (11.5, 52.2), so look before running there. Later: it drops Rotheap Innards, which Rethiel the Greenwarden (56.4, 40.4) trades for the Malignant Root ring (third-party guides, beta-era; Alliance only).
 - [ ] Get the Menethil flight path: Shellei Brondir (9.5, 59.7) (unverified whether you have it; the 11-21 flight-map capture only covered Kalimdor)

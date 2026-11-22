@@ -440,8 +440,14 @@ def show_bars(s):
 
 def show_misc(s):
     fp = s.get("flightPaths")
-    print("## Flight paths known" + (f" (recorded {fp.get('capturedAt')})" if fp else ""))
-    print("- " + (", ".join(fp.get("known")) if fp else "not recorded (open a flight map with the updated addon)"))
+    by = (fp or {}).get("byContinent")
+    if by:
+        print("## Flight paths known (each continent is recorded when you open a flight map there)")
+        for cont, c in sorted(by.items()):
+            print(f"- {cont} (recorded {c.get('capturedAt')}): " + ", ".join(c.get("known") or []))
+    else:
+        print("## Flight paths known" + (f" (recorded {fp.get('capturedAt')}, current continent only)" if fp else ""))
+        print("- " + (", ".join(fp.get("known")) if fp else "not recorded (open a flight map with the updated addon)"))
     cur = s.get("currencies") or []
     print("## Currencies\n- " + (", ".join(f"{c['name']} {c.get('quantity')}" + (f"/{c['max']}" if c.get("max") else "") for c in cur) or "none"))
     probe = s.get("apiProbe")

@@ -1227,7 +1227,19 @@ local function captureStable()
   ClaudeSnapshotDB[key].stableCapturedAt = date("%Y-%m-%d %H:%M:%S")
 end
 
--- Flight paths this character knows. Only readable while the flight map is open.
+-- The continent a map belongs to (walks up parentMapID to a map of type Continent = 2).
+local function continentName(mapID)
+  local guard = 0
+  while mapID and guard < 10 do
+    local info = try(C_Map.GetMapInfo, mapID)
+    if not info then return nil end
+    if info.mapType == 2 then return info.name end
+    mapID, guard = info.parentMapID, guard + 1
+  end
+end
+
+-- Flight paths this character knows. Only readable while the flight map is open, and the
+-- flight map only lists the current continent's nodes, so each continent is kept separately.
 local function captureTaxi()
   local known = {}
   local TM = C_TaxiMap
@@ -1248,7 +1260,21 @@ local function captureTaxi()
   table.sort(known)
   local key = charKey()
   ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
-  ClaudeSnapshotDB[key].flightPaths = { known = known, capturedAt = date("%Y-%m-%d %H:%M:%S") }
+  local prev = ClaudeSnapshotDB[key].flightPaths or {}
+  local by = prev.byContinent or {}
+  if not prev.byContinent and prev.known then
+    by["(older capture, continent not recorded)"] = { known = prev.known, capturedAt = prev.capturedAt }
+  end
+  local now = date("%Y-%m-%d %H:%M:%S")
+  by[(mapID and continentName(mapID)) or "(continent unknown)"] = { known = known, capturedAt = now }
+  local all, seen = {}, {}
+  for _, c in pairs(by) do
+    for _, n in ipairs(c.known or {}) do
+      if not seen[n] then seen[n] = true; table.insert(all, n) end
+    end
+  end
+  table.sort(all)
+  ClaudeSnapshotDB[key].flightPaths = { known = all, capturedAt = now, byContinent = by }
 end
 
 -- Profession window: every known recipe, its skill-up colour and reagents.
