@@ -769,35 +769,6 @@ local function captureActionBars()
   return out
 end
 
--- Which key fires which action slot: each Blizzard action button knows its live slot
--- (.action, follows paging) and its binding command (.bindingAction, e.g. MULTIACTIONBAR1BUTTON5).
-local BUTTON_FRAMES = { "ActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton",
-  "MultiBarRightButton", "MultiBarLeftButton", "MultiBar5Button", "MultiBar6Button", "MultiBar7Button" }
-local function captureActionButtons()
-  local out = {}
-  for _, prefix in ipairs(BUTTON_FRAMES) do
-    for i = 1, 12 do
-      local name = prefix .. i
-      local btn = _G[name]
-      if type(btn) == "table" then
-        local slot = btn.action or try(btn.GetAttribute, btn, "action")
-        local cmd = btn.bindingAction
-        local keys = {}
-        local packed = cmd and tryPack(GetBindingKey, cmd)
-        if packed then for k = 1, packed.n do if packed[k] then table.insert(keys, packed[k]) end end end
-        if #keys == 0 then
-          local click = try(GetBindingKey, "CLICK " .. name .. ":LeftButton")
-          if click then keys[1] = click end
-        end
-        table.insert(out, { frame = name, slot = tonumber(slot), command = cmd,
-                            keys = (#keys > 0) and table.concat(keys, ", ") or nil,
-                            shown = try(btn.IsVisible, btn) and true or false })
-      end
-    end
-  end
-  return out
-end
-
 -- Currencies (Forever may track Legacy points etc. here).
 local function captureCurrencies()
   local out = {}
@@ -1090,7 +1061,6 @@ local SECTIONS = {
   { "debuffs", captureDebuffs },
   { "proficiencies", captureProficiencies },
   { "actionBars", captureActionBars },
-  { "actionButtons", captureActionButtons },
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
   { "cvars", captureCVars },
