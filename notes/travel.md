@@ -34,3 +34,10 @@ Takeaways for future estimates:
 - **Cheetah run speed is confirmed at ~9.3 yd/s** (7 yd/s + 33%) on straight stretches (Algaz Station leg 9.4, the tunnel 9.3).
 - Straight-line waypoint sums are about right on open, straight roads (Loch Modan) but **multiply by ~1.5 through mountain passes and switchbacks** (Dun Algaz, Valley of Kings, the Dun Morogh road), and add ~30s per stop (flight master, turn-in).
 - A direct Menethil -> Ironforge run with no stops should take about 15-16 min.
+
+## Road data: what exists (checked 2026-11-22)
+No source has roads as a graph.
+- Forever's `Path`/`PathNode`/`PathEdge` DB2 tables exist but hold only 13 tiny local splines (99 nodes), none in the Eastern Kingdoms corridor. They aren't roads.
+- Questie/warcraftdb/Wowhead: no roads. Questie's patrol points include no road-walking NPCs on the Wetlands -> Ironforge route.
+- **Minimap tiles do show roads** (as pixels): `world/minimaps/azeroth/map{col}_{row}.blp`, 512x512 per 533.33 yd ADT tile; fileDataIDs come from wago `/api/files?search=minimaps/azeroth/map37_`, pixels from local `casc.py`, decoded by `icons.decode_blp` (Pillow handles the DXT ones). Tile col = 32 - worldY/533.33, row = 32 - worldX/533.33 (world coords from `geo.world`).
+- Roads are painted terrain textures (ADT `_tex0`), e.g. `tileset/wetlands/wetlandsroad01.blp`, but the names are inconsistent (Elwynn uses cobblestone/dirt variants; Westfall, Loch Modan and Dun Morogh show no "road" texture by name), so auto-extracting a road graph would need per-zone hand-picking.
