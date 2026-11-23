@@ -6,6 +6,7 @@ Done since the last update (verified with bio.py and the snapshot): level-20 tra
 
 ## Duskwood (plan 11-23; mobs mostly 23-26, so yellow at 24). Hub: Darkshire
 Before leaving Stormwind:
+- [ ] **Buy Razor Arrows** (req 25, 7.5 dps vs Sharp Arrow's 3.5): Thurman Mullby, Trade District (64.8, 72.2), 3s per 200 (in game 11-18). Marda Weller (64.1, 68.4) also sells them
 - [ ] **Buy a Bronze Tube on the AH (~6s)** for Look to the Stars [174] (2,000 xp). Vendors are unconfirmed in Forever
 Turn in (complete in log):
 - [ ] The Legend of Stalvan [66] -> Clerk Daltry, Darkshire Town Hall (72.5, 46.9)
