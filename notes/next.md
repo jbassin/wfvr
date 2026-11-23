@@ -1,8 +1,30 @@
 # Open to-dos (keep current: add when recommended, remove when the snapshot shows it done)
 
-Updated 2026-11-21 19:15. Jubal is level 22 (18,936/27,300), in Darnassus with 3g 22s. Hearth: Astranaar (ready). Flight paths: Rut'theran, Auberdine, Astranaar, Stonetalon Peak. Missy is level 21 with Claw 2 and Bite 3. All class spells through 22 are trained (Hunter's Mark learned 11-21). **Skip Scorpid Sting** (70s): in Forever it only lowers the target's hit chance by 2% and takes the one sting slot Serpent Sting uses.
+Updated 2026-11-23 09:45. Jubal is level 24 (30,945/31,700), in Stormwind with 4g 66s. Hearth: Darkshire (ready). Flight paths: Rut'theran, Auberdine, Astranaar, Stonetalon Peak. Missy is level 21 with Claw 2 and Bite 3. All class spells through 22 are trained (Hunter's Mark learned 11-21). **Skip Scorpid Sting** (70s): in Forever it only lowers the target's hit chance by 2% and takes the one sting slot Serpent Sting uses.
 
 Done since the last update (verified with bio.py and the snapshot): level-20 training, Expert Skinning (142/225), Short Ash Bow and Forest Leather Bracers, the Stonetalon trip (On Guard 1070/1085, Stonetalon Peak flight path, Super Reaper, A Gnome's Respite), Raene's Cleansing 991/1023, Zoram Strand, A Lost Master, Trek to Ashenvale, the Astranaar flight path, Wetlands 942/98461, and the Westfall/Deadmines quests. Buzzbox 323 [1002] isn't in the log anymore and was never turned in, so it was probably abandoned.
+
+## Duskwood (plan 11-23; mobs mostly 23-26, so yellow at 24). Hub: Darkshire
+Before leaving Stormwind:
+- [ ] **Buy a Bronze Tube on the AH (~6s)** for Look to the Stars [174] (2,000 xp). Vendors are unconfirmed in Forever
+Turn in (complete in log):
+- [ ] The Legend of Stalvan [66] -> Clerk Daltry, Darkshire Town Hall (72.5, 46.9)
+- [ ] The Hermit [165] -> Abercrombie (28.1, 31.5); opens Supplies from Darkshire [148] and the Bride of the Embalmer chain
+- [ ] Raven Hill [163] -> Jitters (18.4, 56.4); opens Jitters' Growling Gut [5]
+- [ ] Deliveries to Sven [164] -> Sven (7.8, 34.1); opens Sven's Revenge [95] and the Morbent Fel chain. Also Wolves at Our Heels [226] from Lars (7.7, 33.2)
+Pick up in Darkshire (not taken yet):
+- [ ] **The Night Watch [56]** (Althea Ebonlocke 73.5, 46.8) -> 57 -> 58: ~6,000 xp, ends with **Quiver of the Night Watch** (12-slot quiver, +11% ranged attack speed). Compare with the current 10-slot quiver once `char.py bags` shows its name (addon capture added 11-23, needs /reload)
+- [ ] **The Valor Family [96139]** (Sirra Von'Indi 72.6, 47.6), new in Forever: the Raven Hill Tome at Memory of Valor (21.1, 55.6), next to Jitters. Then 4 quests started by items from patrolling Lost Knight/Stalker/Watcher/Defender (24-25): Grant's Shield [79362], Silvia's Sword [79363], Ira's Dagger [96137], Merrick's Bow [96138], then The Valor Family [98447]. ~12,250 xp; no gear reward listed. Questie wrongly says 79362 isn't available to you (an SoD quest with the same ID got merged in)
+- [ ] Seasoned Wolf Kabobs [90] (Chef Grual 73.8, 43.5, 2,000 xp): 10 Lean Wolf Flanks from any Duskwood wolf
+- [ ] Eight-Legged Menaces [245] (Watcher Dodds 45.1, 67.0, 1,250 xp): 15 Pygmy Venom Web Spiders (18-19, north ~66, 17). Its reward gauntlets are mail, so it's XP only
+In log, XP only: The Totem of Infliction [101] (2,550): Ghoul Fangs from Flesh Eaters/Bone Chewers/Brain Eaters around (24, 28-38), Skeleton Fingers from any skeleton (same mobs as Night Watch), Spider Venom from Venom Web/Pygmy spiders or Green Recluses. Look to the Stars [174-181] (~6,950): rewards are useless (Spi/Int gloves, mail belt)
+Longer chains, finales need 30+ or a group:
+- [ ] The Legend of Stalvan [66 -> 98] (~13,200 xp): Stalvan Mistmantle (32). **Ring of Ruin [270053] (+6 Agi +4 Str, Forever)**: Finger2 is empty, upgrades.py +14.3, the best reward in the zone for you
+- [ ] Sven -> Morbent Fel [164 -> 55] (~17,400 xp): goes through Stormwind (Bishop Farthing, Grimand Elmore) and Menethil (Glorin Steelbrow; the Flying Osprey wreck at 12.1, 64.2 is next to the 28-29 Bluegill Raiders). Morbent Fel (32 elite). No usable reward
+- [ ] Abercrombie -> Bride of the Embalmer [148 -> 253] (~12,600 xp): Eliza (31 elite). Darkshire Shoulderguards are only a small upgrade (+3.4)
+- Worgen in the Woods [173 -> 223] (28-31, ~7,950 xp, no reward for you). Mor'Ladim (35 elite): later
+- Watch for **Stitches** (35 elite) walking the road between Darkshire and Raven Hill
+- Skip "Duskwood Mission I-XVIII" (Field Captain Palandar): Season of Discovery Nightmare Incursion dailies in Questie/warcraftdb, not confirmed in Forever. Crime and Punishment [377] is a Stockades dungeon quest
 
 ## Now: Darnassus AH (scan 11-21 19:00)
 - [ ] **Precision Bow [8183], 27s 45c** (req 22, 10.96 dps vs Short Ash Bow's 9.21, +0.3% hit; upgrades.py +24.3). It vendors for 24s 26c, so there's almost no risk.
