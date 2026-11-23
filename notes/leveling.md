@@ -2,6 +2,8 @@
 
 Researched 2026-11-19, at level 18. These are third-party guides, and their level ranges disagree by 1-3 levels. games.gg reads its ranges from the game client, so prefer it.
 
+**Quest log cap is 40** in Forever (user, 2026-11-23). Not Classic's 20, and not the 25 in Blizzard's Cata/Mists UI constants. The client API to read it is `C_QuestLog.GetMaxNumQuestsCanAccept`.
+
 ## 19-30
 | Zone | games.gg (client) | wowforeverinfo | Notes |
 |---|---|---|---|
