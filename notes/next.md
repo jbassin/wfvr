@@ -65,7 +65,7 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] **"... and that note you found" chain** (in progress 11-23; Questie chain, every step's XP observed in Forever by QuestieTrace; ~10,950 xp total). Rewards are from Questie, not yet seen in game:
   1. [79008] Burned-Out Remains / Nailed Plank, Barrens (46.4, 73.9), 1,750. Questie lists Bound Elementals (elite 21) right at the spot
   2. Stepping Stones [79192] (Nailed Plank, same spot) -> Pocket Litter, Stonetalon (40.8, 52.6), 1,950, Old Toolbox (12-slot bag, same size as yours). The basilisks for Retrieval for Mauren [1078] are right there (37.4, 51.3)
-  3. Scramble [79980] -> Mound of Dirt (39.6, 49.8), 200: Student Fodder + Precision Bow [217315] (same stats as your bow, vendors 24s 61c) or Moonsight Rifle (guns untrained)
+  3. Scramble [79980] -> Mound of Dirt (39.6, 49.8), 200. Done 11-23 12:16. **What it actually gave** (AutoBiographer): Student Fodder, 200 Feathered Arrows [3464], Exploding Shot [3465], Iron Star [281660], 35s. Questie's Precision Bow [217315] / Moonsight Rifle never appeared
   4. Wet Job [79974] -> Carved Figurine, Loch Modan (49.4, 12.9), 2,550 (grey mobs; Thelsamar flight path)
   5. Eagle's Fist [79975] -> Messenger Bag, Arathi Highlands (22.5, 24.1), 2,550. Mobs nearby are 30-39 red: get in and out
   6. This Must Be The Place [79976] (same spot), 1,950: **Cozy Sleeping Bag** (rest in it 1 min for bonus XP, stacks 3x, 1h cooldown) + Student Fodder
