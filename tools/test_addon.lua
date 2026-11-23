@@ -174,10 +174,13 @@ Enum = Enum or {}; Enum.BankType = { Character = 0, Account = 2 }
 C_Bank = { FetchPurchasedBankTabIDs = function(bt) if bt == 0 then return { 6 } end return {} end }
 local bankItems = { [6] = { "|cnIQ1:|Hitem:2318::::|h[Light Leather]|h|r" } }
 C_Container = { GetContainerNumSlots = function(b) if b == 6 then return 48 elseif b == -1 then return 32 end return 0 end,
+  ContainerIDToInventoryID = function(b) if b == 6 then return 1 end error("not a bag slot") end,  -- slot 1 stub returns [Cap]
   GetContainerItemInfo = function(b, slot) local l = bankItems[b] and bankItems[b][slot]; if l then return { hyperlink = l, stackCount = 20, isBound = (slot == 1) } end end }
 handlers(nil, "BANKFRAME_OPENED")
 local bk = ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank
 print("bank tab 6:", bk["6"] and bk["6"].slots, bk["6"] and #bk["6"].items, bk["-1"] and bk["-1"].slots)
+assert(bk["6"].bag and bk["6"].bag.name == "Cap" and bk["6"].bag.link == nil, "bag item capture")
+assert(bk["-1"].bag == nil, "no bag item for container -1")
 bankItems[6] = {}  -- withdraw everything
 handlers(nil, "BAG_UPDATE_DELAYED")
 print("after withdraw, tab 6 items:", #ClaudeSnapshotDB[ClaudeSnapshotDB._last].bank["6"].items)

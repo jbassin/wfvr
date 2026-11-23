@@ -301,6 +301,20 @@ local function containerItem(bag, slot)
   return link, count, slotBound(bag, slot)
 end
 
+-- the bag item itself (quiver, ammo pouch, reagent bag); nil for the backpack or when unknown
+local function containerBagItem(bag)
+  if bag < 1 then return nil end
+  local toInv = (C_Container and C_Container.ContainerIDToInventoryID) or ContainerIDToInventoryID
+  if not toInv then return nil end
+  local inv = try(toInv, bag)
+  if not inv then return nil end
+  local link = try(GetInventoryItemLink, "player", inv)
+  if not link then return nil end
+  local e = itemEntry(link)
+  if e then e.link = nil end
+  return e
+end
+
 local function captureBags(bagList)
   local out = {}
   for _, bag in ipairs(bagList) do
@@ -315,7 +329,7 @@ local function captureBags(bagList)
           table.insert(items, e)
         end
       end
-      out[tostring(bag)] = { slots = n, items = items }
+      out[tostring(bag)] = { slots = n, items = items, bag = containerBagItem(bag) }
     end
   end
   return out

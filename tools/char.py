@@ -265,7 +265,9 @@ def show_bags(s, key="bags"):
         print("## Bags")
     for bag, info in sorted(bags.items(), key=lambda kv: int(kv[0])):
         items = info.get("items") or []
-        print(f"- Bag {bag} ({len(items)}/{info.get('slots')})")
+        b = info.get("bag") or {}
+        what = f": {b.get('name')} [{b.get('id')}]" + (f" ({b['subtype']})" if b.get("subtype") else "") if b.get("name") else ""
+        print(f"- Bag {bag}{what} ({len(items)}/{info.get('slots')})")
         for e in items:
             print(f"  - {item(e)}")
 
