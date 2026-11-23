@@ -61,7 +61,8 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] Also nearby: Further Instructions [1094] (Ziz Fizziks 59.0, 62.6), Gerenzo's Orders [1090] (Piznik 71.9, 60.0, 2,200 xp), Stonetalon Supply Run [86574] (Night Elf Courier 48.7, 39.9, lvl 24, supplies from Pridewing Wyverns, turned in at Stonetalon Peak)
 
 ## Elsewhere
-- [ ] "... and that note you found" [79008] (in log, complete, 1,750 xp): turned in at Burned-Out Remains, **The Barrens (46.4, 73.9)**, deep in Horde land. The chain continues with Stepping Stones [79192], then Scramble [79980] at Stonetalon (40.8, 52.6). Needs its own trip plan
+- [ ] "... and that note you found" [79008] (in log, complete, 1,750 xp): turned in at Burned-Out Remains, **The Barrens (46.4, 73.9)**, deep in Horde land. Ratchet is ~3,000 yd NE of it (straight line, mostly green/grey mobs). Ratchet flights only reach Theramore/Talrendis Point (see notes/travel.md) The chain continues with Stepping Stones [79192], then Scramble [79980] at Stonetalon (40.8, 52.6). Needs its own trip plan
+- [ ] Theramore flight path (Menethil -> Theramore boat): it joins Ratchet to Auberdine and the rest of the Night Elf flight network
 - [ ] Shelf Picked [97237] (lvl 18): Donyal Tovald, Stormwind (75.0, 30.1) -> Roy Lewells (38.8, 62.4)
 - [ ] Researching the Corruption [1275] (lvl 24, Gershala, Auberdine 38.3, 43.0): Blackfathom Deeps-related, so only if you run BFD
 
