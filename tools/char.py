@@ -167,6 +167,12 @@ def item(e):
         bits.append(f"dur {e['durability']}")
     if e.get("stats"):
         bits.append(" ".join(f"+{v} {k}" for k, v in sorted(e["stats"].items())))
+    sp = e.get("sellPrice")
+    if sp == 0:
+        bits.append("no vendor price")
+    elif sp:
+        each = " ".join(f"{n}{u}" for n, u in ((sp // 10000, "g"), (sp // 100 % 100, "s"), (sp % 100, "c")) if n) or "0c"
+        bits.append(f"vendor {each} each" if (e.get("count") or 1) > 1 else f"vendor {each}")
     if e.get("blocked"):
         bits.append("**CAN'T USE: " + "; ".join(e["blocked"]) + "**")
     if e.get("bound"):

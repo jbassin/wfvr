@@ -102,6 +102,7 @@ local function itemEntry(link, count)
     e.type = info[6]
     e.subtype = info[7]
     e.equipLoc = info[9]
+    e.sellPrice = info[11] -- copper per item; 0 = vendors won't buy it
   end
   if e.type == "Armor" or e.type == "Weapon" then
     -- can this character actually use it? (armor/weapon proficiency, level, class)
