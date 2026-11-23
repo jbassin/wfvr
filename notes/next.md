@@ -61,7 +61,13 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] Also nearby: Further Instructions [1094] (Ziz Fizziks 59.0, 62.6), Gerenzo's Orders [1090] (Piznik 71.9, 60.0, 2,200 xp), Stonetalon Supply Run [86574] (Night Elf Courier 48.7, 39.9, lvl 24, supplies from Pridewing Wyverns, turned in at Stonetalon Peak)
 
 ## Elsewhere
-- [ ] "... and that note you found" [79008] (in log, complete, 1,750 xp): turned in at Burned-Out Remains, **The Barrens (46.4, 73.9)**, deep in Horde land. Ratchet is ~3,000 yd NE of it (straight line, mostly green/grey mobs). Ratchet flights only reach Theramore/Talrendis Point (see notes/travel.md) The chain continues with Stepping Stones [79192], then Scramble [79980] at Stonetalon (40.8, 52.6). Needs its own trip plan
+- [ ] **"... and that note you found" chain** (in progress 11-23; Questie chain, every step's XP observed in Forever by QuestieTrace; ~10,950 xp total). Rewards are from Questie, not yet seen in game:
+  1. [79008] Burned-Out Remains / Nailed Plank, Barrens (46.4, 73.9), 1,750. Questie lists Bound Elementals (elite 21) right at the spot
+  2. Stepping Stones [79192] (Nailed Plank, same spot) -> Pocket Litter, Stonetalon (40.8, 52.6), 1,950, Old Toolbox (12-slot bag, same size as yours). The basilisks for Retrieval for Mauren [1078] are right there (37.4, 51.3)
+  3. Scramble [79980] -> Mound of Dirt (39.6, 49.8), 200: Student Fodder + Precision Bow [217315] (same stats as your bow, vendors 24s 61c) or Moonsight Rifle (guns untrained)
+  4. Wet Job [79974] -> Carved Figurine, Loch Modan (49.4, 12.9), 2,550 (grey mobs; Thelsamar flight path)
+  5. Eagle's Fist [79975] -> Messenger Bag, Arathi Highlands (22.5, 24.1), 2,550. Mobs nearby are 30-39 red: get in and out
+  6. This Must Be The Place [79976] (same spot), 1,950: **Cozy Sleeping Bag** (rest in it 1 min for bonus XP, stacks 3x, 1h cooldown) + Student Fodder
 - [ ] Theramore flight path (Menethil -> Theramore boat): it joins Ratchet to Auberdine and the rest of the Night Elf flight network
 - [ ] Shelf Picked [97237] (lvl 18): Donyal Tovald, Stormwind (75.0, 30.1) -> Roy Lewells (38.8, 62.4)
 - [ ] Researching the Corruption [1275] (lvl 24, Gershala, Auberdine 38.3, 43.0): Blackfathom Deeps-related, so only if you run BFD
