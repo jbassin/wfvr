@@ -668,7 +668,7 @@ local function capturePet()
   local bar = {}
   for i = 1, 10 do
     local name, _, _, isActive, autoCastAllowed, autoCastEnabled = try(GetPetActionInfo, i)
-    if name then table.insert(bar, { slot = i, name = _G[name] or name, autocast = autoCastEnabled or nil }) end
+    if name then table.insert(bar, { slot = i, name = _G[name] or name, autocast = autoCastEnabled or nil, active = isActive or nil }) end
   end
   p.actionBar = bar
   return p

@@ -42,6 +42,14 @@ Opener:
 /petattack
 ```
 
+Summon Hawk + send pet (untested, 2026-11-24). Summon Hawk is a guardian that attacks on its own, but it doesn't send the main pet. `/petattack` with no unit attacks your target, the same enemy Summon Hawk hits:
+```
+#showtooltip Summon Hawk
+/cast Summon Hawk
+/petattack
+```
+Alternative: the **Assist** pet stance (it's on Forever's pet bar; the client has `C_PetInfo.PetAssistMode`). In the modern client Assist makes the pet attack whatever you attack. Whether a Forever Summon Hawk cast counts as attacking is unverified. ClaudeSnapshot now marks the active stance in `tools/char.py pet` (ACTIVE).
+
 Recall (switch back to Defensive afterwards):
 ```
 /petfollow

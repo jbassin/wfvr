@@ -363,7 +363,7 @@ def show_pet(s):
     if p.get("diet"):
         print("- Eats: " + ", ".join(p["diet"]))
     if p.get("actionBar"):
-        print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}" for b in p["actionBar"]))
+        print("- Pet bar: " + ", ".join(f"{b['name']}{' (auto)' if b.get('autocast') else ''}{' (ACTIVE)' if b.get('active') else ''}" for b in p["actionBar"]))
     show_stable(s)
     show_beast_training(s)
 
