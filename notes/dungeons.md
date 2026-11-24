@@ -1,0 +1,48 @@
+# Dungeons at 27-30 (Forever)
+
+Researched 2026-11-24 at level 27. Sources: Questie (quests, givers, mob levels), ForeverLevelingBiS scrape (drops, scored with `tools/upgrades.py` weights for BM 25-29), Wowhead Forever tooltips (item stats, drop %), web guides for the two new dungeons. Deadmines is done: see notes/deadmines.md.
+Quest XP below is Questie's **Classic** value unless marked (F) = observed in Forever by QuestieTrace.
+Scratch scorer for "which dungeon drops beat my gear": loop over FLBiS items whose `sources` have a dungeon `zoneId` and type drop/boe, score with `upgrades.score_range` vs `current_item` (rerun it when gear changes).
+
+## The Stockade (Stormwind, mobs 23-29 elite)
+Quests (all Alliance, ~12,350 xp at 27):
+- What Comes Around... [386] 2,000: Guard Berton, Lakeshire (21.2, 46.6). Kill Targorr
+- Crime and Punishment [377] 2,100: Councilman Millstipe, Darkshire (71.9, 47.8). Dextren Ward
+- Quell the Uprising [387] 2,650: Warden Thelwater, SW (51.5, 69.4). Kill 10 Prisoners, 8 Convicts, 8 Insurgents
+- The Color of Blood [388] 2,650: Nikova Raskol, SW (76.4, 63.7). 10 Red Wool Bandanas
+- The Stockade Riots [391] 2,950: Warden Thelwater (unlocked: Bazil Thredd [389] done). Bazil Thredd (29)
+- The Fury Runs Deep [378] 2,750: needs The Dark Iron War [303] (lvl 30, Dun Modr, Wetlands 49.7, 18.2), not done. Reward **Belt of Vindication [3562]** +7 Agi (+6.9 vs Dark Leather Belt)
+Drops for a hunter: nothing reliable (Executioner Mantle 1.1%, Defias Renegade Ring 1% trash).
+
+## Blackfathom Deeps (Ashenvale coast, mobs 22-28 elite)
+**Two bows, both better than the Ranger Bow (12.59 dps) planned from the AH:**
+- Fallenroot Longbow [273843] (new in Forever): 13.86 dps @2.2, +2 Agi +4 Sta, req 23. Lorgus Jett. Wowhead 32.3% (FLBiS says 8.8%)
+- Naga Heartpiercer [3078]: 13.33 dps @2.4, proc vs naga, req 22. Lady Sarevess, Wowhead 30.1%
+Quests (~13,000 xp, rewards are no upgrades):
+- In Search of Thaelrid [1198] 2,400: Dawnwatcher Shaedlass, Darnassus (55.4, 25.0) -> Blackfathom Villainy [1200] 1,650 (kill Kelris, to Dawnwatcher Selgorm 56.2, 24.4)
+- Twilight Falls [1199] 2,550: Argent Guard Manados, Darnassus (55.2, 24.0). 10 Twilight Pendants
+- Knowledge in the Deeps [971] 2,750: Gerrig Bonegrip, Ironforge (50.8, 5.6). Lorgalis Manuscript. Sustaining Ring (+4 Sta)
+- The Corruption Abroad [3765] 1,450 (F): Argos Nightwhisper, SW (36.2, 67.6) -> Gershala, Auberdine -> Researching the Corruption [1275] 2,400 (F), 8 Corrupted Brain Stems
+- Skip The Heart of the Void [78916] (SoD raid quest in Questie)
+
+## Excavation Site: Wetlands (new)
+- Level range disputed: 24-29 (Wowhead, expcarry), 24-32 (Mobalytics), 26-33 (Icy Veins, Warcraft Tavern); expcarry says Blizzard lists 26-31. Questie has no mob data inside
+- Entrance: path up the mountain near Thelgen Rock (~53.9, 65.4) to the upper dig site; the meeting stone is below the portal. Menethil is the nearest Alliance flight path
+- Quests (XP mostly unknown): Songblade Search [95772] (Dorin Songblade, Lakeshire 25.8, 46.4) -> Fallen in the Fen [95795] (plate belt, can't use); Lost in the Thicket Things [95647] (Caitlin Grassman, Menethil 11.9, 58.8) ... Heartwoven [95809] (Satchel of Potions); Highland Hides [98815] 1,150 (F) (James Halloran, Menethil 8.6, 55.7); Lost Relic Carry [95810] 1,250 (F) -> Prehistoric Prism [98824] -> **Explorer's League Dustcover [271716]** cloak +5 Agi (+7.8); Horrors in the Highland [95646] needs Blisters on The Land [275] (not done); Seeking Caitlin [95737] 1,250 (F) is a breadcrumb from Llana, Astranaar
+- Drops: nothing physical for a hunter (Relic Guardian's ring is Mp5/spell power)
+
+## City of Dalaran (new, 28-33)
+- Entrance: sewer gate on the Lordamere Lake shore by the Image of Archmage Modera (Questie puts her in Silverpine 68.6, 45.1). **Guides say the gate needs a key from Heart of Disruption [92458]**, which needs An Alarming Request [92432] (**requires level 30**, Emissary Jacques, Southshore 48.3, 60.0). Unverified whether a groupmate's key lets you in
+- Drops (req 28): **Unstable Crystalline Shoulderpads [273047]** +9 Agi +6 Sta, 32.8% (+30 vs Hillman's); Cartilage Shapers [273054] gloves +9 Agi (+12.8); Slitherwrap Girdle [273041] +9 Agi +6 Sta (+12.6); Archmagister's Faceted Pendant [273049] neck +12 AP (req 30)
+- Quests from SW (req 24): A Green Sample [92456] (Shylamiir 31.5, 62.6), Power Overwhelming [92489] (High Sorcerer Andromath 48.7, 87.6; Runebound Gloves +12 AP, +3.1)
+
+## Not worth it at 27
+- Shadowfang Keep: mobs 18-26, no Alliance quests in Questie, drops weak for us
+- Wailing Caverns: mobs 17-25, in the Barrens
+
+## Next up (29-31)
+- Razorfen Kraul: **Nightstalker Bow [6696]** 17.06 dps @1.7, req 29, Blind Hunter 27.4% (Wowhead). Biggest ranged upgrade in range. Mantle of Thieves [2264] +10 Agi (Halmgar 12.5%)
+- Scarlet Monastery (30+): Ironspine's Eye ring +9 Agi (41%), Ghostshard Talisman neck +14 AP
+
+## Group rules (notes/leveling.md)
+Group Finder doesn't teleport. No kill XP for anyone if a group member is 12+ levels above the mob, so a high-level carry kills your XP.

@@ -61,6 +61,12 @@ About 6,600 quest XP plus kills, all easy mobs. This is the reason to do Darksho
 - [ ] Retrieval for Mauren [1078] (in log, lvl 26): 8 Crystalized Scales from Blackened Basilisks 23-24 at (35-46, 44-48). Turn in to Collin Mauren, Stormwind (53.0, 86.6). The reward (a wand) is useless to a hunter, so it's just XP
 - [ ] Also nearby: Further Instructions [1094] (Ziz Fizziks 59.0, 62.6), Gerenzo's Orders [1090] (Piznik 71.9, 60.0, 2,200 xp), Stonetalon Supply Run [86574] (Night Elf Courier 48.7, 39.9, lvl 24, supplies from Pridewing Wyverns, turned in at Stonetalon Peak)
 
+## Dungeons (options 11-24 at 27, details in notes/dungeons.md)
+- [ ] **Stockade quests** (~12k xp, mobs 23-29): pick up What Comes Around [386] from Guard Berton, Lakeshire (21.2, 46.6), and Crime and Punishment [377] from Councilman Millstipe, Darkshire (71.9, 47.8); Quell the Uprising [387] + Stockade Riots [391] from Warden Thelwater, SW (51.5, 69.4); Color of Blood [388] from Nikova Raskol, SW (76.4, 63.7)
+- [ ] **BFD for a bow**: Fallenroot Longbow (13.86 dps, Lorgus Jett) or Naga Heartpiercer (13.33, Lady Sarevess). Either beats the Ranger Bow, so hold off buying that. Quests: In Search of Thaelrid [1198] + Twilight Falls [1199] (Darnassus), Knowledge in the Deeps [971] (Ironforge), The Corruption Abroad [3765] (SW 36.2, 67.6)
+- [ ] Excavation Site: Wetlands: Songblade Search [95772] from Dorin Songblade, Lakeshire (25.8, 46.4); Highland Hides [98815] + Lost in the Thicket Things [95647] in Menethil
+- [ ] At 30: City of Dalaran key chain (An Alarming Request [92432], Southshore) for the shoulders; RFK at 29+ for Nightstalker Bow
+
 ## Elsewhere
 - [ ] **"... and that note you found" chain** (in progress 11-23; Questie chain, every step's XP observed in Forever by QuestieTrace; ~10,950 xp total). Rewards are from Questie, not yet seen in game:
   1. [79008] Burned-Out Remains / Nailed Plank, Barrens (46.4, 73.9), 1,750. Questie lists Bound Elementals (elite 21) right at the spot
