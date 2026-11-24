@@ -15,6 +15,14 @@
 
 - Taming needs no current pet: dismissing isn't enough, so stable or abandon the current one first. Up to 2 stable slots, buyable from a Stable Master (Warcraft Tavern / Icy Veins / Mobalytics Forever guides, Nov 2026). Nearest stable: Jaelysia, Auberdine (37.4, 44.3).
 
+## Summon Hawk: the hawks follow the main pet's stance (2026-11-24)
+- Each hawk is a guardian, a separate summon from the pet: client DB2 SummonProperties 6837/6838 have Control 1 (guardian) and slots 2 and 3, which is why two can be out at once. The creature is NPC 264850. It lasts 18 sec, and its melee hits are the "continuing its assault" part. A 2026-11-10 hotfix raised its melee damage by about 80% (warcraft.wiki.gg Summon_Hawk).
+- **With the main pet on Passive, the hawk dive-bombs once and flies back to you.** On Defensive or Assist it stays on the target it was cast on. These are player reports from Oct 16-17, 2026 Blizzard forum threads (t/2384890 and t/2385516), several people saying the same thing. There's no blue post or fix.
+- Pet commands (Attack, Follow, stances) go to the hawks too. No way was found to command only the hawk, so `/petattack` after a hawk cast also pulls the main pet over.
+- Assist pulls the pet *and* the hawks onto whatever you shoot. Defensive leaves the pet on what you sent it at.
+- The recall macro in `notes/macros.md` (`/petfollow` + `/petpassive`) leaves the pet on Passive, which breaks the hawks until you set Defensive again.
+- ClaudeSnapshot marks the active stance in `tools/char.py pet` ("(ACTIVE)").
+
 ## Switchboard (Cat) skill plan (2026-11-17, hunter and pet both level 15)
 - 2026-11-17: **Hunter learned Claw 2** from a level 12 Thistle Bear (confirmed by the user).
 - **Faster Attack I–VII / Slower Attack II–III** is a fixed innate attack-speed passive on each beast. It can't be trained. Switchboard's V is good, so keep it. Source: Timesaver Forever guide, a boosting sales page, so not neutral.
