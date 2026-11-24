@@ -52,3 +52,17 @@ No source has roads as a graph (but see Shortest Path Forever above, which has a
 
 ## Ratchet flight master (client TaxiPath data, build 71037)
 For Alliance, Ratchet (Bragok, 63.1, 37.2) links only to **Theramore** and **Talrendis Point** (Azshara). Crossroads is Horde-only. Until you know one of those two, Ratchet has no routes. Theramore links to Auberdine, Ratchet, Talrendis Point, Nijel's Point, Thalanaar and Gadgetzan, so it's the one that joins Ratchet to the Night Elf network. The safe way to get it is the Menethil -> Theramore boat (~5.8 min cycle). Dustwallow by land is ~99% red at level 24. Jubal learned Ratchet on 2026-11-23.
+
+## Ironforge -> Darnassus (worked out 2026-11-24, level 27, Cheetah, no mount)
+Leg times: flights from SPF `Data/Taxi.lua` (InFlight-measured seconds), boat/tram timetables from SPF `Data/Routes.lua` / `Transports.lua`, walks from `tools/walk.py` (+15% for real running).
+| Leg | Time |
+|---|---|
+| Ironforge Forlorn Cavern -> Gryth Thurden (Great Forge) | 236 yd, ~0.5 min |
+| Fly Ironforge -> Stormwind | 210 s (Stormwind -> Ironforge 259 s) |
+| Dungar Longdrink (71.3, 72.2) -> Stormwind Harbor Auberdine dock (22.4, 57.0) | 1,232 yd, ~2.5 min |
+| Stormwind -> Auberdine boat | waits 0-4.1 min (247 s cycle), sails ~1-1.4 min |
+| Auberdine dock -> Caylais Moonfeather | 536 yd, ~1.1 min |
+| Fly Auberdine -> Rut'theran | 84 s (back 86 s) |
+| Vesprystus -> Portal to Darnassus (Teldrassil 55.9, 89.3) | 216 yd, ~0.5 min, 5 s loading screen |
+**Total ~11-15 min** depending on the boat. Flying from Auberdine beats the Rut'theran boat (5.3 min cycle + 1.7 min sail) unless that boat is already boarding.
+- Alternatives checked: **Menethil** (fly 128 s) is the same ~11 min best case, but the Auberdine boat from there goes via Southshore (~4.8 min aboard, 8.1 min cycle), so up to ~19 min. **Deeprun Tram** instead of the flight to Stormwind: two trains, one leaving about every 72 s, 59 s ride, but the tram's Stormwind exit is 1,326 yd from the harbor; about the same as flying (~0.5 min quicker on average, not AFK-able). No portal to Darnassus exists in the Eastern Kingdoms (SPF `Data/Portals.lua`).
