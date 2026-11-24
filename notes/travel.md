@@ -35,8 +35,16 @@ Takeaways for future estimates:
 - Straight-line waypoint sums are about right on open, straight roads (Loch Modan) but **multiply by ~1.5 through mountain passes and switchbacks** (Dun Algaz, Valley of Kings, the Dun Morogh road), and add ~30s per stop (flight master, turn-in).
 - A direct Menethil -> Ironforge run with no stops should take about 15-16 min.
 
+## Shortest Path Forever: navmesh walking data (checked 2026-11-24)
+github.com/cjber/shortest-path-forever (GPL-3.0, CurseForge addon, updated daily). It bakes walking maps from Forever's own client terrain (TrinityCore extractor + Recast/Detour with the player's slope/step/fall limits, 8-yd HPA* grids), data build 1.60.1.71037. This supersedes the "no road graph" finding below.
+- **`Data/Walks.lua`** (plain Lua table, no code needed): running yards between every pair of fixed places on a continent (flight masters `taxiN`, docks `dockN`, portal ends, class-teleport landings), 3,516 pairs. Key `"a b"` is sorted by key string; values `{a->b dry, a->b water-walking[, b->a dry, b->a water-walking]}`. Costs are **directional** because of one-way ledge drops (up to 14.57 yd, no fall damage): Ironforge FM -> Menethil FM 3,758 yd, but Menethil -> Ironforge 7,254 yd. Baked walks don't avoid hostile towns or prefer roads.
+- `Data/Taxi.lua`: flight nodes (world coords) and directed flight durations in seconds (266/288 measured by InFlight, the rest estimated at 32 yd/s). `Data/Routes.lua`: boat/zeppelin docks and timetables. `Data/Portals.lua`, `Data/Teleports.lua`.
+- **Check against our measured run:** Menethil dock -> Ironforge FM = 7,450 yd = **13.3 min at 9.3 yd/s** (Cheetah). Our 11-22 run was 18m20s including a turn-in detour and the Thelsamar stop, which works out to ~15-16 min direct. So SPF is ~15% under real time (it takes the exact shortest line). Our straight-line estimate was 35% under.
+- **Point-to-point walking (any x,y)** needs its router (`Routing/Path.lua` + `PathGrid.lua` + `Nav/`, 29 MB) under **LuaJIT**, because `tools/nav_encoding.lua` decodes the packed grids through LuaJIT's `ffi` (system zlib + libcrypto). Headless entry point: `Path.FindManySync(map, from, targets[, waterWalking])` with `{map=0|1|2991, x=, y=}` world coords (see `tools/bake_walks.lua`). LuaJIT isn't installed here; Lua 5.3 can't run it as-is.
+- In game, its API `ShortestPathForever.API.EstimateWalks/WalkPath` gives the same costs, but results would only reach us through SavedVariables.
+
 ## Road data: what exists (checked 2026-11-22)
-No source has roads as a graph.
+No source has roads as a graph (but see Shortest Path Forever above, which has a full navmesh).
 - Forever's `Path`/`PathNode`/`PathEdge` DB2 tables exist but hold only 13 tiny local splines (99 nodes), none in the Eastern Kingdoms corridor. They aren't roads.
 - Questie/warcraftdb/Wowhead: no roads. Questie's patrol points include no road-walking NPCs on the Wetlands -> Ironforge route.
 - **Minimap tiles do show roads** (as pixels): `world/minimaps/azeroth/map{col}_{row}.blp`, 512x512 per 533.33 yd ADT tile; fileDataIDs come from wago `/api/files?search=minimaps/azeroth/map37_`, pixels from local `casc.py`, decoded by `icons.decode_blp` (Pillow handles the DXT ones). Tile col = 32 - worldY/533.33, row = 32 - worldX/533.33 (world coords from `geo.world`).
