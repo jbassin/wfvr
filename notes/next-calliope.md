@@ -18,7 +18,7 @@ Step 1 (fits the budget, ~1g up front, ~33s back):
 Later (needs more gold):
 - [ ] Enchanting ~120 -> 150: ~23 more cloak enchants, then Enchant Boots - Minor Stamina x~15 (14s, needs 125, 4 dust each). About 105 Strange Dust (~1g 12s at AH)
 - [ ] Tailoring 90 -> 150: Linen Boots / Soft-soled Linen Boots to 100, Bolt of Silk Cloth to 120 (keep them for the Azure Silk Hoods and Small Silk Packs), Bolt of Mageweave to 150
-- Joint plan: `WOW_CHAR=Calliope tools/craftplan.py tailoring enchanting --no-make` (11-25: ~11g 62s up front, ~4g 22s of it covered by her own disenchants and bolts, ~3g 57s net)
+- Joint plan: `WOW_CHAR=Calliope tools/craftplan.py tailoring enchanting --no-make` (11-25: ~10g 43s up front, ~5g of materials from her own disenchants and bolts, ~3g 68s net). It goes Soft-soled Linen Boots 88 -> 100 instead of Linen Boots, and finishes enchanting 135 -> 150 on **Enchant Bracer - Lesser Stamina** (15s, 1 Soul Dust each) using Soul Dust from disenchanting her Azure Silk Hoods, so that step waits for tailoring 120+. If tailoring stalls, Enchant Boots - Minor Stamina on bought Strange Dust works on its own
 - Leftovers: 6 Lesser Magic Essence (Enchant Bracer - Minor Deflect needs a bracer; Princess Must Die! offers Brass-studded Bracers), 27 Motes of Magic (no skill use past 25)
 
 ## Gear (upgrades.py, AH scan 11-24 19:32; buy, don't craft: she's capped at 75, so crafting gives no skill, and the AH is about the price of the mats)
