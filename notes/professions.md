@@ -14,6 +14,7 @@ An in-game addon that adds every recipe, learned or not, to the profession windo
 - **No route.** It ranks recipes at your *current* skill only. It won't tell you "make 12 of A, then 8 of B" and has no shopping list, so you have to re-sort as you go. The chance falls as you level, so today's top recipe can be a bad pick 5 points later.
 - **Ignores the trainer cost of learning a recipe.** Unlearned recipes show their full craft cost with the learning requirement in red. It doesn't give them a cost per skill point.
 - **Assumes every craft sells at today's minimum buyout.** It doesn't account for flooding the market with 20 copies, items that never sell, or deposits.
+- **Its filters hide learned recipes too.** On 2026-11-24 Calliope's new Enchant Chest - Inferior Stamina didn't show until she cleared a filter. Blizzard's filter-reset X clears ForeverRecipes' Skill/Level ranges and options as well. A `/snap` with the window open lists every learned recipe whatever the filters are.
 - The "AH profit" sorts rank by profit per craft and use the skill-up chance only to break ties, so they're about earning gold, not leveling.
 
 ## Built into our scripts (2026-11-24)
