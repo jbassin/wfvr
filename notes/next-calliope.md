@@ -8,7 +8,8 @@ Updated 2026-11-24 22:45 (snapshot 22:42, Stormwind). Started 2026-11-24. Level 
 
 ## Professions: Tailoring 75/75, Enchanting 75/75 (snapshot 22:42)
 Both capped at 22:42. Enchanting 33 -> 75 on Enchant Chest - Inferior Stamina (one ForeverRecipes filter hid the recipe until it was cleared).
-- [ ] **At level 10: train Journeyman Tailoring and Journeyman Enchanting, 5s each** (WhatsTraining; Lawrence Schneider 53.5, 81.6 / Lucan Cordell or Betty Quin 53, 74). Then rerun `WOW_CHAR=Calliope tools/craftplan.py tailoring` and `... enchanting`
+- [x] Journeyman Enchanting trained (Enchanting 75/150 by snapshot 11-25 13:28), from Lucan Cordell <Expert Enchanter>. Betty Quin <Journeyman Enchanter> didn't offer it
+- [ ] **Journeyman Tailoring**: Lawrence Schneider <Journeyman Tailor> doesn't offer it (trainer record 11-25 13:27, recipes only). Same pattern as enchanting, so try **Sellandus <Expert Tailor> (52.2, 83.1)**, then Georgio Bolero <Artisan Tailor> (53.1, 81.3). Neither list recorded yet. Then rerun `WOW_CHAR=Calliope tools/craftplan.py tailoring` and `... enchanting`
 - Leftovers: 6 Lesser Magic Essence (Enchant Bracer - Minor Deflect needs a bracer; Princess Must Die! offers Brass-studded Bracers), 27 Motes of Magic (no skill use past 25)
 
 ## Gear (upgrades.py, AH scan 11-24 19:32; buy, don't craft: she's capped at 75, so crafting gives no skill, and the AH is about the price of the mats)
