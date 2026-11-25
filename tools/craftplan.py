@@ -22,7 +22,8 @@ How it works:
 - Chance of a point: 100% below yellow, then (grey - skill)/(grey - yellow), the Classic formula
   (ForeverRecipes uses it too; Forever may differ slightly), times (1 + Working Overtime) from the
   snapshot's profession talents.
-- Reagent prices: a recorded vendor price (exact) wins. Otherwise the cheapest of: ForeverRecipes' vendor
+- Reagent prices: a vendor price this character recorded (exact, unlimited stock only) wins, then one
+  another character recorded. Otherwise the cheapest of: ForeverRecipes' vendor
   price (stack size, 10% at Honored, Bartering), warcraftdb's listed vendor price (per purchase, so it can
   overstate the unit price) and the AH. An intermediate I can craft costs the cheaper of buying it or
   making it (what one craft costs divided by how many it makes).
@@ -144,7 +145,8 @@ def main(argv):
     target = int(argv[1]) if len(argv) > 1 else None
 
     data, _ = char.load()
-    snap = data.get(char.pick(data)) or {}
+    me_key = char.pick(data)
+    snap = data.get(me_key) or {}
     ts = next((v for k, v in (snap.get("tradeskills") or {}).items() if k.lower() == prof), None)
     skill_row = next((s for s in snap.get("skills") or [] if (s.get("name") or "").lower() == prof), None)
     if not skill_row:
@@ -211,11 +213,17 @@ def main(argv):
 
     def price(iid):
         """(copper each, where): a recorded vendor price wins, else the cheapest of the other sources."""
-        v = con.execute("""SELECT vi.price, vi.stack, vs.name FROM vendor_items vi JOIN vendors_seen vs ON vs.npc_id=vi.npc_id
-                           WHERE vi.item_id=? ORDER BY vi.price LIMIT 1""", (iid,)).fetchone()
+        # Unlimited stock only (Jessara Cordell's 4 Strange Dust at 8s once beat the 1s AH price), and this
+        # character's own records first: another character's price carries their reputation discount.
+        v = con.execute("""SELECT vi.price, vi.stack, vs.name, vs.seen_by FROM vendor_items vi
+                           JOIN vendors_seen vs ON vs.npc_id=vi.npc_id
+                           WHERE vi.item_id=? AND coalesce(vi.available, -1) < 0
+                           ORDER BY (vs.seen_by = ?) DESC, vi.price * 1.0 / max(coalesce(vi.stack, 1), 1) LIMIT 1""",
+                        (iid, me_key)).fetchone()
         if v:
             each = v["price"] / (v["stack"] or 1) if (v["stack"] or 1) > 1 else v["price"]
-            return each, f"vendor {v['name']}"
+            other = v["seen_by"] and v["seen_by"] != me_key
+            return each, f"vendor {v['name']}" + (f" (price {v['seen_by'].split('-')[0]} paid)" if other else "")
         opts = []
         fv, info = frdata.vendor_unit(fr, iid, fac, stand, tal["bartering"])
         if fv is not None:
