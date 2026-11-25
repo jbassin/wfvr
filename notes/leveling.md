@@ -4,6 +4,17 @@ Researched 2026-11-19, at level 18. These are third-party guides, and their leve
 
 **Quest log cap is 40** in Forever (user, 2026-11-23). Not Classic's 20, and not the 25 in Blizzard's Cata/Mists UI constants. The client API to read it is `C_QuestLog.GetMaxNumQuestsCanAccept`.
 
+## 10-20 (checked 2026-11-25 for Calliope at 11; Questie quest/mob levels, Alliance filter)
+| Zone | Quests at her level | Mobs | Notes |
+|---|---|---|---|
+| Westfall | 17 at 10-14 | | Jubal did it |
+| Darkshore | | | Jubal did it |
+| Loch Modan | ~8 at 10-12 (Thelsamar, Stonewrought Dam), ~25 more at 15-20 | West half 10-14, east half 13-19, Mo'grosh elites 18-19 (NE) | Jubal turned in only Wet Job there. Tram to Ironforge, ~5 min run to Algaz/Thelsamar |
+| Dun Morogh | 20 at 9-13, incl. new Forever ones (Frosthowl, Never Saddle on Quality, Farsen's Watch) | | Mostly green at 11-12. On the way to Loch Modan |
+| Redridge | 19 at 14-20 | 14-16 west only, most of the zone 17-21 | Jubal did only the 20+ quests (Blackrock Menace, Murloc Poachers, Goulash, An Unwelcome Guest). Go at ~15 |
+| Barrens (Ratchet) | 12 neutral goblin quests at 14-17 | | Alliance gets only the Ratchet ones |
+| Zephras Isle | ~40 at 11-13 (east side, Valanaar) | Mostly 6-11 | New Forever zone, 1-12. Open to everyone, but the campaign finale needs the Skyborne Heroic pack (wiki, 11-15). **Alliance reaches it only by airship from the north end of Dalaran** (Alterac Mountains, Alliance access after a questline). No flight path on the isle in Questie. Not practical at 11 |
+
 ## 19-30
 | Zone | games.gg (client) | wowforeverinfo | Notes |
 |---|---|---|---|
