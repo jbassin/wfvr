@@ -23,7 +23,9 @@ function UnitArmor() return 300, 305 end
 function GetInventoryItemLink(_, slot) if slot == 1 then return "|cnIQ1:|Hitem:2101::::|h[Cap]|h|r" end end
 C_Item = { GetItemInfo=function() return "Cap", nil, 2, 15, 10, "Armor", "Leather", 1, "INVTYPE_HEAD" end }
 function GetProfessions() return 1, nil, nil, 2 end
-function GetProfessionInfo(i) return i == 1 and "Skinning" or "First Aid", nil, 95, 150, nil, nil, 393 end
+function GetProfessionInfo(i) return i == 1 and "Skinning" or "First Aid", nil, 95, 150, i == 1 and 1 or 0, 40, 393 end
+-- profession spells: Skinning's one Professions Book button sits at spellbook slot 40 + 1
+C_SpellBook = { GetSpellBookItemInfo=function(slot) if slot == 41 then return { name="Skinning", spellID=8613 } end end }
 C_SpecializationInfo = {
   GetActiveSpecGroup=function() return 1 end,
   GetNumSpecializationsForClassID=function() return 3 end,
@@ -67,6 +69,9 @@ end
 print("head:", s.equipment.Head.name, s.equipment.Head.quality, s.equipment.Head.ilvl)
 print("talent:", s.talents.tabs[1].talents[1].name, s.talents.tabs[1].points)
 print("skill:", s.skills[1].name, s.skills[1].rank, "rep:", s.reputation[1].name, s.reputation[1].standingText)
+print("profession spells:", s.skills[1].spells and #s.skills[1].spells, s.skills[1].spells and s.skills[1].spells[1].name,
+      s.skills[1].spells and s.skills[1].spells[1].id, "first aid:", s.skills[2].spells and #s.skills[2].spells)
+assert(s.skills[1].spells[1].id == 8613, "profession spell capture")
 -- logout with APIs returning nothing should keep the old talents
 C_SpecializationInfo.GetTalentInfo = function() return nil end
 C_Traits.GetNodeInfo = function() return nil end

@@ -531,7 +531,9 @@ def show_tree(s, search=None):
 
 def show_abilities(s, search=None):
     print("## Abilities (Forever descriptions)")
-    for a in s.get("spellDetails") or []:
+    # profession spells (Professions Book buttons, e.g. Disenchant) live outside the class tabs
+    prof = [dict(sp, tab=sk.get("name")) for sk in s.get("skills") or [] for sp in sk.get("spells") or []]
+    for a in (s.get("spellDetails") or []) + prof:
         name = a.get("name") + (f" ({a['sub']})" if a.get("sub") else "")
         line = f"- [{a.get('tab')}] {name} [spell {a.get('id')}]{' passive' if a.get('passive') else ''}: {(a.get('desc') or '').strip()}"
         if search and search.lower() not in line.lower():

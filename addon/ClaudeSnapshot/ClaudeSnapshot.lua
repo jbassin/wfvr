@@ -451,7 +451,23 @@ local function captureSkills()
       if idx then
         local r = tryPack(GetProfessionInfo, idx)
         if r and r[1] then
-          table.insert(out, { name = r[1], category = "Professions", rank = r[3], max = r[4], id = r[7], mod = r[8] })
+          local e = { name = r[1], category = "Professions", rank = r[3], max = r[4], id = r[7], mod = r[8] }
+          -- The Professions Book's spell buttons (e.g. Enchanting's Disenchant): spellbook slots
+          -- spellOffset+1 .. spellOffset+numSpells (Blizzard_ProfessionsBook/Camelot). The class tabs miss them.
+          local num, offset = tonumber(r[5]) or 0, tonumber(r[6]) or 0
+          local SB = C_SpellBook
+          if num > 0 and SB and SB.GetSpellBookItemInfo then
+            local bank = (Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player) or 0
+            e.spells = {}
+            for k = 1, num do
+              local it = try(SB.GetSpellBookItemInfo, offset + k, bank)
+              if type(it) == "table" and it.spellID then
+                table.insert(e.spells, { name = it.name, id = it.spellID, passive = it.isPassive or nil,
+                                         desc = C_Spell and C_Spell.GetSpellDescription and try(C_Spell.GetSpellDescription, it.spellID) or nil })
+              end
+            end
+          end
+          table.insert(out, e)
         end
       end
     end
