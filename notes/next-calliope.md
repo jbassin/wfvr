@@ -6,10 +6,18 @@ Updated 2026-11-24 22:45 (snapshot 22:42, Stormwind). Started 2026-11-24. Level 
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring 75/75, Enchanting 75/75 (snapshot 22:42)
-Both capped at 22:42. Enchanting 33 -> 75 on Enchant Chest - Inferior Stamina (one ForeverRecipes filter hid the recipe until it was cleared).
-- [x] Journeyman Enchanting trained (Enchanting 75/150 by snapshot 11-25 13:28), from Lucan Cordell <Expert Enchanter>. Betty Quin <Journeyman Enchanter> didn't offer it
-- [ ] **Journeyman Tailoring**: Lawrence Schneider <Journeyman Tailor> doesn't offer it (trainer record 11-25 13:27, recipes only). Same pattern as enchanting, so try **Sellandus <Expert Tailor> (52.2, 83.1)**, then Georgio Bolero <Artisan Tailor> (53.1, 81.3). Neither list recorded yet. Then rerun `WOW_CHAR=Calliope tools/craftplan.py tailoring` and `... enchanting`
+## Professions: Tailoring 75/150, Enchanting 75/150 (snapshot 11-25 13:31)
+Both Journeyman ranks trained. Journeyman ranks come from the **Expert** trainers: Sellandus <Expert Tailor> (52.2, 83.1) and Lucan Cordell <Expert Enchanter> (52.9, 74.5). The Journeyman-titled trainers (Lawrence Schneider, Betty Quin) didn't offer them. Learn tailoring recipes at Sellandus: craftplan names Lawrence, but his list lacks Soft-soled Linen Boots and everything at 60-70.
+User prefers buying bolts over crafting intermediates (2026-11-25), so plan with `craftplan.py ... --no-make`.
+Money is the limit: 1g 30s. Tailoring 75 -> 150 needs ~13g 40s up front (~1g 70s net after selling), enchanting ~2g 45s. Jubal's snapshot is broken, so his gold is unknown.
+Step 1 (fits the budget, ~1g up front, ~33s back):
+- [ ] Sellandus: learn Reinforced Linen Cape (2s). AH: 86 Bolt of Linen Cloth (~54c, ~46s). Alexandra Bolero (53.1, 81.8): 129 Coarse Thread (10c, ~13s). Craft ~43 capes: Tailoring 75 -> 90
+- [ ] Disenchant the capes: about 52 Strange Dust + 13 Lesser Magic Essence expected (ForeverRecipes' provisional Classic table; the first 5 capes should give ~6 dust)
+- [ ] Jessara Cordell (52.8, 74.3): 30 Simple Wood (38c). AH: ~12 more Lesser Magic Essence (~1s 94c) on top of the 5 + disenchanted ones. Craft 30 Lesser Magic Wands: Enchanting 75 -> 97. Vendor them (1s 10c each; AH 1s 23c after the cut)
+- [ ] Lucan Cordell: learn Enchant Cloak - Minor Protection (2s, needs 90; **unverified that Lucan teaches it**, his 11-25 record predates Journeyman). Cast it on her own equipped cape with the dust: ~26 casts, 97 -> ~120
+Later (needs more gold):
+- [ ] Enchanting ~120 -> 150: ~23 more cloak enchants, then Enchant Boots - Minor Stamina x~15 (14s, needs 125, 4 dust each). About 105 Strange Dust (~1g 12s at AH)
+- [ ] Tailoring 90 -> 150 (`craftplan.py tailoring --no-make`): Linen Boots / Soft-soled Linen Boots to 100, Bolt of Silk Cloth to 120, Azure Silk Hood, Small Silk Pack, Bolt of Mageweave. Keep the silk bolts made at 100-120 for the hoods and packs: craftplan buys 49 bolts at 8s 40c and sells the 38 it made
 - Leftovers: 6 Lesser Magic Essence (Enchant Bracer - Minor Deflect needs a bracer; Princess Must Die! offers Brass-studded Bracers), 27 Motes of Magic (no skill use past 25)
 
 ## Gear (upgrades.py, AH scan 11-24 19:32; buy, don't craft: she's capped at 75, so crafting gives no skill, and the AH is about the price of the mats)
