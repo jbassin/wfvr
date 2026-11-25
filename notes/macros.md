@@ -104,5 +104,29 @@ Alternative: Cheetah out of combat, Hawk in combat or with Shift held:
 ```
 If Forever puts aspects on a stance bar, `[form:N]` would make a true toggle. ClaudeSnapshot now records the stance bar (`tools/char.py buffs`). Check it after the next /snap and record the result here.
 
+## Priest macros (Calliope, set up at level 4, 2026-11-24)
+
+What the sources say (warcraft.wiki.gg, read 2026-11-24; none of it confirmed in Forever yet):
+- **No macro conditional tests range** (Macro_conditionals lists none), so a macro can't pick wand vs. melee by distance. A modifier has to choose.
+- Wands "can be used at both ranged and melee distance" (Wand); Shoot is 30 yd (Wowhead Forever tooltip says the same). Shoot costs no mana. At level 4 the wand (4 dps) beats the mace (1.05 dps) at any distance.
+- Stopping the wand: the Shoot page says `/stopattack` toggles Shoot off; the Wand page says `/stopcasting` does. StopAttack's own pages only mention melee auto-attack. Shoot is also cancelled by moving or casting a spell (Shoot).
+- The Shoot page says right-click and `/startattack` start Shoot, but the Wand page says right-click puts you back into melee. The first is probably modern (wand as main hand since 5.0.4); Forever keeps wands in the ranged slot. Unknown in Forever.
+- `C_Spell.CancelAutoRepeatSpell()` exists in Forever's client (`char.py api`) and Blizzard's gamepad bar uses it to stop a wand, but its docs say `HasRestrictions = true`, so a `/run` macro may be blocked. Not used.
+
+Attack (untested): targets the live enemy under the mouse, else keeps the current target; wand by default, Shift = melee. `harm,nodead` keeps it quiet on a friendly or dead target:
+```
+#showtooltip Shoot
+/target [@mouseover,harm,nodead]
+/startattack [mod:shift,harm,nodead]
+/cast [nomod:shift,harm,nodead] !Shoot
+```
+`!` keeps a second press from toggling Shoot off (same as `!Auto Shot`, verified for the hunter). Whether `/startattack` stops a running wand, or Shoot stops melee, happens inside the game program: check in game.
+
+Stop (untested): both lines, since the wiki pages disagree on which one stops a wand. `/stopcasting` also cancels a spell you're in the middle of casting:
+```
+/stopattack
+/stopcasting
+```
+
 ## Settings
 ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).
