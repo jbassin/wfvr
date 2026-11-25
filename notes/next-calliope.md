@@ -5,7 +5,16 @@ Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jub
 Updated 2026-11-24 19:40 (snapshot 19:37). Started 2026-11-24. Level 4 (311/2100), in Goldshire, 2g. Hearth: Goldshire. Bags: three 12-slot Green Silk Packs, plenty of food and water. Trained at 4: Lesser Heal (Rank 2), Shadow Word: Pain. Has Novice's Practice Wand (4 dps; Shoot is the wand attack).
 
 - [ ] The Great Outdoors [95998] (in log, 410 xp): sit at Sam's Basic Campfire next to Sam Sarsaparilla, Goldshire (44.9, 63.4), until the Boosted Rest buff appears, then turn in to Sam. Quick while you're in Goldshire
-- **Wild Harvest** [247841] (from Rascally Rodents) is still in the bags as of 19:37. Using it **learns Herbalism** (+2, up to 15) and takes one of the two profession slots, so decide on professions first.
+- **Wild Harvest** [247841] (from Rascally Rodents): **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
+
+## Professions: Tailoring + Enchanting (plan 11-24)
+Teach lists below are warcraftdb's Forever data; walking times from Goldshire via `tools/walk.py`.
+- [ ] **Learn both in Stormwind** (safe road, ~3 min each from Goldshire):
+  - Tailoring: **Georgio Bolero** <Artisan Tailor> (53.1, 81.3) teaches Apprentice, Journeyman (lvl 10, 4s 50c) and Expert (lvl 20, 45s). Lawrence Schneider (53.5, 81.5) next to him teaches Apprentice only. ~10c
+  - Enchanting: **Betty Quin** <Journeyman Enchanter> (53.0, 73.7) teaches Apprentice only (~10c). Enchanting supplies: Jessara Cordell (52.8, 74.3)
+- Elwynn alternatives in the east, **level 7-10 mobs around them (orange/red at 4)**, so go later: **Kitta Firewind**, Tower of Azora (64.9, 70.7), 1.9 min, teaches Enchanting Apprentice through Expert. **Eldrin** <Journeyman Tailor>, Eastvale Logging Camp (79.2, 69.0), 3.1 min: Questie calls him a trainer, warcraftdb has no teach list, so unverified as a trainer
+- [ ] At 6, after The Great Outdoors: **Camping 101: Tailoring [97925]** (turn in to Eldrin, Eastvale) and **Camping 101: Enchanting [97917]** (turn in to Betty Quin, Stormwind), 270 xp each, from Sam Sarsaparilla. They teach a camping recipe "once you have shown proficiency" (the enchanting one is Enchanted Lute, skill 20)
+- [ ] At 7: **An Enchanting Lesson [91753]** from Kitta Firewind (480 xp): 3 Luminous Residue by disenchanting Crude Wax Effigies from Kobold Geomancers. Needs Enchanting learned
 
 ## Northshire (in the quest log)
 - [ ] Mining Consultant [91745] (shows COMPLETE: it's a talk-to quest) -> Kelsey Fargo outside Echo Ridge Mine (47.2, 32.2), back in Northshire. Chain: The Big Picture [91752] (Sack of "Picture" Books from Shinyfinder Narf -> Marshal McBride 48.9, 41.6) -> Follow That Kobold! [91758] (Tordrin Sternblade behind the abbey, 51.2, 40.8) -> Shhh! We're Hunting Kobolds [91772] (ends at Marshal Dughan, Goldshire 42.1, 65.9) -> Book Return [91775] (675 xp)
