@@ -8,6 +8,7 @@ Usage:
   tools/craftplan.py leatherworking --known    # only recipes I already know
   tools/craftplan.py leatherworking --gross    # ignore what the products are worth (material cost only)
   tools/craftplan.py leatherworking --de       # count disenchanting as a way to cash in products
+  tools/craftplan.py tailoring --no-make       # buy intermediates (bolts, thread) instead of crafting them
                                                # (on by default when this character has Enchanting)
   tools/craftplan.py leatherworking --floor 0.2  # minimum cost of a craft for ranking, as a share of its
                                                # materials (default 0.1; see below)
@@ -26,7 +27,7 @@ How it works:
   another character recorded. Otherwise the cheapest of: ForeverRecipes' vendor
   price (stack size, 10% at Honored, Bartering), warcraftdb's listed vendor price (per purchase, so it can
   overstate the unit price) and the AH. An intermediate I can craft costs the cheaper of buying it or
-  making it (what one craft costs divided by how many it makes).
+  making it (what one craft costs divided by how many it makes); --no-make always buys them.
 - What a craft is worth (unless --gross): the best of the AH price minus the 5% cut (not for
   bind-on-pickup products; the lower of the last scan's minimum buyout and the median of the last 7 scan
   days, so one day's spike doesn't count), the vendor sell price (Wowhead tooltip), and with --de the disenchant value
@@ -133,6 +134,7 @@ def main(argv):
         return False
 
     vendor_ok, known_only, gross, de_flag = flag("--vendor"), flag("--known"), flag("--gross"), flag("--de")
+    no_make = flag("--no-make")
     flag("--net")  # resale is the default now; still accepted so old notes keep working
     floor = 0.10
     if "--floor" in argv:
@@ -252,7 +254,7 @@ def main(argv):
     fr_ids = {sid for sid, r in fr["recipes"].items() if r["line"] == line} if line else set()
     known_creates = {k.get("creates") for k in known.values() if k.get("creates")}
     known_names = {(k.get("name") or "").lower() for k in known.values()}
-    recipes, skipped, currency_only = {}, {}, {}
+    recipes, grey, skipped, currency_only = {}, {}, {}, {}
     for sid in sorted(set(wt_rows) | fr_ids | set(known)):
         fr_r = fr["recipes"].get(sid) or {}
         wt = wt_rows.get(sid)
@@ -300,7 +302,7 @@ def main(argv):
             if skill_req > stop:
                 continue
         th = tuple(fr_r["th"]) if fr_r.get("th") and meta.get("thresholdsKnown", True) else thresholds(sid)
-        if not th or th[3] <= cur:
+        if not th:
             continue
         if k and k.get("reagents"):
             reagents = [(x["id"], x["name"], x["count"]) for x in k["reagents"]]
@@ -310,12 +312,14 @@ def main(argv):
             reagents = reagents_from_tooltip(sid)
         if not reagents:
             continue
-        recipes[sid] = {"id": sid, "name": name, "known": bool(k), "skill": skill_req, "learn": learn,
-                        "th": th, "reagents": reagents, "creates": product[0],
-                        "qty": (product[1] or 1) * (1 + master_chef)}
+        rc = {"id": sid, "name": name, "known": bool(k), "skill": skill_req, "learn": learn,
+              "th": th, "reagents": reagents, "creates": product[0],
+              "qty": (product[1] or 1) * (1 + master_chef)}
+        # a grey recipe gives no skill, but can still make an intermediate (Bolt of Linen Cloth at 75)
+        (recipes if th[3] > cur else grey)[sid] = rc
 
     # unit cost of each reagent (buy, or craft an intermediate from a known/learnable recipe)
-    by_output = {rc["creates"]: rc for rc in recipes.values() if rc["creates"]}
+    by_output = {rc["creates"]: rc for rc in list(grey.values()) + list(recipes.values()) if rc["creates"]}
     memo = {}
     intermediates = {}
 
@@ -325,7 +329,7 @@ def main(argv):
         buy, where = price(iid)
         best = (buy, where)
         rc = by_output.get(iid)
-        if rc and depth < 2:
+        if rc and depth < 2 and not no_make:
             parts = [unit(r[0], depth + 1)[0] for r in rc["reagents"]]
             if all(p is not None for p in parts):
                 craft = sum(p * r[2] for p, r in zip(parts, rc["reagents"])) / rc["qty"]
