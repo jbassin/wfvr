@@ -50,6 +50,7 @@ tools/char.py json [section]  # raw data
 tools/char.py chars           # list snapshotted characters; --char Name-Realm to choose one
 ```
 
+- **Two characters**: **Jubal** (Night Elf Hunter, the main) and **Calliope** (Human Priest, alt, started 2026-11-24). Every tool (`char.py`, `bio.py`, `db.py`, `upgrades.py`, `craftplan.py`) uses the last captured character; for the other one set `WOW_CHAR=Calliope` (or `--char Name` on char.py/bio.py). Check the name line of `char.py`'s summary before answering, and if it's unclear which character a question is about, ask.
 - WoW only writes to disk on **/reload, logout, or exiting the game**. The summary shows when the snapshot was taken. If it's stale and the question depends on current state (location, quests, bags), ask me to type **`/snap`** in game (captures and reloads).
 - The bank is only captured while the bank window is open (Forever uses bank tabs; the capture refreshes on every item move until the window closes). `char.py bank` warns when the bank capture is older than the rest of the snapshot. Treat it as "what was in the bank then", and cross-check Syndicator if it matters. Recipes (profession window) and flight paths (flight map) work the same way.
 - Gear in bags/equipment carries `blocked` (the red tooltip lines, e.g. "Mail", "Requires Level 20") and `stats` (real stats incl. random suffixes). **Check `blocked` before calling any item wearable or an upgrade**. For talent/ability questions use `tree`/`abilities` (Forever's real text) before any web source; `char.py` prints it as CAN'T USE. `prof` lists armor/weapon proficiencies.
@@ -148,7 +149,7 @@ Caveats:
 
 ## "What's next": use `notes/next.md`
 
-`notes/next.md` is the running to-do list. **Start every "what's next" answer from it**, and cross it against the fresh snapshot to tick off what's done. Whenever you recommend something I haven't done yet (a quest to pick up, a purchase, training), add it there, so a later answer can't drop it. The quest log only shows quests I've accepted, never ones I was told to go pick up.
+`notes/next.md` is Jubal's running to-do list; Calliope's is `notes/next-calliope.md`. **Start every "what's next" answer from it**, and cross it against the fresh snapshot to tick off what's done. Whenever you recommend something I haven't done yet (a quest to pick up, a purchase, training), add it there, so a later answer can't drop it. The quest log only shows quests I've accepted, never ones I was told to go pick up.
 
 ## Before giving me a plan that costs real playtime
 

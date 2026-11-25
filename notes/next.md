@@ -2,6 +2,8 @@
 
 Updated 2026-11-23 09:45. Jubal is level 24 (30,945/31,700), in Stormwind with 4g 66s. Hearth: Darkshire (ready). Flight paths: Rut'theran, Auberdine, Astranaar, Stonetalon Peak. Missy is level 21 with Claw 2 and Bite 3. All class spells through 22 are trained (Hunter's Mark learned 11-21). **Skip Scorpid Sting** (70s): in Forever it only lowers the target's hit chance by 2% and takes the one sting slot Serpent Sting uses.
 
+- [ ] **Train Aimed Shot (Rank 2)** (level 28; Jubal dinged 28 on 11-24): 67s 50c at Jocaste, Darnassus (her recorded 11-19 list), 75s list price. `db.py train` hid it until 11-24 because of a rank-matching bug. The priest alt Calliope has a separate list: `notes/next-calliope.md`
+
 Done since the last update (verified with bio.py and the snapshot): level-20 training, Expert Skinning (142/225), Short Ash Bow and Forest Leather Bracers, the Stonetalon trip (On Guard 1070/1085, Stonetalon Peak flight path, Super Reaper, A Gnome's Respite), Raene's Cleansing 991/1023, Zoram Strand, A Lost Master, Trek to Ashenvale, the Astranaar flight path, Wetlands 942/98461, and the Westfall/Deadmines quests. Buzzbox 323 [1002] isn't in the log anymore and was never turned in, so it was probably abandoned.
 
 ## Duskwood (plan 11-23; mobs mostly 23-26, so yellow at 24). Hub: Darkshire
