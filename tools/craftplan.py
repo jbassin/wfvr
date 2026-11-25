@@ -9,6 +9,8 @@ Usage:
   tools/craftplan.py leatherworking --gross    # ignore what the products are worth (material cost only)
   tools/craftplan.py leatherworking --de       # count disenchanting as a way to cash in products
                                                # (on by default when this character has Enchanting)
+  tools/craftplan.py leatherworking --floor 0.2  # minimum cost of a craft for ranking, as a share of its
+                                               # materials (default 0.1; see below)
 
 How it works:
 - Recipes: the ones I know (exact reagents from the snapshot's tradeskill capture, recorded when the
@@ -24,18 +26,23 @@ How it works:
   price (stack size, 10% at Honored, Bartering), warcraftdb's listed vendor price (per purchase, so it can
   overstate the unit price) and the AH. An intermediate I can craft costs the cheaper of buying it or
   making it (what one craft costs divided by how many it makes).
-- What a craft is worth (unless --gross): the best of the AH minimum buyout minus the 5% cut (not for
-  bind-on-pickup products), the vendor sell price (Wowhead tooltip), and with --de the disenchant value
+- What a craft is worth (unless --gross): the best of the AH price minus the 5% cut (not for
+  bind-on-pickup products; the lower of the last scan's minimum buyout and the median of the last 7 scan
+  days, so one day's spike doesn't count), the vendor sell price (Wowhead tooltip), and with --de the disenchant value
   at AH prices minus the cut (ForeverRecipes' disenchant tables, which it calls provisional). Master Chef's
   extra output counts for Cooking. AH resale assumes the market takes what you post at the minimum buyout.
-- At each skill point it picks the recipe with the lowest expected net cost per point, (cost - worth) /
-  chance. A recipe that pays for itself counts as free, and among free ones the highest chance wins: this
-  is a leveling plan, so it won't pick a 20%-chance recipe just because 5 profitable crafts per point make
-  more gold. A recipe I'd have to learn has its cost spread over the points it can cover.
+- At each skill point it picks the recipe with the lowest expected net cost per point: (cost - worth) /
+  chance, except that a craft never counts as cheaper than --floor (default 10%) of its materials. That
+  floor stands for time, undercuts and unsold stock. Without it a profitable recipe would win at any
+  chance, so the plan would take 114 green crafts over 22 orange ones (seen 2026-11-24). It's a leveling
+  plan, so it favours fewer crafts over squeezing out more profit. A recipe I'd have to learn has its cost
+  spread over the points it can cover.
 - The shopping list subtracts what's in my bags and bank.
 """
 import json
+import math
 import os
+import statistics
 import re
 import sys
 import time
@@ -113,7 +120,8 @@ def learn_tag(rc):
     if lr["kind"] == "vendor":
         return (f"BUY pattern from {lr['name']} ({lr['zone'] or '?'}) {money(lr['cost'])}, needs {rc['skill']}"
                 + (", LIMITED STOCK" if lr.get("limited") else ""))
-    return f"LEARN at trainer {money(lr['cost'])}, needs {rc['skill']}"
+    who = f" {lr['name']} ({lr['zone'] or '?'})" if lr.get("name") else ""
+    return f"LEARN at trainer{who} {money(lr['cost'])}, needs {rc['skill']}"
 
 
 def main(argv):
@@ -125,6 +133,11 @@ def main(argv):
 
     vendor_ok, known_only, gross, de_flag = flag("--vendor"), flag("--known"), flag("--gross"), flag("--de")
     flag("--net")  # resale is the default now; still accepted so old notes keep working
+    floor = 0.10
+    if "--floor" in argv:
+        i = argv.index("--floor")
+        floor = float(argv[i + 1])
+        del argv[i:i + 2]
     if not argv:
         sys.exit(__doc__)
     prof = argv[0].lower()
@@ -161,6 +174,7 @@ def main(argv):
     my_spells = frdata.known_spell_ids(snap)
     use_de = de_flag or any((s.get("name") or "").lower() == "enchanting" for s in snap.get("skills") or [])
     master_chef = tal["master_chef"] if line == COOKING else 0.0
+    my_zone = (snap.get("location") or {}).get("zone")
 
     con = connect()
     pname = con.execute("SELECT profession FROM recipes WHERE lower(profession)=? LIMIT 1", (prof,)).fetchone()
@@ -179,6 +193,16 @@ def main(argv):
     def ah(iid):
         row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
         return row[0] if row and row[0] else None
+
+    def ah_sell(iid):
+        """AH price to value a product at: the lower of the last scan and the median of the last 7 scan days."""
+        row = con.execute("SELECT min_price, history FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
+        if not row or not row["min_price"]:
+            return None
+        hist = json.loads(row["history"] or "{}")
+        days = [v.get("low") or v.get("high") for _, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:]]
+        days = [d for d in days if d]
+        return min(row["min_price"], statistics.median(days)) if days else row["min_price"]
 
     def item_name(iid):
         n = con.execute("SELECT name FROM item_names WHERE id=?", (iid,)).fetchone() or \
@@ -252,7 +276,8 @@ def main(argv):
             if any(o["kind"] == "automatic" for o in opts):
                 learn = {"kind": "automatic", "cost": 0}
             elif trainers:
-                learn = min(trainers, key=lambda o: (o["cost"], o["skill"] or 0))
+                # a trainer in the zone I'm in beats a few copper saved across the world
+                learn = min(trainers, key=lambda o: (o["zone"] != my_zone, o["cost"], o["skill"] or 0))
                 skill_req = max(skill_req, learn["skill"] or 0)
             elif wt and "trainer" in (wt["sources"] or "").split(","):
                 learn = {"kind": "trainer", "cost": wt["cost"] or 0, "skill": wt["skill"]}
@@ -318,7 +343,7 @@ def main(argv):
             continue
         rc["cost"], rc["route"], rc["value"] = total, None, 0
         if not gross and rc["creates"]:
-            rs = frdata.resale(fr, rc["creates"], rc["qty"], ah(rc["creates"]), sell_price(rc["creates"]), ah, de=use_de)
+            rs = frdata.resale(fr, rc["creates"], rc["qty"], ah_sell(rc["creates"]), sell_price(rc["creates"]), ah, de=use_de)
             rc["route"], rc["value"] = rs["best"]
         rc["eff"] = total - rc["value"]  # negative: a craft makes money
 
@@ -333,7 +358,7 @@ def main(argv):
             p = frdata.chance(rc["th"], s, tal["overtime"])
             if p <= 0:
                 continue
-            per_point = max(0.0, rc["eff"]) / p
+            per_point = max(rc["eff"], floor * rc["cost"]) / p
             if sid not in learned:
                 covers = max(1, min(rc["th"][3], stop) - s)
                 per_point += (rc["learn"]["cost"] or 0) / covers
@@ -404,18 +429,42 @@ def main(argv):
         print(f"- cap {cap}: train the next {pname} rank at a trainer to go past it"
               + (f" (rank spells at skill {', '.join(str(r[0]) for r in ranks)})" if ranks else ""))
 
+    # intermediates I'll craft (e.g. bolts of cloth) are replaced by their own reagents, two levels deep
+    made = {}
+    frontier = [iid for iid in need if unit(iid)[1].startswith("craft")]
+    for _ in range(2):
+        nxt = []
+        for iid in frontier:
+            if iid in made:
+                continue
+            rc = by_output[iid]
+            to_make = max(0, need[iid][1] - bags.get(iid, 0) - bank.get(iid, 0))
+            crafts = math.ceil(to_make / rc["qty"]) if to_make else 0
+            made[iid] = (to_make, crafts, rc)
+            for sub, sn, sc in rc["reagents"]:
+                need[sub] = (sn, need.get(sub, (sn, 0))[1] + sc * crafts)
+                if unit(sub)[1].startswith("craft") and sub not in made:
+                    nxt.append(sub)
+        frontier = nxt
+
     print(f"\n## Shopping list (minus what's in your bags and bank; bank as of {snap.get('bankCapturedAt') or 'never'})")
     shop_total = 0
-    for iid, (n, cnt) in sorted(need.items(), key=lambda kv: kv[1][0]):
+    for iid, (n, cnt) in sorted(need.items(), key=lambda kv: (kv[0] not in made, kv[1][0])):
         have_b, have_k = bags.get(iid, 0), bank.get(iid, 0)
+        line_ = f"- {n} [{iid}]: need {cnt}, have {have_b}" + (f" + {have_k} in bank" if have_k else "")
+        if iid in made:
+            to_make, crafts, rc = made[iid]
+            if to_make:
+                line_ += (f" -> MAKE {to_make}" + (f" ({crafts} crafts)" if crafts != to_make else "")
+                          + f" with {rc['name']}, cheaper than buying at {money(price(iid)[0])}; reagents below")
+            print(line_)
+            continue
         buy = max(0, cnt - have_b - have_k)
         u, where = unit(iid)
-        line_ = f"- {n} [{iid}]: need {cnt}, have {have_b}" + (f" + {have_k} in bank" if have_k else "")
         if buy:
             c = (u or 0) * buy
             shop_total += c
-            verb = "make" if where.startswith("craft") else "buy"
-            line_ += f" -> {verb} {buy} @ {money(u)} ({where}) = {money(c)}"
+            line_ += f" -> buy {buy} @ {money(u)} ({where}) = {money(c)}"
         print(line_)
     for sid, rc in intermediates.items():
         if sid in need_ids_crafted(need, by_output) and sid not in [lr[0] for lr in learn_list]:
@@ -426,13 +475,14 @@ def main(argv):
             print(f"- buy the {n} pattern from {lr['name']} ({lr['zone'] or '?'}): {money(lr['cost'])}, needs skill {sk}"
                   + (" (limited stock)" if lr.get("limited") else ""))
         elif lr["kind"] == "trainer":
-            print(f"- learn {n}: {money(lr['cost'])} (trainer, needs skill {sk})")
+            who = f" {lr['name']} ({lr['zone'] or '?'})" if lr.get("name") else ""
+            print(f"- learn {n}: {money(lr['cost'])} (trainer{who}, needs skill {sk})")
     print(f"Total to spend: ~{money(shop_total)} (materials at the prices above; expected crafts, so +/- a few)")
     if total_back:
         net = shop_total - total_back
         print(f"Selling the products as suggested brings back ~{money(total_back)}, so "
               + (f"the whole run nets ~{money(-net)} profit" if net < 0 else f"the net cost is ~{money(net)}")
-              + " (AH sales at your last scan's minimum buyout, after the 5% cut)")
+              + " (AH sales at the lower of the last scan and the 7-day median, after the 5% cut)")
     if skipped:
         print("\nSkipped (no price): " + "; ".join(f"{k}: {v}" for k, v in sorted(skipped.items())))
     if currency_only:
