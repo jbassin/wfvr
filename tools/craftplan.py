@@ -47,9 +47,15 @@ How it works:
   disenchanter for materials a later craft needs (Reinforced Linen Capes -> Strange Dust for cloak enchants;
   a greater essence splits into three lesser and three lesser combine into one), and only then to its sale
   route. "Later" is a later segment of the same profession; across professions the Order section
-  sequences the steps. Quantities are expected values, and the recipe choices themselves are still made
-  per profession (valuing products at their sale price), so the pooling only changes the shopping list
-  and the totals.
+  sequences the steps. Quantities are expected values.
+- Joint recipe choice: pass 1 plans each profession on its own. Later passes re-plan each one knowing what
+  the last pass's crafts still bought and had left over: a product (or its disenchant) that covers a need
+  counts at the buy price until that need is covered, and another profession's leftover costs what it
+  would have sold for until it runs out. It repeats until the recipes stop changing (or, if they cycle,
+  takes the cheapest pass). On Calliope (2026-11-25) it swapped Enchant Boots - Minor Stamina (4 bought
+  Strange Dust) for Enchant Bracer - Lesser Stamina (1 Soul Dust from disenchanting her Azure Silk
+  Hoods). The floor still prefers fewer crafts, so the joint plan can spend less up front yet net a
+  little more; it prints the per-profession figures to compare.
 """
 import json
 import math
@@ -70,9 +76,11 @@ WCDB_CACHE = os.path.join(build_db.ROOT, "data", "warcraftdb")
 WCDB_URL = "https://forever.warcraftdb.com/api/data/node/spell/{}"
 MAX_AGE = 14 * 86400
 COOKING = 185
-ROUTE_TEXT = {"AH": "sells on the AH for", "Vendor": "vendors for", "DE": "disenchants into"}
+ROUTE_TEXT = {"AH": "sells on the AH for", "Vendor": "vendors for", "DE": "disenchants into",
+              "Keep": "kept for a later craft, worth"}
 # greater essence -> lesser: one splits into three, three combine into one (Wowhead Forever tooltips, 2026-11-25)
 ESSENCES = {10939: 10938, 11082: 10998, 11135: 11134, 11175: 11174, 16203: 16202}
+GREATER = {v: k for k, v in ESSENCES.items()}
 
 
 def thresholds(spell_id):
@@ -246,7 +254,7 @@ def main(argv):
             return None, "vendor (price not recorded: check `tools/db.py sells`)"
         return None, "no price"
 
-    def plan_profession(prof, target):
+    def plan_profession(prof, target, want, spare):
         """The cheapest skill-up route for one profession: segments of the same recipe, plus what the
         shopping list needs to price and expand reagents (unit, by_output, intermediates)."""
         ts = next((v for k, v in (snap.get("tradeskills") or {}).items() if k.lower() == prof), None)
@@ -254,8 +262,6 @@ def main(argv):
         if not skill_row:
             sys.exit(f"snapshot has no {prof} skill")
         cur, cap = skill_row["rank"], skill_row["max"]
-        if not ts:
-            print(f"(no recipe capture for {prof}: open its window in game, then /snap; planning from trainer data only)")
         known = {r["id"]: r for r in (ts or {}).get("recipes") or [] if r.get("id")}
         line = frdata.LINE_BY_NAME.get(prof)
         master_chef = tal["master_chef"] if line == COOKING else 0.0
@@ -363,22 +369,82 @@ def main(argv):
             return best
 
         for sid, rc in list(recipes.items()):
-            total = 0
+            total, units = 0, []
             for iid, name, cnt in rc["reagents"]:
                 u, where = unit(iid)
-                if u is None:
+                if u is None and spare.get(iid, 0) <= 1e-9:
                     skipped[rc["name"]] = f"no price for {name} ({where})"
                     total = None
                     break
-                total += u * cnt
+                units.append((iid, cnt, u))
+                total += (u if u is not None else sale_value(iid)) * cnt
             if total is None:
                 del recipes[sid]
                 continue
-            rc["cost"], rc["route"], rc["value"] = total, None, 0
+            rc["units"], rc["de_mats"] = units, []
+            rc["cost"], rc["route"], rc["value"], rc["sale_route"], rc["sale"] = total, None, 0, None, 0
             if not gross and rc["creates"]:
-                rs = frdata.resale(fr, rc["creates"], rc["qty"], ah_sell(rc["creates"]), sell_price(rc["creates"]), ah, de=use_de)
-                rc["route"], rc["value"] = rs["best"]
+                c, q = rc["creates"], rc["qty"]
+                rs = frdata.resale(fr, c, q, ah_sell(c), sell_price(c), ah, de=use_de)
+                rc["route"], rc["value"] = rc["sale_route"], rc["sale"] = rs["best"]
+                if use_de:
+                    rc["de_mats"] = [(m["item"], m["expected"]) for m in frdata.de_value(fr, c, ah)[1] if m["expected"]]
             rc["eff"] = total - rc["value"]  # negative: a craft makes money
+
+        # ------------------------------------------------------------ joint pricing, used up as the plan goes
+        # want: what crafts (any profession) still need of an item; a product or disenchant that covers it counts
+        # at the buy price until it's covered. spare: what other professions' crafts have left over; using it
+        # costs what it would have sold for until it runs out.
+        w, sp = dict(want), dict(spare)
+
+        def wanted(iid):
+            """What one `iid` is worth to a craft that still needs it (its buy price), or None."""
+            if w.get(iid, 0) > 1e-9:
+                return price(iid)[0]
+            lesser, greater = ESSENCES.get(iid), GREATER.get(iid)
+            if lesser and w.get(lesser, 0) > 1e-9 and price(lesser)[0]:
+                return 3 * price(lesser)[0]
+            if greater and w.get(greater, 0) > 1e-9 and price(greater)[0]:
+                return price(greater)[0] / 3
+            return None
+
+        def use_want(iid, q):
+            take = min(q, w.get(iid, 0))
+            if take > 0:
+                w[iid] -= take
+                q -= take
+            lesser, greater = ESSENCES.get(iid), GREATER.get(iid)
+            if q > 0 and lesser and w.get(lesser, 0) > 0:
+                take = min(q, w[lesser] / 3)
+                w[lesser] -= take * 3
+                q -= take
+            if q > 0 and greater and w.get(greater, 0) > 0:
+                take = min(q, w[greater] * 3)
+                w[greater] -= take / 3
+
+        def now(rc):
+            """(cost, value, route) of one craft at this point of the plan, or None if a reagent has no price."""
+            if not w and not sp:
+                return rc["cost"], rc["value"], rc["route"]
+            cost = 0
+            for iid, cnt, u in rc["units"]:
+                if sp.get(iid, 0) > 1e-9:
+                    cost += min(sale_value(iid), u if u is not None else sale_value(iid)) * cnt
+                elif u is None:
+                    return None
+                else:
+                    cost += u * cnt
+            route, value = rc["sale_route"], rc["sale"]
+            if not gross and rc["creates"]:
+                q = rc["qty"]
+                k = wanted(rc["creates"])
+                if k and k * q > value:
+                    route, value = "Keep", k * q
+                if any(wanted(m) for m, _ in rc["de_mats"]):
+                    v = q * sum(e * (wanted(m) or (ah(m) or 0) * (1 - frdata.AH_CUT)) for m, e in rc["de_mats"])
+                    if v > value:
+                        route, value = "DE", v
+            return cost, value, route
 
         # ------------------------------------------------------------ greedy plan
         plan, learned = [], set(sid for sid, rc in recipes.items() if rc["known"])
@@ -391,32 +457,55 @@ def main(argv):
                 p = frdata.chance(rc["th"], s, tal["overtime"])
                 if p <= 0:
                     continue
-                per_point = max(rc["eff"], floor * rc["cost"]) / p
+                cv = now(rc)
+                if cv is None:
+                    continue
+                cost, value, route = cv
+                eff = cost - value
+                per_point = max(eff, floor * cost) / p
                 if sid not in learned:
                     covers = max(1, min(rc["th"][3], stop) - s)
                     per_point += (rc["learn"]["cost"] or 0) / covers
-                key = (round(per_point), -p, rc["eff"] / p)
+                key = (round(per_point), -p, eff / p)
                 if best is None or key < best[0]:
-                    best = (key, sid, p)
+                    best = (key, sid, p, cost, value, route)
             if not best:
-                plan.append((s, None, 0))
+                plan.append((s, None, 0, 0, 0, None))
                 break
-            _, sid, p = best
+            _, sid, p, cost, value, route = best
             learned.add(sid)
-            plan.append((s, sid, p))
+            plan.append((s, sid, p, cost, value, route))
+            rc, n = recipes[sid], 1 / p
+            if route == "Keep":
+                use_want(rc["creates"], rc["qty"] * n)
+            elif route == "DE":
+                for m, e in rc["de_mats"]:
+                    use_want(m, e * rc["qty"] * n)
+            for iid, cnt, _ in rc["units"]:
+                if sp.get(iid, 0) > 0:
+                    sp[iid] = max(0.0, sp[iid] - cnt * n)
             s += 1
 
-        # compress into segments
+        # compress into segments; cost and worth are averages over the segment's crafts
         segs = []
-        for s, sid, p in plan:
+        for s, sid, p, cost, value, route in plan:
             if sid is None:
                 segs.append({"from": s, "to": s, "sid": None})
                 break
-            if segs and segs[-1]["sid"] == sid:
-                segs[-1]["to"] = s + 1
-                segs[-1]["crafts"] += 1 / p
-            else:
-                segs.append({"from": s, "to": s + 1, "sid": sid, "crafts": 1 / p})
+            if not (segs and segs[-1]["sid"] == sid):
+                segs.append({"from": s, "to": s, "sid": sid, "crafts": 0.0, "cost": 0.0, "value": 0.0, "routes": {}})
+            g = segs[-1]
+            g["to"] = s + 1
+            g["crafts"] += 1 / p
+            g["cost"] += cost / p
+            g["value"] += value / p
+            g["routes"][route] = g["routes"].get(route, 0) + 1 / p
+        for g in segs:
+            if g["sid"] is not None:
+                g["cost"] /= g["crafts"]
+                g["value"] /= g["crafts"]
+                g["route"] = max(g["routes"], key=g["routes"].get)
+                g["eff"] = g["cost"] - g["value"]
 
         for g in segs:
             if g["sid"] is not None:
@@ -426,38 +515,163 @@ def main(argv):
                 "segs": segs, "unit": unit, "by_output": by_output, "intermediates": intermediates,
                 "skipped": skipped, "currency_only": currency_only, "master_chef": master_chef}
 
-    plans = [plan_profession(p, t) for p, t in wanted]
-
     # ------------------------------------------------------------ pool what the crafts make
-    # Every segment's reagents are demands; every segment's products are supply. A product goes, in order of
-    # preference, to a later craft that uses it as is (silk bolts made for skill, then sewn into hoods),
-    # into the disenchanter for materials a later craft uses (capes -> Strange Dust for cloak enchants),
-    # or to its sale route. "Later" means a later segment of the same profession; another profession's
-    # crafts can use it at any point, and the Order section sequences them.
-    stock = dict(bags)
-    for iid, c in bank.items():
-        stock[iid] = stock.get(iid, 0) + c
-    demands, producers, flows = [], [], []
-    for pi, P in enumerate(plans):
-        for si, g in enumerate(P["segs"]):
-            if g["sid"] is None:
-                continue
-            g["key"], g["plan"], rc = (pi, si), P, g["rc"]
-            for iid, n, c in rc["reagents"]:
-                q = c * g["n"]
-                take = min(q, stock.get(iid, 0))
-                stock[iid] = stock.get(iid, 0) - take
-                demands.append({"key": (pi, si), "seg": g, "iid": iid, "name": n, "qty": q, "stock": take,
-                                "left": q - take})
-            if rc["creates"]:
-                units = g["n"] * rc["qty"]
-                g["prod"] = {"key": (pi, si), "seg": g, "iid": rc["creates"], "units": units, "left": units,
-                             "each": rc["value"] / rc["qty"] if rc["route"] else 0, "de_units": 0, "de_got": {},
-                             "de_left": {}, "route": rc["route"]}
-                producers.append(g["prod"])
+    def evaluate(plans):
+        """Pool the plans' products into their later crafts, then build the shopping list.
+        Every segment's reagents are demands; every segment's products are supply. A product goes, in order of
+        preference, to a later craft that uses it as is (silk bolts made for skill, then sewn into hoods),
+        into the disenchanter for materials a later craft uses (capes -> Strange Dust for cloak enchants),
+        or to its sale route. "Later" means a later segment of the same profession; another profession's
+        crafts can use it at any point, and the Order section sequences them."""
+        stock = dict(bags)
+        for iid, c in bank.items():
+            stock[iid] = stock.get(iid, 0) + c
+        demands, producers, flows = [], [], []
+        for pi, P in enumerate(plans):
+            for si, g in enumerate(P["segs"]):
+                if g["sid"] is None:
+                    continue
+                g["key"], g["plan"], rc = (pi, si), P, g["rc"]
+                for iid, n, c in rc["reagents"]:
+                    q = c * g["n"]
+                    take = min(q, stock.get(iid, 0))
+                    stock[iid] = stock.get(iid, 0) - take
+                    demands.append({"key": (pi, si), "seg": g, "iid": iid, "name": n, "qty": q, "stock": take,
+                                    "left": q - take})
+                if rc["creates"]:
+                    units = g["n"] * rc["qty"]
+                    g["prod"] = {"key": (pi, si), "seg": g, "iid": rc["creates"], "units": units, "left": units,
+                                 "each": rc["sale"] / rc["qty"], "de_units": 0, "de_got": {}, "de_left": {},
+                                 "route": rc["sale_route"]}
+                    producers.append(g["prod"])
 
-    def eligible(src, dst):
-        return src[0] != dst[0] or src[1] < dst[1]
+        def eligible(src, dst):
+            return src[0] != dst[0] or src[1] < dst[1]
+
+        def open_demand(src, iid):
+            """How much of `iid` (in its own units) crafts after `src` could still use."""
+            return sum(d["left"] / ratio(iid, d["iid"]) for d in demands
+                       if d["left"] > 1e-9 and ratio(iid, d["iid"]) and eligible(src["key"], d["key"]))
+
+        def feed(src, iid, qty, kind):
+            """Hand up to qty of iid from producer src to crafts that can use it; returns how much went."""
+            used = 0.0
+            for exact in (True, False):
+                for d in demands:
+                    r = ratio(iid, d["iid"])
+                    if not r or (r == 1) != exact or d["left"] <= 1e-9 or not eligible(src["key"], d["key"]):
+                        continue
+                    take = min(qty - used, d["left"] / r)
+                    if take * r < 0.5:  # crumbs would only tie the order together
+                        continue
+                    d["left"] -= take * r
+                    used += take
+                    flows.append({"src": src, "dst": d, "iid": iid, "qty": take, "gives": take * r, "kind": kind})
+            return used
+
+        for p in producers:
+            p["left"] -= feed(p, p["iid"], p["left"], "keep")
+        if use_de:
+            for p in producers:
+                if p["left"] <= 1e-9:
+                    continue
+                mats = [(m["item"], m["expected"]) for m in frdata.de_value(fr, p["iid"], ah)[1] if m["expected"]]
+                if not mats:
+                    continue  # not disenchantable, or ForeverRecipes has no table for it
+                if p["route"] == "DE":
+                    units = p["left"]
+                else:
+                    # disenchant only as many as later crafts can use, and only when the materials (at what I'd
+                    # pay for them) are worth more than the planned sale
+                    if sum(e * (price(m)[0] or 0) for m, e in mats) <= p["each"]:
+                        continue
+                    units = min(p["left"], max(open_demand(p, m) / e for m, e in mats))
+                if units < 0.5:
+                    continue
+                p["de_units"] = units
+                p["left"] -= units
+                for m, e in mats:
+                    got = e * units
+                    p["de_got"][m] = got
+                    p["de_left"][m] = got - feed(p, m, got, "de")
+
+        total_back = 0.0
+        if not gross:
+            for p in producers:
+                total_back += p["left"] * p["each"]
+                for m, q in p["de_left"].items():
+                    total_back += q * (ah(m) or 0) * (1 - frdata.AH_CUT)
+
+        # ---- shopping list: what's still missing is bought, or crafted when that's cheaper (bolts of cloth)
+        lines, made, learn_list = {}, {}, []
+        for P in plans:
+            for g in P["segs"]:
+                rc = g.get("rc")
+                if rc and not rc["known"] and rc["id"] not in [lr[0] for lr in learn_list]:
+                    learn_list.append((rc["id"], rc["name"], rc["learn"], rc["skill"]))
+
+        def line_for(iid, name):
+            return lines.setdefault(iid, {"name": name, "need": 0, "stock": 0, "inside": 0.0, "src": {},
+                                          "buy": 0.0, "unit": None})
+
+        for d in demands:
+            L = line_for(d["iid"], d["name"])
+            L["need"] += d["qty"]
+            L["stock"] += d["stock"]
+        inside_value = 0
+        for f in flows:
+            L = lines[f["dst"]["iid"]]
+            L["inside"] += f["gives"]
+            how = (f"disenchanting {item_name(f['src']['iid'])}" if f["kind"] == "de"
+                   else f"your {seg_label(f['src']['seg'])} crafts")
+            if f["iid"] != f["dst"]["iid"]:
+                how += f" ({item_name(f['iid'])}, {'split' if ratio(f['iid'], f['dst']['iid']) > 1 else 'combined'})"
+            L["src"][how] = L["src"].get(how, 0) + f["gives"]
+            inside_value += f["gives"] * (price(f["dst"]["iid"])[0] or 0)
+
+        for P in plans:
+            unit, by_output = P["unit"], P["by_output"]
+            rem = {}
+            for d in demands:
+                if d["seg"]["plan"] is P and d["left"] > 1e-9:
+                    rem[d["iid"]] = rem.get(d["iid"], 0) + d["left"]
+            frontier = list(rem)
+            for _ in range(2):
+                nxt = []
+                for iid in frontier:
+                    q = rem.get(iid, 0)
+                    if q <= 1e-9 or not unit(iid)[1].startswith("craft"):
+                        continue
+                    rc = by_output[iid]
+                    to_make = math.ceil(q - 1e-6)
+                    crafts = math.ceil(to_make / rc["qty"])
+                    m = made.setdefault(iid, [0, 0, rc])
+                    m[0] += to_make
+                    m[1] += crafts
+                    rem[iid] = 0
+                    if rc["id"] in P["intermediates"] and rc["id"] not in [lr[0] for lr in learn_list]:
+                        learn_list.append((rc["id"], rc["name"], rc["learn"], rc["skill"]))
+                    for sub, sn, sc in rc["reagents"]:
+                        q2 = sc * crafts
+                        take = min(q2, stock.get(sub, 0))
+                        stock[sub] = stock.get(sub, 0) - take
+                        L = line_for(sub, sn)
+                        L["need"] += q2
+                        L["stock"] += take
+                        rem[sub] = rem.get(sub, 0) + q2 - take
+                        nxt.append(sub)
+                frontier = nxt
+            for iid, q in rem.items():
+                if q > 1e-9 and iid not in made:
+                    L = lines[iid]
+                    L["buy"] += q
+                    L["unit"] = unit(iid)
+
+        shop_total = sum(math.ceil(L["buy"] - 1e-6) * (L["unit"][0] or 0) for L in lines.values() if L["unit"])
+        shop_total += sum(lr["cost"] or 0 for _, _, lr, _ in learn_list)
+        return {"demands": demands, "producers": producers, "flows": flows, "lines": lines, "made": made,
+                "learn_list": learn_list, "shop_total": shop_total, "total_back": total_back,
+                "inside_value": inside_value, "net": shop_total - total_back}
 
     def ratio(have, want):
         """How many `want` one `have` turns into, or None."""
@@ -469,62 +683,61 @@ def main(argv):
             return 1 / 3  # combine three lesser essences into a greater
         return None
 
-    def open_demand(src, iid):
-        """How much of `iid` (in its own units) crafts after `src` could still use."""
-        return sum(d["left"] / ratio(iid, d["iid"]) for d in demands
-                   if d["left"] > 1e-9 and ratio(iid, d["iid"]) and eligible(src["key"], d["key"]))
-
-    def feed(src, iid, qty, kind):
-        """Hand up to qty of iid from producer src to crafts that can use it; returns how much went."""
-        used = 0.0
-        for exact in (True, False):
-            for d in demands:
-                r = ratio(iid, d["iid"])
-                if not r or (r == 1) != exact or d["left"] <= 1e-9 or not eligible(src["key"], d["key"]):
-                    continue
-                take = min(qty - used, d["left"] / r)
-                if take * r < 0.5:  # crumbs would only tie the order together
-                    continue
-                d["left"] -= take * r
-                used += take
-                flows.append({"src": src, "dst": d, "iid": iid, "qty": take, "gives": take * r, "kind": kind})
-        return used
-
-    for p in producers:
-        p["left"] -= feed(p, p["iid"], p["left"], "keep")
-    if use_de:
-        for p in producers:
-            if p["left"] <= 1e-9:
-                continue
-            mats = [(m["item"], m["expected"]) for m in frdata.de_value(fr, p["iid"], ah)[1] if m["expected"]]
-            if not mats:
-                continue  # not disenchantable, or ForeverRecipes has no table for it
-            if p["route"] == "DE":
-                units = p["left"]
-            else:
-                # disenchant only as many as later crafts can use, and only when the materials (at what I'd
-                # pay for them) are worth more than the planned sale
-                if sum(e * (price(m)[0] or 0) for m, e in mats) <= p["each"]:
-                    continue
-                units = min(p["left"], max(open_demand(p, m) / e for m, e in mats))
-            if units < 0.5:
-                continue
-            p["de_units"] = units
-            p["left"] -= units
-            for m, e in mats:
-                got = e * units
-                p["de_got"][m] = got
-                p["de_left"][m] = got - feed(p, m, got, "de")
-
-    total_back = 0.0
-    if not gross:
-        for p in producers:
-            total_back += p["left"] * p["each"]
-            for m, q in p["de_left"].items():
-                total_back += q * (ah(m) or 0) * (1 - frdata.AH_CUT)
-
     def seg_label(g):
         return f"{g['plan']['pname']} {g['from']}->{g['to']}"
+
+    def sale_value(iid):
+        """What one `iid` would fetch: the AH after the cut, else the vendor."""
+        a = ah_sell(iid)
+        return a * (1 - frdata.AH_CUT) if a else sell_price(iid)
+
+    def joint_inputs(ev, pi):
+        """What re-planning plan `pi` should know from the last pass: how much of each item crafts still
+        want (what was bought, plus what plan pi itself supplied, since it's being re-decided), and what the
+        other plans have spare (sold leftovers, plus what they handed to plan pi)."""
+        want, spare = {}, {}
+        for f in ev["flows"]:
+            if f["src"]["key"][0] == pi:
+                want[f["dst"]["iid"]] = want.get(f["dst"]["iid"], 0) + f["gives"]
+            elif f["dst"]["key"][0] == pi:
+                spare[f["iid"]] = spare.get(f["iid"], 0) + f["qty"]
+        for d in ev["demands"]:
+            if d["left"] > 1e-9:
+                want[d["iid"]] = want.get(d["iid"], 0) + d["left"]
+        for p in ev["producers"]:
+            if p["key"][0] == pi:
+                continue
+            if p["left"] > 1e-9:
+                spare[p["iid"]] = spare.get(p["iid"], 0) + p["left"]
+            for m, q in p["de_left"].items():
+                spare[m] = spare.get(m, 0) + q
+        return want, spare
+
+    # ------------------------------------------------------------ plan, pool, re-plan with joint prices
+    # Pass 1 plans each profession on its own. Each later pass re-plans every profession knowing what the
+    # last pass's crafts still needed and had left over, until the recipes stop changing.
+    passes, inputs, seen = [], [({}, {}) for _ in wanted], {}
+    for _ in range(5):
+        plans = [plan_profession(p, t, *inputs[i]) for i, (p, t) in enumerate(wanted)]
+        ev = evaluate(plans)
+        sig = tuple(tuple((g.get("sid"), g["from"], g["to"]) for g in P["segs"]) for P in plans)
+        passes.append((ev["net"], plans, ev, sig))
+        if gross or sig in seen:
+            break
+        seen[sig] = len(passes) - 1
+        inputs = [joint_inputs(ev, i) for i in range(len(wanted))]
+    settled = gross or len(passes) == 1 or passes[-1][3] == passes[-2][3]
+    if settled:
+        pick = passes[-1]
+    else:  # a cycle, or no fixed point in time: the cheapest pass of the ones tried after the first
+        pick = min(passes[seen.get(sig, 1):], key=lambda x: x[0])
+    _, plans, ev, sig = pick
+    first = passes[0]
+    demands, producers, flows = ev["demands"], ev["producers"], ev["flows"]
+    lines, made, learn_list = ev["lines"], ev["made"], ev["learn_list"]
+    for P in plans:
+        if not P["ts"]:
+            print(f"(no recipe capture for {P['pname']}: open its window in game, then /snap; planning from trainer data only)")
 
     def flow_lines(p):
         out = []
@@ -551,7 +764,6 @@ def main(argv):
         return out
 
     # ------------------------------------------------------------ print each plan
-    learn_list = []
     for P in plans:
         pname, ts, cur, stop, cap, goal, ranks = (P[k] for k in ("pname", "ts", "cur", "stop", "cap", "goal", "ranks"))
         master_chef = P["master_chef"]
@@ -577,36 +789,40 @@ def main(argv):
             rc, crafts = g["rc"], g["n"]
             o, y, gr, x = rc["th"]
             colour = "orange" if g["to"] <= y else "orange/yellow" if g["from"] < y else "yellow"
-            if not rc["known"] and rc["id"] not in [lr[0] for lr in learn_list]:
-                learn_list.append((rc["id"], rc["name"], rc["learn"], rc["skill"]))
             mats = ", ".join(f"{c}x {n}" for _, n, c in rc["reagents"])
             worth = ""
-            if rc["route"]:
-                net = crafts * rc["eff"]
-                worth = (f"; {ROUTE_TEXT[rc['route']]} {money(rc['value'])} each, so "
-                         + (f"~{money(-net)} PROFIT ({-rc['eff'] / rc['cost']:.1%} margin)" if net < 0
-                            else f"~{money(net)} net"))
-            made = f" (makes {rc['qty']:g} each)" if rc["qty"] != 1 else ""
-            print(f"- {g['from']}->{g['to']}: {rc['name']} x~{crafts}{made} ({colour}; {o}/{y}/{gr}/{x}) [{learn_tag(rc)}]  "
-                  f"{mats} = {money(rc['cost'])} each, ~{money(crafts * rc['cost'])}{worth}")
+            if g["route"]:
+                net = crafts * g["eff"]
+                worth = (f"; {ROUTE_TEXT[g['route']]} {money(round(g['value']))} each, so "
+                         + (f"~{money(round(-net))} PROFIT ({-g['eff'] / g['cost']:.1%} margin)" if net < 0
+                            else f"~{money(round(net))} net"))
+            made_ = f" (makes {rc['qty']:g} each)" if rc["qty"] != 1 else ""
+            print(f"- {g['from']}->{g['to']}: {rc['name']} x~{crafts}{made_} ({colour}; {o}/{y}/{gr}/{x}) [{learn_tag(rc)}]  "
+                  f"{mats} = {money(round(g['cost']))} each, ~{money(round(crafts * g['cost']))}{worth}")
             for t in flow_lines(g["prod"]) if g.get("prod") else []:
                 print(f"    {t}")
         if stop < goal:
             print(f"- cap {cap}: train the next {pname} rank at a trainer to go past it"
                   + (f" (rank spells at skill {', '.join(str(r[0]) for r in ranks)})" if ranks else ""))
 
+    if not gross and first[3] != sig:
+        print(f"\n(joint pricing changed the recipes: a product a later craft needs counts at what buying it would cost,"
+              f" until that need is covered. Choosing recipes per profession instead would spend"
+              f" ~{money(round(first[2]['shop_total']))} up front, net ~{money(round(first[0]))}"
+              + ("" if settled else "; the passes didn't settle, so this is the cheapest of them") + ")")
+
     # ------------------------------------------------------------ order across professions
     if len(plans) > 1:
         nodes = [g for P in plans for g in P["segs"] if g["sid"] is not None]
         deps = {id(g): set() for g in nodes}
         for P in plans:
-            prev = None
+            prev_g = None
             for g in P["segs"]:
                 if g["sid"] is None:
                     continue
-                if prev is not None:
-                    deps[id(g)].add(id(prev))
-                prev = g
+                if prev_g is not None:
+                    deps[id(g)].add(id(prev_g))
+                prev_g = g
         for f in flows:
             if f["src"]["seg"] is not f["dst"]["seg"]:
                 deps[id(f["dst"]["seg"])].add(id(f["src"]["seg"]))
@@ -628,68 +844,7 @@ def main(argv):
             print("(some steps feed each other both ways: do them side by side)")
 
     # ------------------------------------------------------------ shopping list
-    lines, made = {}, {}
-
-    def line_for(iid, name):
-        return lines.setdefault(iid, {"name": name, "need": 0, "stock": 0, "inside": 0.0, "src": {},
-                                      "buy": 0.0, "unit": None})
-
-    for d in demands:
-        L = line_for(d["iid"], d["name"])
-        L["need"] += d["qty"]
-        L["stock"] += d["stock"]
-    inside_value = 0
-    for f in flows:
-        L = lines[f["dst"]["iid"]]
-        L["inside"] += f["gives"]
-        how = (f"disenchanting {item_name(f['src']['iid'])}" if f["kind"] == "de"
-               else f"your {seg_label(f['src']['seg'])} crafts")
-        if f["iid"] != f["dst"]["iid"]:
-            how += f" ({item_name(f['iid'])}, {'split' if ratio(f['iid'], f['dst']['iid']) > 1 else 'combined'})"
-        L["src"][how] = L["src"].get(how, 0) + f["gives"]
-        inside_value += f["gives"] * (price(f["dst"]["iid"])[0] or 0)
-
-    # what's still missing is bought, or crafted when that's cheaper (bolts of cloth), two levels deep
-    for P in plans:
-        unit, by_output = P["unit"], P["by_output"]
-        rem = {}
-        for d in demands:
-            if d["seg"]["plan"] is P and d["left"] > 1e-9:
-                rem[d["iid"]] = rem.get(d["iid"], 0) + d["left"]
-        frontier = list(rem)
-        for _ in range(2):
-            nxt = []
-            for iid in frontier:
-                q = rem.get(iid, 0)
-                if q <= 1e-9 or not unit(iid)[1].startswith("craft"):
-                    continue
-                rc = by_output[iid]
-                to_make = math.ceil(q - 1e-6)
-                crafts = math.ceil(to_make / rc["qty"])
-                m = made.setdefault(iid, [0, 0, rc])
-                m[0] += to_make
-                m[1] += crafts
-                rem[iid] = 0
-                if rc["id"] in P["intermediates"] and rc["id"] not in [lr[0] for lr in learn_list]:
-                    learn_list.append((rc["id"], rc["name"], rc["learn"], rc["skill"]))
-                for sub, sn, sc in rc["reagents"]:
-                    q2 = sc * crafts
-                    take = min(q2, stock.get(sub, 0))
-                    stock[sub] = stock.get(sub, 0) - take
-                    L = line_for(sub, sn)
-                    L["need"] += q2
-                    L["stock"] += take
-                    rem[sub] = rem.get(sub, 0) + q2 - take
-                    nxt.append(sub)
-            frontier = nxt
-        for iid, q in rem.items():
-            if q > 1e-9 and iid not in made:
-                L = lines[iid]
-                L["buy"] += q
-                L["unit"] = unit(iid)
-
     print(f"\n## Shopping list (minus what's in your bags and bank; bank as of {snap.get('bankCapturedAt') or 'never'})")
-    shop_total = 0
     for iid, L in sorted(lines.items(), key=lambda kv: (kv[0] not in made, kv[1]["name"])):
         have_b, have_k = bags.get(iid, 0), bank.get(iid, 0)
         line_ = f"- {L['name']} [{iid}]: need {L['need']}, have {have_b}" + (f" + {have_k} in bank" if have_k else "")
@@ -703,25 +858,22 @@ def main(argv):
         buy = math.ceil(L["buy"] - 1e-6)
         if buy:
             u, where = L["unit"]
-            c = (u or 0) * buy
-            shop_total += c
-            line_ += f" -> buy {buy} @ {money(u)} ({where}) = {money(c)}"
+            line_ += f" -> buy {buy} @ {money(u)} ({where}) = {money((u or 0) * buy)}"
         print(line_)
     for _, n, lr, sk in learn_list:
-        shop_total += lr["cost"] or 0
         if lr["kind"] == "vendor":
             print(f"- buy the {n} pattern from {lr['name']} ({lr['zone'] or '?'}): {money(lr['cost'])}, needs skill {sk}"
                   + (" (limited stock)" if lr.get("limited") else ""))
         elif lr["kind"] == "trainer":
             who = f" {lr['name']} ({lr['zone'] or '?'})" if lr.get("name") else ""
             print(f"- learn {n}: {money(lr['cost'])} (trainer{who}, needs skill {sk})")
-    print(f"Total to spend: ~{money(shop_total)} (materials at the prices above; expected crafts, so +/- a few)")
-    if inside_value:
-        print(f"Your own crafts supply ~{money(round(inside_value))} of the materials (at what buying them would cost;"
+    print(f"Total to spend: ~{money(round(ev['shop_total']))} (materials at the prices above; expected crafts, so +/- a few)")
+    if ev["inside_value"]:
+        print(f"Your own crafts supply ~{money(round(ev['inside_value']))} of the materials (at what buying them would cost;"
               " disenchant yields are expected values from ForeverRecipes' provisional tables)")
-    if total_back:
-        net = shop_total - total_back
-        print(f"Selling {'the rest of ' if flows else ''}the products as suggested brings back ~{money(round(total_back))}, so "
+    if ev["total_back"]:
+        net = ev["net"]
+        print(f"Selling {'the rest of ' if flows else ''}the products as suggested brings back ~{money(round(ev['total_back']))}, so "
               + (f"the whole run nets ~{money(round(-net))} profit" if net < 0 else f"the net cost is ~{money(round(net))}")
               + " (AH sales at the lower of the last scan and the 7-day median, after the 5% cut)")
     skipped = {k: v for P in plans for k, v in P["skipped"].items()}
