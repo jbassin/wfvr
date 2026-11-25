@@ -2,17 +2,16 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-11-24 22:00 (snapshot 21:57, Stormwind Trade District). Started 2026-11-24. Level 8 (3668/5400), 1g 80s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
+Updated 2026-11-24 22:30 (snapshot 22:26, Stormwind). Started 2026-11-24. Level 8 (3668/5400), 1g 36s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring 47/75, Enchanting 11/75 (snapshot 21:57)
-Both learned in Stormwind. Journeyman (past 75) needs level 10 and skill 50.
-- [ ] **Tailoring 47 -> 75** (`WOW_CHAR=Calliope tools/craftplan.py tailoring`, 21:57; AH scan 11-24 19:32), ~54 crafts, ~37s spent, ~31s back:
-  - Learn **Brown Linen Vest** and **Brown Linen Pants** at Lawrence Schneider (53.5, 81.6), 50c each. ForeverRecipes data; her visit at skill 1 recorded only 5 recipes, so check that both are in the window
-  - Buy **156 Linen Cloth** on the AH (~20c, 32k listed) and **54 Coarse Thread** from Edna Mullby (64.7, 71.3), 10c. Spin 78 Bolts (40c each vs 50c on the AH, plus a small chance of points before 50)
-  - **47->64: Brown Linen Vest x~30.** Sells for ~61c on the AH (cost 49c)
-  - **64->75: Brown Linen Pants x~24. Disenchant them** (green, item level 10) into Strange Dust / Lesser Magic Essence, ~2s each at AH prices, or keep them for Enchanting. Disenchant the first pair to check it works at Enchanting 11
+## Professions: Tailoring 75/75, Enchanting 33/75 (snapshot 22:26)
+Tailoring hit 75 at 22:22 (Brown Linen Vest + Pants). Disenchanting the pants worked at Enchanting 11 (first Lesser Magic Essence 22:24). **Both are capped at 75 until Journeyman, which needs level 10** (she's 8) and skill 50.
+- [ ] **Enchanting 33 -> 75** (`WOW_CHAR=Calliope tools/craftplan.py enchanting`, 22:30; AH scan 11-24 19:32): learn **Enchant Chest - Inferior Stamina** from Lucan Cordell or Betty Quin (53, 74), 50c. Cast it ~43 times on her own Friar's Robes of the Light (each cast replaces the last). 1 Strange Dust each: she has 28, so buy ~15 on the AH (~1s, 8.6k listed). Orange to 70, yellow to 90, ~16s total
+  - Don't buy Strange Dust from Jessara Cordell: 8s each, 4 in stock
+  - Her 27 Motes of Magic and 6 Lesser Magic Essence aren't needed. Motes only feed recipes that go grey by 25. Minor Deflect (known, orange to 80) uses an Essence but needs a bracer, and she has none
+- [ ] At 10: train Journeyman Tailoring and Enchanting, then rerun craftplan for both
 - [ ] Then back at the Tower (Betty -> Kitta 4.5 min): **An Enchanting Lesson [91753]** (480 xp): disenchant Crude Wax Effigies from Kobold Geomancers into 3 Luminous Residue
 - [ ] Camping 101: Tailoring [97925] (turn in: Eldrin) and Camping 101: Enchanting [97917] (turn in: Betty Quin) from Sam Sarsaparilla, Goldshire (44.9, 63.4), if offered
 
