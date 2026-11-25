@@ -72,6 +72,14 @@ C_SpecializationInfo.GetTalentInfo = function() return nil end
 C_Traits.GetNodeInfo = function() return nil end
 handlers(nil, "PLAYER_LOGOUT")
 print("after flaky logout, talents kept:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].talents.tabs[1].talents[1] ~= nil)
+-- torn-down logout (max health 0, zero XP/money, stale level) must not replace the good capture
+local realHM, realLevel = UnitHealthMax, UnitLevel
+UnitHealthMax = function() return 0 end
+UnitLevel = function() return 2 end
+handlers(nil, "PLAYER_LOGOUT")
+local td = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
+print("torn-down logout skipped:", td.basics.hp == 578 and td.basics.level ~= 2, td.skippedCapture and td.skippedCapture.reason)
+UnitHealthMax, UnitLevel = realHM, realLevel
 -- stable: Classic-style API
 function GetNumStableSlots() return 1 end
 function GetStablePetInfo(i) if i == 1 then return "icon", "Missy", 14, "Spider", "Loyalty Level 1" end end

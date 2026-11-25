@@ -1135,9 +1135,23 @@ local function captureMacroIcons()
   return out
 end
 
+-- Some logouts (including the /reload that /snap does, which fires PLAYER_LOGOUT too) run after
+-- Forever has torn the player down: max health 0, XP 0/0, money 0, a stale level, no map position.
+-- None of those are "empty", so the per-section fallback below doesn't catch them; saving would
+-- wipe the last good capture. A live player (even dead or a ghost) always has max health > 0.
+local function playerTornDown()
+  local hp = try(UnitHealthMax, "player")
+  return not hp or hp == 0
+end
+
 capture = function(reason)
   local key = charKey()
   local prev = ClaudeSnapshotDB[key] or {}
+  if prev.basics and playerTornDown() then
+    prev.skippedCapture = { reason = reason, at = date("%Y-%m-%d %H:%M:%S") }
+    ClaudeSnapshotDB._last = key
+    return prev
+  end
   local snap = { reason = reason, bank = prev.bank, bankCapturedAt = prev.bankCapturedAt,
     stable = prev.stable, stableCapturedAt = prev.stableCapturedAt,
     beastTraining = prev.beastTraining, tradeskills = prev.tradeskills, flightPaths = prev.flightPaths, sectionAge = {} }

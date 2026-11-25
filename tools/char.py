@@ -193,6 +193,11 @@ def show_basics(s):
     hp = f"{b['hpCurrent']}/{b.get('hp')}" if b.get("hpCurrent") is not None else f"{b.get('hp')} max"
     print(f"- HP {hp}, {b.get('powerType')} {b.get('power')} max")
     print(f"- Captured {b.get('capturedAt')} ({age/3600:.1f}h ago, via {s.get('reason')}); client {b.get('clientVersion')}.{b.get('clientBuild')}")
+    if not b.get("hp"):
+        print("- **BROKEN CAPTURE** (max HP 0: the game had already torn the character down); don't trust level/XP/money/location. Ask for a /snap.")
+    sk = s.get("skippedCapture")
+    if isinstance(sk, dict):
+        print(f"- (a {sk.get('reason')} capture at {sk.get('at')} was skipped: the character was already torn down, so this older capture was kept)")
 
 
 def show_location(s):
