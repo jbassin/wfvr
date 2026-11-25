@@ -2,14 +2,17 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-11-24 20:50 (snapshot 20:40, at the Tower of Azora). Started 2026-11-24. Level 7 (267/4500), at the Tower of Azora, 2g 2s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
+Updated 2026-11-24 22:00 (snapshot 21:57, Stormwind Trade District). Started 2026-11-24. Level 8 (3668/5400), 1g 80s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring + Enchanting (neither learned at 20:40)
-**Kitta Firewind (Tower of Azora) won't train an Apprentice.** Visited 20:38: no trainer window opened (no addon record, no Enchanting skill), and An Enchanting Lesson wasn't taken (probably needs Enchanting). warcraftdb lists Apprentice Enchanting for Kitta, but its teach lists don't show the gate. The user's rule, "learn Apprentice from a Journeyman", fits: by the same logic Georgio Bolero <Artisan Tailor> may refuse too.
-- [ ] **Learn both from Journeymen in Stormwind** (warcraftdb lists Apprentice for both; not yet confirmed in game): **Lawrence Schneider** <Journeyman Tailor> (53.5, 81.5), then **Betty Quin** <Journeyman Enchanter> (53.0, 73.7), 0.3 min apart. Goldshire -> Lawrence 2.7 min. Enchanting supplies: Jessara Cordell (52.8, 74.3). ~10c each. Betty is also the Camping 101: Enchanting turn-in
-- Closer tailoring option: **Eldrin** <Journeyman Tailor>, Eastvale (79.2, 69.0), 1.3 min from the Tower; Questie says trainer, warcraftdb has no list
+## Professions: Tailoring 47/75, Enchanting 11/75 (snapshot 21:57)
+Both learned in Stormwind. Journeyman (past 75) needs level 10 and skill 50.
+- [ ] **Tailoring 47 -> 75** (`WOW_CHAR=Calliope tools/craftplan.py tailoring`, 21:57; AH scan 11-24 19:32), ~54 crafts, ~37s spent, ~31s back:
+  - Learn **Brown Linen Vest** and **Brown Linen Pants** at Lawrence Schneider (53.5, 81.6), 50c each. ForeverRecipes data; her visit at skill 1 recorded only 5 recipes, so check that both are in the window
+  - Buy **156 Linen Cloth** on the AH (~20c, 32k listed) and **54 Coarse Thread** from Edna Mullby (64.7, 71.3), 10c. Spin 78 Bolts (40c each vs 50c on the AH, plus a small chance of points before 50)
+  - **47->64: Brown Linen Vest x~30.** Sells for ~61c on the AH (cost 49c)
+  - **64->75: Brown Linen Pants x~24. Disenchant them** (green, item level 10) into Strange Dust / Lesser Magic Essence, ~2s each at AH prices, or keep them for Enchanting. Disenchant the first pair to check it works at Enchanting 11
 - [ ] Then back at the Tower (Betty -> Kitta 4.5 min): **An Enchanting Lesson [91753]** (480 xp): disenchant Crude Wax Effigies from Kobold Geomancers into 3 Luminous Residue
 - [ ] Camping 101: Tailoring [97925] (turn in: Eldrin) and Camping 101: Enchanting [97917] (turn in: Betty Quin) from Sam Sarsaparilla, Goldshire (44.9, 63.4), if offered
 
