@@ -29,7 +29,7 @@ Both capped at 22:42. Enchanting 33 -> 75 on Enchant Chest - Inferior Stamina (o
 ## Other quests in the log (22:42)
 - [ ] Book Return [91775]: Picture Book: Fun with Elementals (6/6 Lost Books done) -> Marshal Dughan (42.1, 65.9)
 - [ ] Bounty on Garrick Padfoot [6]: Garrick's Head -> Deputy Willem, Northshire (48.2, 42.9)
-- [ ] Camping 101: Fishing [97920]: fishing skill 20
+- [ ] Camping 101: Fishing [97920]: fishing skill 20. Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
 
 ## Training
 - Level 10: Lesser Heal 3, Mind Blast, Resurrection, Shadow Word: Pain 2 (3s each). Tailoring/Enchanting Journeyman needs level 10 and skill 50
