@@ -17,7 +17,8 @@ Step 1 (fits the budget, ~1g up front, ~33s back):
 - [ ] Lucan Cordell: learn Enchant Cloak - Minor Protection (2s, needs 90; **unverified that Lucan teaches it**, his 11-25 record predates Journeyman). Cast it on her own equipped cape with the dust: ~26 casts, 97 -> ~120
 Later (needs more gold):
 - [ ] Enchanting ~120 -> 150: ~23 more cloak enchants, then Enchant Boots - Minor Stamina x~15 (14s, needs 125, 4 dust each). About 105 Strange Dust (~1g 12s at AH)
-- [ ] Tailoring 90 -> 150 (`craftplan.py tailoring --no-make`): Linen Boots / Soft-soled Linen Boots to 100, Bolt of Silk Cloth to 120, Azure Silk Hood, Small Silk Pack, Bolt of Mageweave. Keep the silk bolts made at 100-120 for the hoods and packs: craftplan buys 49 bolts at 8s 40c and sells the 38 it made
+- [ ] Tailoring 90 -> 150: Linen Boots / Soft-soled Linen Boots to 100, Bolt of Silk Cloth to 120 (keep them for the Azure Silk Hoods and Small Silk Packs), Bolt of Mageweave to 150
+- Joint plan: `WOW_CHAR=Calliope tools/craftplan.py tailoring enchanting --no-make` (11-25: ~11g 62s up front, ~4g 22s of it covered by her own disenchants and bolts, ~3g 57s net)
 - Leftovers: 6 Lesser Magic Essence (Enchant Bracer - Minor Deflect needs a bracer; Princess Must Die! offers Brass-studded Bracers), 27 Motes of Magic (no skill use past 25)
 
 ## Gear (upgrades.py, AH scan 11-24 19:32; buy, don't craft: she's capped at 75, so crafting gives no skill, and the AH is about the price of the mats)
