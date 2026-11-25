@@ -355,7 +355,7 @@ def main(argv):
             sys.exit(f"unknown slot {s!r}; choose from {', '.join(SLOTS)}")
 
     data, _ = char.load()
-    snap = data.get(data.get("_last")) or {}
+    snap = data.get(char.pick(data)) or {}
     b = snap.get("basics", {})
     level, cls, name = b.get("level"), b.get("class"), b.get("name")
     prof = snap.get("proficiencies") or {}

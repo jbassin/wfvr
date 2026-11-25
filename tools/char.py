@@ -7,7 +7,7 @@ Usage:
   tools/char.py <section> ...    # gear, stats, bags, bank, talents, skills,
                                  # rep, quests, spells, pet, buffs, location, cvars, all
   tools/char.py json [section]   # raw JSON
-  tools/char.py --char Name-Realm ...  # pick a character (default: last captured)
+  tools/char.py --char Name ...  # pick a character (default: last captured; or set WOW_CHAR=Name)
   tools/char.py chars            # list captured characters
 """
 import json
@@ -18,6 +18,22 @@ import time
 
 WOW = os.environ.get("WOW_DIR", "/mnt/c/blizzard_games/World of Warcraft/_forever_")
 ACCOUNT_GLOB = os.path.join(WOW, "WTF", "Account")
+
+
+def pick(data, want=None):
+    """Snapshot key to use: `want` or $WOW_CHAR (a name, any case, realm optional), else the last
+    captured character. Several keys can share a name (an old realm spelling): take the newest."""
+    want = want or os.environ.get("WOW_CHAR")
+    if not want:
+        return data.get("_last")
+    if want in data:
+        return want
+    name = want.split("-")[0].lower()
+    keys = [k for k, v in data.items() if not str(k).startswith("_") and isinstance(v, dict)
+            and str(k).split("-")[0].lower() == name]
+    if not keys:
+        sys.exit(f"no snapshot for {want!r}; have: {[k for k in data if not str(k).startswith('_')]}")
+    return max(keys, key=lambda k: (data[k].get("basics") or {}).get("capturedEpoch") or 0)
 
 
 def find_sv():
@@ -567,11 +583,12 @@ JSON_KEYS = {"gear": "equipment", "rep": "reputation"}
 
 def main(argv):
     data, path = load()
-    char = data.get("_last")
+    want = None
     if "--char" in argv:
         i = argv.index("--char")
-        char = argv[i + 1]
+        want = argv[i + 1]
         del argv[i : i + 2]
+    char = pick(data, want) if argv[:1] != ["chars"] else None
     if argv[:1] == ["chars"]:
         for k in data:
             if not str(k).startswith("_"):

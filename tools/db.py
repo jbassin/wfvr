@@ -25,6 +25,7 @@ Usage:
   tools/db.py sql "<SELECT ...>"             raw query (tables: npcs npc_spawns objects object_spawns
                                              quests quest_xp quest_givers items item_sources ah_prices zones)
 Options: --faction A|H (default: from character data), --all
+Character: the last one captured; set WOW_CHAR=Name to use another (also char.py, bio.py, upgrades.py, craftplan.py).
 """
 import json
 import math
@@ -77,7 +78,8 @@ def player():
     try:
         import char
         data, _ = char.load()
-        s = data.get(data.get("_last")) or {}
+        key = char.pick(data)
+        s = data.get(key) or {}
         b, loc = s.get("basics", {}), s.get("location", {})
         p = {"class": b.get("class"), "race": b.get("race"), "level": b.get("level"), "money": b.get("money"),
              "faction": (b.get("faction") or "")[:1] or None, "zone": loc.get("zone"), "mapID": loc.get("mapID"),
@@ -87,7 +89,8 @@ def player():
         # exact spell IDs: rank-safe where names lack a rank (most spell names resolved by another class do)
         p["spell_ids"] = {d["id"] for d in s.get("spellDetails") or [] if isinstance(d, dict) and d.get("id")}
         p["skills"] = {k["name"]: k.get("rank") for k in (s.get("skills") or []) if isinstance(k, dict) and k.get("name")}
-        p["char"] = data.get("_last")
+        p["char"] = key
+        p["broken"] = not b.get("hp")  # max HP 0: captured after the character was torn down
         p["questDetails"] = {q["id"]: q for q in s.get("questDetails") or [] if isinstance(q, dict) and q.get("id")}
     except SystemExit:
         pass
@@ -95,9 +98,13 @@ def player():
         pass
     try:
         import bio
-        d, _ = bio.load(None)
+        d, _ = bio.load(p.get("char"))
         done = {e.get("QuestId") for e in d.get("AUTOBIOGRAPHER_EVENTS_CHAR") or [] if e.get("Type") == 12}
         p["completed"] = (p.get("completed") or set()) | done
+        if p.get("broken"):  # torn-down capture: its level is stale; AutoBiographer's last ding isn't
+            dings = [e.get("LevelNum") for e in d.get("AUTOBIOGRAPHER_EVENTS_CHAR") or [] if e.get("Type") == 2 and e.get("LevelNum")]
+            if dings and max(dings) > (p.get("level") or 0):
+                p["level"] = max(dings)
         if not p.get("class"):
             acct = os.path.join(build_db.WOW, "WTF", "Account")
             for a in os.listdir(acct):

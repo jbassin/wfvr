@@ -103,7 +103,7 @@ def main(argv):
     target = int(argv[1]) if len(argv) > 1 else None
 
     data, _ = char.load()
-    snap = data.get(data.get("_last")) or {}
+    snap = data.get(char.pick(data)) or {}
     ts = next((v for k, v in (snap.get("tradeskills") or {}).items() if k.lower() == prof), None)
     skill_row = next((s for s in snap.get("skills") or [] if (s.get("name") or "").lower() == prof), None)
     if not skill_row:

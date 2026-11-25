@@ -12,7 +12,7 @@ Usage:
   tools/bio.py kills [N]            # most-killed units
   tools/bio.py gear                 # gear change log
   tools/bio.py zones                # zones/subzones visited
-  tools/bio.py --char Name-Realm ...
+  tools/bio.py --char Name ...  (or set WOW_CHAR=Name; default: most recently played)
 """
 import glob
 import os
@@ -35,8 +35,13 @@ KILL_TAGGED = (0, 1, 2)  # KillTrackingType keys for tagged kills (counted for X
 
 
 def find_file(char):
-    pattern = os.path.join(WOW, "WTF", "Account", "*", "*", char or "*", "SavedVariables", "AutoBiographer.lua")
-    files = sorted(glob.glob(pattern), key=os.path.getmtime)
+    """AutoBiographer file for `char` or $WOW_CHAR (a name, any case, realm optional), else the
+    most recently played character."""
+    want = (char or os.environ.get("WOW_CHAR") or "").split("-")[0].lower()
+    pattern = os.path.join(WOW, "WTF", "Account", "*", "*", "*", "SavedVariables", "AutoBiographer.lua")
+    files = [f for f in glob.glob(pattern)
+             if not want or os.path.basename(os.path.dirname(os.path.dirname(f))).split("-")[0].lower() == want]
+    files.sort(key=os.path.getmtime)
     if not files:
         sys.exit(f"No AutoBiographer data found for {char or 'any character'}")
     return files[-1]  # most recently played
