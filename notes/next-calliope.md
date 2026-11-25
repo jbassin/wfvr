@@ -2,22 +2,24 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-11-24 20:45 (snapshot 20:33). Started 2026-11-24. Level 7 (197/4500), in Goldshire, 2g 2s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
+Updated 2026-11-24 20:50 (snapshot 20:40, at the Tower of Azora). Started 2026-11-24. Level 7 (267/4500), at the Tower of Azora, 2g 2s. Hearth: Goldshire. Wearing Friar's Robes of the Light; Novice's Practice Wand (4 dps). Fishing and Cooking learned (secondary skills, no profession slot). Trained through 6 (Power Word: Shield, Smite 2).
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring + Enchanting (plan 11-24, neither learned at 20:33)
-**Eastern loop from Goldshire, ~8 min of running** (walk.py legs, plus ~15% for mobs; mobs along it are 7-10, yellow/orange at 7):
-1. [ ] Sam Sarsaparilla (44.9, 63.4): pick up **Camping 101: Tailoring [97925]** (turn in: Eldrin) and **Camping 101: Enchanting [97917]** (turn in: Betty Quin, Stormwind) if offered, 270 xp each. They teach a camping recipe "once you have shown proficiency" (the enchanting one is Enchanted Lute, skill 20)
-2. [ ] **Kitta Firewind**, Tower of Azora (64.9, 70.7), 2.0 min: learn **Enchanting** (teaches Apprentice through Expert, per warcraftdb). Pick up **An Enchanting Lesson [91753]** (480 xp)
-3. [ ] Turn in **Further Concerns [35]** (complete) at Guard Thomas (74.0, 72.2), 0.8 min from Kitta
-4. [ ] **Eldrin**, Eastvale Logging Camp (79.2, 69.0), 1.3 min on: learn **Tailoring**. **Unverified**: Questie calls Eldrin a trainer and Camping 101: Tailoring turns in there, but warcraftdb has no teach list. If no trainer list opens, learn it from Georgio Bolero in Stormwind (below)
-5. [ ] **Kobold Geomancers** (7-8) around (61-65, 50-58), 1.7 min from Eldrin: Crude Wax Effigies, disenchant them for 3 Luminous Residue (An Enchanting Lesson). Drop rate unknown: if the first ~5 Geomancers drop none, check the quest text. They also drop **Large Candles** (Kobold Candles [60]) and **Gold Dust** (Gold Dust Exchange [47]). Back to Goldshire 1.9 min
+## Professions: Tailoring + Enchanting (neither learned at 20:40)
+**Kitta Firewind (Tower of Azora) won't train an Apprentice.** Visited 20:38: no trainer window opened (no addon record, no Enchanting skill), and An Enchanting Lesson wasn't taken (probably needs Enchanting). warcraftdb lists Apprentice Enchanting for Kitta, but its teach lists don't show the gate. The user's rule, "learn Apprentice from a Journeyman", fits: by the same logic Georgio Bolero <Artisan Tailor> may refuse too.
+- [ ] **Learn both from Journeymen in Stormwind** (warcraftdb lists Apprentice for both; not yet confirmed in game): **Lawrence Schneider** <Journeyman Tailor> (53.5, 81.5), then **Betty Quin** <Journeyman Enchanter> (53.0, 73.7), 0.3 min apart. Goldshire -> Lawrence 2.7 min. Enchanting supplies: Jessara Cordell (52.8, 74.3). ~10c each. Betty is also the Camping 101: Enchanting turn-in
+- Closer tailoring option: **Eldrin** <Journeyman Tailor>, Eastvale (79.2, 69.0), 1.3 min from the Tower; Questie says trainer, warcraftdb has no list
+- [ ] Then back at the Tower (Betty -> Kitta 4.5 min): **An Enchanting Lesson [91753]** (480 xp): disenchant Crude Wax Effigies from Kobold Geomancers into 3 Luminous Residue
+- [ ] Camping 101: Tailoring [97925] (turn in: Eldrin) and Camping 101: Enchanting [97917] (turn in: Betty Quin) from Sam Sarsaparilla, Goldshire (44.9, 63.4), if offered
 
-Stormwind alternative (2.5-2.6 min from Goldshire): **Georgio Bolero** <Artisan Tailor> (53.1, 81.3) teaches Tailoring Apprentice through Expert (Journeyman at 10: 4s 50c; Expert at 20: 45s). **Betty Quin** (53.0, 73.7) teaches Apprentice Enchanting only and is the Camping 101: Enchanting turn-in. Jessara Cordell (52.8, 74.3) sells enchanting supplies. ~10c to learn each profession.
+## Tower of Azora area (in log 20:40)
+- [ ] **Delicate Instruments [91723]** (525 xp): 8 Kobold Geomancers (7-8) in Jasperlode Mine, around (61-65, 50-58) -> Hamish Bergwort (65.1, 69.8). Next: Delicate Instruments [91724]. The same Geomancers drop **Large Candles** (Kobold Candles [60]) and **Gold Dust** (Gold Dust Exchange [47])
+- [ ] **Further Concerns [35]** (complete) -> Guard Thomas (74.0, 72.2), 0.8 min from the Tower
+- [ ] Stolen Enchanting Supplies [91725] (quest level 10, 625 xp): 5 from the gnoll camps around Stone Cairn Lake -> Blixie Fitzwink (63.2, 72.6). Probably at 9-10
 
-## Quests in the log (20:33)
-- [ ] Gold Dust Exchange [47] (10 Gold Dust) and Kobold Candles [60] (8 Large Candles): any Elwynn kobolds; the Geomancers in step 5 drop both
+## Other quests in the log (20:40)
+- [ ] Gold Dust Exchange [47] (10 Gold Dust) and Kobold Candles [60] (8 Large Candles): any Elwynn kobolds; the Geomancers drop both
 - [ ] The Fargodeep Mine [62]: explore it, back to Marshal Dughan (42.1, 65.9)
 - [ ] Book Return [91775]: Picture Book: Fun with Elementals + 6 Lost Books -> Marshal Dughan (42.1, 65.9)
 - [ ] An Enticing Offer [99130]: 6 Vials of Animal Blood + 18 Duskweed Petals -> Remy "Two Times" (42.1, 67.3)
