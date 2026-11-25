@@ -84,6 +84,8 @@ def player():
              "x": loc.get("x"), "y": loc.get("y"), "completed": set(s["completedQuests"]) if isinstance(s.get("completedQuests"), list) else set()}
         spells = s.get("spells") if isinstance(s.get("spells"), dict) else {}
         p["spellbook"] = {x for tab in spells.values() if isinstance(tab, list) for x in tab}
+        # exact spell IDs: rank-safe where names lack a rank (most spell names resolved by another class do)
+        p["spell_ids"] = {d["id"] for d in s.get("spellDetails") or [] if isinstance(d, dict) and d.get("id")}
         p["skills"] = {k["name"]: k.get("rank") for k in (s.get("skills") or []) if isinstance(k, dict) and k.get("name")}
         p["char"] = data.get("_last")
         p["questDetails"] = {q["id"]: q for q in s.get("questDetails") or [] if isinstance(q, dict) and q.get("id")}
@@ -831,6 +833,26 @@ def cmd_train(con, args, p, fac):
     book = p.get("spellbook") or set()
     pets = {r["spell_id"] for r in con.execute("SELECT spell_id FROM pet_abilities WHERE class=?", (cls,))}
     rows = con.execute("SELECT * FROM class_spells WHERE class=? AND level<=? ORDER BY level, cost", (cls, lvl + ahead)).fetchall()
+    ids = p.get("spell_ids") if cls == p.get("class") else None
+    if ids:
+        # The catalog's spell names often lack "Rank N" (GetSpellSubtext only answers for some spells), so a
+        # name match would call Lesser Heal rank 2 known because rank 1 is. Match by ID instead; a rank also
+        # counts as known when a higher-level spell of the same name is in the spellbook.
+        by_name = {}
+        for r in con.execute("SELECT c.spell_id, c.level, s.name FROM class_spells c JOIN spell_names s ON s.id=c.spell_id"
+                             " WHERE c.class=?", (cls,)):
+            by_name.setdefault(r["name"], []).append((r["level"], r["spell_id"]))
+
+        def known(sid, label=None):
+            if sid in ids:
+                return True
+            nm = con.execute("SELECT name FROM spell_names WHERE id=?", (sid,)).fetchone()
+            ranks = by_name.get(nm["name"], []) if nm else []
+            mine = next((lv for lv, i in ranks if i == sid), None)
+            return mine is not None and any(i in ids and lv > mine for lv, i in ranks)
+    else:
+        def known(sid, label=None):
+            return is_known(label or spell_label(con, sid), book)
     print(f"## {cls.title()} training up to level {lvl + ahead} (you are {lvl})")
     if not resolved:
         print("(Many spell names aren't resolved yet; they fill in after one /reload with the updated addon. Unnamed spells can't be checked against your spellbook until then.)")
@@ -841,14 +863,13 @@ def cmd_train(con, args, p, fac):
         if not race_ok(r["races"], p):
             continue
         label = spell_label(con, r["spell_id"]) or f"spell {r['spell_id']}"
-        if is_known(label, book):
+        if known(r["spell_id"], label):
             continue  # already known
         if resolved and r["level"] < lvl - 10:
             continue  # very old ranks you probably skipped on purpose; still listed in the trainer
         reqs = ""
         if r["required_ids"]:
-            need = [spell_label(con, i) or f"spell {i}" for i in json.loads(r["required_ids"])]
-            missing = [n for n in need if not is_known(n, book)]
+            missing = [spell_label(con, i) or f"spell {i}" for i in json.loads(r["required_ids"]) if not known(i)]
             if missing and resolved:
                 reqs = f" (needs {', '.join(missing)})"
         if r["required_talent"]:
@@ -865,7 +886,7 @@ def cmd_train(con, args, p, fac):
         print("- Learned from quests:")
         for q in qs:
             label = spell_label(con, q["spell_id"]) or f"spell {q['spell_id']}"
-            if is_known(label, book):
+            if known(q["spell_id"], label):
                 continue
             qids = json.loads(q["quests"] or "[]")
             qn = "; ".join(f"{(con.execute('SELECT name FROM quests WHERE id=?', (i,)).fetchone() or {'name': '?'})['name']} [{i}]"
