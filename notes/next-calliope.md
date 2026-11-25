@@ -41,7 +41,7 @@ Later (needs more gold):
 - Main hand: Apprentice's Spellstaff from Rare Books once Staves are trained (see above)
 
 ## Other quests in the log (14:36)
-- [ ] Camping 101: Fishing [97920]: the snapshot shows Fishing 1/75 (needs 20). Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
+- [ ] Camping 101: Fishing [97920]: the snapshot shows Fishing 1/75 (needs 20). **She has no fishing pole** (the Runed Copper Rod in her bags is the enchanting rod): buy a Fishing Pole (23c) from Tharynn Bouden, Goldshire (41.8, 67.2), next to Marshal Dughan. Edna Mullby, Stormwind (64.7, 71.3) charged 23c in game 11-24; Drac Roughcut, Thelsamar (35.6, 49.1) also lists it. Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
 
 ## Training
 - Level 12: see the Elwynn section above. Level 10 spells and Divine Grace are done
