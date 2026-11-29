@@ -19,9 +19,13 @@ on the same machine as the repo.
 ### 1. Install the command-line tools
 
 ```sh
-brew install jj gh python luajit
+brew install jj git gh python luajit
 ```
 
+- **git 2.41 or newer.** jj runs `git` for fetch and push, and the Mac's built-in git (from Apple's
+  developer tools) is too old: `jj git fetch` fails with "Git does not recognize required option:
+  porcelain". If `git --version` still shows the old one after installing, run
+  `jj config set --user git.executable-path "$(brew --prefix)/bin/git"`.
 - **Python 3.10 or newer.** Check that `python3 --version` gives Homebrew's Python, not an older system
   one. Everything uses the standard library, except `icons.py`, which also needs Pillow
   (`brew install pillow`).
