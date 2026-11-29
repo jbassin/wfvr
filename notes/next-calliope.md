@@ -4,7 +4,19 @@ Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jub
 
 Updated 2026-11-25 14:45 (snapshot 14:36, Elwynn near the Tower of Azora). Started 2026-11-24. Level 11 (8035/8800), 1g 50s. Hearth: Goldshire. Flight paths: Ironforge, Dun Morogh, Stormwind, Elwynn. Trained through 11; Divine Grace learned. Wearing Lesser Magic Wand, Heavy Linen Gloves, Reinforced Linen Cape, Apprentice Wizard's Gown. Fishing and Cooking learned (secondary skills, no profession slot).
 
-## Next: wrap up Elwynn, then Loch Modan (plan 11-25)
+## Now: 15 -> 18, then Hall of Thanes (plan 11-28, snapshot 23:20, Loch Modan, 13409/14400)
+Loch Modan's south end still has a 4-quest chain, and turning in 237 dings 16. Mob levels from `db.py mobs`:
+- [ ] Turn in In Defense of the King's Lands [237] -> Gravelgaw (23.5, 76.4), 1,050 xp. Unlocks [263] from Wallbang next to him (23.5, 74.5): 10 Stonesplinter Shaman + 10 Bonesnappers (15-16, around 35, 92)
+- [ ] Banner of the Fallen [86585] (Mountaineer Ylva 31.8, 86.3, same area): plant the banner, kill Headsplitter (15-17). 1,250 xp -> Captain Rugelfuss (23.2, 73.7)
+- [ ] After 263: [217] from Rugelfuss, kill Grawmug (17) + Gnasher and Brawler (16), who stand together at ~34.7, 90.6. Three at once is hard for a priest at 16; try at 17 or with a group. 1,600 xp, reward pants (Frontier Britches / Lucky Trousers)
+- [ ] Gathering Idols [297] (in log, lvl 18): Carved Stone Idols drop from Stonesplinter Geomancers (17-18), Diggers and Berserk Troggs at the east dig site (~68-72, 62-66). OK at 17
+- [ ] Mountaineer Stormpike's Task [1339] (Kadrell, Thelsamar 32.6, 49.7) -> Stormpike at Algaz (24.8, 18.4), then Stormpike's Order [1338] to Stormwind. No record she's done it
+- Skip for now: Mercenaries [255] (Mo'grosh ogres are elites, 18-19), Dark Threat Looms chain (18-20, north dam)
+Redridge (16-18): west-side quests at 15-16: Dry Times, A Free Lunch, Hilary's Necklace, The Lost Tools, Encroaching Gnolls, Messenger to Stormwind/Westfall. West mobs 14-17; most of the zone is 17-21. Ironforge's Gearing Redridge [1618] (Tormus Deepforge 48.6, 42.5) is a 1,150 xp delivery there
+Hall of Thanes prep (Ironforge, pick up before running it): The Restless Dead [96394] (Afadra Dunwall 33.0, 48.2), Important Heirlooms [96403] (Thom Filch 32.2, 44.5). Old Ironforge Incursion [96393] is already in the log
+- Westfall's "... and that note you found" [79008] (complete) turns in at a plank in the southern Barrens (46.4, 73.9): park it
+
+## Older: wrap up Elwynn, then Loch Modan (plan 11-25)
 Elwynn turn-ins first (1,850 xp, enough for 12):
 - [ ] Deliver Thomas' Report [39] (complete) -> Marshal Dughan, Goldshire (42.1, 65.9). Opens Cloth and Leather Armor [59] (210 xp, optional)
 - [ ] Rare Books [91777] (complete) -> Brother Paxton, Northshire Abbey (49.6, 40.4). Every reward is CAN'T USE right now. **Apprentice's Spellstaff** (+4 spell power +2 Int, upgrades.py +6.5 over Fightin' Fish) becomes usable once she trains Staves from Woo Ping, Stormwind Trade District (63.9, 69.1). Woo Ping's price isn't recorded yet (Classic charges 10s)
