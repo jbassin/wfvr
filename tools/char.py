@@ -13,10 +13,15 @@ Usage:
 import json
 import os
 import re
+import shutil
 import sys
 import time
 
-WOW = os.environ.get("WOW_DIR", "/mnt/c/blizzard_games/World of Warcraft/_forever_")
+# The _forever_ folder: WSL path to the Windows PC's install, or the Mac default. $WOW_DIR overrides.
+WOW = os.environ.get("WOW_DIR", "/Applications/World of Warcraft/_forever_" if sys.platform == "darwin"
+                     else "/mnt/c/blizzard_games/World of Warcraft/_forever_")
+# Lua for the tools/*_export.lua scripts. Homebrew has no Lua 5.3, so the Mac uses LuaJIT (5.1, like WoW).
+LUA = shutil.which("lua5.3") or shutil.which("luajit") or "lua5.3"
 ACCOUNT_GLOB = os.path.join(WOW, "WTF", "Account")
 
 

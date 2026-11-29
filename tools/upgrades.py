@@ -66,7 +66,7 @@ def load_flbis():
         sys.exit(f"ForeverLevelingBiS not found at {FLBIS}")
     newest = max(os.path.getmtime(os.path.join(data_dir, f)) for f in os.listdir(data_dir))
     if not os.path.exists(CACHE) or os.path.getmtime(CACHE) < newest:
-        out = subprocess.run(["lua5.3", os.path.join(build_db.ROOT, "tools", "flbis_export.lua"), FLBIS],
+        out = subprocess.run([build_db.LUA, os.path.join(build_db.ROOT, "tools", "flbis_export.lua"), FLBIS],
                              capture_output=True, text=True, check=True)
         if out.stderr.strip():
             print(out.stderr.strip(), file=sys.stderr)

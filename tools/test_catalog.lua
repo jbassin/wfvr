@@ -8,7 +8,7 @@ C_Timer = { After=function(_, fn) table.insert(pending, fn) end, NewTicker=funct
 local function flush() while #pending > 0 do table.remove(pending, 1)() end end
 SlashCmdList = {}
 date = os.date; time = os.time
-function strsplit(sep, s) local out = {} for p in (s .. sep):gmatch("(.-)" .. sep:gsub("%-", "%%-")) do out[#out+1] = p end return table.unpack(out) end
+function strsplit(sep, s) local out = {} for p in (s .. sep):gmatch("(.-)" .. sep:gsub("%-", "%%-")) do out[#out+1] = p end return (table.unpack or unpack)(out) end
 function UnitName(u) return u == "npc" and "Woo Ping" or "Jubal" end
 function UnitGUID() return "Creature-0-1-2-3-11867-0000" end
 function GetRealmName() return "Bell" end

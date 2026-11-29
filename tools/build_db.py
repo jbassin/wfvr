@@ -14,7 +14,7 @@ import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cbor  # noqa: E402
-from char import WOW  # noqa: E402
+from char import LUA, WOW  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, "data", "wow.sqlite")
@@ -368,7 +368,7 @@ PROFESSIONS = {129: "First Aid", 164: "Blacksmithing", 165: "Leatherworking", 17
 
 def wt_export():
     import subprocess
-    out = subprocess.run(["lua5.3", os.path.join(ROOT, "tools", "wt_export.lua"), WT_DIR],
+    out = subprocess.run([LUA, os.path.join(ROOT, "tools", "wt_export.lua"), WT_DIR],
                          capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 

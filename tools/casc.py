@@ -26,7 +26,8 @@ import struct
 import sys
 import zlib
 
-WOW_ROOT = '/mnt/c/blizzard_games/World of Warcraft'
+from char import WOW  # noqa: E402  (the _forever_ folder; its parent holds Data/ and .build.info)
+WOW_ROOT = os.path.dirname(WOW.rstrip('/'))
 PRODUCT = 'wowf'
 LOCALE_ENUS = 0x2
 CF_LOW_VIOLENCE = 0x80

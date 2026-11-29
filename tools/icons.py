@@ -32,7 +32,8 @@ import casc  # noqa: E402
 import char  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT_DIR = '/mnt/c/Users/jbassin/Pictures/WoW Forever Icons'
+OUT_DIR = (os.path.expanduser('~/Pictures/WoW Forever Icons') if sys.platform == 'darwin'
+           else '/mnt/c/Users/jbassin/Pictures/WoW Forever Icons')
 CROP = 0.07
 LISTS = ('looseSpell', 'spell', 'looseItem', 'item')
 

@@ -8,14 +8,14 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from char import WOW  # noqa: E402
+from char import LUA, WOW  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WT = os.path.join(WOW, "Interface", "AddOns", "WhatsTraining")
 
 
 def export():
-    out = subprocess.run(["lua5.3", os.path.join(ROOT, "tools", "wt_export.lua"), WT],
+    out = subprocess.run([LUA, os.path.join(ROOT, "tools", "wt_export.lua"), WT],
                          capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 

@@ -64,6 +64,7 @@ local function enc(v)
   elseif tv == "number" then
     if v ~= v or v == math.huge or v == -math.huge then emit("null")
     elseif math.type and math.type(v) == "integer" then emit(tostring(v))
+    elseif v == math.floor(v) and math.abs(v) < 2^53 then emit(string.format("%d", v)) -- LuaJIT: no math.type
     else emit(string.format("%.6g", v)) end
   elseif tv == "boolean" then
     emit(tostring(v))

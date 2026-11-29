@@ -66,7 +66,7 @@ def load():
         sys.exit(f"ForeverRecipes not found at {FR_DIR}")
     newest = max(os.path.getmtime(p) for p in glob.glob(os.path.join(data_dir, "*.lua")))
     if not os.path.exists(CACHE) or os.path.getmtime(CACHE) < newest:
-        out = subprocess.run(["lua5.3", os.path.join(build_db.ROOT, "tools", "fr_export.lua"), FR_DIR],
+        out = subprocess.run([build_db.LUA, os.path.join(build_db.ROOT, "tools", "fr_export.lua"), FR_DIR],
                              capture_output=True, text=True, check=True)
         if out.stderr.strip():
             print(out.stderr.strip(), file=sys.stderr)
