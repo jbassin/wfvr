@@ -42,6 +42,7 @@ Later (needs more gold):
   - [ ] Greater Magic Wand: learn at Gimble Thistlefuzz, Ironforge (59.8, 45.5), 2s (ForeverRecipes data). Craft it: 1 Simple Wood (Bryllia Ironbrand, IF 39.2, 74.5, 38c) + 2 of her 10 Lesser Magic Essence. Also an enchanting skill-up (orange at 75)
   - [ ] AH: Woolen Boots 7s, Pearl-clasped Cloak 5s 55c, Seer's Pants 5s 62c, Green Woolen Vest 4s 99c, Seer's Cuffs 2s 95c, Seer's Gloves 2s 60c
   - Optional splurges: Colorful Kilt 24s (instead of Seer's Pants), Red Woolen Boots 22s (instead of Woolen Boots)
+  - Crafting vs buying (11-28): woolen gear sells on the AH below its material cost (Bolt of Woolen Cloth 3s 85c), so buy it. The one exception is Red Woolen Boots: pattern 1s 89c (AH) + 4 bolts + 2 Light Leather + Fine Thread + 2 Red Dye comes to ~20s vs 22s, plus a skill-up. ForeverRecipes says she can craft it at 75. Colorful Kilt costs ~26s 35c to craft vs 24s to buy
 - Main hand: Apprentice's Spellstaff from Rare Books once Staves are trained (see above)
 
 ## Other quests in the log (14:36)
