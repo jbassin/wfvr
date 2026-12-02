@@ -208,14 +208,32 @@ def de_value(fr, iid, ah):
     return (None if missing else total), mats, ("auction" if missing else None)
 
 
-def parse_cost(text):
-    """'200 copper' -> (200, None); "30 Merchant's Favor" -> (None, "30 Merchant's Favor")."""
-    if not text:
+def parse_cost(val):
+    """Parse a recipeVendorCosts entry into (copper_or_None, other_currency_str_or_None).
+    Handles both legacy strings ('200 copper', "30 Merchant's Favor") and ForeverRecipes'
+    structured list ([{'kind': 'money', 'amount': 100000}], [{'kind': 'currency'|'item', 'name': ..., 'amount': 30}])."""
+    if not val:
         return None, None
-    num, _, unit = text.partition(" ")
-    if unit == "copper" and num.isdigit():
-        return int(num), None
-    return None, text
+    if isinstance(val, str):
+        num, _, unit = val.partition(" ")
+        if unit == "copper" and num.isdigit():
+            return int(num), None
+        return None, val
+    if isinstance(val, list):
+        copper = None
+        other = []
+        for entry in val:
+            if not isinstance(entry, dict):
+                continue
+            kind = entry.get("kind")
+            amt = entry.get("amount")
+            if kind == "money" and isinstance(amt, (int, float)):
+                copper = (copper or 0) + int(amt)
+            else:
+                name = entry.get("name") or f"{kind}:{entry.get('id')}"
+                other.append(f"{amt} {name}" if amt is not None else str(name))
+        return copper, (", ".join(other) if other else None)
+    return None, str(val)
 
 
 def learn_options(fr, sid, faction):
