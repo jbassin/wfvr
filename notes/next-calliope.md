@@ -33,20 +33,22 @@ Loch Modan (tram to Ironforge, then run; Thelsamar flight path not learned yet):
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring 75/150, Enchanting 75/150 (snapshot 11-25 13:31)
-Both Journeyman ranks trained. Journeyman ranks come from the **Expert** trainers: Sellandus <Expert Tailor> (52.2, 83.1) and Lucan Cordell <Expert Enchanter> (52.9, 74.5). The Journeyman-titled trainers (Lawrence Schneider, Betty Quin) didn't offer them. Learn tailoring recipes at Sellandus: craftplan names Lawrence, but his list lacks Soft-soled Linen Boots and everything at 60-70.
-User prefers buying bolts over crafting intermediates (2026-11-25), so plan with `craftplan.py ... --no-make`.
-Money is the limit: 1g 30s. Tailoring 75 -> 150 needs ~13g 40s up front (~1g 70s net after selling), enchanting ~2g 45s. Jubal's snapshot is broken, so his gold is unknown.
-Step 1 (fits the budget, ~1g up front, ~33s back):
-- [ ] Sellandus: learn Reinforced Linen Cape (2s). AH: 86 Bolt of Linen Cloth (~54c, ~46s). Alexandra Bolero (53.1, 81.8): 129 Coarse Thread (10c, ~13s). Craft ~43 capes: Tailoring 75 -> 90
-- [ ] Disenchant the capes: about 52 Strange Dust + 13 Lesser Magic Essence expected (ForeverRecipes' provisional Classic table; the first 5 capes should give ~6 dust)
-- [ ] Jessara Cordell (52.8, 74.3): 30 Simple Wood (38c). AH: ~12 more Lesser Magic Essence (~1s 94c) on top of the 5 + disenchanted ones. Craft 30 Lesser Magic Wands: Enchanting 75 -> 97. Vendor them (1s 10c each; AH 1s 23c after the cut)
-- [ ] Lucan Cordell: learn Enchant Cloak - Minor Protection (2s, needs 90; **unverified that Lucan teaches it**, his 11-25 record predates Journeyman). Cast it on her own equipped cape with the dust: ~26 casts, 97 -> ~120
-Later (needs more gold):
-- [ ] Enchanting ~120 -> 150: ~23 more cloak enchants, then Enchant Boots - Minor Stamina x~15 (14s, needs 125, 4 dust each). About 105 Strange Dust (~1g 12s at AH)
-- [ ] Tailoring 90 -> 150: Linen Boots / Soft-soled Linen Boots to 100, Bolt of Silk Cloth to 120 (keep them for the Azure Silk Hoods and Small Silk Packs), Bolt of Mageweave to 150
-- Joint plan: `WOW_CHAR=Calliope tools/craftplan.py tailoring enchanting --no-make` (11-25: ~10g 43s up front, ~5g of materials from her own disenchants and bolts, ~3g 68s net). It goes Soft-soled Linen Boots 88 -> 100 instead of Linen Boots, and finishes enchanting 135 -> 150 on **Enchant Bracer - Lesser Stamina** (15s, 1 Soul Dust each) using Soul Dust from disenchanting her Azure Silk Hoods, so that step waits for tailoring 120+. If tailoring stalls, Enchant Boots - Minor Stamina on bought Strange Dust works on its own
-- Leftovers: 6 Lesser Magic Essence (Enchant Bracer - Minor Deflect needs a bracer; Princess Must Die! offers Brass-studded Bracers), 27 Motes of Magic (no skill use past 25)
+## Professions: Tailoring 75/150, Enchanting 76/150 (updated 2026-12-02, 3g 25s on hand)
+Both Journeyman ranks trained (from **Expert** trainers Sellandus 52.3, 83.4 and Lucan Cordell 53.0, 74.3). User prefers `--no-make` over crafting bolts, though Calliope currently has 203 Linen Cloth in bags (= 101 Bolts if converted, or ~50s net on AH).
+Phase 1 fits inside her 3g 25s (Tailoring 75 -> 100 + Enchanting 76 -> 150, ~1g 20s–1g 40s net after vendoring wands and selling leftover Strange Dust):
+- [ ] **Sellandus** (52.3, 83.4): learn Reinforced Linen Cape (2s) and Soft-soled Linen Boots (3s) — both verified in his recorded list
+- [ ] **Alexandra Bolero** (53.1, 81.8): 129 Coarse Thread (10c = 12s 90c) + 16 Fine Thread (1s = 16s)
+- [ ] **AH**: 166 Bolt of Linen Cloth (~52c = ~86s; or only 65 Bolts if converting her 203 Linen Cloth into 101 Bolts) + 32 Light Leather (~38c = ~12s)
+- [ ] **Tailoring 75 -> 90**: craft Reinforced Linen Cape x~43, disenchant all (~52 Strange Dust, ~13 Lesser Magic Essence expected; fail-fast on first 5 capes)
+- [ ] **Tailoring 90 -> 100**: craft Soft-soled Linen Boots x~16, disenchant all (~30 Strange Dust, ~5 Greater Magic Essence -> split into ~14 LME, ~1 Small Glimmering Shard). Cleaner than Linen Boots (avoids flooding AH with 36 pairs)
+- [ ] **Enchanting 76 -> 98**: craft Lesser Magic Wand x~31 (already known, Runed Copper Rod in bags). Buy 31 Simple Wood from **Jessara Cordell** (52.8, 74.3, 38c = 11s 78c); LME covered by bags (8 + 1 GME split = 11) + DEs (~27). Vendor wands back to Jessara for 1s 10c each (34s 10c instant cash)
+- [ ] **Enchanting 98 -> 140**: craft Greater Magic Wand x~63 (already known, still uses Runed Copper Rod). Buy 63 Simple Wood at Jessara (23s 94c) + ~123 more Lesser Magic Essence on AH (~1s 60c = ~1g 97s, including 4 for Runed Silver Rod; can do in batches of ~20 to recycle vendor gold). Vendor wands back to Jessara for 2s 00c each (1g 26s instant cash)
+- [ ] **At Enchanting 100 (before 130)**: learn **Runed Silver Rod** from **Lucan Cordell** (53.0, 74.3, 10s; ForeverRecipes data, unverified on his pre-Journeyman record). Craft 1 (+1 skill-up): 1 Silver Rod (~7s 78c AH, no vendor), 1 Shadowgem (~4s 99c AH), 3 Strange Dust, 4 LME. Required tool for Enchant Boots - Minor Stamina (verified Wowhead Forever tooltip)
+- [ ] **Enchanting 140 -> 150**: learn **Enchant Boots - Minor Stamina** from Lucan Cordell (needs 125, 14s; unverified on pre-Journeyman record). Cast x~10 on her Red Woolen Boots using 40 Strange Dust from bags/DEs (leaves ~60 Strange Dust to sell on AH for ~66s net)
+Phase 2 (Tailoring 100 -> 150):
+- [ ] **Tailoring 100 -> 120**: learn **Bolt of Silk Cloth** from **Georgio Bolero** <Artisan Tailor> (53.1, 81.3, 5s; unrecorded in-game). Craft x~38 (152 Silk Cloth @ 1s 59c = ~2g 42s, or do in smaller batches), sells on AH for 8s 45c–9s 25c (~63s+ profit)
+- [ ] **Tailoring 120 -> 150** (needs more working capital, or mail from Jubal's 7g 20s): Gloves of Meditation x~24 (120 -> 140, ~4g 56s up front, ~1g 41s net after DE), then Bolt of Mageweave x~16 (140 -> 150, ~4g 05s up front, ~12s profit)
+- Leftover: 27 Motes of Magic (no skill use past 25)
 
 ## Gear
 - Done by 11-25: Lesser Magic Wand, Heavy Linen Gloves, Reinforced Linen Cape, Apprentice Wizard's Gown (chest), Brown Linen Pants. Re-run `upgrades.py` at 12+
