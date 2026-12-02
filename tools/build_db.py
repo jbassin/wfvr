@@ -300,8 +300,10 @@ def build_quest_xp(con):
 
 # ---------------------------------------------------------------- auctionator
 
-def lua_string_bytes(b, j):
-    """Read a Lua quoted string's raw bytes starting just after the opening quote."""
+def lua_string_bytes(b, j, with_end=False):
+    """Read a Lua quoted string's raw bytes starting just after the opening quote.
+
+    with_end=True also returns the index of the closing quote."""
     out = bytearray()
     while b[j] != 0x22:
         c = b[j]
@@ -317,7 +319,35 @@ def lua_string_bytes(b, j):
             continue
         out.append(c)
         j += 1
-    return bytes(out)
+    return (bytes(out), j) if with_end else bytes(out)
+
+
+def auctionator_realms(b, start, end):
+    """Yield (realm, {item key: price record}) from AUCTIONATOR_PRICE_DATABASE.
+
+    Older Auctionator saved each realm as one CBOR string: ["Realm"] = "...".
+    Newer versions (seen 2026-12-01) save a table of CBOR chunks of up to 10,000
+    keys each: ["Realm"] = { "...", "...", ["serialized"] = true, }.
+    """
+    for m in re.finditer(rb'\n\["([^"]+)"\] = ([{"])', b[start:end]):
+        realm = m.group(1).decode()
+        j = start + m.end()
+        if m.group(2) == b'"':
+            yield realm, norm(cbor.loads(lua_string_bytes(b, j)))
+            continue
+        data = {}
+        while True:
+            while b[j] in b" \t\r\n,":
+                j += 1
+            if b[j] == 0x22:  # a chunk string
+                s, j = lua_string_bytes(b, j + 1, with_end=True)
+                data.update(norm(cbor.loads(s)))
+                j += 1
+            elif b[j] == 0x5B:  # ["serialized"] = true
+                j = b.index(b"\n", j)
+            else:  # closing brace
+                break
+        yield realm, data
 
 
 def build_auctionator(con):
@@ -331,9 +361,7 @@ def build_auctionator(con):
     end = b.find(b"\nAUCTIONATOR_", start + 10)
     seg_end = end if end > 0 else len(b)
     realms = []
-    for m in re.finditer(rb'\["([^"]+)"\] = "', b[start:seg_end]):
-        realm = m.group(1).decode()
-        data = norm(cbor.loads(lua_string_bytes(b, start + m.end())))
+    for realm, data in auctionator_realms(b, start, seg_end):
         realms.append(realm)
         for key, v in data.items():
             if not isinstance(v, dict):
