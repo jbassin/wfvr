@@ -57,6 +57,7 @@ Later (needs more gold):
 - [ ] Water (2026-12-01, level 18, 899 max mana, 13 Melon Juice in bags): **Melon Juice** [1205] is her tier until 25 (Forever: req 15, 1,046 mana over 24 s, one drink fills her). The AH had it at 50c each (585 up, 21:09 scan); innkeepers and food vendors charge 1s each (Innkeeper Allison, Stormwind). Buy a stack or two on the AH, and take free Conjured Purified Water (same 1,046 mana) from any mage. At 25: Sweet Nectar [1708] (1,679 mana; AH 1s 44c, vendor 2s) / Conjured Spring Water
 
 ## Other quests in the log (14:36)
+- [ ] A Dynamite Plan [92749] (added 12-01, level 19): 10 Rough Dynamite [4358], an Engineering craft no vendor sells. Buy on the AH: 35c each (4,545 up, steady 33-36c since 11-21), ~3s 50c for 10. Turn in to Sprite Jumpsprocket, Dwarven District (61.9, 30.6) for 575 xp + 2s, together with Detonation at a Distance [92751] (already complete, 120 xp)
 - [ ] Camping 101: Fishing [97920]: the snapshot shows Fishing 1/75 (needs 20). **She has no fishing pole** (the Runed Copper Rod in her bags is the enchanting rod): buy a Fishing Pole (23c) from Tharynn Bouden, Goldshire (41.8, 67.2), next to Marshal Dughan. Edna Mullby, Stormwind (64.7, 71.3) charged 23c in game 11-24; Drac Roughcut, Thelsamar (35.6, 49.1) also lists it. Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
 
 ## Training
