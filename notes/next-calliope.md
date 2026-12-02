@@ -33,22 +33,15 @@ Loch Modan (tram to Ironforge, then run; Thelsamar flight path not learned yet):
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring 75/150, Enchanting 76/150 (updated 2026-12-02 15:35, lvl 20, 3g 85s, 101 Bolts of Linen in bags)
-Both Journeyman ranks trained (Sellandus 52.3, 83.4 and Lucan Cordell 53.0, 74.3). Re-planned with live Umbral Market + TSM US sales data (`craftplan.py ... --no-make`): Lesser Magic Essence spiked to 2s 50c (inflated 3.1x vs 1s 43c US avg) and Greater Magic Essence hit 6s 74c, while Strange Dust fell to 1s 09c, so **Enchanting flips from Greater Magic Wands to Enchant Cloak - Minor Protection** (cutting upfront cost by >2g).
-Phase 1 fits easily inside her 3g 85s (Tailoring 75 -> 100 + Enchanting 76 -> 150 + Runed Silver Rod: ~2g 12s upfront, ~70s–95s back from selling essences/wands, **~1g 15s–1g 40s net**):
-- [ ] **Sellandus** (52.3, 83.4): learn Reinforced Linen Cape (2s) and Soft-soled Linen Boots (3s) — both verified in his recorded list
-- [ ] **Alexandra Bolero** (53.1, 81.8): 129 Coarse Thread (10c = 12s 90c) + 17 Fine Thread (1s = 17s)
-- [ ] **AH**: 70 Bolt of Linen Cloth (~54c = 37s 80c, on top of 101 in bags) + 34 Light Leather (~40c = 13s 60c) + ~76 Strange Dust (~1s 09c = 82s 84c; buy after DEs so you only buy the exact shortfall) + 1 Silver Rod (~7s 99c) + 1 Shadowgem (~3s 83c). **Buy 0 Lesser Magic Essence** (bags + cape DEs cover it)
-- [ ] **Tailoring 75 -> 90**: craft Reinforced Linen Cape x~43, disenchant all (~52 Strange Dust, ~13 LME expected; fail-fast on first 5 capes)
-- [ ] **Enchanting 76 -> 88**: craft Lesser Magic Wand x~14 (known, Runed Copper Rod). Buy 14 Simple Wood at **Jessara Cordell** (52.8, 74.3, 38c = 5s 32c). List on AH (~1s 40c–1s 95c, 67% sale rate, 215/day) or vendor for 1s 10c
-- [ ] **Tailoring 90 -> 100**: craft Soft-soled Linen Boots x~17, disenchant all (~32 Strange Dust, ~5 Greater Magic Essence, ~1 Small Glimmering Shard). **Do NOT split Greater Magic Essence** — sell them + the 1 in bags on AH (TSM avg 3s 67c, local scan 6s 74c, 77% sale rate) along with leftover LME
-- [ ] **Enchanting 88 -> 92**: cast Enchant Chest - Inferior Stamina x~8 (known, 1 Strange Dust each)
-- [ ] **Enchanting 92 -> 135**: learn **Enchant Cloak - Minor Protection** from **Lucan Cordell** (53.0, 74.3, 2s — verified in his 11-25 record; verified Runed Copper Rod only). Cast x~54 on her cloak (2 Strange Dust each)
-- [ ] **At Enchanting 100 (before 130)**: learn **Runed Silver Rod** from Lucan Cordell (10s; ForeverRecipes data, unverified on pre-Journeyman record). Craft 1 (+1 guaranteed skill-up): 1 Silver Rod, 1 Shadowgem, 3 Strange Dust, 4 LME. Required tool for Enchant Boots - Minor Stamina (verified Wowhead Forever tooltip)
-- [ ] **Enchanting 135 -> 150**: learn **Enchant Boots - Minor Stamina** from Lucan Cordell (needs 125, 14s; unverified on pre-Journeyman record). Cast x~15 on her Red Woolen Boots (4 Strange Dust each; or if pushing Tailoring to 133 first, use Enchant Bracer - Lesser Stamina x~16 with Soul Dust from disenchanting Azure Silk Hoods)
-Phase 2 (Tailoring 100 -> 150):
-- [ ] **Tailoring 100 -> 120**: learn **Bolt of Silk Cloth** from **Georgio Bolero** <Artisan Tailor> (53.1, 81.3, 5s; unrecorded in-game). Craft x~36 (144 Silk Cloth @ ~1s 99c = ~2g 87s). Now roughly break-even to sell on AH (TSM avg 7s 79c net, local 8s 49c net, 89% sale rate); keep the bolts if pushing Tailoring 120 -> 140
-- [ ] **Tailoring 120 -> 150** (needs more gold or mail from Jubal's 7g 20s; full T75->150 + E76->150 joint plan is ~11g 20s upfront, ~4g 65s net): Azure Silk Hood x~14 (120 -> 133, DE for ~16 Soul Dust), White Swashbuckler's Shirt x~9 (133 -> 140, AH 33% sale rate ~6/day), Bolt of Mageweave x~8 (140 -> 147, AH 88% sale rate), Small Silk Pack x~4 (147 -> 150, vendors 20s)
+## Professions: Tailoring 99/150, Enchanting 137/150 (updated 2026-12-02 16:22, lvl 20, 5g 79s)
+Done so far: Tailoring 75 -> 99 (Reinforced Linen Cape + Soft-soled Linen Boots), Enchanting 76 -> 137 (Lesser Magic Wand, Enchant Chest, Enchant Cloak - Minor Protection, **Runed Silver Rod** crafted, **Enchant Boots - Minor Stamina** learned). 4 Greater Magic Essence still in Bag 5 to sell on AH.
+Finish Phase 1 (~60s upfront, zero trainer visits needed):
+- [ ] **Tailoring 99 -> 100**: craft **Soft-soled Linen Boots x~2–3** (already known, ~49% chance at 99; 5 Bolt of Linen + 2 Light Leather + 1 Fine Thread per pair; disenchant them for ~4 Strange Dust + chance at GME). Cheaper than learning Woolen Cape (2s 50c) for 1 point
+- [ ] **Enchanting 137 -> 150**: cast **Enchant Boots - Minor Stamina x13** (already learned, orange = 100% skill-up, exact 13 casts). Needs 52 Strange Dust total (2 in Bag 5 + ~4 from boots DE -> buy ~46–50 Strange Dust @ ~1s 09c = ~50s–55s)
+- [ ] **Expert Enchanting (150 -> 225)**: available now (lvl 20, skill >= 125) from **Kitta Firewind** <Artisan Enchanter>, Elwynn Forest (64.9, 70.7)
+Phase 2 (Tailoring 100 -> 150 — wait for Silk Cloth to dip from today's 2s 79c spike):
+- [ ] **Tailoring 100 -> 120**: Bolt of Silk Cloth (Georgio Bolero 53.1, 81.3, 5s; unrecorded in-game). At 2s 79c/Silk Cloth each bolt costs 11s 16c vs 9s 33c AH, so wait for cheaper Silk Cloth
+- [ ] **Tailoring 120 -> 150** (full T99->150 + E137->150 is ~12g upfront, ~5g 33s net at current prices): Azure Silk Hood (120 -> 133), White Swashbuckler's Shirt (133 -> 140), Bolt of Mageweave (140 -> 148), Small Silk Pack (148 -> 150)
 - Leftover: 27 Motes of Magic (no skill use past 25)
 
 ## Gear
