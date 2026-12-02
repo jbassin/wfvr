@@ -85,7 +85,8 @@ tools/db.py mobs [zone [x y]]          # hostile mobs + levels, con colour, spaw
 tools/db.py quest <name|id>            # givers + coords, prereqs (✓ if done), chain, XP, rewards, wowhead link
 tools/db.py quests-in [zone] [min max] # available quests in zone (filtered by faction/race/class/level, minus done)
 tools/db.py item <name|id>             # sources + AH price
-tools/db.py ah <name|id>
+tools/db.py ah <name|id>               # local Auctionator + Umbral Market PvE prices & TSM US sales check
+tools/db.py listings [--all]           # audit your active AH listings (Syndicator + Auctionator) vs TSM US sales
 tools/db.py train [levels-ahead]       # class spells to learn now/soon with costs and prereqs
 tools/db.py weapons                    # weapon skills for my class + weapon masters
 tools/db.py recipes <profession>       # recipes near my skill: trainer/vendor/drop/quest, cost, where

@@ -14,7 +14,9 @@ Usage:
   tools/db.py quests-in <zone> [min [max]]   quests starting in a zone that I can take (faction/class/
                                              level filtered; done ones marked). --all to show done too
   tools/db.py item <name|id>                 item sources (drops/vendors/quests) + AH price
-  tools/db.py ah <name|id>                   auction price + daily history
+  tools/db.py ah <name|id>                   auction price + history + Umbral Market / TSM sales reality check
+  tools/db.py listings [--all]               your active AH listings (Syndicator + Auctionator prices) checked
+                                             against Umbral Market PvE prices & TSM regional sales
   tools/db.py train [class] [levels-ahead]   class spells to learn now/soon, costs, prereqs (WhatsTraining)
   tools/db.py weapons                        weapon skills for my class + which weapon master teaches each
   tools/db.py recipes <profession> [min [max]]  recipes near my skill: source, cost, vendors, quests
@@ -37,6 +39,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import geo  # noqa: E402
+import umbral  # noqa: E402
 import wcdb  # noqa: E402
 
 FLAGS = {"vendor": 4, "flight": 8, "trainer": 16, "innkeeper": 128, "banker": 256, "auctioneer": 4096,
@@ -525,13 +528,19 @@ def cmd_quests_in(con, args, p, fac, show_all):
           " either tracked you may show as not done.)")
 
 
-def ah_line(con, item_id):
+def ah_line(con, item_id, fac=None):
+    parts = []
     rows = con.execute("SELECT * FROM ah_prices WHERE item_id=?", (item_id,)).fetchall()
-    if not rows:
-        return None
-    r = rows[0]
-    day = SCAN_DAY_0 + timedelta(days=r["last_day"]) if r["last_day"] is not None else "?"
-    return f"{money(r['min_price'])} (last seen {day}, {r['available']} available)"
+    if rows:
+        r = rows[0]
+        day = SCAN_DAY_0 + timedelta(days=r["last_day"]) if r["last_day"] is not None else "?"
+        parts.append(f"local scan {money(r['min_price'])} ({day}, {r['available']} up)")
+    u = umbral.item_price(item_id, faction=fac, fallback_item_api=False)
+    if u:
+        u_txt = f"PvE {u['faction'].capitalize()} min {money(u['minp'])} / mkt {money(u['mkt'])} ({u['qty']} up)" if u["in_house"] else "not listed"
+        tsm = umbral.tsm_summary(u, money)
+        parts.append(f"{u_txt}; {tsm} ({u['url']}; {umbral.ATTRIBUTION})")
+    return " | ".join(parts) if parts else None
 
 
 def resolve_item(con, q):
@@ -703,7 +712,7 @@ def cmd_item(con, q, p):
             return print(f"No item matching {q!r} in local data (QuestieDB mostly tracks quest-related items); "
                          "pass the item ID from Wowhead Forever")
         print(f"## {name} [item {iid}]  https://www.wowhead.com/forever/item={iid}  (not in QuestieDB)")
-        ah = ah_line(con, iid)
+        ah = ah_line(con, iid, p.get("faction"))
         if ah:
             print(f"- AH: {ah}")
         vn = vendor_note(con, iid, p.get("faction"), p)
@@ -715,7 +724,7 @@ def cmd_item(con, q, p):
     print(f"## {r['name']} [item {r['id']}]  https://www.wowhead.com/forever/item={r['id']}")
     if r["ilvl"]:
         print(f"- ilvl {r['ilvl']}, requires level {r['req_level']}")
-    ah = ah_line(con, r["id"])
+    ah = ah_line(con, r["id"], p.get("faction"))
     if ah:
         print(f"- AH: {ah}")
     vn = vendor_note(con, r["id"], p.get("faction"), p)
@@ -755,25 +764,192 @@ def cmd_item(con, q, p):
                 print(f"  - {n['name'] if n else '?'} [item {sid}]")
 
 
-def cmd_ah(con, q, p):
+def cmd_ah(con, q, p, fac=None):
+    from datetime import datetime
     if str(q).isdigit():
         rows = con.execute("SELECT a.*, i.name FROM ah_prices a LEFT JOIN items i ON i.id=a.item_id WHERE a.item_id=?", (int(q),)).fetchall()
+        u_items = [umbral.item_price(int(q), faction=fac, fallback_item_api=True)]
+        u_items = [x for x in u_items if x]
     else:
-        rows = con.execute("""SELECT a.*, i.name FROM ah_prices a JOIN items i ON i.id=a.item_id WHERE i.name LIKE ?
-                              ORDER BY (lower(i.name)=lower(?)) DESC, length(i.name) LIMIT 20""", (f"%{q}%", q)).fetchall()
+        rows = con.execute("""SELECT a.*, coalesce(i.name, n.name) name FROM ah_prices a
+                              LEFT JOIN items i ON i.id=a.item_id LEFT JOIN item_names n ON n.id=a.item_id
+                              WHERE coalesce(i.name, n.name) LIKE ?
+                              ORDER BY (lower(coalesce(i.name, n.name))=lower(?)) DESC, length(coalesce(i.name, n.name)) LIMIT 20""",
+                           (f"%{q}%", q)).fetchall()
+        u_items = umbral.search_items(q, faction=fac, limit=20)
+    local_by_id = {r["item_id"]: r for r in rows if r["item_id"] is not None}
+    u_by_id = {u["id"]: u for u in u_items}
+    order = list(u_by_id.keys()) + [iid for iid in local_by_id if iid not in u_by_id]
     scan = con.execute("SELECT v FROM meta WHERE k='ah_last_full_scan'").fetchone()
+    if u_items:
+        upd = u_items[0].get("updated")
+        ts = datetime.fromtimestamp(upd).strftime("%Y-%m-%d %H:%M") if upd else "?"
+        u_fac = u_items[0].get("faction", "alliance").capitalize()
+        u_lbl = u_items[0].get("label", "PvE")
+        print(f"({umbral.ATTRIBUTION} | US {u_lbl} {u_fac}, snapshot {ts})")
     if scan:
-        from datetime import datetime
-        print(f"(Last full AH scan: {datetime.fromtimestamp(int(scan['v'])):%Y-%m-%d %H:%M}; prices come from your Auctionator scans only)")
-    if not rows:
-        return print(f"No AH data for {q!r} (not seen in your scans, or not in QuestieDB's item names; try the item ID)")
-    for i, r in enumerate(rows):
-        hist = json.loads(r["history"] or "{}")
-        h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}" for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
-        print(f"- {r['name'] or r['item_key']} [{r['item_id']}]: {money(r['min_price'])} now, {r['available']} up; history: {h}")
-        vn = r["item_id"] and vendor_note(con, r["item_id"], p.get("faction"), p, cached_only=i >= 3)
+        print(f"(Last local Auctionator full scan: {datetime.fromtimestamp(int(scan['v'])):%Y-%m-%d %H:%M})")
+    if not order:
+        return print(f"No AH data for {q!r} in Umbral Market or your Auctionator scans (try the item ID)")
+    for i, iid in enumerate(order[:20]):
+        r = local_by_id.get(iid)
+        u = u_by_id.get(iid) or umbral.item_price(iid, faction=fac, fallback_item_api=i < 5)
+        name = (u or {}).get("name") or (r["name"] if r else None) or item_label(con, iid) or f"item {iid}"
+        if u:
+            if u["in_house"]:
+                u_s = f"min {money(u['minp'])}, mkt {money(u['mkt'])}, med {money(u['med'])}, {u['qty']} up"
+            else:
+                u_s = "not currently listed"
+            tsm_s = umbral.tsm_summary(u, money)
+            flags = umbral.assess_price(u["minp"], u) if u["in_house"] else []
+            flag_s = f" [{'; '.join(flags)}]" if flags and flags != ["looks good"] else ""
+            print(f"- {name} [{iid}] ({u['url']}): {u_s} | {tsm_s}{flag_s}")
+            uh = umbral.item_history(iid, days=7, faction=fac) if i < 5 else []
+            if uh:
+                print("  PvE 7d: " + ", ".join(f"{d} {money(mn)}/{money(mk)} ({qt}up)" for d, mn, mk, _, qt in uh))
+        else:
+            print(f"- {name} [{iid}]: (not in Umbral Market)")
+        if r:
+            hist = json.loads(r["history"] or "{}")
+            h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}"
+                          for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
+            print(f"  local scan: {money(r['min_price'])}, {r['available']} up" + (f"; history: {h}" if h else ""))
+        vn = iid and vendor_note(con, iid, p.get("faction"), p, cached_only=i >= 3)
         if vn:
             print(f"  ** {vn}")
+
+
+def _posting_history(sv_dir):
+    """Parse AUCTIONATOR_POSTING_HISTORY from Auctionator.lua without loading the 5 MB price DB."""
+    import re
+    import char
+    p = os.path.join(sv_dir, "Auctionator.lua")
+    if not os.path.exists(p):
+        return {}
+    text = open(p, encoding="utf-8", errors="replace").read()
+    idx = text.find("AUCTIONATOR_POSTING_HISTORY =")
+    if idx < 0:
+        return {}
+    m = re.search(r"\nAUCTIONATOR_[A-Z_]+ =", text[idx + 1:])
+    chunk = text[idx : idx + 1 + m.start()] if m else text[idx:]
+    try:
+        return char.Parser(chunk).assignments().get("AUCTIONATOR_POSTING_HISTORY") or {}
+    except Exception:
+        return {}
+
+
+def cmd_listings(con, p, fac=None, show_all=False):
+    import re
+    import time
+    from datetime import datetime
+    import char
+    import tooltip
+    sv_dir = os.path.dirname(char.find_sv())
+    syn_path = os.path.join(sv_dir, "Syndicator.lua")
+    if not os.path.exists(syn_path):
+        return print("Syndicator SavedVariables not found; can't read active AH listings.")
+    syn = char.Parser(open(syn_path, encoding="utf-8", errors="replace").read()).assignments()
+    chars = (syn.get("SYNDICATOR_DATA") or {}).get("Characters") or {}
+    me_name = (p.get("char") or "").split("-")[0].lower()
+    picked = []
+    for cname, cdata in chars.items():
+        aucs = cdata.get("auctions")
+        if not isinstance(aucs, list):
+            aucs = []
+        if show_all or (me_name and cname.lower().startswith(me_name)):
+            picked.append((cname, aucs))
+    if not picked:
+        return print(f"No Syndicator character entry found for {p.get('char')!r}; pass --all to check all characters.")
+    ph = _posting_history(sv_dir)
+    now = time.time()
+    qual = {0: "grey", 1: "white", 2: "green", 3: "blue", 4: "epic"}
+
+    hi = umbral.house_items(faction=fac)
+    if hi:
+        upd = hi.get("updated")
+        ts = datetime.fromtimestamp(upd).strftime("%Y-%m-%d %H:%M") if upd else "?"
+        print(f"({umbral.ATTRIBUTION} | US {hi.get('label', 'PvE')} {hi.get('faction', 'alliance').capitalize()}, snapshot {ts})")
+    print("(Active listings from Syndicator; posted prices matched from Auctionator posting history)\n")
+
+    active_ids = set()
+    for cname, aucs in picked:
+        print(f"## Active AH listings — {cname} ({len(aucs)})")
+        if not aucs:
+            print("- None")
+            continue
+        for a in sorted(aucs, key=lambda x: x.get("expirationTime") or 0):
+            iid = a.get("itemID")
+            active_ids.add(iid)
+            cnt = a.get("itemCount") or 1
+            link = a.get("itemLink") or ""
+            m_nm = re.search(r"\|h\[([^\]]+)\]\|h", link)
+            full_name = m_nm.group(1) if m_nm else (item_label(con, iid) or f"item {iid}")
+            q_lbl = qual.get(a.get("quality"), "")
+            exp = a.get("expirationTime")
+            left_h = (exp - now) / 3600 if exp else None
+            left_s = f"{left_h:.1f}h left" if left_h is not None and left_h > 0 else ("expired?" if left_h is not None else "?")
+
+            # Match posted price in Auctionator history (suffix key first, then plain item ID)
+            base_name = item_label(con, iid) or ""
+            sfx = full_name[len(base_name):].strip() if base_name and full_name.startswith(base_name) and len(full_name) > len(base_name) else ""
+            cand_keys = ([f"gr:{iid}:{sfx}"] if sfx else []) + [str(iid)]
+            post = None
+            for k in cand_keys:
+                entries = ph.get(k)
+                if not isinstance(entries, list) or not entries:
+                    continue
+                valid = [e for e in entries if (e.get("time") or 0) <= (exp or now + 1e9)]
+                post = max(valid or entries, key=lambda e: e.get("time") or 0)
+                break
+            my_price = post.get("price") if post else None
+            post_t = datetime.fromtimestamp(post["time"]).strftime("%m-%d %H:%M") if post and post.get("time") else None
+
+            u = umbral.item_price(iid, suffix=sfx, faction=fac, fallback_item_api=True)
+            uh = umbral.item_history(iid, days=7, faction=fac)
+            try:
+                vsell = tooltip.get(iid).get("sell_price") or 0
+            except Exception:
+                vsell = 0
+
+            q_tag = f" ({q_lbl})" if q_lbl else ""
+            qty_tag = f" x{cnt}" if cnt > 1 else ""
+            url = u["url"] if u else umbral.ITEM_URL.format(iid)
+            print(f"- **{full_name}**{q_tag}{qty_tag} [{iid}] — {left_s} ({url})")
+            if my_price is not None:
+                print(f"  Your price: {money(my_price)}" + (f" (posted {post_t})" if post_t else ""))
+            else:
+                print("  Your price: unknown (not in Auctionator posting history)")
+            if u:
+                if u["in_house"]:
+                    h_s = f"min {money(u['minp'])}, mkt {money(u['mkt'])}, {u['qty']} up"
+                else:
+                    h_s = "none in last hourly snapshot"
+                print(f"  PvE {u['faction'].capitalize()}: {h_s} | {umbral.tsm_summary(u, money)}")
+            if uh:
+                lo_m = min(x[2] for x in uh if x[2])
+                hi_m = max(x[2] for x in uh if x[2])
+                print(f"  PvE 7d mkt range: {money(lo_m)} – {money(hi_m)} ({len(uh)} days)")
+            if vsell:
+                print(f"  Vendor sell: {money(vsell)}")
+            flags = umbral.assess_price(my_price, u, vendor_sell=vsell)
+            print(f"  Check: {'; '.join(flags)}")
+
+    # Mention very recent postings (last 24h) that are no longer active (likely sold or cancelled)
+    recent_gone = []
+    for k, entries in ph.items():
+        if not str(k).isdigit() or int(k) in active_ids or not isinstance(entries, list):
+            continue
+        latest = max(entries, key=lambda e: e.get("time") or 0)
+        if latest.get("time") and now - latest["time"] < 86400:
+            recent_gone.append((latest["time"], int(k), latest))
+    if recent_gone:
+        recent_gone.sort(reverse=True)
+        print("\n## Posted in last 24h, no longer active (sold or cancelled)")
+        for ts_p, iid, e in recent_gone[:10]:
+            u = umbral.item_price(iid, faction=fac, fallback_item_api=False)
+            nm = (u or {}).get("name") or item_label(con, iid) or f"item {iid}"
+            dt = datetime.fromtimestamp(ts_p).strftime("%m-%d %H:%M")
+            print(f"- {nm} [{iid}] x{e.get('quantity', 1)} @ {money(e.get('price'))} (posted {dt})")
 
 
 # ---------------------------------------------------------------- training / recipes / vendors
@@ -1059,7 +1235,9 @@ def main(argv):
     elif cmd == "item":
         cmd_item(con, q, p)
     elif cmd == "ah":
-        cmd_ah(con, q, p)
+        cmd_ah(con, q, p, fac)
+    elif cmd == "listings":
+        cmd_listings(con, p, fac, show_all)
     elif cmd == "train":
         cmd_train(con, rest, p, fac)
     elif cmd == "weapons":

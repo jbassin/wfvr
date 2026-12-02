@@ -70,6 +70,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import char  # noqa: E402
 import frdata  # noqa: E402
+import umbral  # noqa: E402
 from db import connect, money, player, vendors_for  # noqa: E402
 
 WCDB_CACHE = os.path.join(build_db.ROOT, "data", "warcraftdb")
@@ -199,20 +200,40 @@ def main(argv):
     con = connect()
     latest = con.execute("SELECT max(last_day) FROM ah_prices").fetchone()[0]
     me = player()
+    umbral_hi = umbral.house_items(faction=me.get("faction"))
 
     def ah(iid):
         row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
-        return row[0] if row and row[0] else None
+        if row and row[0]:
+            return row[0]
+        if umbral_hi:
+            u = umbral.item_price(iid, faction=me.get("faction"), cached_only=True)
+            if u and u.get("minp"):
+                return u["minp"]
+        return None
 
     def ah_sell(iid):
-        """AH price to value a product at: the lower of the last scan and the median of the last 7 scan days."""
+        """AH price to value a product at: lower of last scan, 7-day median, and TSM US avg_sale;
+        returns None for illiquid items (<5% sale rate or <0.5/day) so plans fall back to Vendor/DE."""
         row = con.execute("SELECT min_price, history FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
-        if not row or not row["min_price"]:
-            return None
-        hist = json.loads(row["history"] or "{}")
-        days = [v.get("low") or v.get("high") for _, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:]]
-        days = [d for d in days if d]
-        return min(row["min_price"], statistics.median(days)) if days else row["min_price"]
+        base = None
+        if row and row["min_price"]:
+            hist = json.loads(row["history"] or "{}")
+            days = [v.get("low") or v.get("high") for _, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:]]
+            days = [d for d in days if d]
+            base = min(row["min_price"], statistics.median(days)) if days else row["min_price"]
+        if umbral_hi:
+            u = umbral.item_price(iid, faction=me.get("faction"), cached_only=True)
+            if u:
+                if base is None and u.get("mkt"):
+                    base = u["mkt"]
+                avg, rate, spd = u.get("avg_sale"), u.get("sale_rate"), u.get("sold_per_day")
+                if avg is not None or rate is not None or spd is not None:
+                    if (avg == 0 and (rate or 0) == 0 and (spd or 0) == 0) or (rate is not None and rate < 0.05) or (spd is not None and spd < 0.5):
+                        return None
+                    if avg:
+                        base = min(base, avg) if base is not None else avg
+        return base
 
     def item_name(iid):
         n = con.execute("SELECT name FROM item_names WHERE id=?", (iid,)).fetchone() or \
@@ -793,7 +814,18 @@ def main(argv):
             worth = ""
             if g["route"]:
                 net = crafts * g["eff"]
-                worth = (f"; {ROUTE_TEXT[g['route']]} {money(round(g['value']))} each, so "
+                tsm_note = ""
+                if g["route"] == "AH" and umbral_hi and rc.get("creates"):
+                    u = umbral.item_price(rc["creates"], faction=me.get("faction"), cached_only=True)
+                    if u and (u.get("sale_rate") is not None or u.get("sold_per_day") is not None):
+                        bits = []
+                        if u.get("sale_rate") is not None:
+                            bits.append(f"{u['sale_rate'] * 100:.0f}% sale rate")
+                        if u.get("sold_per_day") is not None:
+                            spd = u["sold_per_day"]
+                            bits.append(f"~{spd:.1f}/day" if spd < 10 else f"~{spd:.0f}/day")
+                        tsm_note = f" (TSM US: {', '.join(bits)})"
+                worth = (f"; {ROUTE_TEXT[g['route']]} {money(round(g['value']))} each{tsm_note}, so "
                          + (f"~{money(round(-net))} PROFIT ({-g['eff'] / g['cost']:.1%} margin)" if net < 0
                             else f"~{money(round(net))} net"))
             made_ = f" (makes {rc['qty']:g} each)" if rc["qty"] != 1 else ""
@@ -875,7 +907,10 @@ def main(argv):
         net = ev["net"]
         print(f"Selling {'the rest of ' if flows else ''}the products as suggested brings back ~{money(round(ev['total_back']))}, so "
               + (f"the whole run nets ~{money(round(-net))} profit" if net < 0 else f"the net cost is ~{money(round(net))}")
-              + " (AH sales at the lower of the last scan and the 7-day median, after the 5% cut)")
+              + (" (AH sales capped by TSM US avg_sale via Umbral Market, illiquid items ignored, after 5% cut)"
+                 if umbral_hi else " (AH sales at the lower of the last scan and the 7-day median, after the 5% cut)"))
+    if umbral_hi:
+        print(f"({umbral.ATTRIBUTION})")
     skipped = {k: v for P in plans for k, v in P["skipped"].items()}
     currency_only = {k: v for P in plans for k, v in P["currency_only"].items()}
     if skipped:
