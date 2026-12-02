@@ -53,6 +53,9 @@ Later (needs more gold):
 - Level 15 upgrades done 2026-11-28 (snapshot 22:38): crafted Greater Magic Wand (Enchanting 76), bought Colorful Kilt, Red Woolen Boots, Green Woolen Vest, Pearl-clasped Cloak, Seer's Cuffs, Seer's Gloves. Spell power 10 -> 21, Spirit 48 -> 69. Left 1g 14s. Belt (Foreman Belt) kept on purpose. Crafting woolen gear costs more than the AH price (Red Woolen Boots ~2s cheaper to craft), so buy, unless crafting it for skill-ups anyway
 - Main hand: Apprentice's Spellstaff from Rare Books once Staves are trained (see above)
 
+## Consumables
+- [ ] Water (2026-12-01, level 18, 899 max mana, 13 Melon Juice in bags): **Melon Juice** [1205] is her tier until 25 (Forever: req 15, 1,046 mana over 24 s, one drink fills her). The AH had it at 50c each (585 up, 21:09 scan); innkeepers and food vendors charge 1s each (Innkeeper Allison, Stormwind). Buy a stack or two on the AH, and take free Conjured Purified Water (same 1,046 mana) from any mage. At 25: Sweet Nectar [1708] (1,679 mana; AH 1s 44c, vendor 2s) / Conjured Spring Water
+
 ## Other quests in the log (14:36)
 - [ ] Camping 101: Fishing [97920]: the snapshot shows Fishing 1/75 (needs 20). **She has no fishing pole** (the Runed Copper Rod in her bags is the enchanting rod): buy a Fishing Pole (23c) from Tharynn Bouden, Goldshire (41.8, 67.2), next to Marshal Dughan. Edna Mullby, Stormwind (64.7, 71.3) charged 23c in game 11-24; Drac Roughcut, Thelsamar (35.6, 49.1) also lists it. Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
 
