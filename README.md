@@ -1,8 +1,8 @@
 # wfvr: WoW Forever playthrough hub
 
 Notes, lookup tools and an in-game addon for a **World of Warcraft: Forever** playthrough (Jubal, Night
-Elf Hunter; Calliope, Human Priest). It's mostly used through Claude Code: `CLAUDE.md` tells Claude
-how the game differs from Classic and retail, and has the full reference for every tool.
+Elf Hunter; Calliope, Human Priest). It's mostly used through coding agents (Claude Code, Antigravity):
+`AGENTS.md` tells the agent how the game differs from Classic and retail, and points to every tool.
 
 | Folder | What's in it |
 |---|---|
@@ -92,9 +92,9 @@ luajit tools/test_catalog.lua addon/ClaudeSnapshot
 
 `icons.py` and `casc.py` read the client's own files and haven't been tried on the Mac yet.
 
-### 5. Claude Code
+### 5. Coding agents (Claude Code / Antigravity)
 
-Claude Code reads `CLAUDE.md` automatically. Its memory (the feedback it has been given) lives outside
+Both Claude Code and Antigravity read `AGENTS.md` automatically. Claude Code's memory (the feedback it has been given) lives outside
 the repo, in `~/.claude/projects/<repo path with / replaced by ->/memory/`. To bring it along, copy the
 PC's `~/.claude/projects/-home-jbassin-projects-wow-forever/memory/` folder to the matching folder on
 the Mac, e.g. `~/.claude/projects/-Users-<you>-projects-wow-forever/memory/`.
