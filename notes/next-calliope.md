@@ -33,21 +33,37 @@ Loch Modan (tram to Ironforge, then run; Thelsamar flight path not learned yet):
 
 - **Wild Harvest** [247841]: **don't use it.** It learns Herbalism, which would take one of the two profession slots, and the plan is Tailoring + Enchanting. It has no vendor price, so destroy it once both professions are learned (it does nothing then).
 
-## Professions: Tailoring 99/150, Enchanting 137/150 (updated 2026-12-02 16:22, lvl 20, 5g 79s)
-Done so far: Tailoring 75 -> 99 (Reinforced Linen Cape + Soft-soled Linen Boots), Enchanting 76 -> 137 (Lesser Magic Wand, Enchant Chest, Enchant Cloak - Minor Protection, **Runed Silver Rod** crafted, **Enchant Boots - Minor Stamina** learned). 4 Greater Magic Essence still in Bag 5 to sell on AH.
-Finish Phase 1 (~60s upfront, zero trainer visits needed):
+## Professions: Tailoring 99/150, Enchanting 150/150 (updated 2026-12-02 17:49, lvl 20, 5g 21s)
+Done so far: Tailoring 75 -> 99, Enchanting 76 -> 150 (Runed Silver Rod crafted, Enchant Boots - Minor Stamina learned). 4 Greater Magic Essence still in Bag 5 to sell on AH.
+Finish Phase 1:
 - [ ] **Tailoring 99 -> 100**: craft **Soft-soled Linen Boots x~2–3** (already known, ~49% chance at 99; 5 Bolt of Linen + 2 Light Leather + 1 Fine Thread per pair; disenchant them for ~4 Strange Dust + chance at GME). Cheaper than learning Woolen Cape (2s 50c) for 1 point
-- [ ] **Enchanting 137 -> 150**: cast **Enchant Boots - Minor Stamina x13** (already learned, orange = 100% skill-up, exact 13 casts). Needs 52 Strange Dust total (2 in Bag 5 + ~4 from boots DE -> buy ~46–50 Strange Dust @ ~1s 09c = ~50s–55s)
-- [ ] **Expert Enchanting (150 -> 225)**: available now (lvl 20, skill >= 125) from **Kitta Firewind** <Artisan Enchanter>, Elwynn Forest (64.9, 70.7)
+- [ ] **Expert Enchanting (150 -> 225)**: available now (lvl 20, capped at 150/150!) from **Kitta Firewind** <Artisan Enchanter>, Elwynn Forest (64.9, 70.7)
+- [ ] **Useful Enchants / Oils right after Deadmines**:
+  - **Formula: Minor Mana Oil [20752]** (Enchanting 150): **27s** from Jessara Cordell, Stormwind (52.8, 74.3). Crafts 5-charge weapon oil (+5 Mp5, +10 Healing, 30 min; mats: 1 Soul Dust ~4.6s AH, 2 Maple Seed 2s ea vendor, 1 Leaded Vial ~36c vendor)
+  - Self-enchants from trainer: **Enchant Chest - Intellect** (145, 24s; 1 Greater Astral Essence ~19s), **Enchant Bracer - Lesser Intellect** (150, 25s; 1 Greater Astral Essence ~19s), plus **Enchant Boots - Minor Stamina** (already known)
+  - **Merchant's Favor (Waylaid Crates -> Redridge Three Corners)**: **Alynsia** (11.2, 71.5) sells Enchanting 140 weapon enchants (**Insight** = proc +100% Spirit 10s; **Revelation** = proc guaranteed spell crit) and **Glimmering Staff** (+34 SP, +11 Int/Sta, req 25). **Mivin Shadowweave** (10.1, 72.8) sells Tailoring BoP **Shadow** blues (**Shadow Circlet** req 20, +11 Shadow SP/+10 Sta; **Shadow Gown** req 22, +13 Shadow SP/+7 Int/+6 Sta/+4 Spi) — pricey mats (Cerulean Dye ~85s ea), longer-term goal
 Phase 2 (Tailoring 100 -> 150 — wait for Silk Cloth to dip from today's 2s 79c spike):
 - [ ] **Tailoring 100 -> 120**: Bolt of Silk Cloth (Georgio Bolero 53.1, 81.3, 5s; unrecorded in-game). At 2s 79c/Silk Cloth each bolt costs 11s 16c vs 9s 33c AH, so wait for cheaper Silk Cloth
 - [ ] **Tailoring 120 -> 150** (full T99->150 + E137->150 is ~12g upfront, ~5g 33s net at current prices): Azure Silk Hood (120 -> 133), White Swashbuckler's Shirt (133 -> 140), Bolt of Mageweave (140 -> 148), Small Silk Pack (148 -> 150)
 - Leftover: 27 Motes of Magic (no skill use past 25)
 
 ## Gear
-- Done by 11-25: Lesser Magic Wand, Heavy Linen Gloves, Reinforced Linen Cape, Apprentice Wizard's Gown (chest), Brown Linen Pants. Re-run `upgrades.py` at 12+
-- Level 15 upgrades done 2026-11-28 (snapshot 22:38): crafted Greater Magic Wand (Enchanting 76), bought Colorful Kilt, Red Woolen Boots, Green Woolen Vest, Pearl-clasped Cloak, Seer's Cuffs, Seer's Gloves. Spell power 10 -> 21, Spirit 48 -> 69. Left 1g 14s. Belt (Foreman Belt) kept on purpose. Crafting woolen gear costs more than the AH price (Red Woolen Boots ~2s cheaper to craft), so buy, unless crafting it for skill-ups anyway
-- Main hand: Apprentice's Spellstaff from Rare Books once Staves are trained (see above)
+- Done by 11-25: Lesser Magic Wand, Heavy Linen Gloves, Reinforced Linen Cape, Apprentice Wizard's Gown (chest), Brown Linen Pants.
+- Level 15 upgrades done 2026-11-28: Greater Magic Wand, Colorful Kilt, Red Woolen Boots, Green Woolen Vest, Pearl-clasped Cloak, Seer's Cuffs, Apprentice's Spellstaff.
+- **Post-Deadmines upgrades (added 2026-12-02, lvl 20, 5g 21s; Deadmines quests in log total ~18.5k XP -> should hit 21)**:
+  - *Don't buy a staff before DM*: guaranteed **Staff of Westfall [2042]** (+16 SpellDmg, +48 Heal, +5 Int, +6 Spi) from The Defias Brotherhood, and watch for **Emberstone Staff [5201]** (+24 SP, +8 Sta, Greenskin 38%), **Lavishly Jeweled Ring [1156]** (+6 Int, Gilnid 37.5%), **Cookie's Stirring Rod [5198]** (22.3 dps wand, Cookie 34%), **Corsair's Overshirt [5202]** (VanCleef 24%), **Lookie's Spyglass [273298]** (trinket, Cookie 29%), plus **Worn Miner's Waistcord [270007]** (+3 Int, +2 Sta) from Collecting Memories.
+  - [ ] **Shoulders (empty)**: buy **Reinforced Woolen Shoulders [4315]** (+5 SP, +4 Int, req 19, ~27s AH) — or budget Double-Stitched Woolen Shoulders (~5.5s).
+  - [ ] **Hands (at 21)**: buy **Gloves of Meditation [4318]** (+5 SP, +7 Spi, req 21, ~11.5s AH; or craft at Tailoring 105). At **24**: **Hands of Darkness [7047]** (+9 Shadow SP, +5 Spi, ~36s AH).
+  - [ ] **Rings (both empty)**: pair Lavishly Jeweled Ring (if it drops) with **WANTED: Chok'sul [256]** (Loch Modan, lvl 22 group quest -> **Minor Channeling Ring [1449]**, +5 SP, +2 Int) and/or a cheap lvl 21-22 AH ring (check `of the Sorcerer` suffix on Chrome/Amber rings, or **Defias Mage Ring** ~98s / **Azora's Will** ~69s).
+  - [ ] **Chest / Wrist / Feet (cheap 20-22 bumps)**: **Lesser Wizard's Robe [5766]** (+5 SP, +8 Int, req 22, ~15s AH, skip if Corsair's Overshirt drops); **Silver-thread Cuffs [4036]** (+5 Int, +2 Sta, req 22, ~13s AH); **Spidersilk Boots [4320]** (+7 SP, +4 Int, +4 Sta, req 20, ~1g AH, optional).
+  - [ ] **Head / Neck / Trinket (sparse until mid-20s)**: **Friend of the Library [78150]** (10 world books -> Garion Wendell, SW 48.9, 86.5 -> **Scholarly Pendant** +3 Sta/+2 Spi); **Azure Silk Hood [7048]** (req 24, ~10.5s AH, Sta/armor filler) or Tailoring **Shadow Circlet [253955]** (Merchant's Favor, +11 Shadow SP, pricey mats).
+  - [ ] **Next dungeon targets (22–26)**: **Shadowfang Keep** (**Belt of Arugal** +9 SP, **Feline Mantle** +4 SP/+8 Int, **Worgenbane Talisman** +2 Mp5 trinket) and **Blackfathom Deeps** (**Rod of the Sleepwalker** +32 SP/+11 Spi, **Ghamoo-ra's Bind** +8 SP, **Gaze Dreamer Pants** +12 SP/+9 Spi).
+  - [ ] **Wand (later)**: Greater Magic Wand / Cookie's Stirring Rod holds until **Lesser Mystic Wand [11289]** at 26 (25.4 dps, +4 Int, ~20s AH or craft at Enchanting 155) — unless splurging ~5g 70s on **Thunderwood** at 22.
+
+## Training & Talents
+- [ ] **Level 20 spells left (21s each)**: **Fear Ward** (priority for dungeons/elites), **Holy Fire (R1)**, Fade (R2), Shackle Undead (R1)
+- [ ] **Level 21 talent**: **Mind Flay** (1/1)
+- [ ] **Level 22 spells (33s each)**: **Mind Blast (R3)**, **Heal (R2)** (top priorities); Smite (R4), Resurrection (R2), Mind Vision (R1)
 
 ## Consumables
 - [ ] Water (2026-12-01, level 18, 899 max mana, 13 Melon Juice in bags): **Melon Juice** [1205] is her tier until 25 (Forever: req 15, 1,046 mana over 24 s, one drink fills her). The AH had it at 50c each (585 up, 21:09 scan); innkeepers and food vendors charge 1s each (Innkeeper Allison, Stormwind). Buy a stack or two on the AH, and take free Conjured Purified Water (same 1,046 mana) from any mage. At 25: Sweet Nectar [1708] (1,679 mana; AH 1s 44c, vendor 2s) / Conjured Spring Water
@@ -56,5 +72,5 @@ Phase 2 (Tailoring 100 -> 150 — wait for Silk Cloth to dip from today's 2s 79c
 - [ ] A Dynamite Plan [92749] (added 12-01, level 19): 10 Rough Dynamite [4358], an Engineering craft no vendor sells. Buy on the AH: 35c each (4,545 up, steady 33-36c since 11-21), ~3s 50c for 10. Turn in to Sprite Jumpsprocket, Dwarven District (61.9, 30.6) for 575 xp + 2s, together with Detonation at a Distance [92751] (already complete, 120 xp)
 - [ ] Camping 101: Fishing [97920]: the snapshot shows Fishing 1/75 (needs 20). **She has no fishing pole** (the Runed Copper Rod in her bags is the enchanting rod): buy a Fishing Pole (23c) from Tharynn Bouden, Goldshire (41.8, 67.2), next to Marshal Dughan. Edna Mullby, Stormwind (64.7, 71.3) charged 23c in game 11-24; Drac Roughcut, Thelsamar (35.6, 49.1) also lists it. Her **Shiny Silver Coin** (from Bottles and Baubles) gives +30 Fishing for 30 min when tossed into water (Wowhead Forever tooltip); unverified whether temporary skill counts for the quest
 
-## Training
-- Level 12: see the Elwynn section above. Level 10 spells and Divine Grace are done
+## Training (older)
+- Level 12: done. Level 10 spells and Divine Grace are done
