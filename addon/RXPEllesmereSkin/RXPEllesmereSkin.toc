@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: RXP EllesmereUI Skin
+## Notes: Skins RestedXP Guides windows to match EllesmereUI via EllesmereUI's Skinning API.
+## Version: 0.1.0
+## Dependencies: RXPGuides
+## OptionalDeps: EllesmereUI, EllesmereUIBlizzardSkin
+
+RXPEllesmereSkin.lua
