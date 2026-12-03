@@ -2,13 +2,14 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-12-03 14:32 (snapshot 14:14, The Barrens 52.4, 37.6). Level 23 (465/29,400), 5g 67s. Hearth: Sentinel Hill. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 99/150, Enchanting 150/225, Fishing 3/75, Cooking 8/75. Talents: 14 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 1/5, Mind Flay 1/1, Imp Mind Flay 1/2).
+Updated 2026-12-03 18:35 (snapshot 16:26, Duskwood 23.9, 59.1). Level 23 (20,562/29,400), 7g 2s. Hearth: Deepwater Tavern (Menethil Harbor). Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 99/150, Enchanting 150/225, Fishing 3/75, Cooking 8/75. Talents: 14 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 1/5, Mind Flay 1/1, Imp Mind Flay 1/2).
 
-## Now: starting RestedXP (lvl 23+)
-- [ ] Optional quick turn-in while still on Kalimdor: **In Nightmares [3370]** (complete) → Mathrengyl Bearwalker in Darnassus, then Auberdine → Menethil Harbor boat (or Hearth to Sentinel Hill → fly Menethil Harbor and turn it in later).
-- [ ] Start **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `23-24 Wetlands`** in Menethil Harbor (James Halloran, *Young Crocolisk Skins*). Includes **Shadowfang Keep**, then flows into **`24-27 Duskwood/Redridge/Stockades`** and **`27-29 Wetlands/Excavation Site`**.
-  - Keep the Redridge quests currently in your log (`Looking Further` [complete], `Selling Fish`, `WANTED: Gath'Ilzogg`, `WANTED: Lieutenant Fangore`, `WANTED: Incinerator Gar'im`) — the next bracket uses them.
-- [ ] **Bags cleanup (nearly full!)**: Bags 0–5 have only 1 free slot (tons of greys in Bag 4, plus old gear/5x Lesser Magic Wand/Soulbound items to vendor or disenchant).
+## Now: RestedXP Dungeon Guide (lvl 23+)
+- **Active guide:** **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `24-27 Duskwood/Redridge/Stockades`** (step 19; `23-24 Wetlands` finished in ~50 min at ~1h 25m/lvl pace; bottom step list hidden; skinned to EllesmereUI via `addon/RXPEllesmereSkin/`).
+  - Dungeon toggles: **BFD, RFK, SM, ST, WC** ON; **SFK** OFF (can uncheck WC since already cleared).
+  - Upcoming quest shopping list for 24–27: **1× Bronze Tube** (AH ~5s for *Look To The Stars*), **3× Silk Cloth** (12 already in bank), plus drops (*10× Lean Wolf Flank*, *6× Gooey Spider Leg*, *8× Murloc Fin*). Skip limited-stock vendor Healing Potions.
+  - Note: RXP's current Forever export is updated through lvl 40 (including **Excavation Site: Wetlands** in 27–29 and **Dalaran** in 32–33), while 40–60 is still Classic Era routes (check for RXP updates or step off for Riverglades/Zephras/Hyjal/Shen'dralas later).
+- [ ] Optional turn-in next time on Kalimdor: **In Nightmares [3370]** (complete) → Mathrengyl Bearwalker in Darnassus.
 
 ## Professions: Tailoring 99/150, Enchanting 150/225
 Done: Expert Enchanting (150/225) trained; Runed Silver Rod crafted; Enchant Boots - Minor Stamina learned.

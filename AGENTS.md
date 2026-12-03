@@ -138,7 +138,7 @@ Which machine: `uname` says Darwin on the Mac. The tools pick the right game fol
 - AddOns: `.../_forever_/Interface/AddOns/`
 - Account SavedVariables: `.../_forever_/WTF/Account/865991840#1/SavedVariables/`
 - Per-character SavedVariables: `.../WTF/Account/865991840#1/<realm-id>/<Name-Realm>/SavedVariables/`
-- Other addons with useful data (Lua tables, can be parsed with `tools/char.py`'s `Parser`): Syndicator (inventory across alts), AutoBiographer (per-character event/leveling history), Questie / QuestieTrace, Auctionator (AH prices), WhatsTraining, ForeverLevelingBiS.
+- Other addons with useful data (Lua tables, can be parsed with `tools/char.py`'s `Parser`): Syndicator (inventory across alts), AutoBiographer (per-character event/leveling history), Questie / QuestieTrace, Auctionator (AH prices), WhatsTraining, ForeverLevelingBiS, **RXPGuides** (RestedXP — Calliope uses the **RestedXP Forever Dungeon Guide (A)** track, skinned to match EllesmereUI via our companion addon `addon/RXPEllesmereSkin/`; `tools/install-addon.sh` deploys all addons in `addon/*`; see `notes/tools-and-sources.md` for how to read RXP's compressed guides and per-character step progress).
 
 ## Version control
 
