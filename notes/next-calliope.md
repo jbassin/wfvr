@@ -2,18 +2,17 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-12-04 14:33 (snapshot 14:28, Darkshore / The Long Wash 35.1, 50.5). Level 27 (17,751/38,900), 11g 72s. Hearth: Darkshire. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Rut'theran Village, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 100/150, Enchanting 150/225, Fishing 3/75, Cooking 53/75. Talents: 18 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 3/5, Mind Flay 1/1, Imp Mind Flay 2/2, Vampiric Embrace 1/1).
+Updated 2026-12-04 16:40 (snapshot 16:39, Darnassus 39, 70). Level 27 (34,560/38,900 — 4,340 XP from 28), 12g 56s. Hearth: Darkshire. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Rut'theran Village, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 100/150, Enchanting 150/225, Fishing 3/75, Cooking 53/75. Talents: 18 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 3/5, Mind Flay 1/1, Imp Mind Flay 2/2, Vampiric Embrace 1/1).
 
 ## Now: RestedXP Dungeon Guide (lvl 27+)
-- **Active guide:** **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `24-27 Duskwood/Redridge/Stockades`** (step 208; wrapping up Redridge/Duskwood, then moving on to `27-29` incl. **Excavation Site: Wetlands**; bottom step list hidden; skinned to EllesmereUI via `addon/RXPEllesmereSkin/`).
+- **Active guide:** **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `27-29 Wetlands/Excavation Site`** (BFD full clear done, all 4 BFD quests + `Raene's Cleansing [1023]` COMPLETE; heading into Wetlands + **Excavation Site: Wetlands** next; bottom step list hidden; skinned to EllesmereUI via `addon/RXPEllesmereSkin/`).
   - Stockade done (2× 0-death full clears, all 5 quests turned in, Defias chain finished for **Seal of Wrynn**).
-  - Dungeon toggles: **BFD, RFK, SM, ST** ON (can uncheck WC if still checked); **SFK** OFF.
+  - BFD done: won **Ghamoo-ra's Bind** (in Bag 0 — equip it!), completed all 4 quests (`Blackfathom Villainy`, `Twilight Falls`, `Researching the Corruption`, `Knowledge in the Deeps` = 22,850 XP total), plus `Raene's Cleansing [1023]` ready for `29-30 Ashenvale`.
+  - Dungeon toggles: **BFD, RFK, SM, ST** ON (can uncheck WC/BFD once done); **SFK** OFF.
   - Note: RXP's current Forever export is updated through lvl 40 (including **Excavation Site: Wetlands** in 27–29 and **Dalaran** in 32–33), while 40–60 is still Classic Era routes (check for RXP updates or step off for Riverglades/Zephras/Hyjal/Shen'dralas later).
 - [ ] Put **Fear Ward** on an action bar before your next dungeon.
-- [ ] **Blackfathom Deeps quests** (already have **Knowledge in the Deeps [971]** and **Researching the Corruption [1275]**):
-  - Before entering (quick hop from Auberdine to Rut'theran Village/Darnassus): **Twilight Falls [1199]** (Argent Guard Manados, Darnassus 55.2, 24.0) and **In Search of Thaelrid [1198]** (Dawnwatcher Shaedlass, Darnassus 55.4, 25.0).
-  - Inside BFD (do not skip): **Blackfathom Villainy [1200]** from Argent Guard Thaelrid → **Gravestone Scepter [7001]** (29.0 DPS Shadow wand, +3 Spi, +6 Shadow SP).
-- [ ] **Before `29-30 Ashenvale` (only real RXP mid-start gap in 27–40):** do the short 2-quest opener **Raene's Cleansing [991] → [1023]** (Raene Wolfrunner in Astranaar 36.6, 49.6 → Teronis' Corpse in western Ashenvale 20.3, 42.3 + Glowing Gem from nearby Murlocs → back to Raene). Without `[1023]`, RXP's `29-30 Ashenvale` step 23 tries to accept `[1024]` + `An Aggressive Defense [1025]` (~20 steps of the chapter) without a guard.
+- [ ] Turn in **Blackfathom Villainy [1200]** (7,850 XP, 65s → **Gravestone Scepter**) + **Twilight Falls [1199]** (6,050 XP → **Nimbus Boots**) in Darnassus → dings **Level 28**; train lvl 28 spells at Temple of the Moon; then turn in **Researching the Corruption [1275]** in Auberdine and **Knowledge in the Deeps [971]** in Ironforge.
+- [ ] Hold **Raene's Cleansing [1023]** (COMPLETE) to turn in to Raene Wolfrunner when starting `29-30 Ashenvale` (unlocks `[1024]` + `An Aggressive Defense [1025]`).
 
 ## Professions: Tailoring 100/150, Enchanting 150/225
 Done: Expert Enchanting (150/225) trained; Runed Silver Rod crafted; Enchant Boots - Minor Stamina learned; Tailoring reached 100/150.
@@ -30,9 +29,9 @@ Current setup: Reinforced Woolen Shoulders, **Red Wool Cloak**, Robe of the Mocc
   - **Neck**: **Friend of the Library [78150]** (10 world books → Garion Wendell, SW 48.9, 86.5 → **Scholarly Pendant** +3 Sta/+2 Spi).
   - **Head**: **Azure Silk Hood [7048]** (cheap Sta/armor filler) or Tailoring **Shadow Circlet [253955]** (Merchant's Favor, +11 Shadow SP, pricey mats).
 - [ ] **Hands**: **Hands of Darkness [7047]** (+9 Shadow SP, +5 Spi, ~35s AH).
+- [ ] **Equip from BFD**: **Ghamoo-ra's Bind [6908]** (already in Bag 0 — +8 SP/+7 Sta over Slither Cord) and **Gravestone Scepter [7001]** (turn in *Blackfathom Villainy* right here in Darnassus).
 - [ ] **Upcoming dungeon targets**:
-  - **Blackfathom Deeps**: **Gravestone Scepter [7001]** (Blackfathom Villainy quest reward — 29.0 DPS Shadow wand, +6 Shadow SP), **Ghamoo-ra's Bind** (+8 SP/+7 Sta, Ghamoo-ra), **Gaze Dreamer Pants** (+12 SP/+9 Spi, Kelris) or **Leech Pants** (+5 Mp5/+5 SP, Aku'mai), **Cursed Murloc Eye** (trinket, Gelihast — empty slot), **Rod of the Sleepwalker** (+32 SP/+11 Spi, Kelris), and Forever Tailoring 125 helm patterns (**Pattern: Filigreed Shadow Circlet** +12 Sta/+14 Shadow SP; **Pattern: Filigreed Pristine Circlet** +12 Sta/+22 Heal/+8 SP).
-  - **Excavation Site: Wetlands** (coming up in RXP 27–29) and **Razorfen Kraul** (28–32).
+  - **Excavation Site: Wetlands** (next in RXP 27–29), **Razorfen Kraul** (28–32), **City of Dalaran** (32–33).
 - [ ] **Wand (at 30)**: **Greater Mystic Wand** (Enchanting 175 or AH).
 
 ## Training
