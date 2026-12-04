@@ -13,6 +13,7 @@ Updated 2026-12-04 14:33 (snapshot 14:28, Darkshore / The Long Wash 35.1, 50.5).
 - [ ] **Blackfathom Deeps quests** (already have **Knowledge in the Deeps [971]** and **Researching the Corruption [1275]**):
   - Before entering (quick hop from Auberdine to Rut'theran Village/Darnassus): **Twilight Falls [1199]** (Argent Guard Manados, Darnassus 55.2, 24.0) and **In Search of Thaelrid [1198]** (Dawnwatcher Shaedlass, Darnassus 55.4, 25.0).
   - Inside BFD (do not skip): **Blackfathom Villainy [1200]** from Argent Guard Thaelrid → **Gravestone Scepter [7001]** (29.0 DPS Shadow wand, +3 Spi, +6 Shadow SP).
+- [ ] **Before `29-30 Ashenvale` (only real RXP mid-start gap in 27–40):** do the short 2-quest opener **Raene's Cleansing [991] → [1023]** (Raene Wolfrunner in Astranaar 36.6, 49.6 → Teronis' Corpse in western Ashenvale 20.3, 42.3 + Glowing Gem from nearby Murlocs → back to Raene). Without `[1023]`, RXP's `29-30 Ashenvale` step 23 tries to accept `[1024]` + `An Aggressive Defense [1025]` (~20 steps of the chapter) without a guard.
 
 ## Professions: Tailoring 100/150, Enchanting 150/225
 Done: Expert Enchanting (150/225) trained; Runed Silver Rod crafted; Enchant Boots - Minor Stamina learned; Tailoring reached 100/150.
