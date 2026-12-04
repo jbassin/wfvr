@@ -2,7 +2,7 @@
 
 Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
 
-Updated 2026-12-03 23:57 (snapshot 23:49, Lakeshire Inn 22.1, 45.2). Level 27 (4,745/38,900), 11g 11s. Hearth: Darkshire. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 100/150, Enchanting 150/225, Fishing 3/75, Cooking 53/75. Talents: 18 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 3/5, Mind Flay 1/1, Imp Mind Flay 2/2, Vampiric Embrace 1/1).
+Updated 2026-12-04 14:33 (snapshot 14:28, Darkshore / The Long Wash 35.1, 50.5). Level 27 (17,751/38,900), 11g 72s. Hearth: Darkshire. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Rut'theran Village, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 100/150, Enchanting 150/225, Fishing 3/75, Cooking 53/75. Talents: 18 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 3/5, Mind Flay 1/1, Imp Mind Flay 2/2, Vampiric Embrace 1/1).
 
 ## Now: RestedXP Dungeon Guide (lvl 27+)
 - **Active guide:** **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `24-27 Duskwood/Redridge/Stockades`** (step 208; wrapping up Redridge/Duskwood, then moving on to `27-29` incl. **Excavation Site: Wetlands**; bottom step list hidden; skinned to EllesmereUI via `addon/RXPEllesmereSkin/`).
@@ -10,7 +10,9 @@ Updated 2026-12-03 23:57 (snapshot 23:49, Lakeshire Inn 22.1, 45.2). Level 27 (4
   - Dungeon toggles: **BFD, RFK, SM, ST** ON (can uncheck WC if still checked); **SFK** OFF.
   - Note: RXP's current Forever export is updated through lvl 40 (including **Excavation Site: Wetlands** in 27–29 and **Dalaran** in 32–33), while 40–60 is still Classic Era routes (check for RXP updates or step off for Riverglades/Zephras/Hyjal/Shen'dralas later).
 - [ ] Put **Fear Ward** on an action bar before your next dungeon.
-- [ ] Optional turn-in next time on Kalimdor: **In Nightmares [3370]** (complete) → Mathrengyl Bearwalker in Darnassus.
+- [ ] **Blackfathom Deeps quests** (already have **Knowledge in the Deeps [971]** and **Researching the Corruption [1275]**):
+  - Before entering (quick hop from Auberdine to Rut'theran Village/Darnassus): **Twilight Falls [1199]** (Argent Guard Manados, Darnassus 55.2, 24.0) and **In Search of Thaelrid [1198]** (Dawnwatcher Shaedlass, Darnassus 55.4, 25.0).
+  - Inside BFD (do not skip): **Blackfathom Villainy [1200]** from Argent Guard Thaelrid → **Gravestone Scepter [7001]** (29.0 DPS Shadow wand, +3 Spi, +6 Shadow SP).
 
 ## Professions: Tailoring 100/150, Enchanting 150/225
 Done: Expert Enchanting (150/225) trained; Runed Silver Rod crafted; Enchant Boots - Minor Stamina learned; Tailoring reached 100/150.
@@ -28,7 +30,7 @@ Current setup: Reinforced Woolen Shoulders, **Red Wool Cloak**, Robe of the Mocc
   - **Head**: **Azure Silk Hood [7048]** (cheap Sta/armor filler) or Tailoring **Shadow Circlet [253955]** (Merchant's Favor, +11 Shadow SP, pricey mats).
 - [ ] **Hands**: **Hands of Darkness [7047]** (+9 Shadow SP, +5 Spi, ~35s AH).
 - [ ] **Upcoming dungeon targets**:
-  - **Blackfathom Deeps**: **Rod of the Sleepwalker** (+32 SP/+11 Spi), **Ghamoo-ra's Bind** (+8 SP), **Gaze Dreamer Pants** (+12 SP/+9 Spi).
+  - **Blackfathom Deeps**: **Gravestone Scepter [7001]** (Blackfathom Villainy quest reward — 29.0 DPS Shadow wand, +6 Shadow SP), **Ghamoo-ra's Bind** (+8 SP/+7 Sta, Ghamoo-ra), **Gaze Dreamer Pants** (+12 SP/+9 Spi, Kelris) or **Leech Pants** (+5 Mp5/+5 SP, Aku'mai), **Cursed Murloc Eye** (trinket, Gelihast — empty slot), **Rod of the Sleepwalker** (+32 SP/+11 Spi, Kelris), and Forever Tailoring 125 helm patterns (**Pattern: Filigreed Shadow Circlet** +12 Sta/+14 Shadow SP; **Pattern: Filigreed Pristine Circlet** +12 Sta/+22 Heal/+8 SP).
   - **Excavation Site: Wetlands** (coming up in RXP 27–29) and **Razorfen Kraul** (28–32).
 - [ ] **Wand (at 30)**: **Greater Mystic Wand** (Enchanting 175 or AH).
 
