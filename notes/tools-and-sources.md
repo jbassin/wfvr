@@ -73,3 +73,4 @@ Detailed mechanics, data sources, API quirks, and caveats for the lookup tools i
 - Questie only tracks items it cares about: quest items, vendor items for quests, notable drops. Use Wowhead Forever for general loot tables and full vendor inventories.
 - Faction filtering defaults to my character's faction. Override with `--faction A|H`.
 - "Done" status combines AutoBiographer turn-ins with the snapshot's `completedQuests` (the server's full list, available once `/snap` has run with the updated addon).
+- **Questie drop-rate tooltips (`addon/QuestieWowheadDrops/`):** QuestieDB's Forever drop tables are Classic Era's `classicItemDrops.lua` verbatim, and Questie normally prefers cMaNGOS private-server estimates (lots of `80%`/`100%` placeholders) over Wowhead. Our companion addon `QuestieWowheadDrops` overrides `DropDB.GetItemDroprate` to skip `tablePserver` and show Questie manual corrections + Wowhead Classic Era data instead.

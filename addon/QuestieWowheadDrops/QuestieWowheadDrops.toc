@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Questie Wowhead Drops
+## Notes: Makes Questie show Wowhead drop rates instead of cMaNGOS private-server estimates.
+## Version: 0.1.0
+## Dependencies: Questie
+
+QuestieWowheadDrops.lua
