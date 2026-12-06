@@ -1,6 +1,6 @@
 -- NoTinkerMusic: silences Tinker Town and Gnomeregan music everywhere in
--- WoW Forever (1.60.1) and plays Ruins of Lordaeron (Horde dungeon,
--- ZoneMusic 3657) music in its place.
+-- WoW Forever (1.60.1) and plays Dalaran (ZoneMusic 3171 / ZoneIntroMusicTable
+-- 1685) music in its place.
 --
 -- Data verified from Forever 1.60.1.71309 DB2s (AreaTable, WMOAreaTable,
 -- ZoneMusic, SoundKitEntry) and local CASC MP3 headers.
@@ -18,16 +18,15 @@ local MUTED_IDS = {
     53190,   -- gnomeragon02-zone (Classic)
 }
 
--- Replacement playlist: Ruins of Lordaeron (Forever Horde dungeon,
--- ZoneMusic 3657 "1.60 Dungeon - General - Undead"). Lengths measured from
--- the client's CASC MP3 frames.
+-- Replacement playlist: Dalaran (ZoneMusic 3171 "1.60 Dungeon - Dalaran City",
+-- SoundKit 291656, plus ZoneIntroMusicTable 1685 "Dalaran City Intro",
+-- SoundKit 291657). Lengths measured from the client's CASC MP3 frames.
 local PLAYLIST = {
-    { file = 8158676, length = 52.32, name = "Mourning's Rest A" },
-    { file = 8158678, length = 51.07, name = "Mourning's Rest B" },
-    { file = 8158680, length = 67.32, name = "Mourning's Rest C" },
-    { file = 8181003, length = 67.55, name = "Undercity 01 Zone" },
-    { file = 8181005, length = 87.41, name = "Undercity 02 Zone" },
-    { file = 8181007, length = 74.68, name = "Undercity 03 Zone" },
+    { file = 8285946, length = 68.66, name = "Dalaran Intro" },
+    { file = 8285938, length = 67.63, name = "Dalaran 1" },
+    { file = 8285940, length = 42.89, name = "Dalaran 2" },
+    { file = 8285942, length = 70.20, name = "Dalaran 3" },
+    { file = 8285944, length = 88.90, name = "Dalaran 4" },
 }
 
 -- Subzones that use ZoneMusic 230 (Zone-TinkerTown Intro) or 235 (Zone-Gnomeragon).
@@ -192,7 +191,7 @@ SlashCmdList["NOTINKERMUSIC"] = function(msg)
         Sync()
         local track = currentIdx and PLAYLIST[currentIdx]
         if forceTest and track then
-            print("|cff88ccff" .. ADDON_NAME .. ":|r previewing Ruins of Lordaeron (" .. track.name .. "). Type /ntm test again to stop.")
+            print("|cff88ccff" .. ADDON_NAME .. ":|r previewing Dalaran (" .. track.name .. "). Type /ntm test again to stop.")
         elseif forceTest then
             print("|cff88ccff" .. ADDON_NAME .. ":|r preview on (enable game Music in Audio settings to hear it).")
         else

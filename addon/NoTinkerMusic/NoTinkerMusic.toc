@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: No Tinker Music
-## Notes: Mutes Tinker Town and Gnomeregan music everywhere and plays Ruins of Lordaeron dungeon music instead.
-## Version: 0.1.0
+## Notes: Mutes Tinker Town and Gnomeregan music everywhere and plays Dalaran music instead.
+## Version: 0.2.0
 
 NoTinkerMusic.lua
