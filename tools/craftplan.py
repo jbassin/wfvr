@@ -334,8 +334,10 @@ def main(argv):
                 if any(o["kind"] == "automatic" for o in opts):
                     learn = {"kind": "automatic", "cost": 0}
                 elif trainers:
-                    # a trainer in the zone I'm in beats a few copper saved across the world
-                    learn = min(trainers, key=lambda o: (o["zone"] != my_zone, o["cost"], o["skill"] or 0))
+                    # Lowest learnable skill first (some trainers like Meilosh have stale higher Classic reqs
+                    # at a 10% discount), then my zone, then a capital city, then cost.
+                    capitals = {"Stormwind City", "Ironforge", "Darnassus"} if fac == "A" else {"Orgrimmar", "Undercity", "Thunder Bluff"}
+                    learn = min(trainers, key=lambda o: (max(skill_req, o["skill"] or 0), o["zone"] != my_zone, o["zone"] not in capitals, o["cost"]))
                     skill_req = max(skill_req, learn["skill"] or 0)
                 elif wt and "trainer" in (wt["sources"] or "").split(","):
                     learn = {"kind": "trainer", "cost": wt["cost"] or 0, "skill": wt["skill"]}
