@@ -833,7 +833,8 @@ end
 -- so "Forever has no such option" can be told apart from "it's switched off".
 local CVARS = { "autoRangedCombat", "autoSelfCast", "stopAutoAttackOnTargetChange", "assistAttack",
   "autoInteract", "autoLootDefault", "autoDismount", "autoDismountFlying", "autoUnshift", "autoClearAFK",
-  "ActionButtonUseKeyDown", "deselectOnClick", "enableMouseoverCast", "softTargetEnemy", "SpellQueueWindow" }
+  "ActionButtonUseKeyDown", "ActionButtonUseKeyHeldSpell", "deselectOnClick", "enableMouseoverCast",
+  "softTargetEnemy", "SpellQueueWindow" }
 local function captureCVars()
   local get = (C_CVar and C_CVar.GetCVar) or GetCVar
   local getDefault = (C_CVar and C_CVar.GetCVarDefault) or GetCVarDefault
