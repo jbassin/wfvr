@@ -13,7 +13,7 @@ I play **World of Warcraft: Forever**. Treat it as its own game. It is **not** r
 | Client version | **1.60.x** (product `wowf`, interface **16001**, addon game type `camelot`) | 1.15.x (interface 115xx) | 11.x / 12.x |
 | Install folder | `_forever_` | `_classic_era_` | `_retail_` |
 | Content | Vanilla zones, some revamped, plus new ones: **Mount Hyjal, Riverglades, Shen'dralas, Zephras Isle**, Dalaran in Alterac Mountains; 1000+ new quests; new raids (Barrow Deeps, Hyjal Summit); Onyxia returns | Original 2004–06 content | Modern |
-| Systems | Reworked talents/abilities for all 9 classes, **dual spec at 40 (50g)**, Legacy points (account-wide, replaces achievements), Camping, reagent bags, weekly quests, early professions, new race **Skyborne**, 6 new race/class combos | Original 1.12 systems | Modern |
+| Systems | Reworked talents/abilities for all 9 classes, **dual spec at 40 (50g)**, **40-quest log cap**, Legacy points (account-wide, replaces achievements), Camping, reagent bags, weekly quests, early professions, new race **Skyborne**, 6 new race/class combos | Original 1.12 systems | Modern |
 
 How this affects answers:
 - **Never assume vanilla/Classic Era numbers are still right** for talents, abilities, quest rewards, drop locations, or item stats. Forever changed a lot. If the only source I find is Classic Era, **say so explicitly** ("Classic Era data, may differ in Forever").
