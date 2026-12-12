@@ -18,6 +18,16 @@ SlashCmdList.CLAUDESNAP = function(msg)
   if msg ~= "noreload" then ReloadUI() else print("|cff88ccffClaudeSnapshot:|r captured (will be written on next reload/logout)") end
 end
 
+local showAuctions -- defined below; /ah prints Syndicator's cached active auctions in chat
+SLASH_CLAUDEAH1 = "/ah"
+SlashCmdList.CLAUDEAH = function(msg)
+  local ok, err = false, "addon did not finish loading (check for a Lua error on login)"
+  if showAuctions then ok, err = pcall(showAuctions, msg) end
+  if not ok then
+    print("|cffff5555ClaudeSnapshot /ah error:|r " .. tostring(err))
+  end
+end
+
 
 local function passOk(ok, ...)
   if ok then return ... end
@@ -1442,6 +1452,171 @@ local function captureTradeSkill()
   ClaudeSnapshotDB[key] = ClaudeSnapshotDB[key] or {}
   ClaudeSnapshotDB[key].tradeskills = ClaudeSnapshotDB[key].tradeskills or {}
   ClaudeSnapshotDB[key].tradeskills[prof.name] = prof
+end
+
+-- /ah [all]: print cached active auctions from Syndicator (with posted buyout from Auctionator).
+local function formatCopper(copper)
+  copper = math.floor((copper or 0) + 0.5)
+  local g = math.floor(copper / 10000)
+  local s = math.floor((copper % 10000) / 100)
+  local c = copper % 100
+  local parts = {}
+  if g > 0 then table.insert(parts, g .. "|cffffd700g|r") end
+  if s > 0 or (g > 0 and c > 0) then table.insert(parts, s .. "|cffc7c7cfs|r") end
+  if c > 0 or #parts == 0 then table.insert(parts, c .. "|cffeda55fc|r") end
+  return table.concat(parts, " ")
+end
+
+local function formatTimeLeft(exp, now)
+  if type(exp) ~= "number" or exp <= 0 then return "|cff999999?|r" end
+  local left = math.floor(exp - now)
+  if left <= 0 then return "|cffff6666expired?|r" end
+  local h = math.floor(left / 3600)
+  local m = math.floor((left % 3600) / 60)
+  local color = (left < 7200) and "|cffffff55" or "|cff55ff55"
+  if h > 0 then
+    return color .. h .. "h " .. m .. "m left|r"
+  end
+  return color .. math.max(1, m) .. "m left|r"
+end
+
+local function lookupPostedPrice(auction, now)
+  if type(AUCTIONATOR_POSTING_HISTORY) ~= "table" then return nil end
+  local iid = auction.itemID
+  if not iid then return nil end
+  local idStr = tostring(iid)
+  local exp = auction.expirationTime
+  local linkName = type(auction.itemLink) == "string" and auction.itemLink:match("%[(.-)%]") or ""
+  local suffix = linkName:match(" (of .+)$")
+
+  local candidateKeys = {}
+  if suffix then
+    table.insert(candidateKeys, "gr:" .. idStr .. ":" .. suffix)
+  end
+  -- Check any gr:<id>:* keys (Auctionator uses gr:<id>:<ilvl> or gr:<id>:<suffix>)
+  local prefix = "gr:" .. idStr .. ":"
+  for k, v in pairs(AUCTIONATOR_POSTING_HISTORY) do
+    if type(k) == "string" and k:sub(1, #prefix) == prefix and type(v) == "table" and #v > 0 then
+      local seen = false
+      for _, ck in ipairs(candidateKeys) do
+        if ck == k then seen = true; break end
+      end
+      if not seen then table.insert(candidateKeys, k) end
+    end
+  end
+  table.insert(candidateKeys, idStr)
+
+  local best = nil
+  for _, k in ipairs(candidateKeys) do
+    local entries = AUCTIONATOR_POSTING_HISTORY[k]
+    if type(entries) == "table" and #entries > 0 then
+      local validBest, anyBest = nil, nil
+      for _, e in ipairs(entries) do
+        if type(e) == "table" and type(e.price) == "number" then
+          local t = e.time or 0
+          if not anyBest or t > (anyBest.time or 0) then anyBest = e end
+          if not exp or t <= exp then
+            if not validBest or t > (validBest.time or 0) then validBest = e end
+          end
+        end
+      end
+      best = validBest or anyBest
+      if best then break end
+    end
+  end
+  return best and best.price or nil
+end
+
+local function printCharAuctions(cname, cdata, now)
+  local aucs = type(cdata) == "table" and type(cdata.auctions) == "table" and cdata.auctions or {}
+  local label = cname
+  if type(cdata) == "table" and type(cdata.details) == "table" and cdata.details.character then
+    label = cdata.details.character
+  end
+  if #aucs == 0 then
+    print("|cff88ccffAuctions (" .. label .. "):|r none cached.")
+    return 0, 0
+  end
+
+  local sorted = {}
+  for i = 1, #aucs do sorted[i] = aucs[i] end
+  table.sort(sorted, function(a, b)
+    return (a.expirationTime or 0) < (b.expirationTime or 0)
+  end)
+
+  local totalCopper, expiredCount = 0, 0
+  local lines = {}
+  for _, a in ipairs(sorted) do
+    local cnt = a.itemCount or 1
+    local link = a.itemLink or ("item:" .. tostring(a.itemID or "?"))
+    local qtyStr = cnt > 1 and (" x" .. cnt) or ""
+    local price = lookupPostedPrice(a, now)
+    local priceStr
+    if price then
+      totalCopper = totalCopper + (price * cnt)
+      if cnt > 1 then
+        priceStr = formatCopper(price) .. " ea (" .. formatCopper(price * cnt) .. ")"
+      else
+        priceStr = formatCopper(price)
+      end
+    else
+      priceStr = "|cff999999price?|r"
+    end
+    if type(a.expirationTime) == "number" and a.expirationTime <= now then
+      expiredCount = expiredCount + 1
+    end
+    table.insert(lines, "  " .. link .. qtyStr .. " — " .. priceStr .. " — " .. formatTimeLeft(a.expirationTime, now))
+  end
+
+  local totalStr = totalCopper > 0 and (", ~" .. formatCopper(totalCopper) .. " total") or ""
+  print("|cff88ccffAuctions (" .. label .. "):|r " .. #sorted .. " cached" .. totalStr)
+  for _, l in ipairs(lines) do print(l) end
+  return #sorted, expiredCount
+end
+
+showAuctions = function(msg)
+  local chars = type(SYNDICATOR_DATA) == "table" and type(SYNDICATOR_DATA.Characters) == "table" and SYNDICATOR_DATA.Characters or nil
+  if not chars then
+    print("|cff88ccffAuctions:|r Syndicator data not loaded.")
+    return
+  end
+  local now = time()
+  local arg = type(msg) == "string" and msg:lower():match("^%s*(.-)%s*$") or ""
+  local totalCount, totalExpired = 0, 0
+
+  if arg == "all" then
+    local names = {}
+    for k in pairs(chars) do table.insert(names, k) end
+    table.sort(names)
+    for _, k in ipairs(names) do
+      local c, ex = printCharAuctions(k, chars[k], now)
+      totalCount = totalCount + c
+      totalExpired = totalExpired + ex
+    end
+  else
+    local curKey = Syndicator and Syndicator.API and Syndicator.API.GetCurrentCharacter and try(Syndicator.API.GetCurrentCharacter)
+    if not (curKey and chars[curKey]) then
+      local pname = (UnitName("player") or ""):lower()
+      for k, v in pairs(chars) do
+        local c = type(v) == "table" and type(v.details) == "table" and v.details.character
+        if (type(c) == "string" and c:lower() == pname) or k:lower():sub(1, #pname) == pname then
+          curKey = k
+          break
+        end
+      end
+    end
+    if not (curKey and chars[curKey]) then
+      print("|cff88ccffAuctions:|r no Syndicator entry for current character (try |cffffff55/ah all|r).")
+      return
+    end
+    totalCount, totalExpired = printCharAuctions(curKey, chars[curKey], now)
+  end
+
+  if totalExpired > 0 then
+    print("|cff999999  (" .. totalExpired .. " past expiry — check mail or visit AH to sync; /ah all for alts)|r")
+  elseif totalCount > 0 then
+    print("|cff999999  (Syndicator cache — live sales/expiries update in-session; /ah all for alts)|r")
+  end
 end
 
 local f = CreateFrame("Frame")

@@ -234,3 +234,48 @@ assert(lc and #lc == 1 and lc[1].name == "Experienced Spelunker", "legacy challe
 assert(lc[1].category == "Dungeons > Mid-Level", "legacy category hierarchy")
 assert(lc[1].criteria and #lc[1].criteria == 2 and lc[1].criteria[2].done == true, "legacy criteria capture")
 print("legacy challenges:", #lc, lc[1].name, lc[1].category, #lc[1].criteria)
+-- /ah command: Syndicator cache + Auctionator posting history
+local realPrint = print
+local ahOut = {}
+print = function(...)
+  local parts = {}
+  for i = 1, select("#", ...) do parts[i] = tostring(select(i, ...)) end
+  table.insert(ahOut, table.concat(parts, "\t"))
+end
+assert(type(SlashCmdList.CLAUDEAH) == "function", "/ah registered")
+SlashCmdList.CLAUDEAH("")
+assert(ahOut[1] and ahOut[1]:find("Syndicator data not loaded"), "/ah handles missing Syndicator")
+ahOut = {}
+local now = os.time()
+SYNDICATOR_DATA = {
+  Characters = {
+    ["Jubal-Bell"] = {
+      details = { character = "Jubal" },
+      auctions = {
+        { itemID = 1708, itemCount = 15, expirationTime = now + 7500, itemLink = "|cnIQ1:|Hitem:1708|h[Sweet Nectar]|h|r" },
+        { itemID = 9877, itemCount = 1, expirationTime = now - 600, itemLink = "|cnIQ2:|Hitem:9877|h[Sorcerer Cloak of Shadow Wrath]|h|r" },
+      },
+    },
+    ["Calliope-Bell"] = {
+      details = { character = "Calliope" },
+      auctions = {},
+    },
+  },
+}
+Syndicator = { API = { GetCurrentCharacter = function() return "Jubal-Bell" end } }
+AUCTIONATOR_POSTING_HISTORY = {
+  ["1708"] = { { price = 197, quantity = 15, time = now - 3600 } },
+  ["gr:9877:45"] = { { price = 22000, quantity = 1, time = now - 40000 } },
+}
+SlashCmdList.CLAUDEAH("")
+local joined = table.concat(ahOut, "\n")
+assert(joined:find("Auctions %(Jubal%)"), "/ah header")
+assert(joined:find("Sorcerer Cloak of Shadow Wrath") and joined:find("expired%?"), "/ah expired item")
+assert(joined:find("Sweet Nectar") and joined:find("x15") and joined:find("2h"), "/ah active stack + time")
+assert(joined:find("2|cffffd700g|r 20|cffc7c7cfs|r"), "/ah Auctionator gr: price match")
+ahOut = {}
+SlashCmdList.CLAUDEAH("all")
+local joinedAll = table.concat(ahOut, "\n")
+assert(joinedAll:find("Auctions %(Calliope%).*none cached"), "/ah all includes alts")
+print = realPrint
+print("/ah tests passed")
