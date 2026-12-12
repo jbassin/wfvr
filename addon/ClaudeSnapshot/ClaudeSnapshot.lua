@@ -1040,6 +1040,68 @@ local function captureAddons()
   return out
 end
 
+-- Legacy Challenges (Forever's account-wide replacement for achievements).
+local function captureLegacyChallenges()
+  if not (GetCategoryList and GetCategoryNumAchievements and GetAchievementInfo) then return nil end
+  local cats = try(GetCategoryList)
+  if type(cats) ~= "table" or #cats == 0 then return nil end
+  local catName, catParent = {}, {}
+  for _, cid in ipairs(cats) do
+    local name, parentId = try(GetCategoryInfo, cid)
+    catName[cid] = name
+    catParent[cid] = parentId
+  end
+  local function fullCat(cid)
+    local name = catName[cid] or tostring(cid)
+    local pid = catParent[cid]
+    if pid and pid ~= -1 and catName[pid] then return catName[pid] .. " > " .. name end
+    return name
+  end
+  local out, seen = {}, {}
+  for _, cid in ipairs(cats) do
+    local num = try(GetCategoryNumAchievements, cid) or 0
+    for i = 1, num do
+      local id, name, points, completed, _, _, _, desc, _, _, reward, _, wasEarnedByMe, earnedBy =
+        try(GetAchievementInfo, cid, i)
+      if id and not seen[id] then
+        seen[id] = true
+        local e = {
+          id = id,
+          name = name,
+          category = fullCat(cid),
+          points = points,
+          desc = (desc and desc ~= "") and desc or nil,
+          completed = completed and true or false,
+          earnedByMe = wasEarnedByMe and true or false,
+          earnedBy = (earnedBy and earnedBy ~= "") and earnedBy or nil,
+          reward = (reward and reward ~= "") and reward or nil,
+        }
+        if GetAchievementNumCriteria and GetAchievementCriteriaInfo then
+          local nc = try(GetAchievementNumCriteria, id) or 0
+          if nc > 0 then
+            local crits = {}
+            for j = 1, nc do
+              local cdesc, _, cdone, qty, reqQty, _, _, _, qtyStr = try(GetAchievementCriteriaInfo, id, j)
+              if cdesc then
+                table.insert(crits, {
+                  desc = cdesc,
+                  done = cdone and true or false,
+                  qty = (reqQty and reqQty > 1) and qty or nil,
+                  req = (reqQty and reqQty > 1) and reqQty or nil,
+                  text = (qtyStr and qtyStr ~= "" and qtyStr ~= "0/1" and qtyStr ~= "1/1") and qtyStr or nil,
+                })
+              end
+            end
+            if #crits > 0 then e.criteria = crits end
+          end
+        end
+        table.insert(out, e)
+      end
+    end
+  end
+  return out
+end
+
 -- Every C_* namespace in this client, with its function names: shows where
 -- Forever-only systems (Legacy, Camping, ...) live.
 local function captureNamespaces()
@@ -1104,6 +1166,7 @@ local SECTIONS = {
   { "macros", captureMacros },
   { "addons", captureAddons },
   { "bindings", captureBindings },
+  { "legacyChallenges", captureLegacyChallenges },
 }
 
 -- Some APIs return nothing during logout; keep the last good value instead of

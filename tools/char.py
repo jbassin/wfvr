@@ -577,6 +577,32 @@ def show_addons(s):
         print(f"- {a.get('name')} {a.get('version') or ''}{'' if a.get('loaded') else ' (not loaded)'}")
 
 
+def show_legacy(s, search=None):
+    ch = s.get("legacyChallenges")
+    if not ch:
+        print("## Legacy Challenges\n- not captured yet (/snap with the updated addon)")
+        return
+    q = search.lower() if search else None
+    done_n = sum(1 for c in ch if c.get("completed"))
+    print(f"## Legacy Challenges ({done_n}/{len(ch)} completed)")
+    for c in ch:
+        crits = c.get("criteria") or []
+        hay = " ".join(
+            [c.get("category") or "", c.get("name") or "", c.get("desc") or "", c.get("reward") or ""]
+            + [x.get("desc") or "" for x in crits]
+        ).lower()
+        if q and q not in hay:
+            continue
+        mark = "✓" if c.get("completed") else " "
+        pts = f", {c['points']} pt" if c.get("points") else ""
+        who = f" (by {c['earnedBy']})" if c.get("completed") and not c.get("earnedByMe") and c.get("earnedBy") else ""
+        print(f"- [{mark}] [{c.get('category')}] {c.get('name')} [{c.get('id')}{pts}]{who}: {c.get('desc') or ''}")
+        for x in crits:
+            cm = "✓" if x.get("done") else " "
+            prog = f" ({x['text']})" if x.get("text") else (f" ({x.get('qty', 0)}/{x['req']})" if x.get("req") else "")
+            print(f"  - [{cm}] {x.get('desc')}{prog}")
+
+
 SECTIONS = {
     "basics": show_basics, "location": show_location, "stats": show_stats, "gear": show_gear,
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
@@ -584,8 +610,9 @@ SECTIONS = {
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
     "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc, "cvars": show_cvars,
     "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "macros": show_macros, "addons": show_addons,
+    "legacy": show_legacy,
 }
-JSON_KEYS = {"gear": "equipment", "rep": "reputation"}
+JSON_KEYS = {"gear": "equipment", "rep": "reputation", "legacy": "legacyChallenges"}
 
 
 def main(argv):
@@ -611,7 +638,7 @@ def main(argv):
         sec = argv[1] if len(argv) > 1 else None
         print(json.dumps(snap.get(JSON_KEYS.get(sec, sec)) if sec else snap, indent=1))
         return
-    searchable = {"tradeskills": show_tradeskills, "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards}
+    searchable = {"tradeskills": show_tradeskills, "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "legacy": show_legacy}
     if argv[:1] and argv[0] in searchable and len(argv) > 1:
         searchable[argv[0]](snap, " ".join(argv[1:]))
         return

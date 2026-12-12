@@ -211,3 +211,26 @@ C_Container.GetItemCooldown, GetItemCooldown, GetItemCount = nil, nil, nil
 SlashCmdList.CLAUDESNAP("noreload")
 hl = ClaudeSnapshotDB[ClaudeSnapshotDB._last].location
 print("hearth no API:", hl.hearthCooldown, hl.hearthReadyAt, hl.hasHearthstone)
+-- legacy challenges
+function GetCategoryList() return { 10, 11 } end
+function GetCategoryInfo(cid)
+  if cid == 10 then return "Dungeons", -1 end
+  return "Mid-Level", 10
+end
+function GetCategoryNumAchievements(cid) return cid == 11 and 1 or 0 end
+function GetAchievementInfo(cid, idx)
+  if cid == 11 and idx == 1 then
+    return 5001, "Experienced Spelunker", 1, false, nil, nil, nil, "Clear mid-level dungeons", 0, 0, "", false, false, ""
+  end
+end
+function GetAchievementNumCriteria(id) return id == 5001 and 2 or 0 end
+function GetAchievementCriteriaInfo(id, j)
+  if j == 1 then return "Scarlet Monastery: Graveyard", 0, false, 0, 1, "", 0, 0, "0/1" end
+  return "Scarlet Monastery: Library", 0, true, 1, 1, "", 0, 0, "1/1"
+end
+SlashCmdList.CLAUDESNAP("noreload")
+local lc = ClaudeSnapshotDB[ClaudeSnapshotDB._last].legacyChallenges
+assert(lc and #lc == 1 and lc[1].name == "Experienced Spelunker", "legacy challenge capture")
+assert(lc[1].category == "Dungeons > Mid-Level", "legacy category hierarchy")
+assert(lc[1].criteria and #lc[1].criteria == 2 and lc[1].criteria[2].done == true, "legacy criteria capture")
+print("legacy challenges:", #lc, lc[1].name, lc[1].category, #lc[1].criteria)
