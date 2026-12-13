@@ -10,6 +10,7 @@ Usage:
   tools/craftplan.py leatherworking --de       # count disenchanting as a way to cash in products
                                                # (on by default when this character has Enchanting)
   tools/craftplan.py tailoring --no-make       # buy intermediates (bolts, thread) instead of crafting them
+  tools/craftplan.py tailoring 225 --uncap     # plan past your current rank cap (assuming you train the next rank)
   tools/craftplan.py tailoring enchanting      # plan both together: one feeds the other (see below)
   tools/craftplan.py tailoring 120 enchanting  # each profession takes its own optional target
   tools/craftplan.py leatherworking --floor 0.2  # minimum cost of a craft for ranking, as a share of its
@@ -155,7 +156,7 @@ def main(argv):
         return False
 
     vendor_ok, known_only, gross, de_flag = flag("--vendor"), flag("--known"), flag("--gross"), flag("--de")
-    no_make = flag("--no-make")
+    no_make, uncap = flag("--no-make"), flag("--uncap")
     flag("--net")  # resale is the default now; still accepted so old notes keep working
     floor = 0.10
     if "--floor" in argv:
@@ -294,7 +295,7 @@ def main(argv):
             "SELECT r.skill, r.cost FROM recipes r JOIN spell_names s ON s.id=r.spell_id "
             "WHERE r.profession=? AND s.name=? ORDER BY r.skill", (pname, pname))]
         goal = target or cap
-        stop = min(goal, cap)
+        stop = goal if uncap else min(goal, cap)
 
         # ------------------------------------------------------------ candidate recipes
         wt_rows = {r["spell_id"]: r for r in con.execute("SELECT * FROM recipes WHERE profession=?", (pname,))
@@ -408,10 +409,10 @@ def main(argv):
             rc["cost"], rc["route"], rc["value"], rc["sale_route"], rc["sale"] = total, None, 0, None, 0
             if not gross and rc["creates"]:
                 c, q = rc["creates"], rc["qty"]
-                rs = frdata.resale(fr, c, q, ah_sell(c), sell_price(c), ah, de=use_de)
+                rs = frdata.resale(fr, c, q, ah_sell(c), sell_price(c), ah_sell, de=use_de)
                 rc["route"], rc["value"] = rc["sale_route"], rc["sale"] = rs["best"]
                 if use_de:
-                    rc["de_mats"] = [(m["item"], m["expected"]) for m in frdata.de_value(fr, c, ah)[1] if m["expected"]]
+                    rc["de_mats"] = [(m["item"], m["expected"]) for m in frdata.de_value(fr, c, ah_sell)[1] if m["expected"]]
             rc["eff"] = total - rc["value"]  # negative: a craft makes money
 
         # ------------------------------------------------------------ joint pricing, used up as the plan goes
@@ -464,7 +465,7 @@ def main(argv):
                 if k and k * q > value:
                     route, value = "Keep", k * q
                 if any(wanted(m) for m, _ in rc["de_mats"]):
-                    v = q * sum(e * (wanted(m) or (ah(m) or 0) * (1 - frdata.AH_CUT)) for m, e in rc["de_mats"])
+                    v = q * sum(e * (wanted(m) or (ah_sell(m) or 0) * (1 - frdata.AH_CUT)) for m, e in rc["de_mats"])
                     if v > value:
                         route, value = "DE", v
             return cost, value, route
@@ -598,7 +599,7 @@ def main(argv):
             for p in producers:
                 if p["left"] <= 1e-9:
                     continue
-                mats = [(m["item"], m["expected"]) for m in frdata.de_value(fr, p["iid"], ah)[1] if m["expected"]]
+                mats = [(m["item"], m["expected"]) for m in frdata.de_value(fr, p["iid"], ah_sell)[1] if m["expected"]]
                 if not mats:
                     continue  # not disenchantable, or ForeverRecipes has no table for it
                 if p["route"] == "DE":
@@ -623,7 +624,7 @@ def main(argv):
             for p in producers:
                 total_back += p["left"] * p["each"]
                 for m, q in p["de_left"].items():
-                    total_back += q * (ah(m) or 0) * (1 - frdata.AH_CUT)
+                    total_back += q * (ah_sell(m) or 0) * (1 - frdata.AH_CUT)
 
         # ---- shopping list: what's still missing is bought, or crafted when that's cheaper (bolts of cloth)
         lines, made, learn_list = {}, {}, []
@@ -838,6 +839,11 @@ def main(argv):
         if stop < goal:
             print(f"- cap {cap}: train the next {pname} rank at a trainer to go past it"
                   + (f" (rank spells at skill {', '.join(str(r[0]) for r in ranks)})" if ranks else ""))
+        elif stop > cap:
+            need_ranks = [(sk, c) for sk, c in ranks if sk >= cap - 25 and sk < stop]
+            if need_ranks:
+                bits = ", ".join(f"skill {sk} ({money(c)})" for sk, c in need_ranks)
+                print(f"- note: crosses current cap {cap}; train next {pname} rank(s) at: {bits}")
 
     if not gross and first[3] != sig:
         print(f"\n(joint pricing changed the recipes: a product a later craft needs counts at what buying it would cost,"
