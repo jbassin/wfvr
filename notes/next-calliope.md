@@ -14,12 +14,12 @@ Updated 2026-12-04 16:40 (snapshot 16:39, Darnassus 39, 70). Level 27 (34,560/38
 - [ ] Turn in **Blackfathom Villainy [1200]** (7,850 XP, 65s → **Gravestone Scepter**) + **Twilight Falls [1199]** (6,050 XP → **Nimbus Boots**) in Darnassus → dings **Level 28**; train lvl 28 spells at Temple of the Moon; then turn in **Researching the Corruption [1275]** in Auberdine and **Knowledge in the Deeps [971]** in Ironforge.
 - [ ] Hold **Raene's Cleansing [1023]** (COMPLETE) to turn in to Raene Wolfrunner when starting `29-30 Ashenvale` (unlocks `[1024]` + `An Aggressive Defense [1025]`).
 
-## Professions: Tailoring 209/225, Enchanting 225/225 (DONE!)
-Done (2026-12-13): **Enchanting 225/225** done; **Tailoring 209/225** (1 point from 210!). Cash: **8g 68s** (+ ~1g 82s in 4× Large Glimmering Shards still on AH); reagent bag has **15× Silken Thread** + **4× Thick Leather**.
-- [ ] **Finish Tailoring 209 → 225** (updated 2026-12-13 19:08 AH scan: `Bolt of Mageweave 30s 95c`, `Red Mageweave Bag 2g 10s` @ 88% sale rate / 149/day):
-  - **209 → 210 (1 point, in Stormwind)**: Craft `Black Mageweave Vest` 1–2 at a time (buy 2–4× `Bolt of Mageweave` @ 30s 95c; you already have 15× `Silken Thread` for up to 5 vests; vendor each @ 48s 15c; ~4 expected crafts, ~55s net).
-  - **Learn `Red Mageweave Bag` (65s, req 210)** from **Timothy Worthington** (Theramore `66.2, 51.8` — fly SW→Menethil→boat, or hearth Booty Bay→boat Ratchet→fly Theramore). *(Check if he requires Artisan Tailoring 5g first.)*
-  - **210 → 225 (~18 crafts total, in batches of 3–4 back in Stormwind)**: `5× Bolt of Mageweave` + `2× Red Dye` + `2× Heavy Silken Thread` = **1g 92s** each buying bolts. Sell on AH @ ~2g 09s (~1g 99s net → **+7s profit/bag**, fast turnover 149/day); equip 4 to upgrade your 12-slot bags once you have spare gold.
+## Professions: Tailoring 210/300, Enchanting 225/225 (DONE!)
+Done (2026-12-13): **Enchanting 225/225** done; **Artisan Tailoring (210/300)** + **`Red Mageweave Bag`** learned in Theramore; back in Stormwind with **6g 99s** cash (+ 4× Large Glimmering Shards @ 48s still on AH).
+- [ ] **Finish Tailoring 210 → 225** (`Red Mageweave Bag` x~18 total, updated 2026-12-13 19:38 AH scan: `Mageweave Cloth 5s 25c` = `26s 25c/bolt`, `Bolt of Mageweave 32s 74c`, `Red Mageweave Bag 2g 13s 50c` @ 88% sale rate / 149/day):
+  - *Weaving bolts (recommended — saves 32s/bag & fits 4 bags in 6g 99s)*: per batch of **4 bags (~6g 73s)**: `100× Mageweave Cloth` (5g 25s) + `8× Red Dye` (3s 60c) + `8× Heavy Silken Thread` (1g 44s, Edna Mullby). Sell @ ~2g 13s → ~8g 10s back (**+35s profit/bag**, ~+6g across 18 bags).
+  - *Buying bolts (`--no-make`)*: per batch of **3 bags (~6g 02s)**: `15× Bolt of Mageweave` (4g 91s) + `6× Red Dye` (2s 70c) + `6× Heavy Silken Thread` (1g 08s). Sell @ ~2g 13s → ~6g 08s back (~break-even).
+  - Equip 4 bags for yourself (14-slot upgrade over 12-slot) once you've built a little extra gold!
 - [ ] **Useful Enchants / Oils**:
   - Trainer self-enchants: **Enchant Chest - Intellect** (145, 24s), **Enchant Bracer - Lesser Intellect** (150, 25s).
   - **Merchant's Favor (Waylaid Crates → Redridge Three Corners)**: **Alynsia** (11.2, 71.5) sells Enchanting 140 weapon enchants (**Insight** / **Revelation**) and **Glimmering Staff** (+34 SP, +11 Int/Sta, req 25). **Mivin Shadowweave** (10.1, 72.8) sells Tailoring BoP Shadow blues.
