@@ -1,4 +1,4 @@
-# wfvr: WoW Forever playthrough hub
+# WoW Forever playthrough hub
 
 Notes, lookup tools and an in-game addon for a **World of Warcraft: Forever** playthrough (Jubal, Night
 Elf Hunter; Calliope, Human Priest). It's mostly used through coding agents (Claude Code, Antigravity):
@@ -19,7 +19,7 @@ on the same machine as the repo.
 ### 1. Install the command-line tools
 
 ```sh
-brew install jj git gh python luajit
+brew install jj git python luajit
 ```
 
 - **git 2.41 or newer.** jj runs `git` for fetch and push, and the Mac's built-in git (from Apple's
@@ -32,20 +32,17 @@ brew install jj git gh python luajit
 - **LuaJIT** runs the `tools/*_export.lua` scripts and `walk.py`. Homebrew has no Lua 5.3 (the PC uses
   `lua5.3`), so the tools use `luajit` when `lua5.3` isn't installed. Both give the same output.
 
-### 2. Clone the repo and log in to GitHub
+### 2. Clone the repo
+
+Make sure Tailscale is connected and this machine's SSH key is added to `git.iridi.cc`, then:
 
 ```sh
 mkdir -p ~/projects && cd ~/projects
-jj git clone https://github.com/jbassin/wfvr.git wow-forever
+jj git clone git@git.iridi.cc:jbassin/wow-forever.git wow-forever
 cd wow-forever
 jj config set --user user.name "<same name as on the PC>"
 jj config set --user user.email "<same email as on the PC>"
-gh auth login -h github.com -p https -w   # log in as jbassin through the browser
-gh auth setup-git                         # lets jj's git pushes use gh's login
 ```
-
-Logging in through the browser can push to every repo. If you give `gh` a fine-grained token instead,
-it needs `wfvr` under repository access with **Contents: read and write**.
 
 ### 3. Game install and addons
 
@@ -101,7 +98,7 @@ the Mac, e.g. `~/.claude/projects/-Users-<you>-projects-wow-forever/memory/`.
 
 ## Working on two machines
 
-Code and notes travel through GitHub; game data travels through the zip.
+Code and notes travel through `git.iridi.cc` (over the tailnet); game data travels through the zip.
 
 - **Before starting**, pull what the other machine pushed:
   ```sh
