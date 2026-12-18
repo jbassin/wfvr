@@ -6,7 +6,7 @@ Updated 2026-12-18 12:33 (snapshot 12:24, Zephras Isle 43.4, 23.9). Level 3 (1,0
 
 ## Now (Zephras Isle, lvl 3+)
 - [ ] **Pick up Alchemy** at **Nyassa Swiftdraught** (`Zephras Isle 43.7, 43.4`, Shen'dar Village) — plus optional **Cooking** at **Zerril Softbreeze** (`43.9, 43.8`).
-- [ ] **Spend Legacy points** (9 available per tree if not yet spent): `Talented` (talent points starting at level 5), `Thrill of Adventure` (5% HP & Mana regen on killing blow), `Well Rested`, `Bountiful Harvest` (scarce herb drops), `Working Overtime`, `Frequent Flier`, `Bartering`.
+- [x] **Legacy points spent:** 9/9 used (`Well Rested 4/5`, `Thrill of Adventure 5/5`). *(Talents start at level 10 since `Talented` isn't taken.)*
 - [ ] **Leveling combat tip (lvl 1–9):** Pull with Wrath/Moonfire, then melee with the **Fiery Short Staff** (~32% chance per swing for 40 Fire dmg). Keep **Weightstones** + **Minor Troll's Blood / Minor Strength / Minor Fortitude** elixirs rolling.
 
 ## Training milestones (Druid Trainers: Xyton Silverwind `41.7, 23.3`, Naeluna Swiftmend `45.2, 44.2`, Lotheluum Starbreeze `64.0, 75.1`)
@@ -16,7 +16,7 @@ Updated 2026-12-18 12:33 (snapshot 12:24, Zephras Isle 43.4, 23.9). Level 3 (1,0
 - [ ] **Lvl 8:** **Entangling Roots** (2s), **Healing Touch R2** (2s).
 - [ ] **Lvl 10:** **Bear Form** quest/unlock, **Mark of the Wild R2**, **Moonfire R2**, **Rejuvenation R2**, **Demoralizing Roar**, **Nature's Grasp**. (Check combat log to confirm Fiery procs in Bear Form!)
 
-## Talents (Feral, starting at lvl 5 with `Talented`)
+## Talents (Feral, starting at lvl 10)
 - Early priorities: **Ferocity (5/5)** and/or **Furor (5/5)** → **Feral Swiftness (2/2)** (+30% Cat run speed + dodge ready by lvl 20!) → **Savage Fury**, **Feral Charge**, **Sharpened Claws**.
 
 ## Gear / Cross-character notes
