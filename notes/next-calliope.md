@@ -14,14 +14,15 @@ Updated 2026-12-04 16:40 (snapshot 16:39, Darnassus 39, 70). Level 27 (34,560/38
 - [ ] Turn in **Blackfathom Villainy [1200]** (7,850 XP, 65s → **Gravestone Scepter**) + **Twilight Falls [1199]** (6,050 XP → **Nimbus Boots**) in Darnassus → dings **Level 28**; train lvl 28 spells at Temple of the Moon; then turn in **Researching the Corruption [1275]** in Auberdine and **Knowledge in the Deeps [971]** in Ironforge.
 - [ ] Hold **Raene's Cleansing [1023]** (COMPLETE) to turn in to Raene Wolfrunner when starting `29-30 Ashenvale` (unlocks `[1024]` + `An Aggressive Defense [1025]`).
 
-## Professions: Tailoring 214/300 (pushing 230 for Mooncloth!), Enchanting 225/225
-Done: **Enchanting 225/225**; **Artisan Tailoring** + **`Red Mageweave Bag`** learned; **corpse-ran Winterspring for `Pattern: Mooncloth [14526]`** (in Bag 0, requires Tailoring 230).
-- [ ] **Push Tailoring 214 → 230** (2026-12-17 22:39 AH scan; Calliope has 25g 24s cash + 35× Mageweave Cloth in bank; Working Overtime +20%, Bartering -5%):
-  - **Option A — `Red Mageweave Bag` all the way (214 → 230, ~23–24 crafts, already known, 88% sale rate / ~159/day)**:
-    - Buying bolts (`--no-make`): `1g 70s 75c`/bag (`5× Bolt of Mageweave` @ 26s 77c + `2× Heavy Silken Thread` @ 18s Edna Mullby + `2× Red Dye` @ 45c Edna). Sells @ `1g 93s 94c` (`1g 84s 24c` net → **+13s 50c/bag**; break-even even at TSM US avg `1g 79s 51c`). Do in 2 batches (~14 bags for ~23.9g → 214–225, list, then ~10 bags → 225–230).
-    - Weaving bolts: `1g 62s 90c`/bag (`5× Mageweave Cloth` @ 5s 04c = 25s 20c/bolt; saves ~8s/bag + 7 free bolts from 35 banked cloth).
-  - **Option B — Switch to `Runecloth Bag` at 215 or 225 (100% orange to 230, 0 green RNG, upgrades your four 12-slot bags to 16-slot!)**:
-    - Buy `Pattern: Runecloth Bag [14468]` (`1g 15s` AH). Costs `~2g 06s`/bag buying bolts (`5× Bolt of Runecloth` @ 27s 93c + `2× Rugged Leather` @ 10s 60c + `1× Rune Thread` @ ~45s Alexandra Bolero); sells @ `2g 02s 99c` (`1g 92s 84c` net, 57% sale rate / 64/day → ~13s loss/bag). 5 guaranteed crafts for 225→230 (~1g 80s net incl. pattern), or 15 for 215→230 (~3g net incl. pattern).
+## Professions: Tailoring 226/300 (4 pts from Mooncloth!), Enchanting 225/225
+Done: **Enchanting 225/225**; **Artisan Tailoring**; **`Red Mageweave Bag`** + **`Runecloth Bag`** learned; **corpse-ran Winterspring for `Pattern: Mooncloth [14526]`** (in Bag 0, requires Tailoring 230).
+- [ ] **Finish Tailoring 226 → 230 — literally 4× `Runecloth Bag` (100% orange!)**:
+  - Waiting on AH sales (~18g 90s posted: 9× Red Mageweave Bag @ 1g 98s 48c + 1× Runecloth Bag @ 2g 03s 15c; 89s 85c cash).
+  - Once ~5 bags sell (~9g 50s cash), buy mats for **4× Runecloth Bag (`~8g 05s`)** + **2× Felcloth (`~1g 42s`)**:
+    - `20× Bolt of Runecloth` (~5g 59s AH)
+    - `8× Rugged Leather` (~85s AH)
+    - `4× Rune Thread` (`40s 50c` each = `1g 62s`, Alexandra Bolero in Mage Quarter 53.3, 81.8)
+  - Equip the 4× 16-slot Runecloth Bags (replacing 3× Green Silk Pack + Old Toolbox) or sell on AH (~1g 93s net each, ~8s net cost/bag).
 - [ ] **At Tailoring 230 — Learn `Pattern: Mooncloth` & start the 4-day CD immediately!**
   - Buy `2× Felcloth` (`71s 03c` each = `1g 42s`), walk to **Stormwind Park Moonwell `(35.5, 65.7)`**, craft **Mooncloth** (`38g` AH → `36g 10s` net = **`~+34g 68s` profit every 4 days**).
 - [ ] **Useful Enchants / Oils**:
