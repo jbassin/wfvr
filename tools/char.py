@@ -517,21 +517,54 @@ def show_tree(s, search=None):
         return
     configs = [t] + list(s.get("otherTraits") or [])
     for cfg in configs:
-      for tid, nodes in (cfg.get("trees") or {}).items():
-        print(f"## {cfg.get('name') or 'Talent'} tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
-        cur = (cfg.get("currency") or {}).get(tid)
-        if cur:
-            print("- points: " + "; ".join(f"{c.get('quantity')} available, {c.get('spent')} spent, max {c.get('maxQuantity')}" for c in (cur.values() if isinstance(cur, dict) else cur) if isinstance(c, dict)))
-        for n in sorted(nodes, key=lambda n: (n.get("y") or 0, n.get("x") or 0)):
-            shown = set()
-            for e in n.get("entries") or []:
-                if e.get("name") in shown:
+        # Count how many trees share each traitCurrencyID so shared pools (e.g. Legacy points) are explicit.
+        cur_map = cfg.get("currency") or {}
+        cid_trees = {}
+        for tid, cur in cur_map.items():
+            for c in (cur.values() if isinstance(cur, dict) else cur):
+                if isinstance(c, dict) and c.get("traitCurrencyID") is not None:
+                    cid_trees.setdefault(c["traitCurrencyID"], set()).add(tid)
+        for tid, nodes in (cfg.get("trees") or {}).items():
+            print(f"## {cfg.get('name') or 'Talent'} tree {tid} ({len(nodes)} nodes; sorted top to bottom)")
+            cur = cur_map.get(tid)
+            if cur:
+                parts = []
+                for c in (cur.values() if isinstance(cur, dict) else cur):
+                    if not isinstance(c, dict):
+                        continue
+                    cid = c.get("traitCurrencyID")
+                    qty = c.get("quantity")
+                    spent = c.get("spent")
+                    max_q = c.get("maxQuantity")
+                    if cid is not None and len(cid_trees.get(cid, ())) > 1:
+                        here = c.get("spentInTree", 0)
+                        parts.append(f"{qty} available, {here} spent here ({spent}/{max_q} across shared pool #{cid})")
+                    else:
+                        parts.append(f"{qty} available, {spent} spent, max {max_q}")
+                print("- points: " + "; ".join(parts))
+            # Build child -> parent prerequisites from each node's unlocks list.
+            prereqs = {}
+            for n in nodes:
+                unlocks = n.get("unlocks")
+                if not isinstance(unlocks, list) or not unlocks:
                     continue
-                shown.add(e.get("name"))
-                line = f"- [{n.get('rank')}/{n.get('max')}] {e.get('name')} (row y={n.get('y')}, x={n.get('x')}): {e.get('desc') or ''}"
-                if search and search.lower() not in line.lower():
-                    continue
-                print(line.replace("\n", " "))
+                entries = n.get("entries") or []
+                pname = entries[0].get("name") if entries else str(n.get("id"))
+                plabel = f"{pname} {n.get('rank')}/{n.get('max')}"
+                for child_id in unlocks:
+                    prereqs.setdefault(child_id, []).append(plabel)
+            for n in sorted(nodes, key=lambda n: (n.get("y") or 0, n.get("x") or 0)):
+                reqs = prereqs.get(n.get("id"))
+                req_tag = f" [needs {', '.join(reqs)}]" if reqs else ""
+                shown = set()
+                for e in n.get("entries") or []:
+                    if e.get("name") in shown:
+                        continue
+                    shown.add(e.get("name"))
+                    line = f"- [{n.get('rank')}/{n.get('max')}] {e.get('name')}{req_tag} (row y={n.get('y')}, x={n.get('x')}): {e.get('desc') or ''}"
+                    if search and search.lower() not in line.lower():
+                        continue
+                    print(line.replace("\n", " "))
 
 
 def show_abilities(s, search=None):
