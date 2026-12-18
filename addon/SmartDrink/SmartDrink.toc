@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: SmartDrink
+## Notes: Keeps a "Drink" macro updated to your highest usable conjured water, or highest usable regular water.
+## Version: 0.1.0
+
+SmartDrink.lua
