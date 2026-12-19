@@ -71,37 +71,60 @@ local function charKey()
   return (name or "?") .. "-" .. (realm or "?")
 end
 
-local ns_unusable
 local function parseLink(link)
   if not link then return nil end
-  local id = tonumber(link:match("item:(%d+)"))
+  local id, ench = link:match("item:(%d+):(%d*)")
   local name = link:match("%[(.-)%]")
-  return id, name
+  ench = tonumber(ench)
+  if ench == 0 then ench = nil end
+  return tonumber(id), name, ench
 end
 
 -- Red tooltip lines ("Mail", "Requires Level 20", "Classes: Mage") mean the item
--- can't be used/equipped by this character. Returns a list of those lines, or nil.
+-- can't be used/equipped by this character. Also read permanent enchant text so
+-- enchants (e.g. Fiery Weapon, +7 Agility) aren't invisible to gear comparisons.
 local function isRed(c)
   return type(c) == "table" and (c.r or 0) > 0.99 and (c.g or 1) < 0.2 and (c.b or 1) < 0.2
 end
-ns_unusable = function(link)
-  local reasons = {}
+local function isGreen(c)
+  return type(c) == "table" and (c.r or 1) < 0.2 and (c.g or 0) > 0.99 and (c.b or 1) < 0.2
+end
+local function tooltipExtras(link, enchantId)
+  local reasons, enchants = {}, {}
   local TI = C_TooltipInfo
   local data = TI and TI.GetHyperlink and try(TI.GetHyperlink, link)
   if type(data) == "table" and type(data.lines) == "table" then
+    local enchantLineType = (Enum and Enum.TooltipDataLineType and Enum.TooltipDataLineType.ItemEnchantmentPermanent) or 15
     for _, line in ipairs(data.lines) do
       if line.leftText and isRed(line.leftColor) then table.insert(reasons, line.leftText) end
       if line.rightText and isRed(line.rightColor) then table.insert(reasons, line.rightText) end
+      if line.leftText and line.type == enchantLineType then
+        table.insert(enchants, line.leftText)
+      end
     end
-    return (#reasons > 0) and reasons or false
+    if enchantId and #enchants == 0 then
+      for _, line in ipairs(data.lines) do
+        local t = line.leftText
+        if t and isGreen(line.leftColor)
+          and not t:match("^Equip:") and not t:match("^Use:")
+          and not t:match("^Chance on hit:") and not t:match("^Set:")
+          and not t:match("^%(") and not t:match("^Requires ") then
+          table.insert(enchants, t)
+        end
+      end
+    end
+    local blocked = (#reasons > 0) and reasons or false
+    local enchant = (#enchants > 0) and table.concat(enchants, "; ") or nil
+    return blocked, enchant
   end
-  return nil -- unknown
+  return nil, nil -- unknown
 end
 
 local function itemEntry(link, count)
   if not link then return nil end
-  local id, name = parseLink(link)
+  local id, name, enchantId = parseLink(link)
   local e = { id = id, name = name, link = link, count = count }
+  if enchantId then e.enchantId = enchantId end
   local info = tryPack(C_Item and C_Item.GetItemInfo or GetItemInfo, link)
   if not (info and info[1]) then info = tryPack(GetItemInfo, link) end
   if info and info[1] and info[1] ~= "" then
@@ -115,8 +138,10 @@ local function itemEntry(link, count)
     e.sellPrice = info[11] -- copper per item; 0 = vendors won't buy it
   end
   if e.type == "Armor" or e.type == "Weapon" then
-    -- can this character actually use it? (armor/weapon proficiency, level, class)
-    e.blocked = ns_unusable(link)
+    -- can this character actually use it? (armor/weapon proficiency, level, class) + permanent enchant text
+    local blocked, enchant = tooltipExtras(link, enchantId)
+    e.blocked = blocked
+    if enchant then e.enchant = enchant end
     -- real stats, including random "of the Bear" suffixes Wowhead's base tooltip lacks
     local stats = try(C_Item and C_Item.GetItemStats or GetItemStats, link)
     if type(stats) == "table" and next(stats) then

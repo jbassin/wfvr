@@ -20,8 +20,14 @@ function GetRealZoneText() return "Darkshore" end
 GetZoneText, GetSubZoneText, GetMinimapZoneText = GetRealZoneText, GetRealZoneText, GetRealZoneText
 function UnitStat(_, i) return 10, 12, 2, 0 end
 function UnitArmor() return 300, 305 end
-function GetInventoryItemLink(_, slot) if slot == 1 then return "|cnIQ1:|Hitem:2101::::|h[Cap]|h|r" end end
-C_Item = { GetItemInfo=function() return "Cap", nil, 2, 15, 10, "Armor", "Leather", 1, "INVTYPE_HEAD" end }
+function GetInventoryItemLink(_, slot)
+  if slot == 1 then return "|cnIQ1:|Hitem:2101::::|h[Cap]|h|r" end
+  if slot == 16 then return "|cnIQ1:|Hitem:2132:803::::|h[Short Staff]|h|r" end
+end
+C_Item = { GetItemInfo=function(link)
+  if link and link:find("2132") then return "Short Staff", nil, 1, 4, 1, "Weapon", "Staves", 1, "INVTYPE_2HWEAPON" end
+  return "Cap", nil, 2, 15, 10, "Armor", "Leather", 1, "INVTYPE_HEAD"
+end }
 function GetProfessions() return 1, nil, nil, 2 end
 function GetProfessionInfo(i) return i == 1 and "Skinning" or "First Aid", nil, 95, 150, i == 1 and 1 or 0, 40, 393 end
 -- profession spells: Skinning's one Professions Book button sits at spellbook slot 40 + 1
@@ -48,7 +54,15 @@ C_QuestLog = { GetAllCompletedQuestIDs=function() return { 952, 940 } end }
 FACTION_STANDING_LABEL6 = "Honored"
 function UnitExists() return false end
 function InCombatLockdown() return false end
-C_TooltipInfo = { GetHyperlink=function() return { lines={ { leftText="Cap", leftColor={r=1,g=1,b=1} }, { leftText="Head", leftColor={r=1,g=1,b=1}, rightText="Mail", rightColor={r=1,g=0.125,b=0.125} } } } end }
+C_TooltipInfo = { GetHyperlink=function(link)
+  if link and link:find("2132") then
+    return { lines={
+      { leftText="Short Staff", leftColor={r=1,g=1,b=1} },
+      { leftText="Fiery Weapon", leftColor={r=0,g=1,b=0}, type=15 },
+    } }
+  end
+  return { lines={ { leftText="Cap", leftColor={r=1,g=1,b=1} }, { leftText="Head", leftColor={r=1,g=1,b=1}, rightText="Mail", rightColor={r=1,g=0.125,b=0.125} } } }
+end }
 C_Item.GetItemStats = function() return { ITEM_MOD_STAMINA_SHORT=3 } end
 ITEM_MOD_STAMINA_SHORT = "Stamina"
 function IsPlayerSpell(id) return id == 9077 or id == 264 end
@@ -95,6 +109,8 @@ SlashCmdList.CLAUDESNAP("noreload")
 print("stable kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].stable.pets[1].name)
 local s2 = ClaudeSnapshotDB[ClaudeSnapshotDB._last]
 print("blocked:", s2.equipment.Head.blocked and s2.equipment.Head.blocked[1], "stats:", s2.equipment.Head.stats and s2.equipment.Head.stats.Stamina)
+assert(s2.equipment.MainHand.enchantId == 803 and s2.equipment.MainHand.enchant == "Fiery Weapon", "enchant capture")
+assert(s2.equipment.Head.enchantId == nil and s2.equipment.Head.enchant == nil, "unenchanted item has no enchant")
 print("prof known:", table.concat(s2.proficiencies.known, ","), "missing has Mail:", table.concat(s2.proficiencies.missing, ","):find("Mail") ~= nil)
 print("buff:", s2.buffs[1].name, s2.buffs[1].remaining, "hpCurrent:", s2.basics.hpCurrent)
 -- tradeskill window (Classic API)

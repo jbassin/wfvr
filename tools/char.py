@@ -188,6 +188,16 @@ def item(e):
         bits.append(f"dur {e['durability']}")
     if e.get("stats"):
         bits.append(" ".join(f"+{v} {k}" for k, v in sorted(e["stats"].items())))
+    if e.get("enchant"):
+        bits.append(f"enchant: {e['enchant']}")
+    else:
+        eid = e.get("enchantId")
+        if not eid and isinstance(e.get("link"), str):
+            m = re.search(r"item:\d+:(\d+)", e["link"])
+            if m and int(m.group(1)):
+                eid = int(m.group(1))
+        if eid:
+            bits.append(f"enchant #{eid}")
     sp = e.get("sellPrice")
     if sp == 0:
         bits.append("no vendor price")
