@@ -134,10 +134,12 @@ Forever uses the modern `C_TradeSkillUI.CraftEnchant` API (Enchanting window ope
 /run C_TradeSkillUI.CraftEnchant(13637,1,nil,ItemLocation:CreateFromEquipmentSlot(8))
 /run local f=StaticPopup_Visible local _,d=f("REPLACE_ENCHANT") if not d then _,d=f("REPLACE_TRADESKILL_ENCHANT") end if d then d:GetButton1():Click() end
 ```
-Common spell IDs / slots (`INVSLOT_FEET = 8`, `INVSLOT_WRIST = 9`, `INVSLOT_BACK = 15`, `INVSLOT_CHEST = 5`):
+Common spell IDs / slots (`INVSLOT_CHEST = 5`, `INVSLOT_FEET = 8`, `INVSLOT_WRIST = 9`, `INVSLOT_HAND = 10`, `INVSLOT_BACK = 15`):
 - `7863`, slot `8`: Enchant Boots - Minor Stamina
 - `13637`, slot `8`: Enchant Boots - Lesser Agility
 - `13661`, slot `9`: Enchant Bracer - Strength
+- `13746`, slot `15`: Enchant Cloak - Greater Defense
+- `13815`, slot `10`: Enchant Gloves - Agility
 
 ## Settings
 ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).
