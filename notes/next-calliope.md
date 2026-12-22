@@ -34,14 +34,20 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 ## Gold
 - [ ] **Dual spec (50g).** Mount bought 2026-12-12. No sign that dual spec was bought, but the snapshot doesn't record it. One Mooncloth covers most of the gap.
 
-## Gear (`tools/upgrades.py`, shadow weights, AH scan 2026-12-21)
-Best value first; dual spec competes for the same gold.
-- [ ] **Head: Red Mageweave Headband** [10033] 1g 20s, +12.5 (or Dreamweave Circlet [10041] 3g 91s, +15.0). Biggest gain of any slot.
-- [ ] **Ring: Band of the Unicorn** [7553] 2g 20s, +6.5 over Electrocutioner Lagnut.
-- [ ] **Feet: Shadoweave Boots** [10031] 3g 50s, +8.4.
-- [ ] **Chest: Dreamweave Vest** [10021] 2g 70s, +7.7. **Shoulder: Shadoweave Shoulders** [10028] 3g 41s, +6.2.
+## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
+Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
+- [ ] **Both specs:** Red Mageweave Headband [10033] 98s; Band of the Unicorn [7553] ~1g 60-75s (replaces Electrocutioner Lagnut).
+- [ ] **Shadow:** Shadoweave Shoulders [10028] ~1g 55s; Shadoweave Boots [10031] ~2g 50s. Keep Berylline Pads and Spidersilk Boots for Holy.
+- [ ] **Holy, legs:** Black Mageweave Leggings [9999] 48s (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
+- [ ] **Holy, later (1-3 listings each, exact suffix needed):** Regal Mantle of Healing [7473] 1g 42s, Sorcerer Slippers of Healing [9876] 1g 53s, Vanadium Loop of Concentration [11989] 1g 18s.
+- **Keep for Holy (in bags):** Healer's Staff and Briny Sash, in place of Bloodspine Staff and Sorcerer Sash.
+- Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 is empty; nothing on the AH for it within 5g.
-- In bags: Healer's Staff (dungeon healing), Briny Sash (healing belt, or disenchant).
+
+## Holy build (38 points; our own from `char.py tree`, not from a guide)
+- **Holy 32:** Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1, Litany of Light 2, Spirit of Redemption 1, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending 1.
+- **Discipline 6:** Twin Disciplines 5, Mental Strength 1.
+- **Next 7 points (to level 54):** Mental Strength to 5, then Meditation 3.
 
 ## Training
 - [ ] **Level 48** (1g 80s each): Power Word: Fortitude R5, Power Word: Shield R8, Shadow Word: Death.
