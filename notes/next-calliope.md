@@ -34,12 +34,13 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 ## Gold
 - [ ] **Dual spec (50g).** Mount bought 2026-12-12. No sign that dual spec was bought, but the snapshot doesn't record it. One Mooncloth covers most of the gap.
   - [ ] After buying it: save a Shadow and a Holy gear set in the game's Equipment Manager. In Shadow type `/specgear Shadow`, in Holy `/specgear Holy`, then switch once somewhere safe to check the gear changes.
+  - [ ] Forever Leveling BiS: `/bis settings` > Specs. Add Holy as an off spec, then set the Talents row on the Shadow and Holy lines to Primary/Secondary (the row only shows once dual spec is learned). It then follows spec switches by itself.
 
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
-- [ ] **Both specs:** Red Mageweave Headband [10033] 98s; Band of the Unicorn [7553] ~1g 60-75s (replaces Electrocutioner Lagnut).
-- [ ] **Shadow:** Shadoweave Shoulders [10028] ~1g 55s; Shadoweave Boots [10031] ~2g 50s. Keep Berylline Pads and Spidersilk Boots for Holy.
-- [ ] **Holy, legs:** Black Mageweave Leggings [9999] 48s (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
+- [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
+- [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Keep Berylline Pads and Spidersilk Boots for Holy.
+- [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
 - [ ] **Holy, later (1-3 listings each, exact suffix needed):** Regal Mantle of Healing [7473] 1g 42s, Sorcerer Slippers of Healing [9876] 1g 53s, Vanadium Loop of Concentration [11989] 1g 18s.
 - **Keep for Holy (in bags):** Healer's Staff and Briny Sash, in place of Bloodspine Staff and Sorcerer Sash.
 - Don't buy Green Lens [10504]: it needs Engineering.
