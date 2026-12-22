@@ -21,4 +21,4 @@ Updated 2026-12-18 12:33 (snapshot 12:24, Zephras Isle 43.4, 23.9). Level 3 (1,0
 
 ## Gear / Cross-character notes
 - **Next weapon upgrades (lvl 10–16, for Bear Form DPS scaling):** **Birchwood Maul** (req 10, 10.0 DPS), **Heavy Spiked Mace** (req 14, 12.5 DPS, +6 Str), **Rakzur Club** (req 16, 18.27 DPS, +8 Sta/+4 Str/+5 Spi).
-- **Optional Calliope project:** Train **Artisan Enchanting** (Annora in Uldaman, 5g) + level Enchanting 225 → 265 (~73x Vision Dust ≈ ~5g 27s) + `Formula: Fiery Weapon` (~1g 45s) so Calli can DIY Fiery on BoE weapons for Sylvie.
+- **Fiery Weapon from Calliope:** she's at Enchanting 268 and bought the formula 2026-12-21 (confirm it's learned, see `notes/next-calliope.md`). ~2g of mats per cast on Sylvie's next weapons.

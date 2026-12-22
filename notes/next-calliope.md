@@ -1,52 +1,49 @@
 # Calliope (Human Priest) open to-dos (keep current: add when recommended, remove when the snapshot shows it done)
 
-Jubal's list is `notes/next.md`. Run the tools with `WOW_CHAR=Calliope` when Jubal logged out last (`tools/char.py chars`).
+Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the tools with `WOW_CHAR=Calliope` when someone else logged out last (`tools/char.py chars`).
 
-Updated 2026-12-04 16:40 (snapshot 16:39, Darnassus 39, 70). Level 27 (34,560/38,900 — 4,340 XP from 28), 12g 56s. Hearth: Darkshire. Flight paths: all major Eastern Kingdoms (Booty Bay, Darkshire, Ironforge, Lakeshire, Menethil Harbor, Refuge Pointe, Sentinel Hill, Southshore, Stormwind, Thelsamar) and Kalimdor (Astranaar, Auberdine, Nijel's Point, Ratchet, Rut'theran Village, Stonetalon Peak, Talrendis Point, Thalanaar, Theramore). Tailoring 100/150, Enchanting 150/225, Fishing 3/75, Cooking 53/75. Talents: 18 pts (Wand Spec 2/2, Spirit Tap 5/5, Imp SW:P 2/2, Shadow Reach 2/2, Shadow Focus 3/5, Mind Flay 1/1, Imp Mind Flay 2/2, Vampiric Embrace 1/1).
+Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 28g 72s. Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
-## Now: RestedXP Dungeon Guide (lvl 27+)
-- **Active guide:** **`RestedXP Forever Dungeon Guide (A)` → `Dungeon Guide 20-30` → `27-29 Wetlands/Excavation Site`** (BFD full clear done, all 4 BFD quests + `Raene's Cleansing [1023]` COMPLETE; heading into Wetlands + **Excavation Site: Wetlands** next; bottom step list hidden; skinned to EllesmereUI via `addon/RXPEllesmereSkin/`).
-  - Stockade done (2× 0-death full clears, all 5 quests turned in, Defias chain finished for **Seal of Wrynn**).
-  - BFD done: won **Ghamoo-ra's Bind** (in Bag 0 — equip it!), completed all 4 quests (`Blackfathom Villainy`, `Twilight Falls`, `Researching the Corruption`, `Knowledge in the Deeps` = 22,850 XP total), plus `Raene's Cleansing [1023]` ready for `29-30 Ashenvale`.
-  - Dungeon toggles: **BFD, RFK, SM, ST** ON (can uncheck WC/BFD once done); **SFK** OFF.
-  - Note: RXP's current Forever export is updated through lvl 40 (including **Excavation Site: Wetlands** in 27–29 and **Dalaran** in 32–33), while 40–60 is still Classic Era routes (check for RXP updates or step off for Riverglades/Zephras/Hyjal/Shen'dralas later).
-- [ ] Put **Fear Ward** on an action bar before your next dungeon.
-- [ ] Turn in **Blackfathom Villainy [1200]** (7,850 XP, 65s → **Gravestone Scepter**) + **Twilight Falls [1199]** (6,050 XP → **Nimbus Boots**) in Darnassus → dings **Level 28**; train lvl 28 spells at Temple of the Moon; then turn in **Researching the Corruption [1275]** in Auberdine and **Knowledge in the Deeps [971]** in Ironforge.
-- [ ] Hold **Raene's Cleansing [1023]** (COMPLETE) to turn in to Raene Wolfrunner when starting `29-30 Ashenvale` (unlocks `[1024]` + `An Aggressive Defense [1025]`).
+## Now: RestedXP, end of `46-46 Uldaman`
+- **Guide:** `RestedXP Forever Dungeon Guide (A)` → `46-46 Uldaman`, step 50 (Uldaman run done, quests turned in through *Lore for a Price*). Next guide: `46-48 Feralas/Zul'Farrak`, then `48-49 Tanaris/Hinterlands`.
+- [ ] **Dalaran turn-ins (18,400 XP), the guide's next stop: fly to Southshore.** *The Coldbringer's Eye* [96773] (6,900) to Archmage Lan'dalock, Alterac 15.3, 73.9, and *Vengeance of the Highborne* [96771] (11,500) to Ranath Nightstride, 17.8, 66.0.
+- [ ] There, pick up *The Witch Doctor's Head* [96770] and *The Dragon's Journal* [96772] from Lan'dalock (the guide says to).
+- [ ] **Zul'Farrak:** *Tiara of the Deep* [2846] (12,100 XP; drops from Hydromancer Velratha, turn in to Tabetha, Dustwallow 46.1, 57.1). The guide also picks up Tanaris quests for it first.
 
-## Professions: Tailoring 226/300 (4 pts from Mooncloth!), Enchanting 225/225
-Done: **Enchanting 225/225**; **Artisan Tailoring**; **`Red Mageweave Bag`** + **`Runecloth Bag`** learned; **corpse-ran Winterspring for `Pattern: Mooncloth [14526]`** (in Bag 0, requires Tailoring 230).
-- [ ] **Finish Tailoring 226 → 230 — literally 4× `Runecloth Bag` (100% orange!)**:
-  - Waiting on AH sales (~18g 90s posted: 9× Red Mageweave Bag @ 1g 98s 48c + 1× Runecloth Bag @ 2g 03s 15c; 89s 85c cash).
-  - Once ~5 bags sell (~9g 50s cash), buy mats for **4× Runecloth Bag (`~8g 05s`)** + **2× Felcloth (`~1g 42s`)**:
-    - `20× Bolt of Runecloth` (~5g 59s AH)
-    - `8× Rugged Leather` (~85s AH)
-    - `4× Rune Thread` (`40s 50c` each = `1g 62s`, Alexandra Bolero in Mage Quarter 53.3, 81.8)
-  - Equip the 4× 16-slot Runecloth Bags (replacing 3× Green Silk Pack + Old Toolbox) or sell on AH (~1g 93s net each, ~8s net cost/bag).
-- [ ] **At Tailoring 230 — Learn `Pattern: Mooncloth` & start the 4-day CD immediately!**
-  - Buy `2× Felcloth` (`71s 03c` each = `1g 42s`), walk to **Stormwind Park Moonwell `(35.5, 65.7)`**, craft **Mooncloth** (`38g` AH → `36g 10s` net = **`~+34g 68s` profit every 4 days**).
-- [ ] **Useful Enchants / Oils**:
-  - Trainer self-enchants: **Enchant Chest - Intellect** (145, 24s), **Enchant Bracer - Lesser Intellect** (150, 25s).
-  - **Merchant's Favor (Waylaid Crates → Redridge Three Corners)**: **Alynsia** (11.2, 71.5) sells Enchanting 140 weapon enchants (**Insight** / **Revelation**) and **Glimmering Staff** (+34 SP, +11 Int/Sta, req 25). **Mivin Shadowweave** (10.1, 72.8) sells Tailoring BoP Shadow blues.
+### Other finished quests to hand in when passing
+- [ ] Tanaris: *Tran'rek* [2864] (Gadgetzan 51.6, 26.8), *Stoley's Debt* [2872] (67.1, 24.0), *Shipping and Handling* [95296] (67.6, 23.1). Little XP, but each has a follow-up.
+- [ ] Feathermoon, Feralas: *From Port to Port* [95219] (31.0, 43.1).
+- [ ] Shen'dralas: *Tattered Journal* [93644], 3,900 XP (Mordent Evenshade 35.2, 46.6).
+- [ ] Booty Bay: *I Know a Guy* [95295] (27.4, 74.1; follow-up *Get the Goods*).
+- [ ] Elwynn: *Learning to Ride* [97170] (Katie Hunter 84.2, 65.5).
 
-## Gear (lvl 27)
-Current setup: Reinforced Woolen Shoulders, **Red Wool Cloak**, Robe of the Moccasin, **Bridgebreaker Bindings**, Gloves of Meditation, Slither Cord, Ogre Loincloth, Red Woolen Boots, **Seal of Wrynn**, Lavishly Jeweled Ring, **Kam's Walking Stick** (solo DPS; **Staff of Westfall** in Bag 0 for dungeon healing), **Lesser Mystic Wand**.
-- [ ] **Empty slots (Head, Neck, Trinket 1 & 2)**:
-  - **Neck**: **Friend of the Library [78150]** (10 world books → Garion Wendell, SW 48.9, 86.5 → **Scholarly Pendant** +3 Sta/+2 Spi).
-  - **Head**: **Azure Silk Hood [7048]** (cheap Sta/armor filler) or Tailoring **Shadow Circlet [253955]** (Merchant's Favor, +11 Shadow SP, pricey mats).
-- [ ] **Hands**: **Hands of Darkness [7047]** (+9 Shadow SP, +5 Spi, ~35s AH).
-- [ ] **Equip from BFD**: **Ghamoo-ra's Bind [6908]** (already in Bag 0 — +8 SP/+7 Sta over Slither Cord) and **Gravestone Scepter [7001]** (turn in *Blackfathom Villainy* right here in Darnassus).
-- [ ] **Upcoming dungeon targets**:
-  - **Excavation Site: Wetlands** (next in RXP 27–29), **Razorfen Kraul** (28–32), **City of Dalaran** (32–33).
-- [ ] **Wand (at 30)**: **Greater Mystic Wand** (Enchanting 175 or AH).
+### Unfinished in the log
+- *Timbermaw Ally* [8460] (Felwood), *Whiskey Slim's Lost Grog* [580], *Rhapsody's Kalimdor Kocktail* [1452], *Badlands Reagent Run* [2500] (only 1,500 XP now).
+
+## Professions
+- [ ] **Mooncloth every 4 days.** Recipe learned; first one made 2026-12-18 00:58 at the Stormwind Park moonwell (35.5, 65.7), so the next should be **ready since ~2026-12-22 00:58** (the snapshot doesn't record the cooldown). 2x Felcloth (~79s-97s each) -> Mooncloth at ~37g 50s, about 34g profit after the AH cut. TSM US: 85% sale rate.
+  - `tools/craftplan.py` ignores this cooldown: it will suggest ~19 Mooncloths in a row. Not possible.
+- [ ] **Confirm Fiery Weapon is learned.** The formula was bought 2026-12-21 00:47 and is no longer in the bags, and Enchanting (268) is past the 265 it needs, but the 01:01 recipe capture doesn't list it. Open the Enchanting window and `/snap`.
+  - Each cast: 2x Small Radiant Shard + 1x Essence of Fire, ~2g. Orange until 285, so each cast on an alt's weapon is also a skill-up. This was the goal: enchanting Sylvie's weapons.
+- **Don't push Enchanting to 300 yet:** ~49g (`craftplan.py enchanting 300 --no-make`), nearly all Large Radiant Shards.
+- [ ] Check the AH mail: Runecloth Bag, 9x Mageweave Cloth, 3x Superior Healing Potion and Pattern: Warden's Leather Shoes were posted 2026-12-21 and have probably sold or expired.
+
+## Gold
+- [ ] **Dual spec (50g).** Mount bought 2026-12-12. No sign that dual spec was bought, but the snapshot doesn't record it. One Mooncloth covers most of the gap.
+
+## Gear (`tools/upgrades.py`, shadow weights, AH scan 2026-12-21)
+Best value first; dual spec competes for the same gold.
+- [ ] **Head: Red Mageweave Headband** [10033] 1g 20s, +12.5 (or Dreamweave Circlet [10041] 3g 91s, +15.0). Biggest gain of any slot.
+- [ ] **Ring: Band of the Unicorn** [7553] 2g 20s, +6.5 over Electrocutioner Lagnut.
+- [ ] **Feet: Shadoweave Boots** [10031] 3g 50s, +8.4.
+- [ ] **Chest: Dreamweave Vest** [10021] 2g 70s, +7.7. **Shoulder: Shadoweave Shoulders** [10028] 3g 41s, +6.2.
+- Trinket 2 is empty; nothing on the AH for it within 5g.
+- In bags: Healer's Staff (dungeon healing), Briny Sash (healing belt, or disenchant).
 
 ## Training
-Done: Fear Ward, PW:F (R3), PW:S (R4), Mana Burn (R1), SW:P (R4), Renew (R4), Flash Heal (R2), Divine Grace (R3).
-- [ ] **At level 28** (53s each, huge DPS + heal spike — 2g 65s total): **Mind Blast (R4)**, **Mind Flay (R2)**, **Devouring Plague (R2)**, **Heal (R3)**, **Psychic Scream (R2)**.
-- [ ] **Optional skipped lvl 20–24 spells** (pick if wanted): **Fade (R2)** (21s), **Shackle Undead (R1)** (21s), **Resurrection (R2)** (33s), Holy Fire (R1 21s / R2 50s), Smite (R4, 33s), Mind Vision (R1, 33s).
-
-## Consumables
-- Stocked on **Sweet Nectar [1708]** (plus Conjured Purified Water).
+- [ ] **Level 48** (1g 80s each): Power Word: Fortitude R5, Power Word: Shield R8, Shadow Word: Death.
+- [ ] **Level 50** (2g each): Shadow Word: Pain R7, Inner Fire R5, Divine Spirit R3, Flash Heal R6, Renew R8, Divine Grace.
+- Optional now: Shadow Protection R2 (1g 40s), Mana Burn R3 (1g 30s). Fade, Shackle Undead and Resurrection need their lower ranks bought first.
 
 ## Side quests / misc
-- [ ] **Camping 101: Fishing [97920]** (not yet done; Fishing 3/75, Fishing Pole is in Bag 0 — needs Fishing 20).
+- [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
