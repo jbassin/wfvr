@@ -23,4 +23,4 @@ Everything up to 14 is learned.
 - [ ] **Buy, then have Calliope re-enchant before switching:** Hunting Tunic [2973] 6s, Inscribed Leather Boots [2987] 4s, Metalworking Gloves [1944] 3s, Burnished Cloak [4695] 3s, Light Leather Bracers [7281] 2s. Current enchants: chest +8 Sta, cloak +60 armor, boots minor speed, gloves +7 Agi, bracers +5 Str.
 - Head, neck, shoulder, second ring and trinkets are empty; nothing on the AH for them within 60s.
 - **Next weapon:** Rakzur Club (req 16, 18.27 DPS, +8 Sta/+4 Str/+5 Spi).
-- **Fiery Weapon from Calliope:** she's at Enchanting 268 and bought the formula 2026-12-21 (confirm it's learned, see `notes/next-calliope.md`). ~2g of mats per cast on Sylvie's next weapons.
+- **Fiery Weapon from Calliope:** she has learned it (Enchanting 268). ~2g of mats per cast on Sylvie's next weapons.

@@ -2,7 +2,7 @@
 
 Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the tools with `WOW_CHAR=Calliope` when someone else logged out last (`tools/char.py chars`).
 
-Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 28g 72s. Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
+Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
 ## Now: RestedXP, end of `46-46 Uldaman`
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` → `46-46 Uldaman`, step 50 (Uldaman run done, quests turned in through *Lore for a Price*). Next guide: `46-48 Feralas/Zul'Farrak`, then `48-49 Tanaris/Hinterlands`.
@@ -22,10 +22,13 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 
 ## Professions
 - [ ] **Mooncloth every 4 days.** Recipe learned; first one made 2026-12-18 00:58 at the Stormwind Park moonwell (35.5, 65.7), so the next should be **ready since ~2026-12-22 00:58** (the snapshot doesn't record the cooldown). 2x Felcloth (~79s-97s each) -> Mooncloth at ~37g 50s, about 34g profit after the AH cut. TSM US: 85% sale rate.
-  - `tools/craftplan.py` ignores this cooldown: it will suggest ~19 Mooncloths in a row. Not possible.
-- [ ] **Confirm Fiery Weapon is learned.** The formula was bought 2026-12-21 00:47 and is no longer in the bags, and Enchanting (268) is past the 265 it needs, but the 01:01 recipe capture doesn't list it. Open the Enchanting window and `/snap`.
-  - Each cast: 2x Small Radiant Shard + 1x Essence of Fire, ~2g. Orange until 285, so each cast on an alt's weapon is also a skill-up. This was the goal: enchanting Sylvie's weapons.
-- **Don't push Enchanting to 300 yet:** ~49g (`craftplan.py enchanting 300 --no-make`), nearly all Large Radiant Shards.
+  - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
+- **Fiery Weapon: learned** (snapshot 2026-12-22 13:19). ~2g 17s of mats per cast, a guaranteed point until 285. Casting it for people who bring their own mats gives free points.
+- [ ] **Enchanting 268 -> 300: ~41g, ~46 crafts** (prices 2026-12-22, Working Overtime counted; expected values):
+  - 268 -> 285, ~14g 60s: buy Formula: Enchant Bracer - Greater Stamina [11225] (~42-60s, AH), 3x Dream Dust per cast (~58 dust at ~23s). The first point is Superior Stamina (known).
+  - 285 -> 300, ~26g more: keep casting it to ~291, then Formula: Enchant Boots - Greater Stamina [16215] (~1g 26-50s, AH), 6x Dream Dust per cast. ~166 Dream Dust in total.
+  - Alternative from 275: Wizard Oil, ~33g for the whole run with ~31 oils to sell (~35-40s each). The formula is 2g from Kania, Silithus 52.0, 39.7 (dangerous at 47; any reputation requirement unverified).
+- **Tailoring 231 -> 300: not worth buying.** ~260-420g of materials, ~130g net at best if everything sells. Mooncloth gives a free, profitable point every 4 days instead (orange to 270).
 - [ ] Check the AH mail: Runecloth Bag, 9x Mageweave Cloth, 3x Superior Healing Potion and Pattern: Warden's Leather Shoes were posted 2026-12-21 and have probably sold or expired.
 
 ## Gold
