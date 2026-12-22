@@ -39,10 +39,11 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
-- [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Keep Berylline Pads for Holy; Sorcerer Slippers of Healing (bought) are the Holy boots.
+- [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Holy uses Regal Mantle of Healing and Sorcerer Slippers of Healing instead (both bought).
 - [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
-- [ ] **Holy, later (1-3 listings each, exact suffix needed):** Regal Mantle of Healing [7473] 1g 42s, Vanadium Loop of Concentration [11989] 1g 18s.
-- **Keep for Holy (in bags):** Healer's Staff and Briny Sash, in place of Bloodspine Staff and Sorcerer Sash.
+- [x] **Holy extras:** Regal Mantle of Healing, Sorcerer Slippers of Healing and Vanadium Loop of Concentration (all in bags 2026-12-22).
+- **Holy set, in bags:** Healer's Staff, Briny Sash, Regal Mantle of Healing, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut (for Holy it beats Band of the Unicorn and Purified Ring). **Shadow, in bags:** Shadoweave Pants.
+- [ ] **Vendor (~67s):** Electromagnetic Gigaflux Reactivator, Berylline Pads, Spidersilk Boots. All soulbound and beaten in both specs; disenchanting pays the same or less.
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 is empty; nothing on the AH for it within 5g.
 
