@@ -2,23 +2,25 @@
 
 Jubal's list is `notes/next.md`; Calliope's is `notes/next-calliope.md`. Run tools with `WOW_CHAR=Sylvie` when another character logged out last (`tools/char.py chars`).
 
-Updated 2026-12-18 12:33 (snapshot 12:24, Zephras Isle 43.4, 23.9). Level 3 (1,065/1,400 XP), 10g 1s 47c, Hearth: Shen'dar Village. Spec plan: **Feral**. Professions: **Herbalism** (picked up), adding **Alchemy**. Gear: **Fiery Short Staff** + full enchanted white level-1 leather set (213 HP, 312 Armor).
+Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hearth Valanaar). Level 14 (5,936/12,900), 11g 28s. Feral, 5 points spent (Ferocity 5/5). Herbalism 50/75, Alchemy 24/75, First Aid 23/75, Fishing 43/75, Cooking 33/75. Legacy points 9/9 spent (Well Rested 4/5, Thrill of Adventure 5/5).
 
-## Now (Zephras Isle, lvl 3+)
-- [ ] **Pick up Alchemy** at **Nyassa Swiftdraught** (`Zephras Isle 43.7, 43.4`, Shen'dar Village) — plus optional **Cooking** at **Zerril Softbreeze** (`43.9, 43.8`).
-- [x] **Legacy points spent:** 9/9 used (`Well Rested 4/5`, `Thrill of Adventure 5/5`). *(Talents start at level 10 since `Talented` isn't taken.)*
-- [ ] **Leveling combat tip (lvl 1–9):** Pull with Wrath/Moonfire, then melee with the **Fiery Short Staff** (~32% chance per swing for 40 Fire dmg). Keep **Weightstones** + **Minor Troll's Blood / Minor Strength / Minor Fortitude** elixirs rolling.
+## Now: RestedXP (levels with the guide, same track as Calliope)
+- **Guide:** `RestedXP Forever Dungeon Guide (A)` -> `9-13 Zephras Isle`, near its end. Then `13-15 Westfall` -> `15-17 Darkshore` -> `17-18 Hall of Thanes` -> `18-19 Ruins of Lordaeron` -> `19-20 Deadmines` -> `20-21 Darkshore/Ashenvale` -> `21-23 Ashenvale/Stonetalon` (first of the v28 guides).
+- [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
+- [ ] Hand in *Moonglade* [94914]: Teleport: Moonglade, then Dendrite Starblaze in Nighthaven, 56.2, 30.6. Continues the druid quests.
 
-## Training milestones (Druid Trainers: Xyton Silverwind `41.7, 23.3`, Naeluna Swiftmend `45.2, 44.2`, Lotheluum Starbreeze `64.0, 75.1`)
-- [ ] **Now:** **Mark of the Wild** (10c) if not yet trained.
-- [ ] **Lvl 4:** **Moonfire** (1s), **Rejuvenation** (1s).
-- [ ] **Lvl 6:** **Thorns** (1s), **Wrath R2** (1s).
-- [ ] **Lvl 8:** **Entangling Roots** (2s), **Healing Touch R2** (2s).
-- [ ] **Lvl 10:** **Bear Form** quest/unlock, **Mark of the Wild R2**, **Moonfire R2**, **Rejuvenation R2**, **Demoralizing Roar**, **Nature's Grasp**. (Check combat log to confirm Fiery procs in Bear Form!)
+## Training
+Everything up to 14 is learned.
+- [ ] **Level 16** (14s each): Swipe, Rejuvenation, Moonfire.
+- [ ] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
 
 ## Talents (Feral, starting at lvl 10)
 - Early priorities: **Ferocity (5/5)** and/or **Furor (5/5)** → **Feral Swiftness (2/2)** (+30% Cat run speed + dodge ready by lvl 20!) → **Savage Fury**, **Feral Charge**, **Sharpened Claws**.
 
-## Gear / Cross-character notes
-- **Next weapon upgrades (lvl 10–16, for Bear Form DPS scaling):** **Birchwood Maul** (req 10, 10.0 DPS), **Heavy Spiked Mace** (req 14, 12.5 DPS, +6 Str), **Rakzur Club** (req 16, 18.27 DPS, +8 Sta/+4 Str/+5 Spi).
+## Gear (`tools/upgrades.py`, bear weights, AH scan 2026-12-21)
+`upgrades.py` doesn't count enchants, and most of her level 5 gear carries Calliope's.
+- [ ] **Buy now (these slots have no enchant to lose):** Riverside Staff [1473] 24s, Light Leather Pants [7282] 6s, Prospector's Sash [14559] 5s.
+- [ ] **Buy, then have Calliope re-enchant before switching:** Hunting Tunic [2973] 6s, Inscribed Leather Boots [2987] 4s, Metalworking Gloves [1944] 3s, Burnished Cloak [4695] 3s, Light Leather Bracers [7281] 2s. Current enchants: chest +8 Sta, cloak +60 armor, boots minor speed, gloves +7 Agi, bracers +5 Str.
+- Head, neck, shoulder, second ring and trinkets are empty; nothing on the AH for them within 60s.
+- **Next weapon:** Rakzur Club (req 16, 18.27 DPS, +8 Sta/+4 Str/+5 Spi).
 - **Fiery Weapon from Calliope:** she's at Enchanting 268 and bought the formula 2026-12-21 (confirm it's learned, see `notes/next-calliope.md`). ~2g of mats per cast on Sylvie's next weapons.
