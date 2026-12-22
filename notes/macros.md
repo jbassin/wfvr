@@ -143,3 +143,10 @@ Common spell IDs / slots (`INVSLOT_CHEST = 5`, `INVSLOT_FEET = 8`, `INVSLOT_WRIS
 
 ## Settings
 ClaudeSnapshot records combat CVars (`tools/char.py cvars`). `autoRangedCombat` controls whether spells also start Auto Shot. Whether Forever has it is unverified (2026-11-21).
+
+## Switch talent spec (dual spec; from Forever's UI code, untested in game 2026-12-22)
+The talent window's activate button calls `C_SpecializationInfo.SetActiveSpecGroup(1|2)` (1 = Primary, 2 = Secondary). It's a cast, and refused in combat. EllesmereUI's Data Bars "Dual Spec" block does the same on Shift + left / right click. Calliope: 1 = Shadow, 2 = Holy.
+```
+/run local s=C_SpecializationInfo s.SetActiveSpecGroup(3-s.GetActiveSpecGroup())
+```
+Specific spec: `/run C_SpecializationInfo.SetActiveSpecGroup(1)` (or `2`). Bars are per spec, so the button has to go on both specs' bars.
