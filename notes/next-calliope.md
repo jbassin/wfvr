@@ -33,6 +33,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 
 ## Gold
 - [ ] **Dual spec (50g).** Mount bought 2026-12-12. No sign that dual spec was bought, but the snapshot doesn't record it. One Mooncloth covers most of the gap.
+  - [ ] After buying it: save a Shadow and a Holy gear set in the game's Equipment Manager. In Shadow type `/specgear Shadow`, in Holy `/specgear Holy`, then switch once somewhere safe to check the gear changes.
 
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.

@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: SpecGear
+## Notes: Equips a gear set from the game's Equipment Manager when you switch talent spec. /specgear <set name> links a set to your current spec.
+## Version: 0.1.0
+## SavedVariablesPerCharacter: SpecGearDB
+
+SpecGear.lua
