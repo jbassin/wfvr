@@ -32,7 +32,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] Check the AH mail: Runecloth Bag, 9x Mageweave Cloth, 3x Superior Healing Potion and Pattern: Warden's Leather Shoes were posted 2026-12-21 and have probably sold or expired.
 
 ## Gold
-- [ ] **Dual spec (50g).** Mount bought 2026-12-12. No sign that dual spec was bought, but the snapshot doesn't record it. One Mooncloth covers most of the gap.
+- [x] **Dual spec (50g).** Bought 2026-12-22: Primary = Shadow, Secondary = Holy. Switches with EllesmereUI's Dual Spec block (Shift + left/right click).
   - [ ] After buying it: save a Shadow and a Holy gear set in the game's Equipment Manager. In Shadow type `/specgear Shadow`, in Holy `/specgear Holy`, then switch once somewhere safe to check the gear changes.
   - [ ] Forever Leveling BiS: `/bis settings` > Specs. Add Holy as an off spec, then set the Talents row on the Shadow and Holy lines to Primary/Secondary (the row only shows once dual spec is learned). It then follows spec switches by itself.
   - [ ] Action bars: each spec has its own. Leave EllesmereUI's "Sync Action Bars" off. Known Forever bug: bars can blank on a spec switch or relog (Blizzard said fixed ~2026-11-16, but players still reported it to 12-17). Test with a switch both ways and a relog before filling the Holy bars; Spec Keeper (CurseForge, not reviewed) backs bars up if it happens.
@@ -44,7 +44,8 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
 - [x] **Holy extras:** Regal Mantle of Healing, Sorcerer Slippers of Healing and Vanadium Loop of Concentration (all in bags 2026-12-22).
 - **Holy set, in bags:** Healer's Staff, Briny Sash, Regal Mantle of Healing, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut (for Holy it beats Band of the Unicorn and Purified Ring). **Shadow, in bags:** Shadoweave Pants.
-- [ ] **Vendor (~67s):** Electromagnetic Gigaflux Reactivator, Berylline Pads, Spidersilk Boots. All soulbound and beaten in both specs; disenchanting pays the same or less.
+- [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
+- [ ] **Spares, 2026-12-22 17:52 snapshot:** AH Witchfury (~2g 95s), Red Winter Clothes (~1g 69s, sell before Winter Veil ends), Recipe: Limited Invulnerability Potion (~25s), 24 Mageweave, small mats. Disenchant Nightscale Girdle (75% Dream Dust, needed for Enchanting). Vendor Sanctimonial Rod (2g 14s; worse than Bloodspine for Shadow and Healer's Staff for Holy), Forest Hoop of the Beast, Bloodwoven Cloak. Keep the quest items, incl. Hippogryph Egg (Super Egg-O-Matic, Tanaris 52.4, 27.0).
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 is empty; nothing on the AH for it within 5g.
 
