@@ -54,8 +54,9 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 
 ## Training
 - [ ] **Level 48** (1g 80s each): Power Word: Fortitude R5, Power Word: Shield R8, Shadow Word: Death.
-- [ ] **Level 50** (2g each): Shadow Word: Pain R7, Inner Fire R5, Divine Spirit R3, Flash Heal R6, Renew R8, Divine Grace.
-- Optional now: Shadow Protection R2 (1g 40s), Mana Burn R3 (1g 30s). Fade, Shackle Undead and Resurrection need their lower ranks bought first.
+- [ ] **Level 50** (2g each): Shadow Word: Pain R7, Inner Fire R5, Divine Spirit R3, Flash Heal R6, Renew R8, Divine Grace. For Holy also Prayer of Healing R3, and Prayer of Mending R2 (needs the talent).
+- Optional now: Shadow Protection R2 (1g 40s), Mana Burn R3 (1g 30s). Shackle Undead needs its lower rank bought first.
+- [ ] **For healing (skipped ranks; checked 2026-12-22, every other heal is current):** Fade R2-R4 (21s + 56s + 1g 30s = 2g 7s) before healing dungeons. Resurrection R2-R4 (33s + 90s + 1g 70s = 2g 93s) is optional: she has R1, higher ranks only bring people back with more health/mana.
 
 ## Side quests / misc
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
