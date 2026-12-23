@@ -32,7 +32,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] **Tailoring 232 -> 250 with Runecloth Bags:** ~25 bags, ~1g 89s of mats each, sell for ~2g, so about break-even. 232 -> 236 are sure points. Post a few at a time.
 - [ ] **Tailoring 250 -> 255:** Pattern: Red Winter Clothes (50s, Khole Jinglepocket, Stormwind 62.2, 70.3; needs 250), ~10 crafts at ~1g 57s, sell ~1g 90s-2g. Only while Winter Veil lasts (to 2027-01-02 per a guide).
 - **Tailoring past ~255:** Mooncloth only. Buying points to 300 loses ~80g at best and ties up far more.
-- [ ] Check the AH mail: Runecloth Bag, 9x Mageweave Cloth, 3x Superior Healing Potion and Pattern: Warden's Leather Shoes were posted 2026-12-21 and have probably sold or expired.
+- [x] AH mail collected 2026-12-23. `tools/db.py sales` now lists what sold (TSM ledger, from 2026-12-23).
 
 ## Gold
 - [x] **Dual spec (50g).** Bought 2026-12-22: Primary = Shadow, Secondary = Holy. Switches with EllesmereUI's Dual Spec block (Shift + left/right click).
@@ -49,7 +49,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - **Both specs (from Zul'Farrak, 2026-12-22):** Magister Cowl replaces Red Mageweave Headband.
 - **Holy set:** Magister Cowl, Regal Mantle of Healing, Jumanza Grips (+14.6 over Prisoner Handwraps), Briny Sash, Black Mageweave Leggings, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut, Healer's Staff. **Shadow set:** Magister Cowl, Shadoweave Shoulders/Pants/Boots, Prisoner Handwraps, Sorcerer Sash of Magic, Purified Ring, Band of the Unicorn, Bloodspine Staff. Neck, back, chest, wrist and trinkets are shared.
 - [ ] Re-save both Equipment Manager sets with the Cowl (both) and Jumanza Grips (Holy). The snapshot doesn't record what the sets contain.
-- [ ] **Spares, 2026-12-22 21:39 snapshot.** Vendor: Sandfury Guillotine (2g 69s; its shard is only ~90s), 3x Flask of Mojo, Wicked Claw, Flint and Tinder, Rockscale Cod. Disenchant: Red Mageweave Headband, Bloodwoven Bracers. AH: Red Winter Clothes (~2g, before Winter Veil ends), Potent Belt of the Falcon (~99s, disenchant if unsold), 21 Mageweave, 18 Silk, 38 Moonberry Juice, Pattern: Warden's Leather Shoes, Scroll of Agility III, Waylaid Crate: Expert Ingots, and 2 Blue Pearls from the bank (~28s each, normally ~16s).
+- [ ] **Still to sell (snapshot 2026-12-23 11:08), all on 24h auctions:** Red Winter Clothes (~1g 79s, before Winter Veil ends), 38 Moonberry Juice (~2s 70c each), Pattern: Warden's Leather Shoes (~20s; expired once on an 8h auction), 2 Blue Pearls from the bank (~24s each, normally ~16s). Vendor: 25 Rockscale Cod, Flint and Tinder. Sold 2026-12-22/23: Witchfury, 21 Mageweave, 18 Silk, Scroll of Agility III, Waylaid Crate: Expert Ingots.
 - [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
