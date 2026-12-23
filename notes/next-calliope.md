@@ -43,11 +43,13 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Holy uses Regal Mantle of Healing and Sorcerer Slippers of Healing instead (both bought).
 - [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
 - [x] **Holy extras:** Regal Mantle of Healing, Sorcerer Slippers of Healing and Vanadium Loop of Concentration (all in bags 2026-12-22).
-- **Holy set, in bags:** Healer's Staff, Briny Sash, Regal Mantle of Healing, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut (for Holy it beats Band of the Unicorn and Purified Ring). **Shadow, in bags:** Shadoweave Pants.
+- **Both specs (from Zul'Farrak, 2026-12-22):** Magister Cowl replaces Red Mageweave Headband.
+- **Holy set:** Magister Cowl, Regal Mantle of Healing, Jumanza Grips (+14.6 over Prisoner Handwraps), Briny Sash, Black Mageweave Leggings, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut, Healer's Staff. **Shadow set:** Magister Cowl, Shadoweave Shoulders/Pants/Boots, Prisoner Handwraps, Sorcerer Sash of Magic, Purified Ring, Band of the Unicorn, Bloodspine Staff. Neck, back, chest, wrist and trinkets are shared.
+- [ ] Re-save both Equipment Manager sets with the Cowl (both) and Jumanza Grips (Holy). The snapshot doesn't record what the sets contain.
+- [ ] **Spares, 2026-12-22 21:39 snapshot.** Vendor: Sandfury Guillotine (2g 69s; its shard is only ~90s), 3x Flask of Mojo, Wicked Claw, Flint and Tinder, Rockscale Cod. Disenchant: Red Mageweave Headband, Bloodwoven Bracers. AH: Red Winter Clothes (~2g, before Winter Veil ends), Potent Belt of the Falcon (~99s, disenchant if unsold), 21 Mageweave, 18 Silk, 38 Moonberry Juice, Pattern: Warden's Leather Shoes, Scroll of Agility III, Waylaid Crate: Expert Ingots, and 2 Blue Pearls from the bank (~28s each, normally ~16s).
 - [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
-- [ ] **Spares, 2026-12-22 17:52 snapshot:** AH Witchfury (~2g 95s), Red Winter Clothes (~1g 69s, sell before Winter Veil ends), Recipe: Limited Invulnerability Potion (~25s), 24 Mageweave, small mats. Disenchant Nightscale Girdle (75% Dream Dust, needed for Enchanting). Vendor Sanctimonial Rod (2g 14s; worse than Bloodspine for Shadow and Healer's Staff for Holy), Forest Hoop of the Beast, Bloodwoven Cloak. Keep the quest items, incl. Hippogryph Egg (Super Egg-O-Matic, Tanaris 52.4, 27.0).
 - Don't buy Green Lens [10504]: it needs Engineering.
-- Trinket 2 is empty; nothing on the AH for it within 5g.
+- Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
 
 ## Holy build (38 points; our own from `char.py tree`, not from a guide)
 - **Holy 32:** Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1, Litany of Light 2, Spirit of Redemption 1, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending 1.
@@ -61,4 +63,6 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] **For healing (skipped ranks; checked 2026-12-22, every other heal is current):** Fade R2-R4 (21s + 56s + 1g 30s = 2g 7s) before healing dungeons. Resurrection R2-R4 (33s + 90s + 1g 70s = 2g 93s) is optional: she has R1, higher ranks only bring people back with more health/mana.
 
 ## Side quests / misc
+- [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
+- 14 Gorilla Fangs (10 in bags, 4 in bank) are for *Stranglethorn Fever* [349] (STV 35.3, 60.4); XP and amount needed unknown.
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
