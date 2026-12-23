@@ -52,3 +52,21 @@ Same pre-raid hybrid gear for every build, generic enemies, 10,000 fights each. 
 
 - Shredding Attacks also cuts Lacerate's rage cost, so it's a threat talent for bears too.
 - Not covered: leveling order, survival in solo fights, or anything below 60.
+
+## Calliope, Shadow: low-level sim (2026-12-23, `tools/lowsim.py --spec shadow`)
+Her level 48 gear at every level, no world buffs or potions. dps solo (same-level enemy, ~10 s) / 3 elites for 25 s / one level+2 enemy for 90 s.
+
+| Level | Build (Discipline-Holy-Shadow) | Solo | Pack | Boss |
+|---|---|---|---|---|
+| 48 | now `024--50502201211312251` | 271 | 347 | 262, out of mana the last ~15 s |
+| 52 | Mental Strength 3 | 319 | 425 | 305 |
+| 52 | Improved Mind Blast 3 | 319 | 429 | 289 |
+| 55 | Mental Strength 3, Inner Focus, Meditation 2 | 347 | 433 | 362 |
+| 55 | Mental Strength 1, Improved Mind Blast 5 | 338 | 432 | 303 |
+| 60 | **plan** `02500300103--50502201251312251` | 418 | 528 | 448 |
+| 60 | Improved Mind Blast 4 instead of Dark Inspiration `02500300103--50542201211312251` | 417 | 535 | 439 |
+| 60 | WoWSims standard `00530200103-3-50042201251312051` | 417 | 535 | 444 |
+| 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 409 | 519 | 365 |
+
+- Next point at 49: only Twin Disciplines adds damage (+0.8%). One point of Improved Mind Blast, Dark Inspiration or Mental Strength adds under 0.5%.
+- Not modelled: Blackout stuns, Spirit Tap across several pulls, casting pushback, drinking. Shadow Word: Death is only used as a finisher (30% of max health if it doesn't kill).

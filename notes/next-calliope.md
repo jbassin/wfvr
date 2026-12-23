@@ -56,6 +56,13 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
 
+## Shadow talents 49-60 (level 48 has 39 points; from our sim 2026-12-23, `notes/talents.md`)
+- [ ] 49: Twin Disciplines 5/5
+- [ ] 50-52: Mental Strength 3/5 (also opens the row with Meditation)
+- [ ] 53: Inner Focus (use it on Mind Flay whenever it's ready)
+- [ ] 54-56: Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
+- [ ] 57-60: Dark Inspiration 5/5 (Improved Mind Blast 4/5 instead is ~1% better on packs, ~2% worse on long bosses)
+
 ## Holy build (38 points; our own from `char.py tree`, not from a guide)
 - **Holy 32:** Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1, Litany of Light 2, Spirit of Redemption 1, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending 1.
 - **Discipline 6:** Twin Disciplines 5, Mental Strength 1.

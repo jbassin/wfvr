@@ -103,7 +103,7 @@ Other tools (full mechanics, options, and data-source details are in **`notes/to
 - **Recipes / disenchant tables:** `tools/frdata.py recipe <id|name>` / `de <item id>` (ForeverRecipes addon data; see `notes/professions.md`).
 - **Travel times:** `tools/boats.py [dock]` (boat/zeppelin cycles) and **`tools/walk.py PLACE [PLACE ...] [--from PLACE]`** (directional navmesh walk times from Shortest Path Forever — **use it instead of straight-line sums**; see `notes/travel.md`).
 - **Icons & client files:** `tools/icons.py macro|search|get` and `tools/casc.py` (reads local CASC client files by fileDataID — use instead of downloading).
-- **Talent sims:** `tools/feralsim.py` (Feral, level 60) and `tools/lowsim.py LEVEL [--plan|--next BUILD|BUILD ...]` (Sylvie, Feral 10-39; compares builds, not real DPS).
+- **Talent sims:** `tools/feralsim.py` (Feral, level 60) and `tools/lowsim.py [--spec shadow] LEVEL [--plan|now|--next BUILD|BUILD ...]` (Sylvie Feral 10-39, Calliope Shadow 48-60; compares builds, not real DPS).
 - **Hunter pets:** `tools/beasts.py abilities <family>` / `find <family> [min max]`.
 - **New/popular addons:** `tools/addons.py [days] [--min-age N] [-n N]` (CurseForge Forever addons by downloads per day since upload; `*` = installed).
 - **Forever's UI source:** `tools/uisrc.py grep|find|cat` (Blizzard's Forever Lua/XML; `--branch classic_era` to compare).

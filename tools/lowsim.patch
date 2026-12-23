@@ -18,22 +18,23 @@ index 3d9c504..e168be9 100644
  		Tag:     protoID.Tag,
  	}
 diff --git a/sim/core/base_stats.go b/sim/core/base_stats.go
-index 8458481..04d90a8 100644
+index 8458481..aee7d0a 100644
 --- a/sim/core/base_stats.go
 +++ b/sim/core/base_stats.go
-@@ -227,6 +227,7 @@ func AddBaseStatsCombo(r proto.Race, c proto.Class) {
+@@ -227,6 +227,8 @@ func AddBaseStatsCombo(r proto.Race, c proto.Class) {
  }
  
  func init() {
 +	applyLowLevelDruid()
++	applyLowLevelPriest()
  	for class, races := range ClassRaceCapabilities {
  		for _, race := range races {
  			AddBaseStatsCombo(race, class)
 diff --git a/sim/core/constants.go b/sim/core/constants.go
-index 1e65f1f..960be0b 100644
+index 1e65f1f..8afa8fb 100644
 --- a/sim/core/constants.go
 +++ b/sim/core/constants.go
-@@ -1,12 +1,27 @@
+@@ -1,12 +1,28 @@
  package core
  
  import (
@@ -59,15 +60,16 @@ index 1e65f1f..960be0b 100644
 +
 +// Rank id -> the rank a character of this level casts, so a rotation can name any rank.
 +var RankAliases = map[int32]int32{}
++
  const MinIlvl = 60
  const MaxIlvl = 600
  
-diff --git a/sim/core/lowlevel_druid.go b/sim/core/lowlevel_druid.go
+diff --git a/sim/core/lowlevel_stats.go b/sim/core/lowlevel_stats.go
 new file mode 100644
-index 0000000..1a9aee9
+index 0000000..8b23f1f
 --- /dev/null
-+++ b/sim/core/lowlevel_druid.go
-@@ -0,0 +1,102 @@
++++ b/sim/core/lowlevel_stats.go
+@@ -0,0 +1,191 @@
 +package core
 +
 +import (
@@ -80,16 +82,79 @@ index 0000000..1a9aee9
 +// Low-level fork, druid only. Per-level values are the game files' PlayerExpectedStat (build 1.60.1.71619).
 +type druidLevelRow struct{ mana, critPerAgi, critPerInt float64 }
 +
++var priestLevels = map[int32]druidLevelRow{
++	1:  {110, 0.1, 0.1909},
++	2:  {119, 0.1, 0.1826},
++	3:  {129, 0.1, 0.175},
++	4:  {140, 0.0952, 0.168},
++	5:  {137, 0.0952, 0.1556},
++	6:  {150, 0.0952, 0.15},
++	7:  {164, 0.0952, 0.1448},
++	8:  {179, 0.0909, 0.14},
++	9:  {195, 0.0909, 0.1355},
++	10: {212, 0.0909, 0.1273},
++	11: {215, 0.0909, 0.1167},
++	12: {234, 0.087, 0.105},
++	13: {254, 0.087, 0.0977},
++	14: {260, 0.087, 0.0875},
++	15: {282, 0.087, 0.0808},
++	16: {305, 0.0833, 0.0764},
++	17: {329, 0.0833, 0.07},
++	18: {339, 0.0833, 0.0667},
++	19: {365, 0.08, 0.0627},
++	20: {377, 0.08, 0.0583},
++	21: {405, 0.08, 0.056},
++	22: {434, 0.08, 0.0525},
++	23: {449, 0.0769, 0.0506},
++	24: {480, 0.0769, 0.0477},
++	25: {497, 0.0769, 0.0457},
++	26: {530, 0.0741, 0.0438},
++	27: {549, 0.0741, 0.042},
++	28: {584, 0.0741, 0.0404},
++	29: {605, 0.0714, 0.0389},
++	30: {627, 0.0714, 0.0372},
++	31: {665, 0.0714, 0.0359},
++	32: {689, 0.069, 0.0347},
++	33: {728, 0.069, 0.0336},
++	34: {752, 0.069, 0.0323},
++	35: {776, 0.0667, 0.0313},
++	36: {800, 0.0667, 0.0304},
++	37: {839, 0.0667, 0.0294},
++	38: {863, 0.0645, 0.0286},
++	39: {887, 0.0645, 0.0278},
++	40: {911, 0.0645, 0.0269},
++	41: {950, 0.0625, 0.0263},
++	42: {974, 0.0625, 0.0255},
++	43: {998, 0.0606, 0.0249},
++	44: {1022, 0.0606, 0.0241},
++	45: {1046, 0.0606, 0.0235},
++	46: {1070, 0.0588, 0.023},
++	47: {1094, 0.0588, 0.0223},
++	48: {1118, 0.0571, 0.0219},
++	49: {1142, 0.0571, 0.0213},
++	50: {1166, 0.0571, 0.0208},
++	51: {1190, 0.0556, 0.0204},
++	52: {1214, 0.0556, 0.0199},
++	53: {1238, 0.0541, 0.0195},
++	54: {1262, 0.0541, 0.0191},
++	55: {1271, 0.0526, 0.0186},
++	56: {1295, 0.0526, 0.0183},
++	57: {1319, 0.0513, 0.0179},
++	58: {1343, 0.0513, 0.0176},
++	59: {1352, 0.05, 0.0171},
++	60: {1376, 0.05, 0.0168},
++}
++
 +var druidLevels = map[int32]druidLevelRow{
-+	1: {50, 0.205, 0.1455},
-+	2: {57, 0.205, 0.1391},
-+	3: {65, 0.1952, 0.1333},
-+	4: {74, 0.1952, 0.128},
-+	5: {84, 0.1864, 0.1231},
-+	6: {95, 0.1864, 0.1185},
-+	7: {107, 0.1783, 0.1143},
-+	8: {120, 0.1783, 0.1143},
-+	9: {134, 0.1708, 0.1103},
++	1:  {50, 0.205, 0.1455},
++	2:  {57, 0.205, 0.1391},
++	3:  {65, 0.1952, 0.1333},
++	4:  {74, 0.1952, 0.128},
++	5:  {84, 0.1864, 0.1231},
++	6:  {95, 0.1864, 0.1185},
++	7:  {107, 0.1783, 0.1143},
++	8:  {120, 0.1783, 0.1143},
++	9:  {134, 0.1708, 0.1103},
 +	10: {149, 0.1577, 0.1},
 +	11: {165, 0.1519, 0.0941},
 +	12: {182, 0.1519, 0.0865},
@@ -163,6 +228,32 @@ index 0000000..1a9aee9
 +	base[stats.Intellect] = throughLevels(22, 36, 100)
 +	base[stats.Spirit] = throughLevels(22, 37, 110)
 +	base[stats.Health] = throughLevels(54, 260, 1483) // Rough: only affects survival, not damage.
++	ClassBaseStats[c] = base
++	extra := ExtraClassBaseStats[c]
++	extra[stats.Mana] = row.mana
++	ExtraClassBaseStats[c] = extra
++	CritPerAgiMaxLevel[c] = row.critPerAgi
++	CritPerIntMaxLevel[c] = row.critPerInt
++}
++
++// Priest attributes: Classic's at level 1, Calliope's sheet (a Human) at 48 on 2026-12-23, the sim's at 60.
++func throughPriestLevels(l1, l48, l60 float64) float64 {
++	x := float64(CharacterLevel)
++	return math.Round(l1*(x-48)*(x-60)/((1-48)*(1-60)) + l48*(x-1)*(x-60)/((48-1)*(48-60)) + l60*(x-1)*(x-48)/((60-1)*(60-48)))
++}
++
++func applyLowLevelPriest() {
++	if CharacterLevel >= 60 {
++		return
++	}
++	c := proto.Class_ClassPriest
++	row := priestLevels[CharacterLevel]
++	base := ClassBaseStats[c]
++	base[stats.Strength] = throughPriestLevels(20, 31, 35)
++	base[stats.Agility] = throughPriestLevels(20, 35, 40)
++	base[stats.Stamina] = throughPriestLevels(20, 42, 50)
++	base[stats.Intellect] = throughPriestLevels(22, 94, 120)
++	base[stats.Spirit] = throughPriestLevels(23, 98, 125)
 +	ClassBaseStats[c] = base
 +	extra := ExtraClassBaseStats[c]
 +	extra[stats.Mana] = row.mana

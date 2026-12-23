@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Sim a low-level Feral druid (levels 15-30) with our fork of WoWSims Forever.
+"""Sim Sylvie (Feral, below 40) or Calliope (Shadow, 48-60) with our fork of WoWSims Forever.
 
   tools/lowsim.py LEVEL TALENTS [TALENTS ...]    # compare builds at a level (see --help text below)
   tools/lowsim.py LEVEL --next TALENTS           # try every legal next point on top of a build
   tools/lowsim.py LEVEL --plan                   # check the talent plan's build at that level
 
-TALENTS is the 20-digit feral part, or balance-feral-restoration. Options: --iters N (default 4000),
---weapon ITEM_ID, --scene NAME. Gear is Sylvie's from the snapshot. No raid or world buffs, only Mark of the Wild.
+  tools/lowsim.py --spec shadow LEVEL now       # "now" = the talents in the snapshot
+
+TALENTS is one digit per talent, tree-tree-tree (or just the 20 feral digits). Options: --iters N (default 4000),
+--weapon ITEM_ID, --scene NAME, --sheet (add the buffs on her sheet, to compare with it). Gear is from the snapshot.
+No raid or world buffs, only the character's own (Mark of the Wild, Divine Spirit, Inner Fire).
 Rough: solo numbers are a comparison between builds, not a prediction of your DPS meter. See notes/tools-and-sources.md.
 """
 import json
@@ -19,13 +22,54 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = os.path.join(ROOT, "data", "wowsims", "wowsimcli-low")
-NAMES = ["Ferocity", "Furor", "Feral Swiftness", "Feral Instinct", "Brutal Impact", "Thick Hide", "Shredding Attacks",
-         "Savage Fury", "Feral Charge", "Sharpened Claws", "Predatory Strikes", "Lacerate", "Predatory Discipline",
-         "Blood Frenzy", "Leader of the Pack", "Natural Instinct", "Rend and Tear", "Natural Reaction", "Primal Bite",
-         "Shifting Power"]
-MAXR = [5, 5, 2, 3, 2, 3, 3, 2, 1, 2, 3, 1, 1, 2, 1, 2, 5, 5, 1, 1]
-ROW = [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7]
-NEEDS = {11: 7, 13: 9, 16: 10, 18: 14, 19: 12}  # talent index -> talent that must be maxed
+SPEC = {"name": "feral", "char": "Sylvie", "class": "Druid", "race": "RaceHighOrderSkyborne"}
+SPECS = {"feral": SPEC, "shadow": {"name": "shadow", "char": "Calliope", "class": "Priest", "race": "RaceHuman"}}
+TAL = []  # talents in the sim's order: name, tree (0-2), max, row, need (index or None), rank in the snapshot
+
+
+def load_talents():
+    """The sim's talent order comes from its proto file, rows, maximums and prerequisites from the snapshot's tree."""
+    src = open(os.path.join(ROOT, "data/wowsims/src-v1.0.131/proto/%s.proto" % SPEC["class"].lower())).read()
+    body = src[src.index("message %sTalents" % SPEC["class"]):]
+    ids = [int(x) for x in re.findall(r"talent_spell_id\) = (\d+)", body[:body.index("\n}")])]
+    nodes = {}
+    for tree in snap("talentTree")["trees"].values():
+        for n in tree:
+            for e in n["entries"]:
+                nodes[e["spellId"]] = (n, e)
+    first = min(nodes[i][0]["y"] for i in ids if i in nodes)
+    where = {}
+    for k, i in enumerate(ids):
+        n, e = nodes[i]
+        where[n["id"]] = k
+        TAL.append({"name": e["name"], "tree": 0 if n["x"] < 4500 else 1 if n["x"] < 8500 else 2, "max": n["max"],
+                    "row": (n["y"] - first) // 600 + 1, "need": None, "rank": n.get("rank") or 0, "node": n})
+    for k, t in enumerate(TAL):
+        for u in t["node"]["unlocks"] or []:
+            if u in where:
+                TAL[where[u]]["need"] = k
+
+
+def snap(section):
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "tools/char.py"), "json", section], capture_output=True,
+                         text=True, env={**os.environ, "WOW_CHAR": SPEC["char"]}).stdout
+    return json.loads(out)
+
+
+def ranks(talents):
+    """Talent string -> one rank per talent, in the sim's order."""
+    parts = talents.split("-") if "-" in talents else ["", talents, ""]
+    out = []
+    for tree in range(3):
+        n = sum(t["tree"] == tree for t in TAL)
+        out += [int(c) for c in parts[tree].ljust(n, "0")]
+    return out
+
+
+def text(rank):
+    return "-".join("".join(str(v) for v, t in zip(rank, TAL) if t["tree"] == k).rstrip("0") for k in range(3))
+
+
 PLAN = [0] * 5 + [5] * 3 + [2] * 2 + [9] * 2 + [7] * 2 + [8] + [11] + [10] * 3 + [13] * 2 + [14] + [15] * 2 + [12] + [16] * 5
 SLOTS = ["Head", "Neck", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet", "Finger1", "Finger2",
          "Trinket1", "Trinket2", "MainHand", "OffHand", "Ranged"]
@@ -41,10 +85,8 @@ def creatures():
 
 
 def gear(weapon=None):
-    out = subprocess.run([sys.executable, os.path.join(ROOT, "tools/char.py"), "json", "gear"], capture_output=True,
-                         text=True, env={**os.environ, "WOW_CHAR": "Sylvie"}).stdout
     worn = {}
-    data = json.loads(out)
+    data = snap("equipment")
     for it in (data.values() if isinstance(data, dict) else data):
         parts = re.search(r"Hitem:([\d:-]*)", it["link"])[1].split(":")
         worn[it["slot"]] = {"id": it["id"], **({"enchant": int(parts[1])} if parts[1] else {}),
@@ -60,6 +102,15 @@ BEAR = """
   cast swipe if spell(swipe).can_cast and (number_targets >= 2 or current_rage >= 60)
   cast maul
 """
+SHADOW = """
+  cast shadow_word_pain if not dot(shadow_word_pain).is_active and remaining_time > 9s
+  cast devouring_plague if not dot(devouring_plague).is_active and remaining_time > 9s
+  multidot(shadow_word_pain, max_dots=3, max_overlap=0ms)
+  cast shadow_word_death if remaining_time < 2.5s
+  cast mind_blast
+  strict_sequence(cast inner_focus, cast mind_flay)
+  channel mind_flay
+"""
 CAT = """
   cast rip if spell(rip).can_cast and current_combo_points >= 4 and target.aura(rip).is_inactive and target.time_until_target_dies > 8s
   cast ferocious_bite if spell(ferocious_bite).can_cast and current_combo_points >= 4
@@ -71,6 +122,10 @@ CAT = """
 def scenes(level):
     """name -> (form, enemies, enemy level, enemy health, armor, dps, seconds or None = until it dies)"""
     c = creatures()
+    if SPEC["name"] == "shadow":
+        return {"solo": ("shadow", 1, level, *c[level], None),
+                "dungeon": ("shadow", 3, level + 1, 0, c[level + 1][1], c[level + 1][2] * 2, 25),
+                "boss": ("shadow", 1, level + 2, 0, c[level + 2][1], c[level + 2][2] * 4, 90)}
     out = {"bear solo": ("bear", 1, level, *c[level], None),
            "bear dungeon": ("bear", 3, level + 1, 0, c[level + 1][1], c[level + 1][2] * 2, 30),
            "bear boss": ("bear", 1, level + 2, 0, c[level + 2][1], c[level + 2][2] * 4, 50)}
@@ -92,7 +147,8 @@ def rotation(kind):
     if kind not in _apl:
         path = os.path.join(TMP, kind + ".siml")
         with open(path, "w") as f:
-            f.write("siml 1\nspec feral_%s_druid\n\napl:\n\npriority:%s" % (kind, BEAR if kind == "bear" else CAT))
+            f.write("siml 1\nspec %s\n\napl:\n\npriority:%s" % ("dps_priest" if kind == "shadow" else "feral_%s_druid" % kind,
+                                                               {"bear": BEAR, "cat": CAT, "shadow": SHADOW}[kind]))
         r = cli(["siml", "parse", "-json", path], 60)
         if r.returncode:
             sys.exit("rotation: " + r.stderr + r.stdout)
@@ -100,28 +156,39 @@ def rotation(kind):
     return _apl[kind]
 
 
+EXTRA = {}  # stat index -> amount added on top, for --sheet
+
+
 def sim(level, talents, scene, gearset, iters, seconds, tag, seed=11):
     kind, n, mlvl, _, armor, dps, _ = scene
     stats = [0.0] * 45
-    motw = 3 if level < 20 else 5  # Mark of the Wild ranks 2 and 3, from her sheet
-    for k in (0, 1, 2, 3, 13):
-        stats[k] = motw
-    stats[28] = 88 if level < 20 else 150  # its armor
+    if kind == "shadow":
+        stats[13] = 23 if level < 50 else 33  # Divine Spirit ranks 2 and 3
+    else:
+        motw = 3 if level < 20 else 5  # Mark of the Wild ranks 2 and 3, from her sheet
+        for k in (0, 1, 2, 3, 13):
+            stats[k] = motw
+        stats[28] = 88 if level < 20 else 150  # its armor
+    for k, v in EXTRA.items():
+        stats[k] += v
     tstats = [0.0] * 45
     tstats[27] = armor
     full = talents if "-" in talents else "-" + talents + "-"
     options = {"classOptions": {}}
     if kind == "cat":
         options["cannotShredTarget"] = True
-    player = {"name": "S", "race": "RaceHighOrderSkyborne", "class": "ClassDruid", "equipment": gearset,
+    if kind == "shadow":
+        options = {"classOptions": {"armor": "InnerFire", "preShadowform": True}}
+    player = {"name": "S", "race": SPEC["race"], "class": "Class" + SPEC["class"], "equipment": gearset,
               "bonusStats": {"stats": stats}, "talentsString": full, "rotation": rotation(kind),
-              "reactionTimeMs": 150, "reactionTimeMaxMs": 350, "inFrontOfTarget": True, "distanceFromTarget": 5,
-              "consumables": {}, "buffs": {}, "feral%sDruid" % kind.capitalize(): {"options": options},
+              "reactionTimeMs": 150, "reactionTimeMaxMs": 350, "inFrontOfTarget": True, "distanceFromTarget": 20 if kind == "shadow" else 5,
+              "channelClipDelayMs": 100, "channelClipDelayMaxMs": 250,
+              "consumables": {}, "buffs": {}, "dpsPriest" if kind == "shadow" else "feral%sDruid" % kind.capitalize(): {"options": options},
               "healingModel": {"hps": 200, "cadenceSeconds": 1}}
     target = {"name": "mob", "level": mlvl, "mobType": "MobTypeBeast", "stats": tstats, "swingSpeed": 2,
-              "minBaseDamage": dps * 2 * 0.9, "damageSpread": 0.2, "parryHaste": True, "tankIndex": 0}
+              "minBaseDamage": dps * 2 * 0.9, "damageSpread": 0.2, "parryHaste": True, "tankIndex": -1 if kind == "shadow" else 0}
     req = {"raid": {"parties": [{"players": [player], "buffs": {}}], "buffs": {}, "debuffs": {},
-                    "tanks": [{"type": "Player", "index": 0}]},
+                    "tanks": [] if kind == "shadow" else [{"type": "Player", "index": 0}]},
            "encounter": {"duration": seconds, "durationVariation": seconds * 0.15, "targets": [target] * n},
            "simOptions": {"iterations": iters, "randomSeed": str(seed)}}
     path = os.path.join(TMP, re.sub(r"\W", "_", tag))
@@ -151,17 +218,24 @@ def run(level, talents, name, gearset, iters):
 
 
 def points(t):
-    return sum(map(int, t))
+    return sum(ranks(t))
 
 
 def legal(t):
-    d = list(map(int, t))
-    for i, v in enumerate(d):
-        if v > MAXR[i] or (v and sum(x for x, r in zip(d, ROW) if r < ROW[i]) < 5 * (ROW[i] - 1)):
+    d = ranks(t)
+    for v, x in zip(d, TAL):
+        below = sum(w for w, y in zip(d, TAL) if y["tree"] == x["tree"] and y["row"] < x["row"])
+        if v > x["max"] or (v and below < 5 * (x["row"] - 1)):
             return False
-        if v and i in NEEDS and d[NEEDS[i]] < MAXR[NEEDS[i]]:
+        if v and x["need"] is not None and d[x["need"]] < TAL[x["need"]]["max"]:
             return False
     return True
+
+
+def nexts(base):
+    d = ranks(base)
+    out = [text(d[:i] + [d[i] + 1] + d[i + 1:]) for i in range(len(d)) if d[i] < TAL[i]["max"]]
+    return [t for t in out if legal(t)]
 
 
 def plan(level):
@@ -171,9 +245,23 @@ def plan(level):
     return "".join(map(str, d))
 
 
-def show(talents):
-    f = talents.split("-")[1] if "-" in talents else talents
-    return ", ".join(f"{n} {v}/{m}" for n, v, m in zip(NAMES, map(int, f), MAXR) if v) or "none"
+def show(talents, base=None):
+    d, b = ranks(talents), ranks(base) if base else [0] * len(TAL)
+    diff = [f"{t['name']} {v}/{t['max']}" for v, w, t in zip(d, b, TAL) if v != w]
+    return ("" if not base else "changed: ") + (", ".join(diff) or "same")
+
+
+def actions(raw, iters):
+    for a in raw["actions"]:
+        t = {}
+        for x in a["targets"]:
+            for k, v in x.items():
+                if isinstance(v, (int, float)):
+                    t[k] = t.get(k, 0) + v
+        if t.get("damage"):
+            print("      ", a["id"].get("spellId") or a["id"], {k: round(v / iters, 2) for k, v in t.items() if k in (
+                "casts", "hits", "crits", "ticks", "critTicks", "misses", "dodges")},
+                "per cast", round(t["damage"] / max(1, t.get("casts", 0)), 1))
 
 
 def main(argv):
@@ -184,21 +272,32 @@ def main(argv):
             del argv[i:i + 2]
             return v
         return default
+    spec = opt("--spec", "feral")
     iters, weapon, only = int(opt("--iters", 4000)), opt("--weapon"), opt("--scene")
     raw = "--raw" in argv
     argv = [a for a in argv if a != "--raw"]
     if not argv or argv[0].startswith("-h"):
         return print(__doc__)
+    SPEC.update(SPECS[spec])
+    load_talents()
     level = int(argv[0])
-    if not 10 <= level <= 39:
-        sys.exit("levels 10-39 only (Dire Bear and other level 40 changes are untested)")
-    builds = [a for a in argv[1:] if not a.startswith("--")]
-    if "--plan" in argv or not builds:
+    lo, hi = (10, 39) if spec == "feral" else (48, 60)
+    if not lo <= level <= hi:
+        sys.exit(f"{spec}: levels {lo}-{hi} only (outside that the stats and spells are unchecked)")
+    now = text([t["rank"] for t in TAL])
+    builds = [now if a == "now" else a for a in argv[1:] if not a.startswith("--")]
+    if spec == "feral" and ("--plan" in argv or not builds):
         builds.insert(0, plan(level))
+    builds = builds or [now]
+    for b in builds:
+        if not legal(b):
+            print("note: not a legal build:", b)
+        if points(b) != level - 9:
+            print(f"note: {b} spends {points(b)} points; level {level} has {level - 9}")
+    if "--sheet" in argv:  # Rallying Cry, Might of Stormwind (no haste) and the camp's +8% to Calliope's level 48 stats
+        EXTRA.update({4: 80, 5: 80, 18: 0, 3: 10, 13: 15})
     if "--next" in argv:
-        base = builds[0]
-        builds = [base] + [t for i in range(20) for t in [base[:i] + str(int(base[i]) + 1) + base[i + 1:]]
-                           if int(base[i]) < MAXR[i] and legal(t)]
+        builds = [builds[0]] + nexts(builds[0])
     g = gear(weapon)
     names = [n for n in scenes(level) if not only or only in n]
     with ThreadPoolExecutor(4) as ex:
@@ -209,6 +308,13 @@ def main(argv):
         print(f"## {n}")
         for b in builds:
             r = res[b, n]
+            if n == "solo" or n == "boss" or n == "dungeon":
+                m = [x for x in r["raw"]["resources"] if x.get("type") == "ResourceTypeMana"]
+                used = -sum(x.get("actualGain", 0) for x in m if x.get("actualGain", 0) < 0) / iters
+                print(f"  dps {r['dps']:6.1f} +-{r['err']:.1f}  {r['seconds']:5.1f}s  mana used {used:6.0f}  out of mana {r['raw'].get('secondsOomAvg', 0):4.1f}s   {b}  {show(b, builds[0] if b != builds[0] else None)}")
+                if raw:
+                    actions(r["raw"], iters)
+                continue
             line = f"  dps {r['dps']:6.1f} +-{r['err']:.1f}"
             if "solo" in n:
                 line += f"  kill {r['seconds']:5.1f}s  health lost per kill {r['lost']:5.1f}"
@@ -216,16 +322,7 @@ def main(argv):
                 line += f"  threat/s {r['tps']:6.1f}  damage taken/s {r['dtps']:5.1f}"
             print(line + f"   {b}  {show(b)}")
             if raw:
-                for a in r["raw"]["actions"]:
-                    t = {}
-                    for x in a["targets"]:
-                        for k, v in x.items():
-                            if isinstance(v, (int, float)):
-                                t[k] = t.get(k, 0) + v
-                    if t.get("damage"):
-                        hits = t.get("hits", 0) + t.get("crits", 0) + t.get("glances", 0)
-                        print("      ", a["id"].get("rawId", a["id"]), {k: round(v / iters, 2) for k, v in t.items()
-                              if k in ("casts", "hits", "crits", "misses", "dodges", "damage")}, "avg", round(t["damage"] / max(1, hits), 1))
+                actions(r["raw"], iters)
 
 
 if __name__ == "__main__":
