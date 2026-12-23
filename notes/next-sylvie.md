@@ -14,7 +14,7 @@ Everything up to 14 is learned.
 - [ ] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
 
 ## Talents (Feral, planned 2026-12-23)
-Leveling build, bear now and Cat from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
+Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
 - [ ] 15-16: Feral Swiftness 2/2
 - [ ] 17-19: Thick Hide 3/3 (compare bear armor before and after the first point; if it barely moves, use Feral Instinct)
@@ -22,15 +22,16 @@ Leveling build, bear now and Cat from 20; no reset needed. Per-rank numbers and 
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
 - [ ] 25-27: Predatory Strikes 3/3
-- [ ] 28-29: Blood Frenzy 2/2
-- [ ] 30: Leader of the Pack
-- [ ] 31-32: Natural Instinct 2/2
-- [ ] 33: Predatory Discipline
-- [ ] 34: Lacerate
+- [ ] 28: Lacerate
+- [ ] 29-30: Blood Frenzy 2/2
+- [ ] 31: Leader of the Pack
+- [ ] 32-33: Natural Instinct 2/2
+- [ ] 34: Predatory Discipline
 - [ ] 35-39: Rend and Tear 5/5
 - [ ] 40: Shifting Power
-- [ ] 41-45: Heart of the Wild 5/5; 46-50: Naturalist 5/5
-- [ ] 51-55: Genesis 5/5; 56-57: Nature's Majesty 2/2; 58-59: Nature's Reach 2/2; 60: 1 spare
+- [ ] 41: Primal Bite
+- [ ] 42-46: Heart of the Wild 5/5; 47-51: Naturalist 5/5
+- [ ] 52-56: Genesis 5/5; 57-58: Nature's Majesty 2/2; 59-60: Nature's Reach 2/2
 - [ ] **Level 20: Cat Form is a quest reward, not trained.** Its last quest is *To Darnassus* [98397], from Dendrite Starblaze in Moonglade (56.2, 30.6), after a cat spirit quest [98731/98738/98739].
 
 ## Gear (`tools/upgrades.py`, bear weights, AH scan 2026-12-21)
