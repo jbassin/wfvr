@@ -29,3 +29,19 @@
 - Nature's Reach's +4% hit and Nature's Majesty's crit apply to melee too (SpellEffect auras 54 and 290).
 - Row gates checked in TraitCond for tree 1089: rows 2-7 need 5/10/15/20/25/30 points in that section, same as hunter.
 - Guides: Timesaver (1.60.1, 2026-12-16) has full point lists: leveling 7/34/10 (Furor first), raid 9/32/10. Method (2026-11-29 to 12-11) has prose only: leveling is Ferocity, then Feral Swiftness, capstone Shifting Power. Icy Veins and Mobalytics return 403.
+
+## Druid Feral: level 60 sims (WoWSims Forever v1.0.131, 2026-12-23, `tools/feralsim.py`)
+Same pre-raid hybrid gear for every build, generic enemies, 10,000 fights each. Compare builds, not absolute numbers.
+
+| Build | Solo cat 15s, no Shred | Raid cat | Bear 1 target: threat / damage taken | Bear 3 targets: threat / damage taken |
+|---|---|---|---|---|
+| Sylvie's plan 9/32/10 (`050022-50200302123112125011-055`) | 442 | 574 | 771 / 84.8 | 829 / 108.8 |
+| Plan with Natural Reaction instead of Rend and Tear | 398 | 522 | 723 / 74.4 | 884 / 95.6 |
+| Plan with Shredding Attacks instead of Thick Hide | 442 | 593 | 850 / 92.2 | 897 / 118.3 |
+| WoWSims cat preset | 440 | 588 | 405 / 91.8 | 731 / 118.5 |
+| WoWSims hybrid preset | 408 | 555 | 723 / 84.7 | 807 / 108.9 |
+| WoWSims bear preset | 380 | 527 | 752 / 74.5 | 904 / 96.0 |
+| Timesaver leveling | 419 | 574 | 390 / 91.9 | 750 / 118.8 |
+
+- Shredding Attacks also cuts Lacerate's rage cost, so it's a threat talent for bears too.
+- Not covered: leveling order, survival in solo fights, or anything below 60.
