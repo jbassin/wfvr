@@ -2,10 +2,10 @@
 -- linked to that spec. Sets are made, saved and edited in the game's own
 -- Equipment Manager.
 --
--- It can also keep a copy of each spec's action bars, because Forever sometimes
--- moves or duplicates buttons on a spec switch. After a switch or login it only
--- says when the bars differ from the copy; nothing moves until you ask, so a
--- copy that's out of date can't undo your changes.
+-- It can also keep a copy of each spec's action bars, because on a spec switch
+-- Forever adds extra copies of talent spells to them, sometimes over another
+-- button. After a switch those extra copies are undone. Any other difference is
+-- only reported, so a copy that's out of date can't undo your changes.
 --
 --   /specgear <set name>   link a set to the spec you're in now
 --   /specgear off          unlink the spec you're in now
@@ -79,6 +79,7 @@ local MAX_SLOT = 180
 local CHECK_DELAY = 4    -- let the game finish rebuilding the bars first
 local checkAttempt = 0
 local checkAfterCombat = false
+local afterSwitch = false  -- the pending check follows a spec switch
 
 -- A button as "kind", id, name. Macros go by name because their indexes shift.
 -- Kinds we can't pick up again (flyouts and such) are recorded but never touched.
@@ -139,6 +140,43 @@ local function CountDifferent(saved)
 	return n
 end
 
+-- Puts one slot back as saved. Out of combat with an empty cursor only.
+local function FixSlot(slot, saved)
+	local want, have = saved[slot], ReadSlot(slot)
+	if have and not PICKUP[have.kind] then return false end -- couldn't be put back later
+	if not want then
+		PickupAction(slot)
+	else
+		local pickup = PICKUP[want.kind]
+		if pickup then pickup(want) end
+		if GetCursorInfo() then PlaceAction(slot) end
+	end
+	ClearCursor()
+	return Same(ReadSlot(slot), want)
+end
+
+-- The game's extra copies: a spell sitting in the wrong slot while every slot it
+-- was saved in still has it too. (If one doesn't, the spell was moved, not added.)
+local function UndoExtraCopies(saved)
+	local home = {}
+	for slot = 1, MAX_SLOT do
+		local e = saved[slot]
+		if e and e.kind == "spell" and e.name then
+			home[e.name] = home[e.name] ~= false and Same(ReadSlot(slot), e)
+		end
+	end
+	local fixed = {}
+	for slot = 1, MAX_SLOT do
+		local have = ReadSlot(slot)
+		if have and have.kind == "spell" and home[have.name] and not Same(have, saved[slot]) and FixSlot(slot, saved) then
+			fixed[#fixed + 1] = have.name
+		end
+	end
+	if #fixed > 0 then
+		Say("removed extra buttons the game added: " .. table.concat(fixed, ", ") .. ".")
+	end
+end
+
 local function CheckBars(token)
 	if token ~= checkAttempt then return end
 	local saved = SavedBars()
@@ -146,6 +184,10 @@ local function CheckBars(token)
 	if InCombatLockdown() then
 		checkAfterCombat = true
 		return
+	end
+	if afterSwitch and not GetCursorInfo() then
+		afterSwitch = false
+		UndoExtraCopies(saved)
 	end
 	local n = CountDifferent(saved)
 	if n > 0 then
@@ -191,21 +233,10 @@ local function RestoreBars()
 	end
 	local changed, failed = 0, {}
 	for slot = 1, MAX_SLOT do
-		local want, have = saved[slot], ReadSlot(slot)
-		if not Same(want, have) then
-			if have and not PICKUP[have.kind] then
-				failed[#failed + 1] = slot -- couldn't be put back later, so leave it
-			elseif not want then
-				PickupAction(slot)
-			else
-				local pickup = PICKUP[want.kind]
-				if pickup then pickup(want) end
-				if GetCursorInfo() then PlaceAction(slot) end
-			end
-			ClearCursor()
-			if Same(ReadSlot(slot), want) then
+		if not Same(ReadSlot(slot), saved[slot]) then
+			if FixSlot(slot, saved) then
 				changed = changed + 1
-			elseif failed[#failed] ~= slot then
+			else
 				failed[#failed + 1] = slot
 			end
 		end
@@ -236,6 +267,7 @@ frame:SetScript("OnEvent", function(_, event)
 		if group == lastGroup then return end
 		lastGroup = group
 		StartSwap(0.5) -- let the spec switch finish first
+		afterSwitch = true
 		StartBarCheck(CHECK_DELAY)
 	else -- combat ended
 		if waitingForCombat then StartSwap(0.2) end

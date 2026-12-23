@@ -87,8 +87,8 @@ cmd("save") assert(said("saved 6 action buttons for spec 1") and not SpecGearDB.
 switch(2) run() switch(1) run() assert(not said("differ")) -- unchanged: silent
 -- moved, duplicated, added and missing buttons are only reported, then put back
 switch(2) run()
-slots[1], slots[3], slots[6], slots[4] = { "spell", 200 }, { "spell", 100 }, { "spell", 200 }, nil
-switch(1) run() assert(said("4 action buttons differ") and slots[1][2] == 200)
+slots[1], slots[3], slots[2], slots[4] = { "spell", 200 }, { "spell", 100 }, { "spell", 300 }, nil
+switch(1) run() assert(said("4 action buttons differ") and slots[1][2] == 200 and not said("removed extra"))
 cmd("Restore") assert(isGood() and cursor == nil and said("put back 4") and not said("couldn't fix"))
 -- login checks too; the message names the choice, nothing moves
 local db = SpecGearDB
@@ -111,4 +111,16 @@ macros[1] = "Renamed" slots[4], cantPlace[5], slots[5] = nil, true, nil slots[6]
 cmd("restore") assert(said("slot 4 (Shoot)") and said("slot 5 (item)") and said("slot 6 (should be empty)") and slots[6][1] == "flyout" and slots[1][2] == 100)
 -- wiped bars can't overwrite a good copy
 slots = {} cmd("save") assert(said("nothing was saved") and SpecGearDB.bars[1][1])
+-- the game's extra copies after a switch are undone, over an empty or a used slot
+macros[1], cantPlace[5] = "Shoot", nil
+reset({}) good() cmd("save") switch(2) run()
+slots[6], slots[7], slots[5] = { "spell", 100 }, { "spell", 200 }, { "spell", 300 }
+switch(1) run() assert(isGood() and slots[7] == nil and said("Greater Heal, Flash Heal, Silence") and not said("differ"))
+-- not at login, and in combat only once it ends
+db = SpecGearDB
+reset(db) slots[6] = { "spell", 100 } run() assert(slots[6] and said("1 action buttons differ"))
+switch(2) run() combat = true switch(1) run() assert(slots[6])
+combat = false onEvent(nil, "PLAYER_REGEN_ENABLED") run() assert(isGood())
+-- a copy you saved yourself stays
+slots[6] = { "spell", 100 } cmd("save") switch(2) run() switch(1) run() assert(slots[6])
 io.write("specgear ok\n")
