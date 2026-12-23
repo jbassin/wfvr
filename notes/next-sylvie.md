@@ -7,15 +7,31 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 ## Now: RestedXP (levels with the guide, same track as Calliope)
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` -> `9-13 Zephras Isle`, near its end. Then `13-15 Westfall` -> `15-17 Darkshore` -> `17-18 Hall of Thanes` -> `18-19 Ruins of Lordaeron` -> `19-20 Deadmines` -> `20-21 Darkshore/Ashenvale` -> `21-23 Ashenvale/Stonetalon` (first of the v28 guides).
 - [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
-- [ ] Hand in *Moonglade* [94914]: Teleport: Moonglade, then Dendrite Starblaze in Nighthaven, 56.2, 30.6. Continues the druid quests.
 
 ## Training
 Everything up to 14 is learned.
 - [ ] **Level 16** (14s each): Swipe, Rejuvenation, Moonfire.
 - [ ] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
 
-## Talents (Feral, starting at lvl 10)
-- Early priorities: **Ferocity (5/5)** and/or **Furor (5/5)** → **Feral Swiftness (2/2)** (+30% Cat run speed + dodge ready by lvl 20!) → **Savage Fury**, **Feral Charge**, **Sharpened Claws**.
+## Talents (Feral, planned 2026-12-23)
+Leveling build, bear now and Cat from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
+- [x] 10-14: Ferocity 5/5
+- [ ] 15-16: Feral Swiftness 2/2
+- [ ] 17-19: Thick Hide 3/3 (compare bear armor before and after the first point; if it barely moves, use Feral Instinct)
+- [ ] 20-21: Sharpened Claws 2/2
+- [ ] 22-23: Savage Fury 2/2
+- [ ] 24: Feral Charge
+- [ ] 25-27: Predatory Strikes 3/3
+- [ ] 28-29: Blood Frenzy 2/2
+- [ ] 30: Leader of the Pack
+- [ ] 31-32: Natural Instinct 2/2
+- [ ] 33: Predatory Discipline
+- [ ] 34: Lacerate
+- [ ] 35-39: Rend and Tear 5/5
+- [ ] 40: Shifting Power
+- [ ] 41-45: Heart of the Wild 5/5; 46-50: Naturalist 5/5
+- [ ] 51-55: Genesis 5/5; 56-57: Nature's Majesty 2/2; 58-59: Nature's Reach 2/2; 60: 1 spare
+- [ ] **Level 20: Cat Form is a quest reward, not trained.** Its last quest is *To Darnassus* [98397], from Dendrite Starblaze in Moonglade (56.2, 30.6), after a cat spirit quest [98731/98738/98739].
 
 ## Gear (`tools/upgrades.py`, bear weights, AH scan 2026-12-21)
 `upgrades.py` doesn't count enchants, and most of her level 5 gear carries Calliope's.

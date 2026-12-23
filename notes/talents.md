@@ -20,3 +20,9 @@
 - Plan without a reset: levels 24-28 go into Unleashed Fury 5/5 (pet damage, "20%" in the tooltip), then Ferocity at 15 BM.
 - With a reset (about 1g): Deadly Aspects 5, Focused Fire 2, Endurance Training 3, Unleashed Fury 4. The 4 MM points also push Bestial Wrath from level 39 to 43, so a reset any time before 39 fixes that.
 - Forever's talent tooltips (Wowhead and the snapshot) give one number, e.g. "20%". It isn't clear whether that's per rank or at max rank.
+
+## Druid Feral: real per-rank values (2026-12-23)
+- **Snapshot and Wowhead talent tooltips are unreliable for ranks**: some numbers are rank 1, some are max rank, some are wrong (Naturalist "100%"). Real values are in wago.tools DB2 for the client build: `TraitDefinition` (SpellID -> ID) -> `TraitDefinitionEffectPoints` (CurveID) -> `CurvePoint` (Pos_0 = rank, Pos_1 = value). CSV: `https://wago.tools/db2/<table>/csv?build=1.60.1.71619`.
+- At max rank: Ferocity -5 rage/energy; Feral Swiftness +30% Cat speed, +4% dodge; Sharpened Claws +6% crit; Savage Fury +10%; Predatory Strikes AP = 150% of level; Blood Frenzy 100% (both effects); Natural Instinct +20% crit damage; Rend and Tear +15%; Shredding Attacks -18 energy on Shred; Heart of the Wild +20% Sta (bear), +10% Str (cat), +10% Int; Naturalist +10% damage; Nature's Majesty +4% crit; Nature's Reach +4% hit; Furor 100%; Feral Instinct +30% on one effect and 15 on the other (not mapped).
+- Thick Hide is unclear: the snapshot says 45 armor per level, Wowhead says 180 (shown at level 60).
+- Guides: Timesaver (1.60.1, 2026-12-16) has full point lists: leveling 7/34/10 (Furor first), raid 9/32/10. Method (2026-11-29 to 12-11) has prose only: leveling is Ferocity, then Feral Swiftness, capstone Shifting Power. Icy Veins and Mobalytics return 403.
