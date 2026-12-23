@@ -21,14 +21,17 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - *Timbermaw Ally* [8460] (Felwood), *Whiskey Slim's Lost Grog* [580], *Rhapsody's Kalimdor Kocktail* [1452], *Badlands Reagent Run* [2500] (only 1,500 XP now).
 
 ## Professions
-- [ ] **Mooncloth every 4 days.** Recipe learned; first one made 2026-12-18 00:58 at the Stormwind Park moonwell (35.5, 65.7), so the next should be **ready since ~2026-12-22 00:58** (the snapshot doesn't record the cooldown). 2x Felcloth (~79s-97s each) -> Mooncloth at ~37g 50s, about 34g profit after the AH cut. TSM US: 85% sale rate.
+- [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 13:25** at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
   - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
-- **Fiery Weapon: learned** (snapshot 2026-12-22 13:19). ~2g 17s of mats per cast, a guaranteed point until 285. Casting it for people who bring their own mats gives free points.
-- [ ] **Enchanting 268 -> 300: ~41g, ~46 crafts** (prices 2026-12-22, Working Overtime counted; expected values):
-  - 268 -> 285, ~14g 60s: buy Formula: Enchant Bracer - Greater Stamina [11225] (~42-60s, AH), 3x Dream Dust per cast (~58 dust at ~23s). The first point is Superior Stamina (known).
-  - 285 -> 300, ~26g more: keep casting it to ~291, then Formula: Enchant Boots - Greater Stamina [16215] (~1g 26-50s, AH), 6x Dream Dust per cast. ~166 Dream Dust in total.
-  - Alternative from 275: Wizard Oil, ~33g for the whole run with ~31 oils to sell (~35-40s each). The formula is 2g from Kania, Silithus 52.0, 39.7 (dangerous at 47; any reputation requirement unverified).
-- **Tailoring 231 -> 300: not worth buying.** ~260-420g of materials, ~130g net at best if everything sells. Mooncloth gives a free, profitable point every 4 days instead (orange to 270).
+- **Fiery Weapon: learned.** ~1g 94s of mats per cast, a sure point until ~291. Casting it for people who bring their own mats gives free points.
+- [ ] **Enchanting 268 -> 300 with oils: ~39g up front, ~17g after selling them** (prices 2026-12-22 evening, Working Overtime counted; expected values). Replaces the Greater Stamina plan (now ~45g with nothing to sell; the Boots formula is up to 3g 40s).
+  - 268 -> 275: Formula: Lesser Mana Oil [20754] (~1g, AH), ~14 oils at ~35s (Dream Dust, Purple Lotus, Crystal Vial).
+  - 275 -> 289: Formula: Wizard Oil [20755] (~2g, AH), ~14 oils at ~97s (3 Illusion Dust, 2 Firebloom, Crystal Vial), a sure point each.
+  - 289 -> 300: ~18 more Wizard Oils, paid for by selling the first ones.
+  - Keep a few: Lesser Mana Oil for Holy (10 mana per 5 sec, +20 healing), Wizard Oil for Shadow (+24 spell damage and healing).
+- [ ] **Tailoring 232 -> 250 with Runecloth Bags:** ~25 bags, ~1g 89s of mats each, sell for ~2g, so about break-even. 232 -> 236 are sure points. Post a few at a time.
+- [ ] **Tailoring 250 -> 255:** Pattern: Red Winter Clothes (50s, Khole Jinglepocket, Stormwind 62.2, 70.3; needs 250), ~10 crafts at ~1g 57s, sell ~1g 90s-2g. Only while Winter Veil lasts (to 2027-01-02 per a guide).
+- **Tailoring past ~255:** Mooncloth only. Buying points to 300 loses ~80g at best and ties up far more.
 - [ ] Check the AH mail: Runecloth Bag, 9x Mageweave Cloth, 3x Superior Healing Potion and Pattern: Warden's Leather Shoes were posted 2026-12-21 and have probably sold or expired.
 
 ## Gold
@@ -57,7 +60,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - **Next 7 points (to level 54):** Mental Strength to 5, then Meditation 3.
 
 ## Training
-- [ ] **Level 48** (1g 80s each): Power Word: Fortitude R5, Power Word: Shield R8, Shadow Word: Death.
+- [x] **Level 48**: Power Word: Fortitude, Power Word: Shield R8, Shadow Word: Death (learned 2026-12-22).
 - [ ] **Level 50** (2g each): Shadow Word: Pain R7, Inner Fire R5, Divine Spirit R3, Flash Heal R6, Renew R8, Divine Grace. For Holy also Prayer of Healing R3, and Prayer of Mending R2 (needs the talent).
 - Optional now: Shadow Protection R2 (1g 40s), Mana Burn R3 (1g 30s). Shackle Undead needs its lower rank bought first.
 - [ ] **For healing (skipped ranks; checked 2026-12-22, every other heal is current):** Fade R2-R4 (21s + 56s + 1g 30s = 2g 7s) before healing dungeons. Resurrection R2-R4 (33s + 90s + 1g 70s = 2g 93s) is optional: she has R1, higher ranks only bring people back with more health/mana.
