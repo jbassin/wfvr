@@ -350,6 +350,7 @@ end
 local function BuildColumn()
     column = CreateFrame("Frame", nil, strip)
     column:SetSize(BTN, BTN)
+    column:SetFrameLevel(50)   -- over the edge of Blizzard's button frame, which would take the clicks
     local friends = OwnButton(ICONS .. "chat_friends.png", FRIENDS or "Friends", function()
         if InCombatLockdown() then
             UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT, 1, 0.3, 0.3)
@@ -390,7 +391,7 @@ local function BuildColumn()
     -- Last: Blizzard hangs the voice mute/deafen buttons under this one.
     local channels = StockButton(_G.ChatFrameChannelButton, { atlas = "chatframe-button-icon-voicechat" })
     column.buttons = {}
-    for _, b in pairs({ friends, copy, settings, menu or false, channels or false }) do
+    for _, b in ipairs({ friends, copy, settings, menu or false, channels or false }) do
         if b then column.buttons[#column.buttons + 1] = b end
     end
 end
