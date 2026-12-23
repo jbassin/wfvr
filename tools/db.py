@@ -17,6 +17,7 @@ Usage:
   tools/db.py ah <name|id>                   auction price + history + Umbral Market / TSM sales reality check
   tools/db.py listings [--all]               your active AH listings (Syndicator + Auctionator prices) checked
                                              against Umbral Market PvE prices & TSM regional sales
+  tools/db.py sales [days] [--all]           what I actually sold, what expired, what I bought (TSM ledger)
   tools/db.py train [class] [levels-ahead]   class spells to learn now/soon, costs, prereqs (WhatsTraining)
   tools/db.py weapons                        weapon skills for my class + which weapon master teaches each
   tools/db.py recipes <profession> [min [max]]  recipes near my skill: source, cost, vendors, quests
@@ -39,6 +40,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import geo  # noqa: E402
+import ledger  # noqa: E402
 import umbral  # noqa: E402
 import wcdb  # noqa: E402
 
@@ -861,6 +863,7 @@ def cmd_listings(con, p, fac=None, show_all=False):
     if not picked:
         return print(f"No Syndicator character entry found for {p.get('char')!r}; pass --all to check all characters.")
     ph = _posting_history(sv_dir)
+    events = ledger.load(sv_dir)
     now = time.time()
     qual = {0: "grey", 1: "white", 2: "green", 3: "blue", 4: "epic"}
 
@@ -901,6 +904,10 @@ def cmd_listings(con, p, fac=None, show_all=False):
                 valid = [e for e in entries if (e.get("time") or 0) <= (exp or now + 1e9)]
                 post = max(valid or entries, key=lambda e: e.get("time") or 0)
                 break
+            # Syndicator only refreshes at the auction house, so the ledger may already know how it ended
+            done = ledger.outcome(events, iid, cname.split("-")[0], post["time"]) if post and post.get("time") else {}
+            if done and sum(q for q, _ in done.values()) >= cnt:
+                left_s = "ended: " + ledger.describe(done, money)
             my_price = post.get("price") if post else None
             post_t = datetime.fromtimestamp(post["time"]).strftime("%m-%d %H:%M") if post and post.get("time") else None
 
@@ -944,12 +951,54 @@ def cmd_listings(con, p, fac=None, show_all=False):
             recent_gone.append((latest["time"], int(k), latest))
     if recent_gone:
         recent_gone.sort(reverse=True)
-        print("\n## Posted in last 24h, no longer active (sold or cancelled)")
+        print("\n## Posted in last 24h, no longer active")
         for ts_p, iid, e in recent_gone[:10]:
             u = umbral.item_price(iid, faction=fac, fallback_item_api=False)
             nm = (u or {}).get("name") or item_label(con, iid) or f"item {iid}"
             dt = datetime.fromtimestamp(ts_p).strftime("%m-%d %H:%M")
-            print(f"- {nm} [{iid}] x{e.get('quantity', 1)} @ {money(e.get('price'))} (posted {dt})")
+            res = {}
+            for cname, _ in picked:
+                for k, (n, c) in ledger.outcome(events, iid, cname.split("-")[0], ts_p).items():
+                    n0, c0 = res.get(k, (0, 0))
+                    res[k] = (n0 + n, c0 + c)
+            end = ledger.describe(res, money) or "sold, expired or cancelled: not in TSM's ledger"
+            print(f"- {nm} [{iid}] x{e.get('quantity', 1)} @ {money(e.get('price'))} (posted {dt}) — {end}")
+
+
+def cmd_sales(con, p, fac=None, days=30.0, show_all=False):
+    import time
+    from datetime import datetime
+    import char
+    events = ledger.load(os.path.dirname(char.find_sv()))
+    if events is None:
+        return print("No TradeSkillMaster data saved yet (log in with TSM on, collect auction mail, then /snap).")
+    me = (p.get("char") or "").split("-")[0].lower()
+    events = [e for e in events if e["time"] >= time.time() - days * 86400
+              and (show_all or e["player"].lower().split()[0] == me)]
+    print(f"(TSM ledger, last {days:g} days, {'all characters' if show_all else p.get('char')}; prices are after the "
+          "5% cut; dates are approximate; nothing before 2026-12-23)")
+    names = {}
+    for title, kind, src in (("Sold at auction", "sale", "Auction"), ("Sold another way", "sale", None),
+                             ("Bought", "buy", None), ("Expired", "expired", None), ("Cancelled", "cancelled", None)):
+        rows = {}
+        for e in events:
+            if e["kind"] != kind or (kind == "sale" and (e["source"] == "Auction") != (src == "Auction")):
+                continue
+            r = rows.setdefault(e["id"], [0, 0, 0])
+            r[0] += e["qty"]
+            r[1] += e["qty"] * e["price"]
+            r[2] = max(r[2], e["time"])
+        if not rows:
+            continue
+        priced = kind in ("sale", "buy")
+        print(f"\n## {title}" + (f": {money(sum(r[1] for r in rows.values()))}" if priced else ""))
+        for iid, (n, c, t) in sorted(rows.items(), key=lambda kv: (-kv[1][1], -kv[1][2])):
+            u = umbral.item_price(iid, faction=fac, fallback_item_api=True)
+            if iid not in names:
+                names[iid] = (u or {}).get("name") or item_label(con, iid) or f"item {iid}"
+            val = f" — {money(c)}" + (f" ({money(round(c / n))} each)" if n > 1 else "") if priced else ""
+            avg = f"; US avg sale {money(u['avg_sale'])}" if priced and u and u.get("avg_sale") else ""
+            print(f"- {names[iid]} [{iid}] x{n}{val}{avg}; last {datetime.fromtimestamp(t):%m-%d %H:%M}")
 
 
 # ---------------------------------------------------------------- training / recipes / vendors
@@ -1238,6 +1287,8 @@ def main(argv):
         cmd_ah(con, q, p, fac)
     elif cmd == "listings":
         cmd_listings(con, p, fac, show_all)
+    elif cmd == "sales":
+        cmd_sales(con, p, fac, float(rest[0]) if rest else 30.0, show_all)
     elif cmd == "train":
         cmd_train(con, rest, p, fac)
     elif cmd == "weapons":

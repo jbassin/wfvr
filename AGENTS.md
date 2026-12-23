@@ -87,6 +87,7 @@ tools/db.py quests-in [zone] [min max] # available quests in zone (filtered by f
 tools/db.py item <name|id>             # sources + AH price
 tools/db.py ah <name|id>               # local Auctionator + Umbral Market PvE prices & TSM US sales check
 tools/db.py listings [--all]           # audit your active AH listings (Syndicator + Auctionator) vs TSM US sales
+tools/db.py sales [days] [--all]       # what I actually sold/expired/bought (TradeSkillMaster ledger, from 2026-12-23)
 tools/db.py train [levels-ahead]       # class spells to learn now/soon with costs and prereqs
 tools/db.py weapons                    # weapon skills for my class + weapon masters
 tools/db.py recipes <profession>       # recipes near my skill: trainer/vendor/drop/quest, cost, where
