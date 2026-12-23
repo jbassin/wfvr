@@ -37,6 +37,14 @@
 - Row gates checked in TraitCond for tree 1089: rows 2-7 need 5/10/15/20/25/30 points in that section, same as hunter.
 - Guides: Timesaver (1.60.1, 2026-12-16) has full point lists: leveling 7/34/10 (Furor first), raid 9/32/10. Method (2026-11-29 to 12-11) has prose only: leveling is Ferocity, then Feral Swiftness, capstone Shifting Power. Icy Veins and Mobalytics return 403.
 
+## Druid: bear threat (2026-12-23)
+Source: WoWSims Forever v1.0.131 (client data plus `docs/evidence/EV-0034`, `EV-0037`, `EV-0268`, measured by druids at levels 25-60, not at 18).
+- Bear Form is **+115% threat** (x2.15) on everything done in the form, Thorns included. Lost for new threat when out of the form.
+- **Faerie Fire works in Bear Form**: free, 6 s cooldown, 30 yd, flat threat of 2 x level x 2.15 (77 at level 18). None in Cat Form.
+- Damage multipliers on top of the form: Maul 1.2, Swipe 1.75 (never more than 3 targets), Lacerate 1.5 hit / 2.3 ticks, Primal Bite 2.1.
+- Rage gained is 5 threat per point x2.15 (Enrage's 30 rage = ~320 in total). Growl has an 8 s cooldown and no global cooldown.
+- Demoralizing Roar: no measured threat found.
+
 ## Druid Feral: level 60 sims (WoWSims Forever v1.0.131, 2026-12-23, `tools/feralsim.py`)
 Same pre-raid hybrid gear for every build, generic enemies, 10,000 fights each. Compare builds, not absolute numbers.
 

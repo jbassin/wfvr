@@ -54,6 +54,7 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - **Fiery Weapon:** skip. ForeverLevelingBiS's level 60 sims list no value for bears and only ~10 attack power for Cat; ~1g 90s of mats.
 
 ## Deadmines (planned soon, 2026-12-23)
+- [ ] Put Faerie Fire on the bear bar (known, but not on any bar; bear button 8 is empty). It's a free 30 yd pull with threat, see `notes/talents.md`.
 - [ ] Pick up in Stormwind: *Collecting Memories* [168] and *Oh Brother...* [167] from Wilder Thistlenettle (70.3, 40.8), *Underground Assault* [2040] from Shoni the Shilent (62.6, 34.1).
 - [ ] *The Defias Brotherhood* [65] is ready to hand in to Wiley, Lakeshire (21.4, 45.4); five more steps lead to [166]. XP only: the enchanted Inscribed Breastplate beats the Tunic of Westfall.
 - Bear drops that beat the set above: Smelting Pants [5199] (Gilnid), First Mate Band [284715] (Mr. Smite), Blackened Defias Boots [10402] (trash), Blackened Defias Belt [10403] (Greenskin), Viridian Band [11982] (Cookie, req 18, depends on suffix). Rhahk'Zor's Hammer [5187] and Smite's Mighty Hammer [7230] don't beat Rakzur Club.
