@@ -48,9 +48,7 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 
 ## Gear (bear weights, AH scan 2026-12-23, level 17)
 `upgrades.py` scores worn gear without its enchants. Add these to what it shows for her current pieces: chest +8 Sta = 77 points, cloak +60 armor = ~36-40, gloves +7 Agi = 14, bracers +5 Str = 10, boots minor speed = not scored. Weapon DPS counts in Bear Form in Forever (ForeverLevelingBiS `Weights.lua`).
-- Nothing in her bags (2026-12-23) beats what she wears once enchants count.
-- [ ] **Buy and equip right away:** Rakzur Club [12983] 1g 97s (TSM average sale 1g 41s), Double-Stitched Woolen Shoulders [4314] 5s 66c, Light Leather Pants [7282] 6s 20c. Calliope has nothing worth casting on these.
-- [ ] **Buy, mail to Calliope to enchant, then switch:** Inscribed Leather Breastplate [2985] 8s 85c (Superior Stamina, 3 Vision Dust), Burnished Cloak [4695] 3s 30c (Greater Defense, 1 Vision Dust), Metalworking Gloves [1944] 3s 24c (Agility, 1 Vision Dust), Stable Boots [4789] 8s 89c (Minor Stamina +3, 4 Strange Dust ~4s: buy and mail along). Calliope had 5 Vision Dust on 2026-12-23. Keep the old speed boots for running. Don't equip first: these bind when equipped and can't be mailed after.
+- [x] 2026-12-23: Rakzur Club, Double-Stitched Woolen Shoulders, Light Leather Pants, and enchanted Inscribed Breastplate, Burnished Cloak, Metalworking Gloves, Stable Boots (+3 Sta) all equipped. Unshifted HP 856 -> 1,321, armor 429 -> 578.
 - [ ] Bracers: don't buy; take Ridgeback Bracers from *WANTED: Murkdeep!* [4740] (in her log).
 - Skip: Prospector's Sash (15s, usually 3s), Ring of the Moon (95s; First Mate Band from Deadmines is better).
 - **Fiery Weapon:** skip. ForeverLevelingBiS's level 60 sims list no value for bears and only ~10 attack power for Cat; ~1g 90s of mats.
