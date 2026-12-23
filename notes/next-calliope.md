@@ -63,10 +63,12 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] 54-56: Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
 - [ ] 57-60: Dark Inspiration 5/5 (Improved Mind Blast 4/5 instead is ~1% better on packs, ~2% worse on long bosses)
 
-## Holy build (38 points; our own from `char.py tree`, not from a guide)
-- **Holy 32:** Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1, Litany of Light 2, Spirit of Redemption 1, Spiritual Guidance 5, Spiritual Healing 3, Prayer of Mending 1.
-- **Discipline 6:** Twin Disciplines 5, Mental Strength 1.
-- **Next 7 points (to level 54):** Mental Strength to 5, then Meditation 3.
+## Holy talents 49-60 (her real build, 39 points, read from the snapshot 2026-12-23: `005002-33005103130121531-`; plan from our sim, `notes/talents.md`)
+- [ ] 49-51: Mental Strength 5/5
+- [ ] 52-54: Meditation 3/3 (the big one: +13% or more healing over a 90 s fight at 54 than the other choices)
+- [ ] 55-57: Mental Agility 3/3
+- [ ] 58: Inner Focus (use it on Greater Heal)
+- [ ] 59-60: Holy Specialization 2/5
 
 ## Training
 - [x] **Level 48**: Power Word: Fortitude, Power Word: Shield R8, Shadow Word: Death (learned 2026-12-22).

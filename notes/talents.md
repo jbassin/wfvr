@@ -58,15 +58,32 @@ Her level 48 gear at every level, no world buffs or potions. dps solo (same-leve
 
 | Level | Build (Discipline-Holy-Shadow) | Solo | Pack | Boss |
 |---|---|---|---|---|
-| 48 | now `024--50502201211312251` | 271 | 347 | 262, out of mana the last ~15 s |
-| 52 | Mental Strength 3 | 319 | 425 | 305 |
-| 52 | Improved Mind Blast 3 | 319 | 429 | 289 |
-| 55 | Mental Strength 3, Inner Focus, Meditation 2 | 347 | 433 | 362 |
-| 55 | Mental Strength 1, Improved Mind Blast 5 | 338 | 432 | 303 |
-| 60 | **plan** `02500300103--50502201251312251` | 418 | 528 | 448 |
-| 60 | Improved Mind Blast 4 instead of Dark Inspiration `02500300103--50542201211312251` | 417 | 535 | 439 |
-| 60 | WoWSims standard `00530200103-3-50042201251312051` | 417 | 535 | 444 |
-| 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 409 | 519 | 365 |
+| 48 | now `024--50502201211312251` | 274 | 354 | 267, out of mana the last ~15 s |
+| 52 | Mental Strength 3 | 323 | 432 | 310 |
+| 52 | Improved Mind Blast 3 | 322 | 436 | 294 |
+| 55 | Mental Strength 3, Inner Focus, Meditation 2 | 350 | 441 | 369 |
+| 55 | Mental Strength 1, Improved Mind Blast 5 | 338 | 439 | 308 |
+| 60 | **plan** `02500300103--50502201251312251` | 422 | 536 | 455 |
+| 60 | Improved Mind Blast 4 instead of Dark Inspiration `02500300103--50542201211312251` | 422 | 543 | 445 |
+| 60 | WoWSims standard `00530200103-3-50042201251312051` | 422 | 542 | 450 |
+| 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 410 | 526 | 370 |
 
 - Next point at 49: only Twin Disciplines adds damage (+0.8%). One point of Improved Mind Blast, Dark Inspiration or Mental Strength adds under 0.5%.
 - Not modelled: Blackout stuns, Spirit Tap across several pulls, casting pushback, drinking. Shadow Word: Death is only used as a finisher (30% of max health if it doesn't kill).
+
+## Calliope, Holy: low-level sim (2026-12-23, `tools/lowsim.py --spec holy`)
+Raw healing at level 48 in her saved Holy gear with her real talents. No overhealing, buffs, potions or drinking.
+
+| Spell (best rank at 48) | Heal per cast | Mana | Heal per mana | Heal per second | Her recorded average per cast at 48 |
+|---|---|---|---|---|---|
+| Greater Heal | 1,527 | 387 | 3.95 | 602 | 1,479 |
+| Heal | 1,033 | 259 | 3.99 | 409 | 906 |
+| Prayer of Mending (2 heals assumed) | 682 | 178 | 3.82 | 455 | 389 (about one heal) |
+| Prayer of Healing (all 5) | 1,996 | 560 | 3.56 | 653 | not cast |
+| Renew | 770 | 250 | 3.08 | 513 | 574 |
+| Flash Heal | 723 | 265 | 2.73 | 479 | not cast |
+| Power Word: Shield | not measured | 355 | ~1.7 (from her record) | | 617 absorbed |
+
+- **Litany of Light refunds 10% of base cost at 2/2, not 20%** (game files: 5/10). Alternating Greater Heal and Heal gives 4.50 healing per mana against 4.04 for Greater Heal alone, but heals ~8% slower.
+- Healing per second, 90 s without a break: 48 now 195 | 54 Meditation 262, Mental Agility instead 240, Holy Specialization instead 231 | 60 plan `00500503103-33205103130121531-` 305, WoWSims' Holy preset 303, no Meditation 255.
+- Not modelled: overhealing, Divine Grace, Inspiration's armor, Twilight Focus (casting pushback), Holy Binding's self-heal is counted in party healing only.
