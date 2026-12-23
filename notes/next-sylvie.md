@@ -15,8 +15,10 @@ Everything up to 14 is learned.
 
 ## Alchemy 24 -> 150 (planned 2026-12-23, `WOW_CHAR=Sylvie tools/craftplan.py alchemy 150 --uncap --no-make`)
 All in Stormwind; ~1g 35s up front, roughly breaks even or better after sales. Craft counts are averages.
-- [ ] AH: Earthroot 126, Silverleaf 55, Briarthorn 146, Mageroyal 73 (on top of the 12-23 bags).
-- [ ] Empty Vials: 34 packs of 5 from Maria Lumere (55.9, 85.6), next to the trainer.
+- Buy vs farm (2026-12-23): the full run needs ~200 herb nodes (~2 herbs each, warcraftdb), a few hours of dedicated farming to save ~1g 10s. So buy the cheap herbs to ~101 and pick the Wisdom herbs while questing.
+- [ ] AH: Earthroot 126, Silverleaf 55 (~34s; on top of the 12-23 bags).
+- [ ] Empty Vials: 19 packs of 5 from Maria Lumere (55.9, 85.6), next to the trainer; 15 more packs for Wisdom later.
+- [ ] Gather while questing Westfall/Darkshore: Mageroyal 73 (Herbalism 50), Briarthorn 146 (Herbalism 70). Requirements from Wowhead Forever.
 - [ ] Lilyssia Nightbreeze (55.7, 86.1): learn Elixir of Minor Strength (50c); craft to 50.
 - [ ] At 50: train Journeyman Alchemy (5s) and Elixir of Minor Fortitude (2s 50c). Strength to ~88, Fortitude to ~101.
 - [ ] At 90+: learn Elixir of Wisdom (5s); craft from ~101 to 150. Vendor them (1s each).
