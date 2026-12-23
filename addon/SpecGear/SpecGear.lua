@@ -2,6 +2,10 @@
 -- linked to that spec. Sets are made, saved and edited in the game's own
 -- Equipment Manager.
 --
+-- Forever sometimes loses those sets on a relog, so SpecGear keeps its own copy
+-- of each linked set. If the game's set is missing when you switch to its spec,
+-- the gear goes on from the copy and the set is saved in the game again.
+--
 -- It can also keep a copy of each spec's action bars, because on a spec switch
 -- Forever adds extra copies of talent spells to them, sometimes over another
 -- button. After a switch those extra copies are undone. Any other difference is
@@ -38,6 +42,194 @@ local function FindSet(name)
 	end
 end
 
+-- Copies of the linked sets --------------------------------------------------
+
+local LAST_SLOT = 19     -- equipment slots 1 (head) to 19 (tabard)
+local LAST_BAG = 4       -- 0 is the backpack; bag 5 only holds reagents
+local MAX_PASSES = 5     -- a second apart; swapping two rings takes more than one
+
+local function SavedCopy(name)
+	return SpecGearDB.sets and SpecGearDB.sets[name:lower()]
+end
+
+-- An item's own ID, which tells apart two items with the same name. bag is nil
+-- for something you're wearing.
+local function GuidAt(bag, slot)
+	local loc = bag and ItemLocation:CreateFromBagAndSlot(bag, slot) or ItemLocation:CreateFromEquipmentSlot(slot)
+	return C_Item.DoesItemExist(loc) and C_Item.GetItemGUID(loc) or nil
+end
+
+local function CopySet(name)
+	local setID, setName = FindSet(name)
+	if not setID then return end -- lost or deleted: keep the copy we have
+	local ids = C_EquipmentSet.GetItemIDs(setID) or {}
+	local ignored = C_EquipmentSet.GetIgnoredSlots(setID) or {}
+	local places = C_EquipmentSet.GetItemLocations(setID) or {}
+	local old = SavedCopy(name)
+	local _, icon = C_EquipmentSet.GetEquipmentSetInfo(setID)
+	local copy, n = { name = setName, icon = icon, items = {}, ignored = {} }, 0
+	for slot = 1, LAST_SLOT do
+		local id = ids[slot] or 0
+		if ignored[slot] then
+			copy.ignored[slot] = true
+		elseif id > 1 then -- 0, 1 and -1 aren't items
+			local guid
+			local at = places[slot] and places[slot] > 1 and EquipmentManager_GetLocationData(places[slot])
+			if at and at.isPlayer then guid = GuidAt(at.isBags and at.bag or nil, at.slot) end
+			local before = old and old.items[slot]
+			if not guid and before and before.id == id then guid = before.guid end -- it's in the bank, say
+			copy.items[slot] = { id = id, guid = guid }
+			n = n + 1
+		end
+	end
+	if n == 0 then return end
+	SpecGearDB.sets = SpecGearDB.sets or {}
+	SpecGearDB.sets[name:lower()] = copy
+end
+
+local function CopyLinkedSets()
+	for group = 1, 2 do
+		if SpecGearDB[group] then CopySet(SpecGearDB[group]) end
+	end
+end
+
+-- Where the exact saved item is: found, bag (nil if worn), slot.
+local function FindExact(want)
+	if not want.guid then return false end
+	for slot = 1, LAST_SLOT do
+		if GuidAt(nil, slot) == want.guid then return true, nil, slot end
+	end
+	for bag = 0, LAST_BAG do
+		for slot = 1, C_Container.GetContainerNumSlots(bag) do
+			if C_Container.GetContainerItemID(bag, slot) == want.id and GuidAt(bag, slot) == want.guid then
+				return true, bag, slot
+			end
+		end
+	end
+	return false
+end
+
+-- Is this slot as the copy has it? If not, also where its item is.
+local function CheckSlot(copy, slot)
+	local want, worn = copy.items[slot], GetInventoryItemID("player", slot)
+	if not want then return worn == nil end
+	local found, bag, at = FindExact(want)
+	if found then return bag == nil and at == slot, true, bag, at end
+	if worn == want.id then return true end
+	-- the exact item is gone: another one of the same item will do
+	for b = 0, LAST_BAG do
+		for s = 1, C_Container.GetContainerNumSlots(b) do
+			if C_Container.GetContainerItemID(b, s) == want.id then return false, true, b, s end
+		end
+	end
+	return false, false
+end
+
+local function FreeBagSlots()
+	local free = {}
+	for bag = 0, LAST_BAG do
+		local _, bagType = C_Container.GetContainerNumFreeSlots(bag)
+		if bagType == 0 then -- not a quiver or herb bag
+			for _, slot in ipairs(C_Container.GetContainerFreeSlots(bag) or {}) do free[#free + 1] = { bag, slot } end
+		end
+	end
+	return free
+end
+
+local function PutOn(slot, bag, from)
+	if IsInventoryItemLocked(slot) then return end -- still moving from an earlier swap
+	if bag then
+		local info = C_Container.GetContainerItemInfo(bag, from)
+		if not info or info.isLocked then return end
+		C_Container.PickupContainerItem(bag, from)
+	else
+		if IsInventoryItemLocked(from) then return end
+		PickupInventoryItem(from)
+	end
+	if C_PaperDollInfo.CursorCanGoInSlot(slot) then PickupInventoryItem(slot) else ClearCursor() end
+end
+
+local function TakeOff(slot, free)
+	local to = table.remove(free, 1)
+	if not to or IsInventoryItemLocked(slot) then return end
+	PickupInventoryItem(slot)
+	C_Container.PickupContainerItem(to[1], to[2])
+end
+
+-- Saves what you're wearing as a new game set with the copy's name and icon.
+-- The game skips the slots marked as ignored, so set those marks for this set
+-- and then put them back.
+local function SaveInGame(copy)
+	local E = C_EquipmentSet
+	if FindSet(copy.name) then return end
+	if E.GetNumEquipmentSets() >= MAX_EQUIPMENT_SETS_PER_PLAYER then
+		Say(("%s is on, but the game has no room for another gear set, so it wasn't saved there."):format(copy.name))
+		return
+	end
+	local before = {}
+	for slot = 1, LAST_SLOT do
+		before[slot] = E.IsSlotIgnoredForSave(slot)
+		if copy.ignored[slot] then E.IgnoreSlotForSave(slot) else E.UnignoreSlotForSave(slot) end
+	end
+	E.CreateEquipmentSet(copy.name, copy.icon)
+	for slot = 1, LAST_SLOT do
+		if before[slot] then E.IgnoreSlotForSave(slot) else E.UnignoreSlotForSave(slot) end
+	end
+	C_Timer.After(1, function()
+		if FindSet(copy.name) then
+			Say(("%s is on and saved in the Equipment Manager again."):format(copy.name))
+		else
+			Say(("%s is on, but the game didn't save the set. SpecGear still has its copy."):format(copy.name))
+		end
+	end)
+end
+
+local function EquipFromCopy(copy, pass, token)
+	if token ~= attempt then return end -- the spec changed again since
+	if InCombatLockdown() then
+		waitingForCombat = true
+		Say(("will finish putting on %s after combat."):format(copy.name))
+		return
+	end
+	local wrong, missing = {}, {}
+	for slot = 1, LAST_SLOT do
+		if not copy.ignored[slot] then
+			local right, found, bag, from = CheckSlot(copy, slot)
+			local want = copy.items[slot]
+			if not right and want and not found then
+				missing[#missing + 1] = C_Item.GetItemNameByID(want.id) or ("item " .. want.id)
+			elseif not right then
+				wrong[#wrong + 1] = { slot, bag, from, want }
+			end
+		end
+	end
+	if #wrong == 0 then
+		if #missing == 0 then
+			SaveInGame(copy)
+		else
+			Say(("%s is on except for %s, which you don't have on you. The set wasn't saved in the game again."):format(copy.name, table.concat(missing, ", ")))
+		end
+		return
+	end
+	if pass > MAX_PASSES then
+		Say(("couldn't finish putting on %s. Are your bags full?"):format(copy.name))
+		return
+	end
+	if pass == 1 then Say(("the game has lost your %s set. Putting it on from SpecGear's copy."):format(copy.name)) end
+	if not GetCursorInfo() then
+		local free = FreeBagSlots()
+		for _, w in ipairs(wrong) do
+			local slot, bag, from, want = w[1], w[2], w[3], w[4]
+			if want then
+				PutOn(slot, bag, from)
+			elseif pass > 1 then -- a two-hander clears the off hand by itself first
+				TakeOff(slot, free)
+			end
+		end
+	end
+	C_Timer.After(1, function() EquipFromCopy(copy, pass + 1, token) end)
+end
+
 local function EquipForSpec(try, token)
 	if token ~= attempt then return end -- the spec changed again since
 	local name = SpecGearDB[ActiveGroup()]
@@ -49,6 +241,11 @@ local function EquipForSpec(try, token)
 	end
 	local setID, setName, isEquipped, numLost = FindSet(name)
 	if not setID then
+		local copy = SavedCopy(name)
+		if copy then
+			EquipFromCopy(copy, 1, token)
+			return
+		end
 		Say(("there's no gear set called %s any more. Link one with /specgear <set name>."):format(name))
 		return
 	end
@@ -256,11 +453,15 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
 frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+frame:RegisterEvent("EQUIPMENT_SETS_CHANGED")
 frame:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LOGIN" then
 		SpecGearDB = SpecGearDB or {}
 		lastGroup = ActiveGroup()
 		StartBarCheck(CHECK_DELAY)
+		C_Timer.After(CHECK_DELAY, CopyLinkedSets) -- the sets may load late
+	elseif event == "EQUIPMENT_SETS_CHANGED" then
+		if lastGroup then C_Timer.After(0.5, CopyLinkedSets) end
 	elseif event == "ACTIVE_TALENT_GROUP_CHANGED" then
 		if not lastGroup then return end -- still logging in
 		local group = ActiveGroup()
@@ -281,7 +482,9 @@ SlashCmdList.SPECGEAR = function(msg)
 	local group = ActiveGroup()
 	if msg == "" then
 		for g = 1, 2 do
-			Say(("spec %d: %s, %s%s"):format(g, SpecGearDB[g] or "no set linked",
+			local name = SpecGearDB[g]
+			local gear = name and (", " .. (FindSet(name) and "set OK" or "SET LOST BY THE GAME") .. (SavedCopy(name) and ", copy kept" or ", no copy")) or ""
+			Say(("spec %d: %s%s, %s%s"):format(g, name or "no set linked", gear,
 				SpecGearDB.bars and SpecGearDB.bars[g] and "bars saved" or "bars not saved", g == group and " (active)" or ""))
 		end
 		Say("/specgear <set name> links a set to your current spec, /specgear off unlinks it.")
@@ -300,6 +503,7 @@ SlashCmdList.SPECGEAR = function(msg)
 			return
 		end
 		SpecGearDB[group] = setName
+		CopySet(setName)
 		Say(("%s is linked to spec %d."):format(setName, group))
 	end
 end
