@@ -13,6 +13,16 @@ Everything up to 14 is learned.
 - [ ] **Level 16** (14s each): Swipe, Rejuvenation, Moonfire.
 - [ ] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
 
+## Alchemy 24 -> 150 (planned 2026-12-23, `WOW_CHAR=Sylvie tools/craftplan.py alchemy 150 --uncap --no-make`)
+All in Stormwind; ~1g 35s up front, roughly breaks even or better after sales. Craft counts are averages.
+- [ ] AH: Earthroot 126, Silverleaf 55, Briarthorn 146, Mageroyal 73 (on top of the 12-23 bags).
+- [ ] Empty Vials: 34 packs of 5 from Maria Lumere (55.9, 85.6), next to the trainer.
+- [ ] Lilyssia Nightbreeze (55.7, 86.1): learn Elixir of Minor Strength (50c); craft to 50.
+- [ ] At 50: train Journeyman Alchemy (5s) and Elixir of Minor Fortitude (2s 50c). Strength to ~88, Fortitude to ~101.
+- [ ] At 90+: learn Elixir of Wisdom (5s); craft from ~101 to 150. Vendor them (1s each).
+- [ ] At 125: Expert Alchemy (50s) if she'll go past 150 (level requirement not checked).
+- [ ] Journeyman Herbalism (5s) from Tannysa (54.3, 84.1): Herbalism is 52/75.
+
 ## Talents (Feral, planned 2026-12-23)
 Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
