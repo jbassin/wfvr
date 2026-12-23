@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Prat EllesmereUI Skin
+## Notes: Draws EllesmereUI's bronze WoW Forever chat look around Prat's chat windows.
+## Version: 0.1.0
+## Dependencies: Prat-3.0, EllesmereUI
+## OptionalDeps: EllesmereUIBlizzardSkin, EllesmereUIChat
+## SavedVariables: PratEllesmereSkinDB
+
+PratEllesmereSkin.lua

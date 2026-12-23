@@ -250,6 +250,17 @@ assert(lc and #lc == 1 and lc[1].name == "Experienced Spelunker", "legacy challe
 assert(lc[1].category == "Dungeons > Mid-Level", "legacy category hierarchy")
 assert(lc[1].criteria and #lc[1].criteria == 2 and lc[1].criteria[2].done == true, "legacy criteria capture")
 print("legacy challenges:", #lc, lc[1].name, lc[1].category, #lc[1].criteria)
+-- gear sets: recorded, and the last list is kept when the game stops listing them
+C_EquipmentSet = { GetEquipmentSetIDs=function() return { 0 } end,
+  GetEquipmentSetInfo=function() return "Holy", 1, 0, false, 2, 0, 1, 1, 0 end,
+  GetItemIDs=function() return { [1]=270099, [4]=0, [10]=18083 } end }
+SlashCmdList.CLAUDESNAP("noreload")
+local gs = ClaudeSnapshotDB[ClaudeSnapshotDB._last].gearSets
+assert(#gs == 1 and gs[1].name == "Holy" and gs[1].missing == 1, "gear set capture")
+assert(#gs[1].items == 2 and gs[1].items[2].id == 18083, "gear set items")
+C_EquipmentSet.GetEquipmentSetIDs = function() return {} end
+SlashCmdList.CLAUDESNAP("noreload")
+assert(ClaudeSnapshotDB[ClaudeSnapshotDB._last].gearSets[1].name == "Holy", "lost gear sets kept")
 -- /ah command: Syndicator cache + Auctionator posting history
 local realPrint = print
 local ahOut = {}

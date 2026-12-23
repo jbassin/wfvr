@@ -835,6 +835,28 @@ local function captureActionBars()
   return out
 end
 
+-- Equipment Manager sets. The game keeps them on the server, not in SavedVariables. When it lists
+-- none, the last list it gave is kept (see the driver below), so a lost set can be rebuilt.
+local function captureGearSets()
+  local out = {}
+  local E = C_EquipmentSet
+  if not E then return out end
+  for _, setID in ipairs(try(E.GetEquipmentSetIDs) or {}) do
+    local name, _, _, isEquipped, numItems, _, _, numLost = try(E.GetEquipmentSetInfo, setID)
+    if name then
+      local items = {}
+      for slot, id in pairs(try(E.GetItemIDs, setID) or {}) do
+        if type(id) == "number" and id > 1 then -- 0/1/-1: empty or ignored slot
+          table.insert(items, { slot = slot, id = id, name = try(C_Item and C_Item.GetItemNameByID or GetItemInfo, id) })
+        end
+      end
+      table.sort(items, function(a, b) return a.slot < b.slot end)
+      table.insert(out, { id = setID, name = name, equipped = isEquipped or nil, numItems = numItems, missing = numLost, items = items })
+    end
+  end
+  return out
+end
+
 -- Currencies (Forever may track Legacy points etc. here).
 local function captureCurrencies()
   local out = {}
@@ -1190,6 +1212,7 @@ local SECTIONS = {
   { "debuffs", captureDebuffs },
   { "proficiencies", captureProficiencies },
   { "actionBars", captureActionBars },
+  { "gearSets", captureGearSets },
   { "currencies", captureCurrencies },
   { "apiProbe", captureApiProbe },
   { "cvars", captureCVars },

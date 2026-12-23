@@ -5,7 +5,7 @@ Usage:
   tools/char.py                  # summary (basics, location, stats, gear)
   tools/char.py binds [search]   # key bindings (defaults included), e.g. `binds pet`
   tools/char.py <section> ...    # gear, stats, bags, bank, talents, skills,
-                                 # rep, quests, spells, pet, buffs, location, cvars, all
+                                 # rep, quests, spells, pet, buffs, location, cvars, sets, all
   tools/char.py json [section]   # raw JSON
   tools/char.py --char Name ...  # pick a character (default: last captured; or set WOW_CHAR=Name)
   tools/char.py chars            # list captured characters
@@ -482,6 +482,20 @@ def show_bars(s):
         print(f"- slot {a.get('slot')}: {a.get('name') or '?'} ({a.get('kind')} {a.get('id')})")
 
 
+def show_sets(s):
+    sets, seen = s.get("gearSets"), (s.get("sectionAge") or {}).get("gearSets")
+    if sets is None:
+        print("## Gear sets\n- not recorded yet (needs a /snap with the updated addon)")
+        return
+    print(f"## Gear sets (last listed by the game {seen}; much older than the snapshot = the game no longer lists them)")
+    for g in sets or []:
+        flags = (", equipped" if g.get("equipped") else "") + (f", {g['missing']} items not on you" if g.get("missing") else "")
+        print(f"- {g.get('name')} ({g.get('numItems')} items{flags}): "
+              + ", ".join(f"{i.get('name') or '?'} [{i.get('id')}]" for i in g.get("items") or []))
+    if not sets:
+        print("- none")
+
+
 def show_misc(s):
     fp = s.get("flightPaths")
     by = (fp or {}).get("byContinent")
@@ -651,11 +665,11 @@ SECTIONS = {
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
     "skills": show_skills, "rep": show_rep, "quests": show_quests, "spells": show_spells,
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
-    "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "misc": show_misc, "cvars": show_cvars,
+    "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "sets": show_sets, "misc": show_misc, "cvars": show_cvars,
     "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "macros": show_macros, "addons": show_addons,
     "legacy": show_legacy,
 }
-JSON_KEYS = {"gear": "equipment", "rep": "reputation", "legacy": "legacyChallenges"}
+JSON_KEYS = {"gear": "equipment", "rep": "reputation", "legacy": "legacyChallenges", "sets": "gearSets"}
 
 
 def main(argv):

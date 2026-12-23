@@ -38,7 +38,7 @@ The **ClaudeSnapshot** addon (source in `addon/ClaudeSnapshot/`) saves my charac
 ```
 tools/char.py                 # summary: basics, location, stats, gear
 tools/char.py quests          # also: gear stats bags bank talents skills rep spells pet buffs location
-                              #       prof bars misc (flight paths, currencies, API probe)
+                              #       prof bars sets misc (flight paths, currencies, API probe)
 tools/char.py tradeskills [leather]  # known recipes with skill-up colour + reagents (recorded when a profession window opens)
 tools/char.py tree [search]   # FULL talent tree incl. untaken nodes, with Forever's descriptions
 tools/char.py abilities [search]  # my spellbook with Forever's spell descriptions + IDs
