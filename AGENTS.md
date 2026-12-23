@@ -103,6 +103,7 @@ Other tools (full mechanics, options, and data-source details are in **`notes/to
 - **Travel times:** `tools/boats.py [dock]` (boat/zeppelin cycles) and **`tools/walk.py PLACE [PLACE ...] [--from PLACE]`** (directional navmesh walk times from Shortest Path Forever — **use it instead of straight-line sums**; see `notes/travel.md`).
 - **Icons & client files:** `tools/icons.py macro|search|get` and `tools/casc.py` (reads local CASC client files by fileDataID — use instead of downloading).
 - **Hunter pets:** `tools/beasts.py abilities <family>` / `find <family> [min max]`.
+- **New/popular addons:** `tools/addons.py [days] [--min-age N] [-n N]` (CurseForge Forever addons by downloads per day since upload; `*` = installed).
 - **Forever's UI source:** `tools/uisrc.py grep|find|cat` (Blizzard's Forever Lua/XML; `--branch classic_era` to compare).
 
 ### Key lookup guardrails (full caveats & web-source quirks in `notes/tools-and-sources.md`)
