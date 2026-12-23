@@ -16,8 +16,8 @@ Everything up to 14 is learned.
 ## Talents (Feral, planned 2026-12-23)
 Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
-- [ ] 15-16: Feral Swiftness 2/2
-- [ ] 17-19: Thick Hide 3/3 (compare bear armor before and after the first point; if it barely moves, use Feral Instinct)
+- [ ] 15-17: Thick Hide 3/3 (compare bear armor before and after the first point; if it barely moves, use Feral Instinct)
+- [ ] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
 - [ ] 20-21: Sharpened Claws 2/2
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
