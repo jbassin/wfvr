@@ -1,10 +1,17 @@
 -- SpecGear: when you switch talent spec, equip the Equipment Manager set
--- linked to that spec. Nothing else: sets are made, saved and edited in the
--- game's own Equipment Manager.
+-- linked to that spec. Sets are made, saved and edited in the game's own
+-- Equipment Manager.
+--
+-- It can also keep a copy of each spec's action bars, because Forever sometimes
+-- moves or duplicates buttons on a spec switch. After a switch or login it only
+-- says when the bars differ from the copy; nothing moves until you ask, so a
+-- copy that's out of date can't undo your changes.
 --
 --   /specgear <set name>   link a set to the spec you're in now
 --   /specgear off          unlink the spec you're in now
---   /specgear              show what's linked
+--   /specgear save         save this spec's action bars
+--   /specgear restore      put this spec's action bars back as saved
+--   /specgear              show what's linked and saved
 
 local MAX_TRIES = 3
 
@@ -66,6 +73,154 @@ local function StartSwap(delay)
 	C_Timer.After(delay, function() EquipForSpec(1, token) end)
 end
 
+-- Action bars ---------------------------------------------------------------
+
+local MAX_SLOT = 180
+local CHECK_DELAY = 4    -- let the game finish rebuilding the bars first
+local checkAttempt = 0
+local checkAfterCombat = false
+
+-- A button as "kind", id, name. Macros go by name because their indexes shift.
+-- Kinds we can't pick up again (flyouts and such) are recorded but never touched.
+local function ReadSlot(slot)
+	local kind, id = GetActionInfo(slot)
+	if not kind then return nil end
+	local entry = { kind = kind, id = id }
+	if kind == "spell" then
+		entry.name = C_Spell.GetSpellName(id)
+		entry.top = C_ActionBar.IsHighestSpellRank(id) or nil
+	elseif kind == "macro" then
+		entry.name = C_ActionBar.GetActionText(slot)
+	end
+	return entry
+end
+
+-- Ranks of one spell count as the same button, so training doesn't look like damage.
+local function Same(a, b)
+	if not a or not b then return a == b end
+	if a.kind ~= b.kind then return false end
+	if a.kind == "macro" or (a.kind == "spell" and a.name) then return a.name == b.name end
+	return a.id == b.id
+end
+
+local PICKUP = {
+	spell = function(e)
+		local id = e.id
+		-- saved as the highest rank: use whatever the highest rank is now
+		if e.top and not C_ActionBar.IsHighestSpellRank(id) and e.name then
+			id = C_Spell.GetSpellIDForSpellIdentifier(e.name) or id
+		end
+		C_Spell.PickupSpell(id)
+	end,
+	item = function(e) C_Item.PickupItem(e.id) end,
+	macro = function(e)
+		local index = e.name and GetMacroIndexByName(e.name) or 0
+		if index > 0 then PickupMacro(index) end
+	end,
+	summonmount = function(e)
+		local _, spellID = C_MountJournal.GetMountInfoByID(e.id)
+		if spellID then C_Spell.PickupSpell(spellID) end
+	end,
+	equipmentset = function(e)
+		local setID = tonumber(e.id) or C_EquipmentSet.GetEquipmentSetID(e.id)
+		if setID then C_EquipmentSet.PickupEquipmentSet(setID) end
+	end,
+}
+
+local function SavedBars()
+	return SpecGearDB.bars and SpecGearDB.bars[ActiveGroup()]
+end
+
+local function CountDifferent(saved)
+	local n = 0
+	for slot = 1, MAX_SLOT do
+		if not Same(ReadSlot(slot), saved[slot]) then n = n + 1 end
+	end
+	return n
+end
+
+local function CheckBars(token)
+	if token ~= checkAttempt then return end
+	local saved = SavedBars()
+	if not saved then return end
+	if InCombatLockdown() then
+		checkAfterCombat = true
+		return
+	end
+	local n = CountDifferent(saved)
+	if n > 0 then
+		Say(("%d action buttons differ from this spec's saved bars. /specgear restore puts them back, /specgear save keeps them as they are now."):format(n))
+	end
+end
+
+local function StartBarCheck(delay)
+	checkAttempt = checkAttempt + 1
+	checkAfterCombat = false
+	local token = checkAttempt
+	C_Timer.After(delay, function() CheckBars(token) end)
+end
+
+local function SaveBars()
+	local saved, n = {}, 0
+	for slot = 1, MAX_SLOT do
+		saved[slot] = ReadSlot(slot)
+		if saved[slot] then n = n + 1 end
+	end
+	if n == 0 then
+		Say("your action bars are empty, so nothing was saved.")
+		return
+	end
+	SpecGearDB.bars = SpecGearDB.bars or {}
+	SpecGearDB.bars[ActiveGroup()] = saved
+	Say(("saved %d action buttons for spec %d."):format(n, ActiveGroup()))
+end
+
+local function RestoreBars()
+	local saved = SavedBars()
+	if not saved then
+		Say("no action bars saved for this spec. /specgear save saves them.")
+		return
+	end
+	if InCombatLockdown() then
+		Say("can't change action bars in combat. Try again afterwards.")
+		return
+	end
+	if GetCursorInfo() then
+		Say("put down what's on your cursor first.")
+		return
+	end
+	local changed, failed = 0, {}
+	for slot = 1, MAX_SLOT do
+		local want, have = saved[slot], ReadSlot(slot)
+		if not Same(want, have) then
+			if have and not PICKUP[have.kind] then
+				failed[#failed + 1] = slot -- couldn't be put back later, so leave it
+			elseif not want then
+				PickupAction(slot)
+			else
+				local pickup = PICKUP[want.kind]
+				if pickup then pickup(want) end
+				if GetCursorInfo() then PlaceAction(slot) end
+			end
+			ClearCursor()
+			if Same(ReadSlot(slot), want) then
+				changed = changed + 1
+			elseif failed[#failed] ~= slot then
+				failed[#failed + 1] = slot
+			end
+		end
+	end
+	Say(("put back %d action buttons."):format(changed))
+	if #failed > 0 then
+		local names = {}
+		for i, slot in ipairs(failed) do
+			local want = saved[slot]
+			names[i] = ("slot %d (%s)"):format(slot, want and (want.name or want.kind) or "should be empty")
+		end
+		Say("couldn't fix " .. table.concat(names, ", ") .. ".")
+	end
+end
+
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
@@ -74,14 +229,17 @@ frame:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LOGIN" then
 		SpecGearDB = SpecGearDB or {}
 		lastGroup = ActiveGroup()
+		StartBarCheck(CHECK_DELAY)
 	elseif event == "ACTIVE_TALENT_GROUP_CHANGED" then
 		if not lastGroup then return end -- still logging in
 		local group = ActiveGroup()
 		if group == lastGroup then return end
 		lastGroup = group
 		StartSwap(0.5) -- let the spec switch finish first
-	elseif waitingForCombat then
-		StartSwap(0.2)
+		StartBarCheck(CHECK_DELAY)
+	else -- combat ended
+		if waitingForCombat then StartSwap(0.2) end
+		if checkAfterCombat then StartBarCheck(0.5) end
 	end
 end)
 
@@ -91,9 +249,15 @@ SlashCmdList.SPECGEAR = function(msg)
 	local group = ActiveGroup()
 	if msg == "" then
 		for g = 1, 2 do
-			Say(("spec %d: %s%s"):format(g, SpecGearDB[g] or "no set linked", g == group and " (active)" or ""))
+			Say(("spec %d: %s, %s%s"):format(g, SpecGearDB[g] or "no set linked",
+				SpecGearDB.bars and SpecGearDB.bars[g] and "bars saved" or "bars not saved", g == group and " (active)" or ""))
 		end
 		Say("/specgear <set name> links a set to your current spec, /specgear off unlinks it.")
+		Say("/specgear save saves this spec's action bars, /specgear restore puts them back.")
+	elseif msg:lower() == "save" then
+		SaveBars()
+	elseif msg:lower() == "restore" then
+		RestoreBars()
 	elseif msg:lower() == "off" then
 		SpecGearDB[group] = nil
 		Say(("spec %d no longer changes your gear."):format(group))
