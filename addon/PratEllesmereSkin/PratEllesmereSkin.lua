@@ -93,6 +93,16 @@ local function SeatInputs()
     dirty = true
 end
 
+-- Prat makes a closed input box ignore the mouse; let it take the click that opens it again.
+local function OpenInputs()
+    if not InputHeight() then return end
+    local active = ChatFrameUtil.GetActiveWindow()
+    EachChatFrame(function(_, name)
+        local eb = _G[name .. "EditBox"]
+        if eb and eb ~= active and True(eb:IsShown()) then eb:EnableMouse(true) end
+    end)
+end
+
 ---------------------------------------------------------------------------
 -- Panel
 ---------------------------------------------------------------------------
@@ -105,6 +115,16 @@ local function GetPanel(cf)
     p.msg, p.input = NewBox(p), CreateFrame("Frame", nil, p)
     p.input:SetAllPoints(p)
     p.inputBox = NewBox(p.input)
+    -- Click the bar to type. Under a closed input box that is still there (IM style) the click
+    -- lands on that box instead, which opens it without any addon code; see OpenInputs.
+    p.click = CreateFrame("Button", nil, p.input)
+    p.click:SetPoint("BOTTOMLEFT", p, "BOTTOMLEFT")
+    p.click:SetPoint("BOTTOMRIGHT", p, "BOTTOMRIGHT")
+    p.click:SetScript("OnClick", function()
+        -- Chat opened by an addon in lockdown would have its message silently dropped: leave it to Enter.
+        if C_ChatInfo.InChatMessagingLockdown() then return end
+        ChatFrameUtil.OpenChat(nil, cf.isDocked and Selected() or cf)
+    end)
     local r, g, b, a = old.bgR or 0.03, old.bgG or 0.045, old.bgB or 0.05, old.bgAlpha or 0.65
     p.msg.fill:SetColorTexture(r, g, b, a)
     p.inputBox.fill:SetColorTexture(r, g, b, a)
@@ -120,6 +140,7 @@ local function LayoutPanel(p)
     if h then
         local tall = h + 2 * IN_PAD
         p.drop = MSG_B + GAP + tall
+        p.click:SetHeight(tall)
         SeatBox(p.inputBox, p.input, "BOTTOMLEFT", tall, 0)
         SeatBox(p.msg, p, "TOPLEFT", 0, tall + GAP)
     else
@@ -308,14 +329,8 @@ local function Dress(btn, icon, y)
         t:SetVertexColor(TAN[1], TAN[2], TAN[3])
     end
     btn.host = host
-    btn.enter = function()
-        EUI.ForeverBorderShown(box.lift, true)
-        column.hover = true
-    end
-    btn.leave = function()
-        EUI.ForeverBorderShown(box.lift, false)
-        column.hover = false
-    end
+    btn.enter = function() EUI.ForeverBorderShown(box.lift, true) end
+    btn.leave = function() EUI.ForeverBorderShown(box.lift, false) end
 end
 
 local function OwnButton(file, tip, click, y)
@@ -414,6 +429,7 @@ local function RefreshColumn()
         end
         if on then y = y + BTN + BTN_GAP end
     end
+    column:SetHeight(math.max(y - BTN_GAP, 1))
 end
 
 ---------------------------------------------------------------------------
@@ -425,6 +441,12 @@ local function FadeAfter(cf)
     if m and m.db.profile.textfade[cf:GetName()] then return m.db.profile.duration end
 end
 
+-- Our own frames, tab row included. Blizzard's flag for this waits for the mouse to stop moving
+-- and only covers the text area.
+local function Hovered(p, cf)
+    return True(p:IsMouseOver(TAB_H, 0, 0, 0)) or (cf.isDocked and True(column:IsMouseOver()))
+end
+
 local function Busy(p, cf)
     -- Position in the message buffer: moves on every line, whoever printed it.
     local head = cf.historyBuffer and cf.historyBuffer.headIndex
@@ -434,9 +456,9 @@ local function Busy(p, cf)
         return true
     end
     local eb = ChatFrameUtil.GetActiveWindow()
-    return cf.hasBeenFaded   -- Blizzard's flag for "the mouse is over it"
+    return Hovered(p, cf)
+        or not True(cf:AtBottom())   -- scrolled up, reading
         or (eb and (eb.chatFrame == cf or (cf.isDocked and eb.chatFrame and eb.chatFrame.isDocked)))
-        or (cf.isDocked and column.hover)
         or _G.MOVING_CHATFRAME == cf
         or (EditModeManagerFrame and EditModeManagerFrame:IsEditModeActive())
 end
@@ -457,6 +479,17 @@ local function Refresh()
     for _, p in pairs(panels) do LayoutPanel(p) end
 end
 
+-- The text fades with the box instead of line by line, so it is there whenever the box is.
+-- Alpha on the frame that holds the lines: Blizzard and Prat only write the lines' own.
+local function FadeText(p)
+    EachChatFrame(function(cf)
+        local text = cf.FontStringContainer
+        if text and (cf == p.cf or (cf.isDocked and p.cf == _G.ChatFrame1)) then text:SetAlpha(p.alpha) end
+    end)
+end
+
+local function KeepLines(cf) cf:SetFading(false) end
+
 local function UpdatePanel(p, cf, shown)
     p:SetShown(shown)
     if not shown then return end
@@ -467,6 +500,7 @@ local function UpdatePanel(p, cf, shown)
         if g.glow:IsShown() and ghostCf.isDocked and cf.isDocked then p.wake = now end
     end
     p.target = (not after or now - p.wake < after) and 1 or 0
+    FadeText(p)   -- a window docked or opened since the last fade takes the current one
 end
 
 local poll = 0
@@ -484,6 +518,7 @@ local function OnUpdate(_, elapsed)
             if panels[cf] then UpdatePanel(panels[cf], cf, floating) end
         end)
         RefreshColumn()
+        OpenInputs()
     end
     for _, p in pairs(panels) do
         local target = p.target or 1
@@ -491,6 +526,7 @@ local function OnUpdate(_, elapsed)
             local step = elapsed / (target > p.alpha and FADE_IN or FADE_OUT)
             p.alpha = target > p.alpha and math.min(target, p.alpha + step) or math.max(target, p.alpha - step)
             p:SetAlpha(p.alpha)
+            FadeText(p)
         end
     end
 end
@@ -535,6 +571,9 @@ local function Start()
         for _, method in ipairs({ "SetAttach", "UpdateHeight" }) do hooksecurefunc(editbox, method, SeatInputs) end
     end
     SeatInputs()
+    local fading = Prat:GetModule("Fading", true)
+    if fading then hooksecurefunc(fading, "Fade", function(_, cf) KeepLines(cf) end) end
+    EachChatFrame(KeepLines)
 
     local function Dirty() dirty = true end
     hooksecurefunc("FCFTab_UpdateColors", function(tab) HideTabText(tab); dirty = true end)

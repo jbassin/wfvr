@@ -44,6 +44,7 @@ function M:SetAllPoints(o) self._points = { { "ALL", o } } end
 function M:SetScript(k, f) self._scripts[k] = f end
 M.HookScript = M.SetScript
 function M:GetEffectiveScale() return 1 end
+function M:IsMouseOver() return self._mouse or false end
 function M:CreateTexture() return widget(nil, self) end
 M.CreateFontString, M.CreateAnimationGroup, M.CreateAnimation = M.CreateTexture, M.CreateTexture, M.CreateTexture
 function M:Play() self._playing = true end
@@ -58,8 +59,10 @@ C_FriendList = { GetNumOnlineFriends = function() return 2 end }
 function BNGetNumFriends() return 9, 3 end
 STANDARD_TEXT_FONT = "font"
 ChatTypeInfo = { WHISPER = { r = 1, g = 0.5, b = 1 }, BN_WHISPER = { r = 0, g = 1, b = 1 } }
-local activeBox, seen
-ChatFrameUtil = { GetActiveWindow = function() return activeBox end }
+local activeBox, seen, opened
+local lockdown = false
+C_ChatInfo = { InChatMessagingLockdown = function() return lockdown end }
+ChatFrameUtil = { GetActiveWindow = function() return activeBox end, OpenChat = function(t, f) assert(t == nil) opened = f end }
 EditModeManagerFrame = { IsEditModeActive = function() return false end }
 widget("UIParent")
 CHAT_FRAME_TEXTURES = { "Background", "ButtonFrameBackground" }
@@ -76,6 +79,10 @@ local function chatFrame(i, docked)
     cf[n] = function() if secretRect then return SECRET end return rect[k] end
   end
   cf.historyBuffer = { headIndex = { GetValue = function() return cf.head end } }
+  cf.FontStringContainer = widget(nil, cf)
+  cf.fading, cf.atBottom = true, true
+  cf.SetFading = function(s, v) s.fading = v end
+  cf.AtBottom = function(s) return s.atBottom end
   for _, t in ipairs(CHAT_FRAME_TEXTURES) do widget(name .. t, cf)._tex = "stock" end
   cf.PratTextures = { widget(nil, cf) }
   cf.PratTextures[1]._tex = "stock"
@@ -116,6 +123,7 @@ local mods = {
   Font = module({ size = {} }), Buttons = module({ showBnet = true }), CopyChat = module({ inactivealpha = 0.2 }),
 }
 mods.Editbox.SetAttach, mods.Editbox.UpdateHeight = function() end, function() end
+mods.Fading.Fade = function(_, cf) cf:SetFading(true) end
 mods.Font.ConfigureAllChatFrames = function() sizes = sizes + 1 end
 mods.CopyChat.buttons = { ChatFrame1 = widget(nil, general), ChatFrame3 = widget(nil, float) }
 mods.CopyChat.DoCopyChat = function(_, f) seen = f end
@@ -173,13 +181,24 @@ assert(seen == general, "copy button copies the selected window")
 assert(mods.CopyChat.buttons.ChatFrame1._alpha == 0 and mods.CopyChat.buttons.ChatFrame3._alpha == 0.2)
 
 -- fades with the text, wakes on a new line, on hover, and while typing
-run(11); assert(panel._alpha == 0, "faded out")
+local text = general.FontStringContainer
+assert(not general.fading); mods.Fading:Fade(general); assert(not general.fading, "lines never fade on their own")
+run(11); assert(panel._alpha == 0 and text._alpha == 0 and log.FontStringContainer._alpha == 0, "faded out, text too")
 general.head = 1; run(0.6); assert(panel._alpha == 1, "new line wakes it")
 run(11); assert(panel._alpha == 0)
-general.hasBeenFaded = true; run(0.6); assert(panel._alpha == 1, "hover wakes it")
+panel._mouse = true; run(0.6); assert(panel._alpha == 1 and text._alpha == 1, "hover wakes box and text")
 run(20); assert(panel._alpha == 1, "stays while hovered")
-general.hasBeenFaded, activeBox = nil, ChatFrame1EditBox; run(20); assert(panel._alpha == 1, "stays while typing")
+panel._mouse = nil; run(11); assert(panel._alpha == 0)
+copyHost._parent._mouse = true; run(0.6); assert(panel._alpha == 1, "the button column counts as hovering")
+copyHost._parent._mouse, general.atBottom = nil, false; run(20); assert(panel._alpha == 1, "stays while scrolled up")
+general.atBottom, activeBox = true, ChatFrame1EditBox; run(20); assert(panel._alpha == 1, "stays while typing")
 activeBox = nil
+-- clicking the bar: a closed box that is still shown takes the click itself, else our button opens chat
+ChatFrame1EditBox:EnableMouse(false); run(0.2); assert(ChatFrame1EditBox._EnableMouse[1] == true)
+local click
+for _, f in ipairs(frames) do if f._parent and f._parent._parent == panel and f._scripts.OnClick and f._h == 32 then click = f end end
+click._scripts.OnClick(click); assert(opened == general, "bar opens the selected window's input")
+opened, lockdown = nil, true; click._scripts.OnClick(click); assert(not opened, "not in chat lockdown"); lockdown = false
 -- a whisper alert keeps the tabs in sight
 ChatFrame11Tab.glow.FlashAnim._playing = true; FCF_StartAlertFlash(whisper); run(20)
 assert(panel._alpha == 1, "whisper alert holds it")
