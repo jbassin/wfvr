@@ -28,7 +28,7 @@ All in Stormwind; ~1g 35s up front, roughly breaks even or better after sales. C
 ## Talents (Feral, planned 2026-12-23)
 Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
-- [ ] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
+- [x] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
 - [ ] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
 - [ ] 20-21: Sharpened Claws 2/2
 - [ ] 22-23: Savage Fury 2/2
@@ -46,10 +46,16 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [ ] 52-56: Genesis 5/5; 57-58: Nature's Majesty 2/2; 59-60: Nature's Reach 2/2
 - [ ] **Level 20: Cat Form is a quest reward, not trained.** Its last quest is *To Darnassus* [98397], from Dendrite Starblaze in Moonglade (56.2, 30.6), after a cat spirit quest [98731/98738/98739].
 
-## Gear (`tools/upgrades.py`, bear weights, AH scan 2026-12-21)
-`upgrades.py` doesn't count enchants, and most of her level 5 gear carries Calliope's.
-- [ ] **Buy now (these slots have no enchant to lose):** Riverside Staff [1473] 24s, Light Leather Pants [7282] 6s, Prospector's Sash [14559] 5s.
-- [ ] **Buy, then have Calliope re-enchant before switching:** Hunting Tunic [2973] 6s, Inscribed Leather Boots [2987] 4s, Metalworking Gloves [1944] 3s, Burnished Cloak [4695] 3s, Light Leather Bracers [7281] 2s. Current enchants: chest +8 Sta, cloak +60 armor, boots minor speed, gloves +7 Agi, bracers +5 Str.
-- Head, neck, shoulder, second ring and trinkets are empty; nothing on the AH for them within 60s.
-- **Next weapon:** Rakzur Club (req 16, 18.27 DPS, +8 Sta/+4 Str/+5 Spi).
-- **Fiery Weapon from Calliope:** she has learned it (Enchanting 268). ~2g of mats per cast on Sylvie's next weapons.
+## Gear (bear weights, AH scan 2026-12-23, level 17)
+`upgrades.py` scores worn gear without its enchants. Add these to what it shows for her current pieces: chest +8 Sta = 77 points, cloak +60 armor = ~36-40, gloves +7 Agi = 14, bracers +5 Str = 10, boots minor speed = not scored. Weapon DPS counts in Bear Form in Forever (ForeverLevelingBiS `Weights.lua`).
+- Nothing in her bags (2026-12-23) beats what she wears once enchants count.
+- [ ] **Buy and equip right away:** Rakzur Club [12983] 1g 97s (TSM average sale 1g 41s), Double-Stitched Woolen Shoulders [4314] 5s 66c, Light Leather Pants [7282] 6s 20c, Stable Boots [4789] 8s 89c (keep the speed boots for running), Metalworking Gloves [1944] 3s 24c.
+- [ ] **Buy, mail to Calliope for the same enchant, then switch:** Inscribed Leather Breastplate [2985] 8s 85c (3 Vision Dust), Burnished Cloak [4695] 3s 30c (1 Vision Dust); gloves too if convenient (1). Calliope had 5 Vision Dust on 2026-12-23. Don't equip first: these bind when equipped and can't be mailed after.
+- [ ] Bracers: don't buy; take Ridgeback Bracers from *WANTED: Murkdeep!* [4740] (in her log).
+- Skip: Prospector's Sash (15s, usually 3s), Ring of the Moon (95s; First Mate Band from Deadmines is better).
+- **Fiery Weapon:** not for a bear for now. Whether it procs in form is unverified.
+
+## Deadmines (planned soon, 2026-12-23)
+- [ ] Pick up in Stormwind: *Collecting Memories* [168] and *Oh Brother...* [167] from Wilder Thistlenettle (70.3, 40.8), *Underground Assault* [2040] from Shoni the Shilent (62.6, 34.1).
+- [ ] *The Defias Brotherhood* [65] is ready to hand in to Wiley, Lakeshire (21.4, 45.4); five more steps lead to [166]. XP only: the enchanted Inscribed Breastplate beats the Tunic of Westfall.
+- Bear drops that beat the set above: Smelting Pants [5199] (Gilnid), First Mate Band [284715] (Mr. Smite), Blackened Defias Boots [10402] (trash), Blackened Defias Belt [10403] (Greenskin), Viridian Band [11982] (Cookie, req 18, depends on suffix). Rhahk'Zor's Hammer [5187] and Smite's Mighty Hammer [7230] don't beat Rakzur Club.
