@@ -16,13 +16,13 @@ Everything up to 14 is learned.
 ## Talents (Feral, planned 2026-12-23)
 Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
-- [ ] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; small but better than Feral Instinct, see `notes/talents.md`)
+- [ ] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
 - [ ] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
 - [ ] 20-21: Sharpened Claws 2/2
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
-- [ ] 25-27: Predatory Strikes 3/3
-- [ ] 28: Lacerate
+- [ ] 25: Lacerate (sim: ~33% more bear damage solo, ~65% more threat on a boss than Predatory Strikes first; costs ~2% Cat damage until 28)
+- [ ] 26-28: Predatory Strikes 3/3
 - [ ] 29-30: Blood Frenzy 2/2
 - [ ] 31: Leader of the Pack
 - [ ] 32-33: Natural Instinct 2/2

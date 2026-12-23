@@ -25,7 +25,14 @@
 - **Snapshot and Wowhead talent tooltips are unreliable for ranks**: some numbers are rank 1, some are max rank, some are wrong (Naturalist "100%"). Real values are in wago.tools DB2 for the client build: `TraitDefinition` (SpellID -> ID) -> `TraitDefinitionEffectPoints` (CurveID) -> `CurvePoint` (Pos_0 = rank, Pos_1 = value). CSV: `https://wago.tools/db2/<table>/csv?build=1.60.1.71619`.
 - At max rank: Ferocity -5 rage/energy; Feral Swiftness +30% Cat speed, +4% dodge; Sharpened Claws +6% crit; Savage Fury +10%; Predatory Strikes AP = 150% of level; Blood Frenzy 100% (both effects); Natural Instinct +20% crit damage; Rend and Tear +15%; Shredding Attacks -18 energy on Shred; Heart of the Wild +20% Sta (bear), +10% Str (cat), +10% Int; Naturalist +10% damage; Nature's Majesty +4% crit; Nature's Reach +4% hit; Furor 100%; Feral Instinct +30% Swipe damage.
 - Thick Hide 3/3 is **3 base armor per level in total** (45 at level 15, 180 at 60; the tooltip's "45 per level" is the total), then multiplied by the form (Bear +180%). At level 17 that's about +143 bear armor, roughly 5% less physical damage taken by Classic's armor formula.
-- Swipe rank 1 does a flat 18 damage (rank 2: 25) with no attack power scaling in the data, so Feral Instinct's +30% is only ~5 per target.
+- Swipe rank 1 does 18 damage (rank 2: 25) plus, per the WoWSims Forever source, 3% of attack power per target and 1.75x threat. Feral Instinct 3/3 adds ~15% group threat at 19-30 in the low-level sim (an earlier note here said it was worth almost nothing: wrong).
+- **Low-level sim, Sylvie's level 15 gear, 2026-12-23** (`tools/lowsim.py`, no world buffs, compare builds only):
+  - 15: Thick Hide and Feral Swiftness are equal for a first point (244-246 health lost per kill). No other choice adds damage.
+  - 19: Feral Instinct 3/3 instead of Thick Hide 3/3: +15% threat on 3 enemies, +5% damage taken, no solo gain.
+  - 20-23: Savage Fury and Sharpened Claws are tied (~2% Cat damage, 2.5-4% bear per point).
+  - 25: Lacerate vs Predatory Strikes 1/3: bear solo 28.2 vs 21.0 dps, boss threat 98 vs 60/s, Cat 51.8 vs 53.1. Holds with +60 and +120 attack power.
+  - From 20, Cat kills a same-level enemy in about half the time Bear does (17s vs 37s).
+  - 30: swapping one Blood Frenzy point for Leader of the Pack is ~1-3%.
 - Nature's Reach's +4% hit and Nature's Majesty's crit apply to melee too (SpellEffect auras 54 and 290).
 - Row gates checked in TraitCond for tree 1089: rows 2-7 need 5/10/15/20/25/30 points in that section, same as hunter.
 - Guides: Timesaver (1.60.1, 2026-12-16) has full point lists: leveling 7/34/10 (Furor first), raid 9/32/10. Method (2026-11-29 to 12-11) has prose only: leveling is Ferocity, then Feral Swiftness, capstone Shifting Power. Icy Veins and Mobalytics return 403.

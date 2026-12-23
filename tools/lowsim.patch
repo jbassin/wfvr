@@ -1,0 +1,304 @@
+diff --git a/sim/core/agent.go b/sim/core/agent.go
+index 3d9c504..e168be9 100644
+--- a/sim/core/agent.go
++++ b/sim/core/agent.go
+@@ -139,9 +139,13 @@ func ProtoToActionID(protoID *proto.ActionID) ActionID {
+ 		panic("protoID is nil")
+ 	}
+ 
++	spellID := protoID.GetSpellId()
++	if alias, ok := RankAliases[spellID]; ok {
++		spellID = alias
++	}
+ 	return ActionID{
+ 		ItemID:  protoID.GetItemId(),
+-		SpellID: protoID.GetSpellId(),
++		SpellID: spellID,
+ 		OtherID: protoID.GetOtherId(),
+ 		Tag:     protoID.Tag,
+ 	}
+diff --git a/sim/core/base_stats.go b/sim/core/base_stats.go
+index 8458481..04d90a8 100644
+--- a/sim/core/base_stats.go
++++ b/sim/core/base_stats.go
+@@ -227,6 +227,7 @@ func AddBaseStatsCombo(r proto.Race, c proto.Class) {
+ }
+ 
+ func init() {
++	applyLowLevelDruid()
+ 	for class, races := range ClassRaceCapabilities {
+ 		for _, race := range races {
+ 			AddBaseStatsCombo(race, class)
+diff --git a/sim/core/constants.go b/sim/core/constants.go
+index 1e65f1f..960be0b 100644
+--- a/sim/core/constants.go
++++ b/sim/core/constants.go
+@@ -1,12 +1,27 @@
+ package core
+ 
+ import (
++	"os"
++	"strconv"
+ 	"time"
+ 
+ 	"github.com/wowsims/forever/sim/core/proto"
+ )
+ 
+-const CharacterLevel = 60
++// Low-level fork: WOWSIM_LEVEL picks the character level (10-60, default 60).
++var CharacterLevel = func() int32 {
++	if s := os.Getenv("WOWSIM_LEVEL"); s != "" {
++		n, err := strconv.Atoi(s)
++		if err != nil || n < 10 || n > 60 {
++			panic("WOWSIM_LEVEL must be 10-60, got " + s)
++		}
++		return int32(n)
++	}
++	return 60
++}()
++
++// Rank id -> the rank a character of this level casts, so a rotation can name any rank.
++var RankAliases = map[int32]int32{}
+ const MinIlvl = 60
+ const MaxIlvl = 600
+ 
+diff --git a/sim/core/lowlevel_druid.go b/sim/core/lowlevel_druid.go
+new file mode 100644
+index 0000000..1a9aee9
+--- /dev/null
++++ b/sim/core/lowlevel_druid.go
+@@ -0,0 +1,102 @@
++package core
++
++import (
++	"math"
++
++	"github.com/wowsims/forever/sim/core/proto"
++	"github.com/wowsims/forever/sim/core/stats"
++)
++
++// Low-level fork, druid only. Per-level values are the game files' PlayerExpectedStat (build 1.60.1.71619).
++type druidLevelRow struct{ mana, critPerAgi, critPerInt float64 }
++
++var druidLevels = map[int32]druidLevelRow{
++	1: {50, 0.205, 0.1455},
++	2: {57, 0.205, 0.1391},
++	3: {65, 0.1952, 0.1333},
++	4: {74, 0.1952, 0.128},
++	5: {84, 0.1864, 0.1231},
++	6: {95, 0.1864, 0.1185},
++	7: {107, 0.1783, 0.1143},
++	8: {120, 0.1783, 0.1143},
++	9: {134, 0.1708, 0.1103},
++	10: {149, 0.1577, 0.1},
++	11: {165, 0.1519, 0.0941},
++	12: {182, 0.1519, 0.0865},
++	13: {200, 0.1464, 0.0821},
++	14: {219, 0.1464, 0.0762},
++	15: {239, 0.1367, 0.0696},
++	16: {260, 0.1367, 0.0667},
++	17: {282, 0.1323, 0.0627},
++	18: {305, 0.1281, 0.0604},
++	19: {329, 0.1281, 0.0571},
++	20: {354, 0.1139, 0.0525},
++	21: {380, 0.1139, 0.0508},
++	22: {392, 0.1108, 0.0485},
++	23: {420, 0.1079, 0.0471},
++	24: {449, 0.1079, 0.0444},
++	25: {479, 0.1025, 0.0427},
++	26: {509, 0.1025, 0.0416},
++	27: {524, 0.1, 0.04},
++	28: {554, 0.0976, 0.039},
++	29: {584, 0.0976, 0.0372},
++	30: {614, 0.0891, 0.0352},
++	31: {629, 0.0872, 0.0344},
++	32: {659, 0.0872, 0.033},
++	33: {689, 0.0854, 0.0323},
++	34: {704, 0.0837, 0.0314},
++	35: {734, 0.082, 0.0302},
++	36: {749, 0.0804, 0.0296},
++	37: {779, 0.0788, 0.0288},
++	38: {809, 0.0788, 0.0281},
++	39: {824, 0.0774, 0.0274},
++	40: {854, 0.0719, 0.026},
++	41: {869, 0.0707, 0.0256},
++	42: {899, 0.0707, 0.0248},
++	43: {914, 0.0695, 0.0244},
++	44: {944, 0.0683, 0.0237},
++	45: {959, 0.0661, 0.0232},
++	46: {989, 0.0651, 0.0227},
++	47: {1004, 0.0651, 0.0222},
++	48: {1019, 0.0641, 0.0218},
++	49: {1049, 0.0631, 0.0212},
++	50: {1064, 0.0594, 0.0205},
++	51: {1079, 0.0586, 0.0201},
++	52: {1109, 0.0577, 0.0196},
++	53: {1124, 0.0569, 0.0194},
++	54: {1139, 0.0569, 0.0189},
++	55: {1154, 0.0554, 0.0185},
++	56: {1169, 0.0547, 0.0182},
++	57: {1199, 0.0539, 0.0179},
++	58: {1214, 0.0532, 0.0176},
++	59: {1229, 0.0526, 0.0172},
++	60: {1244, 0.05, 0.0167},
++}
++
++// Class attributes (before the race offset) at levels 1, 15 and 60, joined by a quadratic. Level 1 is Classic's,
++// level 15 is Sylvie's character sheet on 2026-12-23, level 60 is the sim's own.
++func throughLevels(l1, l15, l60 float64) float64 {
++	x := float64(CharacterLevel)
++	return math.Round(l1*(x-15)*(x-60)/((1-15)*(1-60)) + l15*(x-1)*(x-60)/((15-1)*(15-60)) + l60*(x-1)*(x-15)/((60-1)*(60-15)))
++}
++
++func applyLowLevelDruid() {
++	if CharacterLevel >= 60 {
++		return
++	}
++	c := proto.Class_ClassDruid
++	row := druidLevels[CharacterLevel]
++	base := ClassBaseStats[c]
++	base[stats.Strength] = throughLevels(21, 29, 65)
++	base[stats.Agility] = throughLevels(20, 27, 60)
++	base[stats.Stamina] = throughLevels(20, 29, 70)
++	base[stats.Intellect] = throughLevels(22, 36, 100)
++	base[stats.Spirit] = throughLevels(22, 37, 110)
++	base[stats.Health] = throughLevels(54, 260, 1483) // Rough: only affects survival, not damage.
++	ClassBaseStats[c] = base
++	extra := ExtraClassBaseStats[c]
++	extra[stats.Mana] = row.mana
++	ExtraClassBaseStats[c] = extra
++	CritPerAgiMaxLevel[c] = row.critPerAgi
++	CritPerIntMaxLevel[c] = row.critPerInt
++}
+diff --git a/sim/core/spelldata/ladder.go b/sim/core/spelldata/ladder.go
+index bc3e507..afa047d 100644
+--- a/sim/core/spelldata/ladder.go
++++ b/sim/core/spelldata/ladder.go
+@@ -21,7 +21,19 @@ func Ranked(ids ...int32) Ladder {
+ 	for i, id := range ids {
+ 		ranks[i] = MustFind(id)
+ 	}
+-	return Ladder{ranks: ranks}
++	l := Ladder{ranks: ranks}
++	if core.CharacterLevel < 60 && len(ranks) > 1 {
++		best := l.Highest()
++		for _, r := range ranks {
++			core.RankAliases[r.ID] = best.ID
++		}
++	}
++	return l
++}
++
++// Whether a character of the sim's level has been able to train the spell.
++func (s *Spell) Learned() bool {
++	return s.NoSpellLevels || int32(s.SpellLevel) <= core.CharacterLevel
+ }
+ 
+ // A ladder of a trait-tree talent, which is one spell whose per-rank numbers live in a curve. Each
+@@ -69,7 +81,18 @@ func (l Ladder) Highest() *Spell {
+ 	if len(l.ranks) == 0 {
+ 		return Nil
+ 	}
+-	return l.ranks[len(l.ranks)-1]
++	last := l.ranks[len(l.ranks)-1]
++	// Low-level fork: the best rank trainable at this level, else rank 1. A talent's ranks are one spell.
++	if core.CharacterLevel < 60 && l.ranks[0].ID != last.ID {
++		best := l.ranks[0]
++		for _, s := range l.ranks {
++			if s.Learned() {
++				best = s
++			}
++		}
++		return best
++	}
++	return last
+ }
+ 
+ // The rank with this spell id. Panics on an id the ladder does not carry, the way MustFind does on a
+diff --git a/sim/druid/druid.go b/sim/druid/druid.go
+index 3690bbc..244b4fa 100644
+--- a/sim/druid/druid.go
++++ b/sim/druid/druid.go
+@@ -5,6 +5,7 @@ import (
+ 
+ 	"github.com/wowsims/forever/sim/core"
+ 	"github.com/wowsims/forever/sim/core/proto"
++	"github.com/wowsims/forever/sim/core/spelldata"
+ 	"github.com/wowsims/forever/sim/core/stats"
+ )
+ 
+@@ -119,6 +120,9 @@ func (druid *Druid) AddRaidBuffs(raidBuffs *proto.RaidBuffs) {
+ }
+ 
+ func (druid *Druid) RegisterSpell(config core.SpellConfig) *DruidSpell {
++	if row := spelldata.Find(config.SpellID); row != spelldata.Nil && !row.Learned() {
++		config.ExtraCastCondition = func(_ *core.Simulation, _ *core.Unit) bool { return false }
++	}
+ 	return &DruidSpell{Spell: druid.Unit.RegisterSpell(config)}
+ }
+ 
+diff --git a/sim/druid/feralbear/feralbear.go b/sim/druid/feralbear/feralbear.go
+index d6baebd..6271dd8 100644
+--- a/sim/druid/feralbear/feralbear.go
++++ b/sim/druid/feralbear/feralbear.go
+@@ -29,7 +29,7 @@ func NewFeralBearDruid(character *core.Character, options *proto.Player) *Guardi
+ 	selfBuffs := druid.SelfBuffs{}
+ 
+ 	bear := &GuardianDruid{
+-		Druid:   druid.New(character, druid.DireBear, selfBuffs, options.TalentsString),
++		Druid:   druid.New(character, startingForm(), selfBuffs, options.TalentsString),
+ 		Options: tankOptions.Options,
+ 	}
+ 	bear.AssumeBleedActive = tankOptions.Options.GetAssumeBleedActive()
+@@ -97,10 +97,22 @@ func (bear *GuardianDruid) Initialize() {
+ func (bear *GuardianDruid) Reset(sim *core.Simulation) {
+ 	bear.Druid.Reset(sim)
+ 	bear.Druid.ClearForm(sim)
+-	bear.DireBearFormAura.Activate(sim)
++	if core.CharacterLevel < 40 {
++		bear.BearFormAura.Activate(sim)
++	} else {
++		bear.DireBearFormAura.Activate(sim)
++	}
+ 	bear.Druid.PseudoStats.Stunned = false
+ }
+ 
+ func (bear *GuardianDruid) OnEncounterStart(sim *core.Simulation) {
+ 	bear.Druid.OnEncounterStart(sim)
+ }
++
++// Dire Bear Form is learned at 40.
++func startingForm() druid.DruidForm {
++	if core.CharacterLevel < 40 {
++		return druid.Bear
++	}
++	return druid.DireBear
++}
+diff --git a/sim/druid/omen_of_clarity.go b/sim/druid/omen_of_clarity.go
+index 1085ed4..9e88b59 100644
+--- a/sim/druid/omen_of_clarity.go
++++ b/sim/druid/omen_of_clarity.go
+@@ -23,6 +23,9 @@ func (druid *Druid) registerOmenOfClarity() {
+ 	// A landed caster-form debuff can roll it without dealing damage.
+ 	trigger.RequireDamageComponent = false
+ 	roll := func(sim *core.Simulation, spell *core.Spell) bool {
++		if !omen.Learned() {
++			return false
++		}
+ 		chance := float64(omen.RPPM) * druid.omenSpeed(spell) / 60
+ 		return sim.Proc(druid.ModifiedProcChance(omen.ClassFlags, chance), trigger.Name)
+ 	}
+diff --git a/sim/druid/poised.go b/sim/druid/poised.go
+index 2bace7f..24d6bc3 100644
+--- a/sim/druid/poised.go
++++ b/sim/druid/poised.go
+@@ -17,6 +17,9 @@ func (druid *Druid) registerPoised() {
+ 	buffRow := spelldata.MustFind(poisedSpellID).Refs()[0]
+ 	config := spelldata.AuraConfig(buffRow)
+ 	config.OnReset = func(aura *core.Aura, sim *core.Simulation) {
++		if !spelldata.MustFind(poisedSpellID).Learned() {
++			return
++		}
+ 		aura.Activate(sim)
+ 		aura.SetStacks(sim, aura.MaxStacks)
+ 	}
