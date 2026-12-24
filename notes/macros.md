@@ -148,6 +148,8 @@ Growl is melee range, 8 s; Faerie Fire is 30 yd (Wowhead Forever tooltips).
 ```
 `/tm` takes conditions, `!` stops a second press clearing the mark, `~` skips units already marked (Forever SlashCommands.lua:1451). `[noform:1]` stops a second press leaving Bear.
 
+**Targeting by threat isn't possible** (checked 2026-12-24): no macro condition tests threat or who a mob is attacking (warcraft.wiki.gg Macro_conditionals), and TargetUnit / TargetNearestEnemy can only be called from secure code, so an addon can't pick the target. Use the nameplates instead: Sylvie's EllesmereUI profile colours them by threat and shows threat %, and the ATK macro (middle mouse) targets the plate under the mouse.
+
 ## Enchanting spam macro (verified in Forever, 2026-12-13)
 Forever uses the modern `C_TradeSkillUI.CraftEnchant` API (Enchanting window open). Checking `StaticPopup_Visible` for `REPLACE_ENCHANT` / `REPLACE_TRADESKILL_ENCHANT` safely confirms only the overwrite dialog without clicking unrelated popups:
 ```
