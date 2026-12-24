@@ -10,6 +10,14 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 - [ ] **Before leaving Stormwind (2026-12-24, level 22):** *The Unsent Letter* [373] to Baros Alexston (57.7, 47.9), then take *Bazil Thredd* [389]; train level 22 at Sheldras Moontree (35.8, 67.4): Starfire, Moonfire, Rejuvenation, Soothe Animal, Wrath (1g 56s); take *The Corruption Abroad* [3765] from Argos Nightwhisper (36.2, 67.6), turn-in Auberdine.
 - [ ] **Then get to Auberdine:** Teleport: Moonglade, then fly from Sindrayl (48.1, 67.3; 142 s), or the boat from Stormwind Harbor (22.4, 57.0). RXP's `20-21 Darkshore/Ashenvale` says "purple portal to Rut'theran" because it assumes she's in Darnassus after the Cat Form chain, which she did on 12-23. The step skips itself on reaching Darkshore.
 
+## Bag clear-out (2026-12-24 14:03 snapshot, level 22, Darkshore)
+57 of 76 normal slots used, but the 12-slot reagent bag is full, so mats spill into the normal bags.
+- [ ] Equip Bravo's Armbands (32 bear points vs ~18.5 for the enchanted Cracked Bracers). Ridgeback Bracers from Murkdeep (33 armor, +2 Sta, +2 Spi) are about the same.
+- [ ] Medium Armor Kit (+2 Sta, +16 armor) on Light Leather Pants, which have no enchant; the second on the Tunic of Westfall.
+- [ ] Vendor in Auberdine: 9 greys, the spare green gear, Scroll: CWAL (~1g 12s in all). Not worth mailing to Calliope to disenchant (vendor price about equals the dust).
+- [ ] Waylaid Crate: Apprentice Herbs takes 10 Mageroyal or 10 Earthroot; Alliance turn-in Marcy Baker, Redridge (9.7, 70.9). Sells ~12-17s unfilled.
+- [ ] Cook 17 Boar Meat, 1 Wolf Meat and 4 Small Eggs (Mild Spices: Gorbold Steelhand, Auberdine 38.1, 41.2): all orange at Cooking 33.
+
 ## Role: tanking after all (user, 2026-12-24)
 Considered healing, decided against it for now. The tank talent list below stands. Healing research is in `notes/talents.md`, "Feral that heals". Does every dungeon, usually once or twice.
 - [ ] Hand in *The Defias Brotherhood* [166] (Gryan, Sentinel Hill 56.3, 47.5), *Underground Assault* [2040] (Shoni, Stormwind 62.6, 34.1), *Oh Brother...* [167] (Wilder 70.3, 40.8). Tunic of Westfall if staying Feral-only: compare with the enchanted Inscribed Breastplate first.
