@@ -77,6 +77,10 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] **For healing (skipped ranks; checked 2026-12-22, every other heal is current):** Fade R2-R4 (21s + 56s + 1g 30s = 2g 7s) before healing dungeons. Resurrection R2-R4 (33s + 90s + 1g 70s = 2g 93s) is optional: she has R1, higher ranks only bring people back with more health/mana.
 
 ## Side quests / misc
+- **BRD, first partial run (2026-12-23, level 48-49):** Gerstahn, Roccor, Grebmar, Ring of Law, Loregrain, Stilgiss, Fineous and Incendius down (encounter IDs matched to names by loot and order). She went in with no BRD quests in her log.
+  - [ ] Level 52: equip Wand of Eternal Light [22254] (+19.5 Holy, +1.2 Shadow over Neophyte's Wand). Don't vendor it.
+  - [ ] Vendor: Earthslag Shoulders, Searingscale Leggings, Blackveil Cape, Siege Bow, Primed Musket, the white armor and the greys (vendor beats a ~66s Small Brilliant Shard). Chief Architect's Monocle scores below Magister Cowl in both specs.
+  - [ ] AH: Relic Coffer Key (~38s), Runecloth, mage scrolls.
 - [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
 - 14 Gorilla Fangs (10 in bags, 4 in bank) are for *Stranglethorn Fever* [349] (STV 35.3, 60.4); XP and amount needed unknown.
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
