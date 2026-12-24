@@ -38,7 +38,7 @@ Quests (~13,000 xp, rewards are no upgrades):
 
 ## Not worth it at 27
 - Shadowfang Keep: mobs 18-26, no Alliance quests in Questie, drops weak for us
-- Wailing Caverns: mobs 17-25, in the Barrens
+- Wailing Caverns: mobs 17-25, in the Barrens (Sylvie's case is below)
 
 ## Next up (29-31)
 - Razorfen Kraul: **Nightstalker Bow [6696]** 17.06 dps @1.7, req 29, Blind Hunter 27.4% (Wowhead). Biggest ranged upgrade in range. Mantle of Thieves [2264] +10 Agi (Halmgar 12.5%)
@@ -46,3 +46,9 @@ Quests (~13,000 xp, rewards are no upgrades):
 
 ## Group rules (notes/leveling.md)
 Group Finder doesn't teleport. No kill XP for anyone if a group member is 12+ levels above the mob, so a high-level carry kills your XP.
+
+## Wailing Caverns for Sylvie (level 23 bear, 2026-12-24)
+- Alliance quest XP, Method's Forever guide (17 Nov 2026): The Glowing Shard [6981] 7,150, Deviate Hides [1486] 4,000 (~3,250 at 23, level 17 quest), Deviate Eradication [1487] 3,100, Trouble at the Docks [959] 2,650, Smart Drinks [1491] 2,650 (needs Raptor Horns [865] first). Then In Nightmares [3370] 2,000 (QuestieTrace), handed in at Darnassus. ~18,150 at 23 without Smart Drinks. Method says Deviate Hides often takes two runs.
+- Questie's Classic values are too low for some dungeon quests: Deadmines [166] paid 6,200 (Classic 2,600), [2040] 3,700 (Classic 1,550); [167] and [168] matched.
+- Time: ~20 min walking (Ashenvale border -> Ratchet 6.8, -> caverns 4.5, and back to Ratchet and up again 9) plus the run (Method 30-40 min; her Deadmines took ~46). Her questing pace at 22-23 is ~15k xp/h, so it's about even, before any waiting.
+- Bear gear: Deep Fathom Ring [6463] +3 Sta (Mutanus, 28.5%) over the statless Ancient Heirloom. Leggings/Footpads of the Fang gain little once the current enchant and armor kit are lost. Quest rewards: nothing.

@@ -10,6 +10,11 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 - [ ] **Before leaving Stormwind (2026-12-24, level 22):** *The Unsent Letter* [373] to Baros Alexston (57.7, 47.9), then take *Bazil Thredd* [389]; train level 22 at Sheldras Moontree (35.8, 67.4): Starfire, Moonfire, Rejuvenation, Soothe Animal, Wrath (1g 56s); take *The Corruption Abroad* [3765] from Argos Nightwhisper (36.2, 67.6), turn-in Auberdine.
 - [ ] **Then get to Auberdine:** Teleport: Moonglade, then fly from Sindrayl (48.1, 67.3; 142 s), or the boat from Stormwind Harbor (22.4, 57.0). RXP's `20-21 Darkshore/Ashenvale` says "purple portal to Rut'theran" because it assumes she's in Darnassus after the Cat Form chain, which she did on 12-23. The step skips itself on reaching Darkshore.
 
+## Wailing Caverns: optional (2026-12-24, level 23)
+Skip unless a group forms while she's questing in the Barrens/Stonetalon; don't wait for one. About break-even with questing, and the chapter reaches 24 without it. Details: `notes/dungeons.md`.
+- [ ] List as tank during the Barrens/Stonetalon steps. Drop it on leaving for Darkshore.
+- [ ] If a group forms: *Trouble at the Docks* [959] (Ratchet 63.1, 37.6), *Deviate Hides* [1486] and *Deviate Eradication* [1487] (cave above the entrance, 46.0, 35.7). Kill Mutanus for *The Glowing Shard* [6981].
+
 ## Bag clear-out (2026-12-24 14:03 snapshot, level 22, Darkshore)
 57 of 76 normal slots used, but the 12-slot reagent bag is full, so mats spill into the normal bags.
 - [ ] Equip Bravo's Armbands (32 bear points vs ~18.5 for the enchanted Cracked Bracers). Ridgeback Bracers from Murkdeep (33 armor, +2 Sta, +2 Spi) are about the same.
