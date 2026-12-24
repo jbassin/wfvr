@@ -29,7 +29,7 @@ All in Stormwind; ~1g 35s up front, roughly breaks even or better after sales. C
 Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo from 20; no reset needed. Per-rank numbers and sources: `notes/talents.md`.
 - [x] 10-14: Ferocity 5/5
 - [x] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
-- [ ] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
+- [x] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
 - [ ] 20-21: Sharpened Claws 2/2
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
