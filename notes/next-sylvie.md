@@ -12,6 +12,7 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 Considered healing, decided against it for now. The tank talent list below stands. Healing research is in `notes/talents.md`, "Feral that heals". Does every dungeon, usually once or twice.
 - [ ] Hand in *The Defias Brotherhood* [166] (Gryan, Sentinel Hill 56.3, 47.5), *Underground Assault* [2040] (Shoni, Stormwind 62.6, 34.1), *Oh Brother...* [167] (Wilder 70.3, 40.8). Tunic of Westfall if staying Feral-only: compare with the enchanted Inscribed Breastplate first.
 - [ ] Tank binds and macros: `notes/macros.md`, "Druid tank macros". Swap Faerie Fire onto R and Demoralizing Roar onto 2; Bear Form on Shift-Q.
+- [ ] EllesmereUI nameplates: `/enp` > Colors > Classic Tank Aggro on (mobs on her turn teal; red then means not on her).
 - [ ] Legacy: 1 point unspent; Talented 1/5 = one more talent point now.
 
 ## Training
