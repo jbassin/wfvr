@@ -7,6 +7,8 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 ## Now: RestedXP (levels with the guide, same track as Calliope)
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` -> `9-13 Zephras Isle`, near its end. Then `13-15 Westfall` -> `15-17 Darkshore` -> `17-18 Hall of Thanes` -> `18-19 Ruins of Lordaeron` -> `19-20 Deadmines` -> `20-21 Darkshore/Ashenvale` -> `21-23 Ashenvale/Stonetalon` (first of the v28 guides).
 - [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
+- [ ] **Before leaving Stormwind (2026-12-24, level 22):** *The Unsent Letter* [373] to Baros Alexston (57.7, 47.9), then take *Bazil Thredd* [389]; train level 22 at Sheldras Moontree (35.8, 67.4): Starfire, Moonfire, Rejuvenation, Soothe Animal, Wrath (1g 56s); take *The Corruption Abroad* [3765] from Argos Nightwhisper (36.2, 67.6), turn-in Auberdine.
+- [ ] **Then get to Auberdine:** Teleport: Moonglade, then fly from Sindrayl (48.1, 67.3; 142 s), or the boat from Stormwind Harbor (22.4, 57.0). RXP's `20-21 Darkshore/Ashenvale` says "purple portal to Rut'theran" because it assumes she's in Darnassus after the Cat Form chain, which she did on 12-23. The step skips itself on reaching Darkshore.
 
 ## Role: tanking after all (user, 2026-12-24)
 Considered healing, decided against it for now. The tank talent list below stands. Healing research is in `notes/talents.md`, "Feral that heals". Does every dungeon, usually once or twice.
