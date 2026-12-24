@@ -128,6 +128,26 @@ Stop (untested): both lines, since the wiki pages disagree on which one stops a 
 /stopcasting
 ```
 
+## Druid tank macros (Sylvie, 2026-12-24; untested in game)
+Bear bar (slots 97-104) on 2026-12-24: Q Growl, E Maul, R Demoralizing Roar, F Swipe, C Enrage, G Bash, 2 Faerie Fire, 3 Nature's Grasp; 1 and 4 empty. Shift + same keys = Action Bar 2, which doesn't change with form and was empty. Middle mouse = ATK macro.
+Growl is melee range, 8 s; Faerie Fire is 30 yd (Wowhead Forever tooltips).
+```
+#showtooltip Growl
+/cast [@mouseover,harm,nodead][] Growl
+```
+```
+#showtooltip Faerie Fire
+/cast [@mouseover,harm,nodead][] Faerie Fire
+```
+```
+#showtooltip Bear Form
+/cast [noform:1] Bear Form
+```
+```
+/tm [@mouseover,harm,nodead][] !8
+```
+`/tm` takes conditions, `!` stops a second press clearing the mark, `~` skips units already marked (Forever SlashCommands.lua:1451). `[noform:1]` stops a second press leaving Bear.
+
 ## Enchanting spam macro (verified in Forever, 2026-12-13)
 Forever uses the modern `C_TradeSkillUI.CraftEnchant` API (Enchanting window open). Checking `StaticPopup_Visible` for `REPLACE_ENCHANT` / `REPLACE_TRADESKILL_ENCHANT` safely confirms only the overwrite dialog without clicking unrelated popups:
 ```

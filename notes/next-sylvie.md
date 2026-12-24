@@ -8,14 +8,11 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` -> `9-13 Zephras Isle`, near its end. Then `13-15 Westfall` -> `15-17 Darkshore` -> `17-18 Hall of Thanes` -> `18-19 Ruins of Lordaeron` -> `19-20 Deadmines` -> `20-21 Darkshore/Ashenvale` -> `21-23 Ashenvale/Stonetalon` (first of the v28 guides).
 - [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
 
-## Healing dungeons (2026-12-24, level 21; proposed, not yet agreed)
-User doesn't enjoy tanking and wants to heal dungeons, but keep solo speed. Does every dungeon, usually only once or twice (user, 2026-12-24), so most leveling is solo: no early Resto reset. Proposal: stay Feral, solo as Cat, heal in caster form with a separate healing set, dual spec Resto at 40. Numbers: `notes/talents.md`, "Feral that heals".
-- [ ] *The Defias Brotherhood* [166], Gryan Stoutmantle, Sentinel Hill (56.3, 47.5): take the **Staff of Westfall** (+48 healing, +6 Spi, +5 Int; Resto score 60.5 vs 25.7 for the Emberstone Staff in her bags). The Tunic (+11 Agi) is the solo pick.
-- [ ] *Underground Assault* [2040], Shoni, Stormwind (62.6, 34.1): Dreamer's Leggings. *Oh Brother...* [167], Wilder (70.3, 40.8): Miner's Workboots.
-- [ ] AH, about 40s: Gloves of Meditation, Heavy Woolen Cloak, Bright Bracers. Keep the current pieces for solo.
-- [ ] Legacy: 1 point unspent. Talented 1/5 gives talent points from level 9, so one more talent point now.
-- [ ] Test: heal one dungeon and see whether mana and healing hold up before spending more.
-- [ ] Save 50g for dual spec at 40.
+## Role: tanking after all (user, 2026-12-24)
+Considered healing, decided against it for now. The tank talent list below stands. Healing research is in `notes/talents.md`, "Feral that heals". Does every dungeon, usually once or twice.
+- [ ] Hand in *The Defias Brotherhood* [166] (Gryan, Sentinel Hill 56.3, 47.5), *Underground Assault* [2040] (Shoni, Stormwind 62.6, 34.1), *Oh Brother...* [167] (Wilder 70.3, 40.8). Tunic of Westfall if staying Feral-only: compare with the enchanted Inscribed Breastplate first.
+- [ ] Tank binds and macros: `notes/macros.md`, "Druid tank macros". Swap Faerie Fire onto R and Demoralizing Roar onto 2; Bear Form on Shift-Q.
+- [ ] Legacy: 1 point unspent; Talented 1/5 = one more talent point now.
 
 ## Training
 Everything up to 14 is learned.
@@ -69,7 +66,7 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - **Fiery Weapon:** skip. ForeverLevelingBiS's level 60 sims list no value for bears and only ~10 attack power for Cat; ~1g 90s of mats.
 
 ## Deadmines (cleared 2026-12-23; quests ready to hand in)
-- [ ] Put Faerie Fire on the bear bar (known, but not on any bar; bear button 8 is empty). It's a free 30 yd pull with threat, see `notes/talents.md`.
+- [x] Put Faerie Fire on the bear bar (on button 7, key 2). It's a free 30 yd pull with threat, see `notes/talents.md`.
 - [x] Pick up in Stormwind: *Collecting Memories* [168] and *Oh Brother...* [167] from Wilder Thistlenettle (70.3, 40.8), *Underground Assault* [2040] from Shoni the Shilent (62.6, 34.1).
 - [x] *The Defias Brotherhood* [65] is ready to hand in to Wiley, Lakeshire (21.4, 45.4); five more steps lead to [166]. XP only: the enchanted Inscribed Breastplate beats the Tunic of Westfall.
 - Bear drops that beat the set above: Smelting Pants [5199] (Gilnid), First Mate Band [284715] (Mr. Smite), Blackened Defias Boots [10402] (trash), Blackened Defias Belt [10403] (Greenskin), Viridian Band [11982] (Cookie, req 18, depends on suffix). Rhahk'Zor's Hammer [5187] and Smite's Mighty Hammer [7230] don't beat Rakzur Club.
