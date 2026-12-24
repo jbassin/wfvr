@@ -56,7 +56,7 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - If healing instead of tanking (sim 2026-12-24): 22-23 Savage Fury, 24 Feral Charge, 25-26 Predatory Strikes 2, 27-31 Heart of the Wild 5, 32-36 Naturalist 5, 37 Predatory Strikes 3/3, 38-39 Blood Frenzy 2. The list below is the tank plan.
 - [x] 22-23: Savage Fury 2/2
 Legacy Talented 1/5 (checked 2026-12-24) puts her one point ahead, so the levels below are when each point really arrives.
-- [ ] 23 (point available now): Feral Charge
+- [x] 23: Feral Charge
 - [ ] 24: Predatory Strikes 1/3 (Lacerate requires level 25, Wowhead Forever; Predatory is the best filler: Cat 69.5 vs 67.6 dps, bear 29.1 vs 28.3)
 - [ ] 25: Lacerate (sim 2026-12-24, level 23 gear, vs Predatory Strikes 2/3: bear solo 39.3 vs 29.9 dps, boss threat 131 vs 79/s, Cat 67.7 vs 69.8)
 - [ ] 26-27: Predatory Strikes 3/3
