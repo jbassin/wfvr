@@ -84,3 +84,6 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
 - 14 Gorilla Fangs (10 in bags, 4 in bank) are for *Stranglethorn Fever* [349] (STV 35.3, 60.4); XP and amount needed unknown.
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
+
+## Nameplate colors
+- [ ] Apply Sylvie's nameplate palette: the two color macros in `notes/macros.md`, "Nameplate palette", pressed in order out of combat, then `/reload`.
