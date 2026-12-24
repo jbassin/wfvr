@@ -151,6 +151,11 @@ Growl is melee range, 8 s; Faerie Fire is 30 yd (Wowhead Forever tooltips).
 **Targeting by threat isn't possible** (checked 2026-12-24): no macro condition tests threat or who a mob is attacking (warcraft.wiki.gg Macro_conditionals), and TargetUnit / TargetNearestEnemy can only be called from secure code, so an addon can't pick the target. Use the nameplates instead: Sylvie's EllesmereUI profile colours them by threat and shows threat %, and the ATK macro (middle mouse) targets the plate under the mouse.
 Default colours are useless for this: "not on you" (1.00, 0.22, 0.17) looks the same as an ordinary enemy in combat (0.80, 0.14, 0.14). Fix: `/enp` > Colors > Classic Tank Aggro on, which paints every mob on her teal (0.05, 0.82, 0.62; neutral mobs are nearly the same colour). Off in her profile on 2026-12-24.
 
+**Nameplate palette for Sylvie (proposed 2026-12-24, not applied yet).** Rule: red/yellow/teal only ever mean threat, mob types use other colours. Smallest colour difference went from 0 (mini-boss = boss) to 36 (CIE76); caster and mini-boss are hard to tell apart with red-green colour blindness.
+- Enemies B98B66, Spell Casters 3B82F6, Mini-Bosses A855F7, Bosses FF5FD2, Neutral F2EBCB, tapped 5A5A5A, Losing Aggro FFD500, No Aggro FF2020, on her 0DD19E (unchanged).
+- EllesmereUI's "Mini-Boss" is an elite 1 level above you and "Boss" an elite 2+ above or a skull; elites at your level or below count as plain Enemies. Casters are anything with mana. One bar shows one colour: Classic Tank Aggro replaces the type colour in Bear Form during the fight. Out of combat the colours are dimmed.
+- The colour picker takes hex codes. While the game runs don't edit EllesmereUI.lua (overwritten on exit); a `/run` that writes `EllesmereUIDB.profiles.Sylvie.addons.EllesmereUINameplates[key]={r=,g=,b=}` and calls `_ENP_RefreshAllSettings()` should apply live (from the addon's code, untested; 255 characters per line).
+
 ## Enchanting spam macro (verified in Forever, 2026-12-13)
 Forever uses the modern `C_TradeSkillUI.CraftEnchant` API (Enchanting window open). Checking `StaticPopup_Visible` for `REPLACE_ENCHANT` / `REPLACE_TRADESKILL_ENCHANT` safely confirms only the overwrite dialog without clicking unrelated popups:
 ```
