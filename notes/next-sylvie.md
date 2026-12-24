@@ -9,7 +9,7 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 - [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
 
 ## Healing dungeons (2026-12-24, level 21; proposed, not yet agreed)
-User doesn't enjoy tanking and wants to heal dungeons, but keep solo speed. Proposal: stay Feral, solo as Cat, heal in caster form with a separate healing set, dual spec Resto at 40. Numbers: `notes/talents.md`, "Feral that heals".
+User doesn't enjoy tanking and wants to heal dungeons, but keep solo speed. Does every dungeon, usually only once or twice (user, 2026-12-24), so most leveling is solo: no early Resto reset. Proposal: stay Feral, solo as Cat, heal in caster form with a separate healing set, dual spec Resto at 40. Numbers: `notes/talents.md`, "Feral that heals".
 - [ ] *The Defias Brotherhood* [166], Gryan Stoutmantle, Sentinel Hill (56.3, 47.5): take the **Staff of Westfall** (+48 healing, +6 Spi, +5 Int; Resto score 60.5 vs 25.7 for the Emberstone Staff in her bags). The Tunic (+11 Agi) is the solo pick.
 - [ ] *Underground Assault* [2040], Shoni, Stormwind (62.6, 34.1): Dreamer's Leggings. *Oh Brother...* [167], Wilder (70.3, 40.8): Miner's Workboots.
 - [ ] AH, about 40s: Gloves of Meditation, Heavy Woolen Cloak, Bright Bracers. Keep the current pieces for solo.
