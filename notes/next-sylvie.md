@@ -30,7 +30,7 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [x] 10-14: Ferocity 5/5
 - [x] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
 - [x] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
-- [ ] 20-21: Sharpened Claws 2/2
+- [ ] 20-21: Sharpened Claws 2/2 (1/2 taken at 20)
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
 - [ ] 25: Lacerate (sim: ~33% more bear damage solo, ~65% more threat on a boss than Predatory Strikes first; costs ~2% Cat damage until 28)
@@ -44,7 +44,12 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [ ] 41: Primal Bite
 - [ ] 42-46: Heart of the Wild 5/5; 47-51: Naturalist 5/5
 - [ ] 52-56: Genesis 5/5; 57-58: Nature's Majesty 2/2; 59-60: Nature's Reach 2/2
-- [ ] **Level 20: Cat Form is a quest reward, not trained.** Its last quest is *To Darnassus* [98397], from Dendrite Starblaze in Moonglade (56.2, 30.6), after a cat spirit quest [98731/98738/98739].
+
+## Forms (checked 2026-12-23, level 20)
+- [ ] **Cat Form (20, quest):** pick up *The Great Cat Spirit* [98393] from Mathrengyl Bearwalker, Darnassus (35.4, 8.4) -> Dendrite Starblaze, Moonglade (56.2, 30.6) -> Avatar of Saeyleenan (43.9, 73.4; the Skyborne version, Night Elves go to the Great Cat Spirit) -> Stormrage Barrow Den, entrance (71.8, 61.9): click the cat statue just inside for a stealth blessing, then relics of the Claw, Fang and Silent Shadow -> Avatar -> Dendrite -> *To Darnassus* [98397] -> Mathrengyl teaches Cat Form, Claw, Prowl, Rip. Den has level 23 Restless Spirits; Questie also lists level 60 Territorial Terrans on the same map spots (above or inside the den: unknown). Sources: Questie, Warcraft Tavern Cat Form guide.
+- [ ] After Cat Form: train Shred (24s).
+- [ ] **Aquatic Form (16, quest):** *Trial of the Sea Lion* [272] is in her log. Underwater Strange Lockboxes: Darkshore (48.9, 11.3) and Westfall (17.9, 33.2). Join the halves at the Shrine of Remulos, Moonglade (36.0, 41.4) -> Dendrite -> *Aquatic Form* [5061] -> Mathrengyl.
+- [ ] Travel Form: trainer at 30 (46s). Dire Bear Form: trainer at 40 (1g). Moonkin Form is a Balance talent, not in her build.
 
 ## Gear (bear weights, AH scan 2026-12-23, level 17)
 `upgrades.py` scores worn gear without its enchants. Add these to what it shows for her current pieces: chest +8 Sta = 77 points, cloak +60 armor = ~36-40, gloves +7 Agi = 14, bracers +5 Str = 10, boots minor speed = not scored. Weapon DPS counts in Bear Form in Forever (ForeverLevelingBiS `Weights.lua`).
