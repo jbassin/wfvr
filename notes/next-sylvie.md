@@ -8,10 +8,19 @@ Updated 2026-12-22 from the 2026-12-20 23:10 snapshot (Stormwind, The Park; hear
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` -> `9-13 Zephras Isle`, near its end. Then `13-15 Westfall` -> `15-17 Darkshore` -> `17-18 Hall of Thanes` -> `18-19 Ruins of Lordaeron` -> `19-20 Deadmines` -> `20-21 Darkshore/Ashenvale` -> `21-23 Ashenvale/Stonetalon` (first of the v28 guides).
 - [ ] Hand in *Welcome to Azeroth* [94947]: Bolvar Fordragon, Stormwind Keep 80.2, 38.4 (next: *Exploring the Alliance* [93963]).
 
+## Healing dungeons (2026-12-24, level 21; proposed, not yet agreed)
+User doesn't enjoy tanking and wants to heal dungeons, but keep solo speed. Proposal: stay Feral, solo as Cat, heal in caster form with a separate healing set, dual spec Resto at 40. Numbers: `notes/talents.md`, "Feral that heals".
+- [ ] *The Defias Brotherhood* [166], Gryan Stoutmantle, Sentinel Hill (56.3, 47.5): take the **Staff of Westfall** (+48 healing, +6 Spi, +5 Int; Resto score 60.5 vs 25.7 for the Emberstone Staff in her bags). The Tunic (+11 Agi) is the solo pick.
+- [ ] *Underground Assault* [2040], Shoni, Stormwind (62.6, 34.1): Dreamer's Leggings. *Oh Brother...* [167], Wilder (70.3, 40.8): Miner's Workboots.
+- [ ] AH, about 40s: Gloves of Meditation, Heavy Woolen Cloak, Bright Bracers. Keep the current pieces for solo.
+- [ ] Legacy: 1 point unspent. Talented 1/5 gives talent points from level 9, so one more talent point now.
+- [ ] Test: heal one dungeon and see whether mana and healing hold up before spending more.
+- [ ] Save 50g for dual spec at 40.
+
 ## Training
 Everything up to 14 is learned.
-- [ ] **Level 16** (14s each): Swipe, Rejuvenation, Moonfire.
-- [ ] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
+- [x] **Level 16** (14s each): Swipe, Rejuvenation, Moonfire.
+- [x] **Level 18** (15s each): Maul R2, Faerie Fire; also Entangling Roots, Regrowth, Hibernate, Nature's Grasp.
 
 ## Alchemy 24 -> 150 (planned 2026-12-23, `WOW_CHAR=Sylvie tools/craftplan.py alchemy 150 --uncap --no-make`)
 All in Stormwind; ~1g 35s up front, roughly breaks even or better after sales. Craft counts are averages.
@@ -30,7 +39,8 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [x] 10-14: Ferocity 5/5
 - [x] 15-17: Thick Hide 3/3 (about +45-50 bear armor per point at this level; ties Feral Swiftness; if holding groups in dungeons is hard, Feral Instinct 3/3 is +15% group threat for ~5% more damage taken)
 - [x] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
-- [ ] 20-21: Sharpened Claws 2/2 (1/2 taken at 20)
+- [x] 20-21: Sharpened Claws 2/2
+- If healing instead of tanking (sim 2026-12-24): 22-23 Savage Fury, 24 Feral Charge, 25-26 Predatory Strikes 2, 27-31 Heart of the Wild 5, 32-36 Naturalist 5, 37 Predatory Strikes 3/3, 38-39 Blood Frenzy 2. The list below is the tank plan.
 - [ ] 22-23: Savage Fury 2/2
 - [ ] 24: Feral Charge
 - [ ] 25: Lacerate (sim: ~33% more bear damage solo, ~65% more threat on a boss than Predatory Strikes first; costs ~2% Cat damage until 28)
@@ -46,9 +56,9 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [ ] 52-56: Genesis 5/5; 57-58: Nature's Majesty 2/2; 59-60: Nature's Reach 2/2
 
 ## Forms (checked 2026-12-23, level 20)
-- [ ] **Cat Form (20, quest):** pick up *The Great Cat Spirit* [98393] from Mathrengyl Bearwalker, Darnassus (35.4, 8.4) -> Dendrite Starblaze, Moonglade (56.2, 30.6) -> Avatar of Saeyleenan (43.9, 73.4; the Skyborne version, Night Elves go to the Great Cat Spirit) -> Stormrage Barrow Den, entrance (71.8, 61.9): click the cat statue just inside for a stealth blessing, then relics of the Claw, Fang and Silent Shadow -> Avatar -> Dendrite -> *To Darnassus* [98397] -> Mathrengyl teaches Cat Form, Claw, Prowl, Rip. Den has level 23 Restless Spirits; Questie also lists level 60 Territorial Terrans on the same map spots (above or inside the den: unknown). Sources: Questie, Warcraft Tavern Cat Form guide.
-- [ ] After Cat Form: train Shred (24s).
-- [ ] **Aquatic Form (16, quest):** *Trial of the Sea Lion* [272] is in her log. Underwater Strange Lockboxes: Darkshore (48.9, 11.3) and Westfall (17.9, 33.2). Join the halves at the Shrine of Remulos, Moonglade (36.0, 41.4) -> Dendrite -> *Aquatic Form* [5061] -> Mathrengyl.
+- [x] **Cat Form (20, quest):** pick up *The Great Cat Spirit* [98393] from Mathrengyl Bearwalker, Darnassus (35.4, 8.4) -> Dendrite Starblaze, Moonglade (56.2, 30.6) -> Avatar of Saeyleenan (43.9, 73.4; the Skyborne version, Night Elves go to the Great Cat Spirit) -> Stormrage Barrow Den, entrance (71.8, 61.9): click the cat statue just inside for a stealth blessing, then relics of the Claw, Fang and Silent Shadow -> Avatar -> Dendrite -> *To Darnassus* [98397] -> Mathrengyl teaches Cat Form, Claw, Prowl, Rip. Den has level 23 Restless Spirits; Questie also lists level 60 Territorial Terrans on the same map spots (above or inside the den: unknown). Sources: Questie, Warcraft Tavern Cat Form guide.
+- [x] After Cat Form: train Shred (24s).
+- [x] **Aquatic Form (16, quest):** *Trial of the Sea Lion* [272] is in her log. Underwater Strange Lockboxes: Darkshore (48.9, 11.3) and Westfall (17.9, 33.2). Join the halves at the Shrine of Remulos, Moonglade (36.0, 41.4) -> Dendrite -> *Aquatic Form* [5061] -> Mathrengyl.
 - [ ] Travel Form: trainer at 30 (46s). Dire Bear Form: trainer at 40 (1g). Moonkin Form is a Balance talent, not in her build.
 
 ## Gear (bear weights, AH scan 2026-12-23, level 17)
@@ -58,8 +68,8 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - Skip: Prospector's Sash (15s, usually 3s), Ring of the Moon (95s; First Mate Band from Deadmines is better).
 - **Fiery Weapon:** skip. ForeverLevelingBiS's level 60 sims list no value for bears and only ~10 attack power for Cat; ~1g 90s of mats.
 
-## Deadmines (planned soon, 2026-12-23)
+## Deadmines (cleared 2026-12-23; quests ready to hand in)
 - [ ] Put Faerie Fire on the bear bar (known, but not on any bar; bear button 8 is empty). It's a free 30 yd pull with threat, see `notes/talents.md`.
-- [ ] Pick up in Stormwind: *Collecting Memories* [168] and *Oh Brother...* [167] from Wilder Thistlenettle (70.3, 40.8), *Underground Assault* [2040] from Shoni the Shilent (62.6, 34.1).
-- [ ] *The Defias Brotherhood* [65] is ready to hand in to Wiley, Lakeshire (21.4, 45.4); five more steps lead to [166]. XP only: the enchanted Inscribed Breastplate beats the Tunic of Westfall.
+- [x] Pick up in Stormwind: *Collecting Memories* [168] and *Oh Brother...* [167] from Wilder Thistlenettle (70.3, 40.8), *Underground Assault* [2040] from Shoni the Shilent (62.6, 34.1).
+- [x] *The Defias Brotherhood* [65] is ready to hand in to Wiley, Lakeshire (21.4, 45.4); five more steps lead to [166]. XP only: the enchanted Inscribed Breastplate beats the Tunic of Westfall.
 - Bear drops that beat the set above: Smelting Pants [5199] (Gilnid), First Mate Band [284715] (Mr. Smite), Blackened Defias Boots [10402] (trash), Blackened Defias Belt [10403] (Greenskin), Viridian Band [11982] (Cookie, req 18, depends on suffix). Rhahk'Zor's Hammer [5187] and Smite's Mighty Hammer [7230] don't beat Rakzur Club.

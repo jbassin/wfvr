@@ -37,6 +37,22 @@
 - Row gates checked in TraitCond for tree 1089: rows 2-7 need 5/10/15/20/25/30 points in that section, same as hunter.
 - Guides: Timesaver (1.60.1, 2026-12-16) has full point lists: leveling 7/34/10 (Furor first), raid 9/32/10. Method (2026-11-29 to 12-11) has prose only: leveling is Ferocity, then Feral Swiftness, capstone Shifting Power. Icy Veins and Mobalytics return 403.
 
+## Druid: Feral that heals (2026-12-24, `tools/lowsim.py` cat solo scene, Sylvie's level 21 gear)
+Moving points from the tank plan into Heart of the Wild and Naturalist, compared with the plan at the same level. Not in the sim: any healing.
+
+| Level | Plan dps | Healing-friendly build | Its dps |
+|---|---|---|---|
+| 26 | 64.4 | `-50200302122-` Feral Charge, Predatory Strikes 2 | 66.0 |
+| 31 | 80.9 | `-50200302122-05` + Heart of the Wild 5 | 75.5 |
+| 36 | 97.3 | `-50200302122-055` + Naturalist 5 | 94.4 |
+| 39 | 108.9 | `-50200302123002-055` + Predatory Strikes 3, Blood Frenzy 2 | 105.6 |
+
+- Resto per rank (client data 1.60.1.71619): Naturalist -0.1 s Healing Touch and +2% damage; Gift of Nature +2% healing; Reflection 17/33/50% regen while casting; Improved Rejuvenation 5%; Living Spirit 5%; Improved Regrowth +10% crit; Natural Instinct (Feral) 12/25% of Intellect as healing; Nature's Focus 14%.
+- So the first 10 Resto points add no healing per cast. Swiftmend needs 15 points in Resto, Nature's Swiftness 20, Wild Growth 30.
+- Mana costs: Healing Touch R4 190, R5 280; Regrowth R2 125, R3 170; Rejuvenation R3 75, R4 105. Tooltip healing per mana at 21: Regrowth R2 3.1, Healing Touch R4 2.3, Rejuvenation R3 2.1. Bear and Cat Form cost 55% of base mana.
+- Legacy talent Talented: talent points start at level 9/8/7/6/5 by rank, still capped at 51.
+- Guides on healing dungeons as Feral: none found. Wowhead's Resto leveling guide doesn't render for WebFetch.
+
 ## Druid: bear threat (2026-12-23)
 Source: WoWSims Forever v1.0.131 (client data plus `docs/evidence/EV-0034`, `EV-0037`, `EV-0268`, measured by druids at levels 25-60, not at 18).
 - Bear Form is **+115% threat** (x2.15) on everything done in the form, Thorns included. Lost for new threat when out of the form.
