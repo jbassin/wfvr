@@ -23,7 +23,7 @@ Considered healing, decided against it for now. The tank talent list below stand
 - [ ] Hand in *The Defias Brotherhood* [166] (Gryan, Sentinel Hill 56.3, 47.5), *Underground Assault* [2040] (Shoni, Stormwind 62.6, 34.1), *Oh Brother...* [167] (Wilder 70.3, 40.8). Tunic of Westfall if staying Feral-only: compare with the enchanted Inscribed Breastplate first.
 - [ ] Tank binds and macros: `notes/macros.md`, "Druid tank macros". Swap Faerie Fire onto R and Demoralizing Roar onto 2; Bear Form on Shift-Q.
 - [ ] EllesmereUI nameplates: `/enp` > Colors > Classic Tank Aggro on (mobs on her turn teal; red then means not on her).
-- [ ] Legacy: 1 point unspent; Talented 1/5 = one more talent point now.
+- [x] Legacy: Talented 1/5 taken (11/11 spent).
 
 ## Training
 Everything up to 14 is learned.
@@ -49,19 +49,21 @@ Goal (user, 2026-12-23): solo leveling, tank in dungeons. Bear now, Cat for solo
 - [x] 18-19: Feral Swiftness 2/2 (Cat speed is useless before 20, so it goes last)
 - [x] 20-21: Sharpened Claws 2/2
 - If healing instead of tanking (sim 2026-12-24): 22-23 Savage Fury, 24 Feral Charge, 25-26 Predatory Strikes 2, 27-31 Heart of the Wild 5, 32-36 Naturalist 5, 37 Predatory Strikes 3/3, 38-39 Blood Frenzy 2. The list below is the tank plan.
-- [ ] 22-23: Savage Fury 2/2
-- [ ] 24: Feral Charge
-- [ ] 25: Lacerate (sim: ~33% more bear damage solo, ~65% more threat on a boss than Predatory Strikes first; costs ~2% Cat damage until 28)
-- [ ] 26-28: Predatory Strikes 3/3
-- [ ] 29-30: Blood Frenzy 2/2
-- [ ] 31: Leader of the Pack
-- [ ] 32-33: Natural Instinct 2/2
-- [ ] 34: Predatory Discipline
-- [ ] 35-39: Rend and Tear 5/5 (tank alternative: Natural Reaction 5/5, +10% dodge and rage on dodge)
-- [ ] 40: Shifting Power
-- [ ] 41: Primal Bite
-- [ ] 42-46: Heart of the Wild 5/5; 47-51: Naturalist 5/5
-- [ ] 52-56: Genesis 5/5; 57-58: Nature's Majesty 2/2; 59-60: Nature's Reach 2/2
+- [x] 22-23: Savage Fury 2/2
+Legacy Talented 1/5 (checked 2026-12-24) puts her one point ahead, so the levels below are when each point really arrives.
+- [ ] 23 (point available now): Feral Charge
+- [ ] 24: Predatory Strikes 1/3 (Lacerate requires level 25, Wowhead Forever; Predatory is the best filler: Cat 69.5 vs 67.6 dps, bear 29.1 vs 28.3)
+- [ ] 25: Lacerate (sim 2026-12-24, level 23 gear, vs Predatory Strikes 2/3: bear solo 39.3 vs 29.9 dps, boss threat 131 vs 79/s, Cat 67.7 vs 69.8)
+- [ ] 26-27: Predatory Strikes 3/3
+- [ ] 28-29: Blood Frenzy 2/2
+- [ ] 30: Leader of the Pack
+- [ ] 31-32: Natural Instinct 2/2
+- [ ] 33: Predatory Discipline
+- [ ] 34-38: Rend and Tear 5/5 (tank alternative: Natural Reaction 5/5, +10% dodge and rage on dodge)
+- [ ] 39: Shifting Power
+- [ ] 40: Primal Bite
+- [ ] 41-45: Heart of the Wild 5/5; 46-50: Naturalist 5/5
+- [ ] 51-55: Genesis 5/5; 56-57: Nature's Majesty 2/2; 58-59: Nature's Reach 2/2
 
 ## Forms (checked 2026-12-23, level 20)
 - [x] **Cat Form (20, quest):** pick up *The Great Cat Spirit* [98393] from Mathrengyl Bearwalker, Darnassus (35.4, 8.4) -> Dendrite Starblaze, Moonglade (56.2, 30.6) -> Avatar of Saeyleenan (43.9, 73.4; the Skyborne version, Night Elves go to the Great Cat Spirit) -> Stormrage Barrow Den, entrance (71.8, 61.9): click the cat statue just inside for a stealth blessing, then relics of the Claw, Fang and Silent Shadow -> Avatar -> Dendrite -> *To Darnassus* [98397] -> Mathrengyl teaches Cat Form, Claw, Prowl, Rip. Den has level 23 Restless Spirits; Questie also lists level 60 Territorial Terrans on the same map spots (above or inside the den: unknown). Sources: Questie, Warcraft Tavern Cat Form guide.
