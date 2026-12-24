@@ -58,7 +58,7 @@ Source: WoWSims Forever v1.0.131 (client data plus `docs/evidence/EV-0034`, `EV-
 - Bear Form is **+115% threat** (x2.15) on everything done in the form, Thorns included. Lost for new threat when out of the form.
 - **Faerie Fire works in Bear Form**: free, 6 s cooldown, 30 yd, flat threat of 2 x level x 2.15 (77 at level 18). None in Cat Form.
 - Damage multipliers on top of the form: Maul 1.2, Swipe 1.75 (never more than 3 targets), Lacerate 1.5 hit / 2.3 ticks, Primal Bite 2.1.
-- Rage gained is 5 threat per point x2.15 (Enrage's 30 rage = ~320 in total). Growl has an 8 s cooldown and no global cooldown.
+- Rage gained from abilities makes 5 threat per point, split between the enemies in combat; none if gained before the pull (EV-0044, measured on a warrior's Bloodrage). Rage from hits makes none extra. Enrage itself was never measured: the sim assumes x2.15 on all 30 rage = ~320 in total, but Bloodrage's instant part and Blood Frenzy read unscaled, so ~265 if Enrage's first 10 rage works that way. Best pressed just after the pull. Growl has an 8 s cooldown and no global cooldown.
 - Demoralizing Roar: no measured threat found.
 
 ## Druid Feral: level 60 sims (WoWSims Forever v1.0.131, 2026-12-23, `tools/feralsim.py`)
