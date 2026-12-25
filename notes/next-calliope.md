@@ -4,6 +4,14 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## Maraudon run (2026-12-25 18:20 snapshot: inside at Poison Falls, both outer wings cleared, 65 min after entering at 17:15)
+- [ ] **Before jumping down to the inner area:** *Legends of Maraudon* [7044] to Celebras the Redeemed (6,650 XP; both scepter parts in bags), then *The Scepter of Celebras* [7046] and wait for the ritual. The scepter starts later runs at Earth Song Falls.
+- [ ] *Corruption of Earth and Seed* [7065]: Princess Theradras, then Keeper Marandis, Nijel's Point 63.8, 10.7 (11,900 XP).
+- [ ] *Twisted Evils* [7028] is complete: Willow, Desolace 62.2, 39.6 (10,250 XP).
+- [ ] *The Pariah's Instructions* [7067] (10,650 XP): has the Fourth and Fifth gems and the Amulet of Spirits. The other three are outside the instance: Kolk 29.7, 60.5; Gelk 29.4, 56.9; Magra 35.8, 60.4 (Desolace coords). Turn in to the Centaur Pariah 50.4, 86.7.
+- [ ] *Vyletongue Corruption* [7041] (10,250 XP): 2/8, vial still empty. Pool is outside the instance, orange side (33.2, 65.7); vines are inside, orange wing.
+- [ ] *Shadowshard Fragments* [7070]: 0/10, outer caves on the purple side (~28, 54); 3,350 XP, turn in at Theramore.
+
 ## Now (2026-12-25 13:58 snapshot): Gadgetzan -> Stormwind, level 49 (134,851/141,200)
 - [ ] **Hand in Tanaris quests before leaving (24,400 XP; the first two reach level 50):** Gadgetzan, Chief Engineer Bilgewhizzle 52.5, 28.5: *WANTED: Caliph Scorpidsting*, *More Wastewander Justice*. Steamwheedle Port: *Pirate Hats Ahoy!* (66.6, 22.3), *Southsea Shakedown*, *WANTED: Andre Firebeard* (both 67.1, 23.9), *Stoley's Shipment* (67.1, 24.0); accept *Deliver to MacKinley* [2874].
 - [ ] Booty Bay on the way (Ratchet boat): *Rescue OOX-22/FE!* (28.4, 76.3; 4,850), *Deliver to MacKinley* (27.8, 77.1; 3,900), *I Know a Guy* (27.4, 74.1).
