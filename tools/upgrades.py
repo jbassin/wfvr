@@ -52,7 +52,13 @@ WEAPON_PROF = {0: "One-Handed Axes", 1: "Two-Handed Axes", 2: "Bows", 3: "Guns",
 SPEED_REF = {"twoHand": 3.3, "ranged": 2.8, "other": 2.4}  # ForeverLevelingBiS ns.SPEED_REF
 SNAP_STAT = {"Agility": "agi", "Stamina": "sta", "Strength": "str", "Intellect": "int", "Spirit": "spi",
              "Armor": "armor", "Spell Power": "splpwr", "Attack Power": "atkpwr",
-             "Ranged Attack Power": "rgdatkpwr", "Healing": "splheal"}
+             "Ranged Attack Power": "rgdatkpwr", "Spell Healing": "splheal", "Spell Damage": "spldmg",
+             "Mana Regeneration per 5 sec": "manargn", "Health Per 5 Sec.": "healthrgn",
+             **{f"{s} Damage": f"{s[:3].lower()}splpwr" for s in ("Arcane", "Fire", "Holy", "Nature", "Shadow")},
+             **{f"{s} Resistance": f"{s[:3].lower()}res" for s in ("Arcane", "Fire", "Holy", "Nature", "Shadow")},
+             "Frost Damage": "frosplpwr", "Frost Resistance": "frores"}
+# Hit and Block come as ratings; ForeverLevelingBiS's flat % for the item is used instead.
+SNAP_IGNORE = {"damage per second", "Hit", "Block"}
 STAT_LABEL = {"agi": "Agi", "sta": "Sta", "str": "Str", "int": "Int", "spi": "Spi", "armor": "Armor",
               "splpwr": "SpellPwr", "atkpwr": "AP", "rgdatkpwr": "RAP", "critPct": "% crit", "hitPct": "% hit",
               "spldmg": "SpellDmg", "splheal": "Heal", "manargn": "Mp5", "defrtng": "Def", "dodgePct": "% dodge"}
@@ -194,14 +200,29 @@ def score_range(fl, item, w, ref, offhand=False):
 SLOT_TEXT = {"Head": 1, "Neck": 2, "Shoulder": 3, "Shirt": 4, "Chest": 5, "Waist": 6, "Legs": 7, "Feet": 8,
              "Wrist": 9, "Hands": 10, "Finger": 11, "Trinket": 12, "One-Hand": 13, "Ranged": 15, "Back": 16,
              "Two-Hand": 17, "Robe": 20, "Main Hand": 21, "Off Hand": 22, "Held In Off-hand": 23, "Thrown": 25}
-EFFECTS = [  # Classic-style equip text -> stat key (ranged AP before AP so it isn't double counted)
-    (r"ranged attack power by (\d+)", "rgdatkpwr"),
-    (r"(?<!ranged )attack power by (\d+)", "atkpwr"),
-    (r"critical strike by (\d+)%", "critPct"),
-    (r"chance to hit by (\d+)%", "hitPct"),
-    (r"[Rr]estores (\d+) mana per 5 sec", "manargn"),
-    (r"damage and healing done by magical spells and effects by up to (\d+)", "splpwr"),
-]
+EFFECTS = [  # one tooltip line (matched from its start) -> stat key(s), one per captured number
+    (r"Equip: \+(\d+) Ranged Attack Power\.", ["rgdatkpwr"]),
+    (r"Equip: \+(\d+) Attack Power\.", ["atkpwr"]),  # not "... against Beasts"
+    (r"\+(\d+) Ranged Attack Power$", ["rgdatkpwr"]),
+    (r"Equip: Improves your chance to get a critical strike by ([\d.]+)%", ["critPct"]),
+    (r"Equip: Improves your chance to hit by ([\d.]+)%", ["hitPct"]),
+    (r"Equip: Increases your chance to Dodge an attack by ([\d.]+)%", ["dodgePct"]),
+    (r"Equip: Increases your chance to Block attacks with a shield by ([\d.]+)%", ["blockPct"]),
+    (r"Equip: Reduces chance to be Dodged or Parried by ([\d.]+)%", ["expPct"]),
+    (r"Equip: Increased Defense \+(\d+)", ["defrtng"]),
+    (r"Equip: Your spells pierce (\d+) Magical Resistance", ["splpen"]),
+    (r"(?:Equip: )?Restores \+?(\d+) mana per 5 sec", ["manargn"]),
+    (r"(?:Equip: )?Restores \+?(\d+) health per 5 sec", ["healthrgn"]),
+    (r"Equip: Increases damage and healing done by magical spells and effects by up to (\d+)", ["splpwr"]),
+    (r"Equip: Increases healing done by up to (\d+) and damage done by up to (\d+) for all magical", ["splheal", "spldmg"]),
+    (r"Equip: Increases healing done by magical spells and effects by up to (\d+)", ["splheal"]),
+    (r"Equip: Increases damage done by magical spells and effects by up to (\d+)", ["spldmg"]),
+    (r"\+(\d+) Armor$", ["armorbonus"]),
+    (r"(\d+) Block$", ["block"]),
+] + [(rf"Equip: Increases damage done by {s} spells and effects by up to (\d+)", [SNAP_STAT[f"{s} Damage"]])
+     for s in ("Arcane", "Fire", "Frost", "Holy", "Nature", "Shadow")
+] + [(rf"\+(\d+) {s} Resistance$", [SNAP_STAT[f"{s} Resistance"]])
+     for s in ("Arcane", "Fire", "Frost", "Holy", "Nature", "Shadow")]
 
 
 def from_tooltip(iid):
@@ -224,15 +245,17 @@ def from_tooltip(iid):
         slot = 14  # shield
     stats = {k[:3].lower() if k != "Intellect" else "int": v for k, v in (t.get("stats") or {}).items()}
     stats = {{"agi": "agi", "str": "str", "sta": "sta", "int": "int", "spi": "spi"}[k]: v for k, v in stats.items()}
-    if t.get("armor"):
-        stats["armor"] = t["armor"]
-    for line in t.get("effects") or []:
-        if not line.startswith("Equip:") or "when fighting" in line:
-            continue
-        for pat, key in EFFECTS:
-            mm = re.search(pat, line)
+    for line in (t.get("text") or "").split("\n"):
+        line = line.strip()
+        mm = re.match(r"(\d+) Armor$", line)
+        if mm:  # "+40 Armor" is bonus armor, handled by EFFECTS
+            stats["armor"] = int(mm.group(1))
+        for pat, keys in EFFECTS:
+            mm = re.match(pat, line)
             if mm:
-                stats[key] = stats.get(key, 0) + int(mm.group(1))
+                for key, v in zip(keys, mm.groups()):
+                    stats[key] = stats.get(key, 0) + (float(v) if "." in v else int(v))
+                break
     rec = {"name": t.get("name"), "slot": slot, "class": cls, "subclass": sub, "itemLevel": t.get("ilvl"),
            "reqLevel": t.get("req_level") or 0, "quality": {"poor": 0, "common": 1, "uncommon": 2, "rare": 3,
                                                              "epic": 4}.get(t.get("quality"), 1),
@@ -275,6 +298,12 @@ def current_item(fl, entry):
         for k, v in (base.get("stats") or {}).items():
             if k not in stats and k not in SNAP_STAT.values():
                 stats[k] = v
+        if stats.get("armor") and stats.get("armorbonus"):
+            stats["armor"] -= stats["armorbonus"]  # the game's Armor already includes the bonus
+        unknown = [k for k in snap if k not in SNAP_STAT and k not in SNAP_IGNORE and not k.startswith("ITEM_MOD_")]
+        if unknown:
+            print(f"warning: {base['name']}: stats not scored: {', '.join(unknown)} (add them to SNAP_STAT)",
+                  file=sys.stderr)
         base["stats"] = stats
         if not base.get("weapon") and snap.get("damage per second"):
             base["weapon"] = {"dps": snap["damage per second"]}
