@@ -66,7 +66,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
 - [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Holy uses Regal Mantle of Healing and Sorcerer Slippers of Healing instead (both bought).
 - [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
-- [ ] **Holy, best value on the AH (2026-12-25, fixed upgrades.py):** Dalewind Trousers [13008] ~1g 58s (+16.9), Stormcloth Shoulders [10038] ~2g (+15.6), Stormcloth Boots [10039] ~3g 27s (+20.6; was 1g 30s-1g 50s on 12-23/24, so wait for a dip).
+- [ ] **Holy, best value on the AH (2026-12-25, fixed upgrades.py):** Dalewind Trousers [13008] ~1g 58s (+16.9), Ghostweave Vest [14141] ~4g 71s (+16.1; was 6-7g most of the week), Stretched Footpads [287007] ~3g 54s (+14.9), Stonegaze Wand [282020] ~2g 15s (+11.1).
 - [x] **Holy extras:** Regal Mantle of Healing, Sorcerer Slippers of Healing and Vanadium Loop of Concentration (all in bags 2026-12-22).
 - **Both specs (from Zul'Farrak, 2026-12-22):** Magister Cowl replaces Red Mageweave Headband.
 - **Holy set:** Magister Cowl, Regal Mantle of Healing, Jumanza Grips (+14.6 over Prisoner Handwraps), Briny Sash, Black Mageweave Leggings, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut, Healer's Staff. **Shadow set:** Magister Cowl, Shadoweave Shoulders/Pants/Boots, Prisoner Handwraps, Sorcerer Sash of Magic, Purified Ring, Band of the Unicorn, Bloodspine Staff. Neck, back, chest, wrist and trinkets are shared.
