@@ -15,10 +15,18 @@ Skip unless a group forms while she's questing in the Barrens/Stonetalon; don't 
 - [ ] List as tank during the Barrens/Stonetalon steps. Drop it on leaving for Darkshore.
 - [ ] If a group forms: *Trouble at the Docks* [959] (Ratchet 63.1, 37.6), *Deviate Hides* [1486] and *Deviate Eradication* [1487] (cave above the entrance, 46.0, 35.7). Kill Mutanus for *The Glowing Shard* [6981].
 
+## Bags after Shadowfang Keep (2026-12-24 18:58 snapshot, level 24, Menethil Harbor)
+- [ ] Equip Fenrus' Hide (68 bear points; the +60 armor Burnished Cloak is 67-71, a tie, so keep that for tanking) and Courier's Wristguards (+19 over Bravo's Armbands). Murkdeep's bracers are no longer needed.
+- [ ] Vendor in Menethil (~1g 52s): Old Toolbox 50s, Iron Star 25s, Shimmering Stave 16s, Wolfmaster Cape 12s, Robes of Antiquity 11s, War Knife 10s, Inscribed Breastplate 8s, Bravo's Armbands, Windfelt Gloves, Smooth Pebbles, pearls, murloc scales, fish scales, hops, rough stone.
+- [ ] AH at the next city: Feathered Arrows, Exploding Shot, Wyvern Tailspike (~41s; vendor 31s), both Waylaid Crates, 5 Draught of Water Breathing (Aquatic Form covers it), Moss Agates, Shadowgems, wool, linen, coarse stone, Prospector's Cuffs (~15s).
+- [ ] Keep 6 Murloc Fins: *Murloc Poachers* [150] takes 8 (Dockmaster Baren, Lakeshire 22.6, 47.4; 1,550 XP). Bluegill murlocs for *Claws from the Deep* [279] drop them.
+- [ ] Hand in *Unrequited Love* [98461] (Hollee's Note): Tarrel Rockweaver, near Menethil.
+- [ ] Black Tome [276561] (soulbound, Shadowfang Keep): keep; its tooltip says to use it at the Ambermill Leyline Focus to make the Tome of Dalaran.
+
 ## Bag clear-out (2026-12-24 14:03 snapshot, level 22, Darkshore)
 57 of 76 normal slots used, but the 12-slot reagent bag is full, so mats spill into the normal bags.
-- [ ] Equip Bravo's Armbands (32 bear points vs ~18.5 for the enchanted Cracked Bracers). Ridgeback Bracers from Murkdeep (33 armor, +2 Sta, +2 Spi) are about the same.
-- [ ] Medium Armor Kit (+2 Sta, +16 armor) on Light Leather Pants, which have no enchant; the second on the Tunic of Westfall.
+- [x] Equip Bravo's Armbands (32 bear points vs ~18.5 for the enchanted Cracked Bracers). Ridgeback Bracers from Murkdeep (33 armor, +2 Sta, +2 Spi) are about the same.
+- [x] Medium Armor Kit (+2 Sta, +16 armor) on Light Leather Pants, which have no enchant; the second on the Tunic of Westfall.
 - [ ] Vendor in Auberdine: 9 greys, the spare green gear, Scroll: CWAL (~1g 12s in all). Not worth mailing to Calliope to disenchant (vendor price about equals the dust).
 - [ ] Waylaid Crate: Apprentice Herbs takes 10 Mageroyal or 10 Earthroot; Alliance turn-in Marcy Baker, Redridge (9.7, 70.9). Sells ~12-17s unfilled.
 - [ ] Cook 17 Boar Meat, 1 Wolf Meat and 4 Small Eggs (Mild Spices: Gorbold Steelhand, Auberdine 38.1, 41.2): all orange at Cooking 33.
