@@ -4,7 +4,16 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
-## Now: RestedXP, end of `46-46 Uldaman`
+## Now (2026-12-25 13:58 snapshot): Gadgetzan -> Stormwind, level 49 (134,851/141,200)
+- [ ] **Hand in Tanaris quests before leaving (24,400 XP; the first two reach level 50):** Gadgetzan, Chief Engineer Bilgewhizzle 52.5, 28.5: *WANTED: Caliph Scorpidsting*, *More Wastewander Justice*. Steamwheedle Port: *Pirate Hats Ahoy!* (66.6, 22.3), *Southsea Shakedown*, *WANTED: Andre Firebeard* (both 67.1, 23.9), *Stoley's Shipment* (67.1, 24.0); accept *Deliver to MacKinley* [2874].
+- [ ] Booty Bay on the way (Ratchet boat): *Rescue OOX-22/FE!* (28.4, 76.3; 4,850), *Deliver to MacKinley* (27.8, 77.1; 3,900), *I Know a Guy* (27.4, 74.1).
+- [ ] **Vendor (~15g 68s):** Spellshifter Rod, Searingscale Leggings, Siege Bow, Furious Falchion, Earthslag Shoulders, Chief Architect's Monocle, Gemshale Pauldrons, Blackveil Cape, Silksand Star, Imposing Boots, Pattern: Skulker's Leather Gauntlets, 4 Tough Scorpid patterns, Dark Iron Residue, Rockscale Cod, Flint and Tinder, Flask of Mojo.
+- [ ] **Disenchant:** Mystical Cape, Opulent Boots, Gaea's Slippers, Mistscape Gloves (dust goes to Lesser Mana Oil).
+- [ ] **AH:** Red Winter Clothes (before Winter Veil ends), 37 Moonberry Juice, 30 Mageweave, 10 Water Pouches, Relic Coffer Key, Pattern: Warden's Leather Shoes, Volatile Rum, wolf meat, Silk, Long Elegant Feather, FORGOT HOOF THUD; from the bank 2 Blue Pearls, 4 Shadowgems, 6 Small Lustrous Pearls.
+- [ ] **Bank:** 28 Power Crystals (until Un'Goro), Holy Spring Water, Wanted Notice, Fishing Pole, Wand of Eternal Light (until 52).
+- [ ] **Quest items complete but in the bank (the log shows them as 0/x):** take Snapshot of Gammerita (*The Super Snapper FX*, 4,400) and 15 Wildkin Feathers (*Favored of Elune?*, 4,200) to Rut'theran Village (55.4, 92.2), and 12 Vilebranch Totems (*Repurposed Totems*, 4,400) to Aerie Peak (14.4, 42.6), where *Skulk Rock Clean-up* and *The Altar of Zul* (4,400 each) are also ready.
+
+## RestedXP, end of `46-46 Uldaman`
 - **Guide:** `RestedXP Forever Dungeon Guide (A)` → `46-46 Uldaman`, step 50 (Uldaman run done, quests turned in through *Lore for a Price*). Next guide: `46-48 Feralas/Zul'Farrak`, then `48-49 Tanaris/Hinterlands`.
 - [ ] **Dalaran turn-ins (18,400 XP), the guide's next stop: fly to Southshore.** *The Coldbringer's Eye* [96773] (6,900) to Archmage Lan'dalock, Alterac 15.3, 73.9, and *Vengeance of the Highborne* [96771] (11,500) to Ranath Nightstride, 17.8, 66.0.
 - [ ] There, pick up *The Witch Doctor's Head* [96770] and *The Dragon's Journal* [96772] from Lan'dalock (the guide says to).
@@ -13,7 +22,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 ### Other finished quests to hand in when passing
 - [ ] Tanaris, optional: *Cuergo's Gold* [2882], from Cuergo's Treasure Map (in bags 2026-12-25; RXP has no step for it). Best right after *Scrimshank's Surveying Gear* in the Gaping Chasm: ~6 min run each way to the south beach. Search the Inconspicuous Landmark (one of 50.7, 90.8 / 52.2, 94.4 / 53.1, 95.9 / 54.1, 93.0 / 54.5, 95.1 / 55.6, 92.3); ~5 pirates (44-45) spawn together, one drops the chest key. Or sell the map (~2g 25s on the AH 12-24, unbound until the quest is started: unverified).
 - RXP's "don't start the quest yet" in Lost Rigger Cove means **Ship Schedule** [9250] (from Pirate's Footlockers), not the map. It's used at the Steamwheedle Port turn-ins. Not in bags 2026-12-25.
-- [ ] Tanaris: *Tran'rek* [2864] (Gadgetzan 51.6, 26.8), *Stoley's Debt* [2872] (67.1, 24.0), *Shipping and Handling* [95296] (67.6, 23.1). Little XP, but each has a follow-up.
+- [x] Tanaris: *Tran'rek*, *Stoley's Debt*, *Shipping and Handling* (done, 2026-12-25).
 - [ ] Feathermoon, Feralas: *From Port to Port* [95219] (31.0, 43.1).
 - [ ] Shen'dralas: *Tattered Journal* [93644], 3,900 XP (Mordent Evenshade 35.2, 46.6).
 - [ ] Booty Bay: *I Know a Guy* [95295] (27.4, 74.1; follow-up *Get the Goods*).
@@ -53,7 +62,6 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - **Both specs (from Zul'Farrak, 2026-12-22):** Magister Cowl replaces Red Mageweave Headband.
 - **Holy set:** Magister Cowl, Regal Mantle of Healing, Jumanza Grips (+14.6 over Prisoner Handwraps), Briny Sash, Black Mageweave Leggings, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut, Healer's Staff. **Shadow set:** Magister Cowl, Shadoweave Shoulders/Pants/Boots, Prisoner Handwraps, Sorcerer Sash of Magic, Purified Ring, Band of the Unicorn, Bloodspine Staff. Neck, back, chest, wrist and trinkets are shared.
 - [ ] Re-save both Equipment Manager sets with the Cowl (both) and Jumanza Grips (Holy). The snapshot doesn't record what the sets contain.
-- [ ] **Still to sell (snapshot 2026-12-23 11:08), all on 24h auctions:** Red Winter Clothes (~1g 79s, before Winter Veil ends), 38 Moonberry Juice (~2s 70c each), Pattern: Warden's Leather Shoes (~20s; expired once on an 8h auction), 2 Blue Pearls from the bank (~24s each, normally ~16s). Vendor: 25 Rockscale Cod, Flint and Tinder. Sold 2026-12-22/23: Witchfury, 21 Mageweave, 18 Silk, Scroll of Agility III, Waylaid Crate: Expert Ingots.
 - [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
@@ -81,8 +89,6 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 ## Side quests / misc
 - **BRD, first partial run (2026-12-23, level 48-49):** Gerstahn, Roccor, Grebmar, Ring of Law, Loregrain, Stilgiss, Fineous and Incendius down (encounter IDs matched to names by loot and order). She went in with no BRD quests in her log.
   - [ ] Level 52: equip Wand of Eternal Light [22254] (+19.5 Holy, +1.2 Shadow over Neophyte's Wand). Don't vendor it.
-  - [ ] Vendor: Earthslag Shoulders, Searingscale Leggings, Blackveil Cape, Siege Bow, Primed Musket, the white armor and the greys (vendor beats a ~66s Small Brilliant Shard). Chief Architect's Monocle scores below Magister Cowl in both specs.
-  - [ ] AH: Relic Coffer Key (~38s), Runecloth, mage scrolls.
 - [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
 - 14 Gorilla Fangs (10 in bags, 4 in bank) are for *Stranglethorn Fever* [349] (STV 35.3, 60.4); XP and amount needed unknown.
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
