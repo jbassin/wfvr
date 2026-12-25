@@ -11,6 +11,8 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] **Zul'Farrak:** *Tiara of the Deep* [2846] (12,100 XP; drops from Hydromancer Velratha, turn in to Tabetha, Dustwallow 46.1, 57.1). The guide also picks up Tanaris quests for it first.
 
 ### Other finished quests to hand in when passing
+- [ ] Tanaris, optional: *Cuergo's Gold* [2882], from Cuergo's Treasure Map (in bags 2026-12-25; RXP has no step for it). Best right after *Scrimshank's Surveying Gear* in the Gaping Chasm: ~6 min run each way to the south beach. Search the Inconspicuous Landmark (one of 50.7, 90.8 / 52.2, 94.4 / 53.1, 95.9 / 54.1, 93.0 / 54.5, 95.1 / 55.6, 92.3); ~5 pirates (44-45) spawn together, one drops the chest key. Or sell the map (~2g 25s on the AH 12-24, unbound until the quest is started: unverified).
+- RXP's "don't start the quest yet" in Lost Rigger Cove means **Ship Schedule** [9250] (from Pirate's Footlockers), not the map. It's used at the Steamwheedle Port turn-ins. Not in bags 2026-12-25.
 - [ ] Tanaris: *Tran'rek* [2864] (Gadgetzan 51.6, 26.8), *Stoley's Debt* [2872] (67.1, 24.0), *Shipping and Handling* [95296] (67.6, 23.1). Little XP, but each has a follow-up.
 - [ ] Feathermoon, Feralas: *From Port to Port* [95219] (31.0, 43.1).
 - [ ] Shen'dralas: *Tattered Journal* [93644], 3,900 XP (Mordent Evenshade 35.2, 46.6).
