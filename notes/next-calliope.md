@@ -6,7 +6,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 
 ## Maraudon run (2026-12-25 18:20 snapshot: inside at Poison Falls, both outer wings cleared, 65 min after entering at 17:15)
 - [ ] **Before jumping down to the inner area:** *Legends of Maraudon* [7044] to Celebras the Redeemed (6,650 XP; both scepter parts in bags), then *The Scepter of Celebras* [7046] and wait for the ritual. The scepter starts later runs at Earth Song Falls.
-- [ ] *Corruption of Earth and Seed* [7065]: Princess Theradras, then Keeper Marandis, Nijel's Point 63.8, 10.7 (11,900 XP).
+- [ ] *Corruption of Earth and Seed* [7065]: Princess Theradras, then Keeper Marandis, Nijel's Point 63.8, 10.7 (11,900 XP). **Take the Resurgence Rod** [17743]: +112 healing, 11 mp5, against Healer's Staff's +67 healing, 5 mp5, 12 Sta. Keep Bloodspine Staff for Shadow (46 spell power vs 37).
 - [ ] *Twisted Evils* [7028] is complete: Willow, Desolace 62.2, 39.6 (10,250 XP).
 - [ ] *The Pariah's Instructions* [7067] (10,650 XP): has the Fourth and Fifth gems and the Amulet of Spirits. The other three are outside the instance: Kolk 29.7, 60.5; Gelk 29.4, 56.9; Magra 35.8, 60.4 (Desolace coords). Turn in to the Centaur Pariah 50.4, 86.7.
 - [ ] *Vyletongue Corruption* [7041] (10,250 XP): 2/8, vial still empty. Pool is outside the instance, orange side (33.2, 65.7); vines are inside, orange wing.
