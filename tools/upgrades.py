@@ -243,13 +243,17 @@ def from_tooltip(iid):
     sub = int(m.group(3)) if m.group(3) else 0
     if cls == 4 and sub == 6:
         slot = 14  # shield
-    stats = {k[:3].lower() if k != "Intellect" else "int": v for k, v in (t.get("stats") or {}).items()}
-    stats = {{"agi": "agi", "str": "str", "sta": "sta", "int": "int", "spi": "spi"}[k]: v for k, v in stats.items()}
+    stats = {}
     for line in (t.get("text") or "").split("\n"):
         line = line.strip()
         mm = re.match(r"(\d+) Armor$", line)
         if mm:  # "+40 Armor" is bonus armor, handled by EFFECTS
             stats["armor"] = int(mm.group(1))
+        # whole lines only: "(3) Set : +10 Spirit." is a set bonus, not a stat on the item
+        mm = re.match(r"([+-]\d+) (Agility|Strength|Stamina|Intellect|Spirit)$", line)
+        if mm:
+            key = SNAP_STAT[mm.group(2)]
+            stats[key] = stats.get(key, 0) + int(mm.group(1))
         for pat, keys in EFFECTS:
             mm = re.match(pat, line)
             if mm:
