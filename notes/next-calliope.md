@@ -64,14 +64,14 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
 - [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Holy uses Regal Mantle of Healing and Sorcerer Slippers of Healing instead (both bought).
 - [x] **Holy, legs:** Black Mageweave Leggings (bought 2026-12-22; wear Shadoweave Pants for Shadow). (Dalewind Trousers [13008] ~1g 95s is better: +25 Spi, +9 Int). Shadoweave Pants give Holy no healing.
-- [ ] **Holy, best value on the AH (2026-12-25, fixed upgrades.py):** Dalewind Trousers [13008] ~1g 58s (+16.9), Ghostweave Vest [14141] ~4g 71s (+16.1, and Shadow +10.1, so wear it in both; was 6-7g most of the week), Stretched Footpads [287007] ~3g 54s (+14.9), Stonegaze Wand [282020] ~2g 15s (+11.1).
-- [ ] **Enchant the Resurgence Rod with Insight** (Holy +64.7, not the Bloodspine Staff: worth nothing to Shadow). Formula bought 2026-12-25 20:26 (45 Favor, 20 left): learn it, then cast. Mats ~4g 68s: 10 Strange Dust, 4 Large Glimmering Shard, 4 Greater Astral Essence, 4 Pyrite, 4 Frilled Lichen.
-- [ ] **Bracers:** Formula: Enchant Bracer - Greater Spirit [11204], 60s on the AH, ~64s of mats (+9.6 Holy). Lesser Healing Power [249489] is better (+14.6, 25s of mats) but needs Honored with the Gelkis (Molkar, Desolace 35.7, 92.2, 15 totems): *Carved Centaur Totems* [93224] from Captain Pentigast, Nijel's Point 66.7, 10.9 (5 totems) -> *Buying Friendship: Gelkis* [93227] (~3,000 rep) -> *Economic Warfare* ~6 times (5 totems, 750 rep each). ~50 totems, ~2g 45s at 4s 87c. Ruins Magram reputation. Rep numbers from RankedBoost, unverified.
-- [ ] **Kits, both specs:** Mystic Thick Armor Kit [252462], ~49s each (+5 spell power). Holy: Dalewind Trousers, Stretched Footpads, Jumanza Grips. Shadow: Shadoweave Pants, Shadoweave Boots, Prisoner Handwraps. Shared: Ghostweave Vest (kit is 5.0 Holy / 5.0 Shadow, +8 Stamina 5.5 / 1.4).
+- [x] Dalewind Trousers, Ghostweave Vest (both specs), Stretched Footpads, Stonegaze Wand bought 2026-12-25.
+- [x] Insight on the Resurgence Rod (snapshot 2026-12-25 20:49).
+- [x] Bracers, both specs: Bloodband Bracers with Greater Spirit (+7), 2026-12-25. Optional upgrade: Lesser Healing Power [249489] (+5 more for Holy) needs Honored with the Gelkis (~50 Carved Centaur Totems, ~2g 45s; ruins Magram reputation; numbers from RankedBoost, unverified).
+- [x] Mystic Thick Armor Kits on all 7 pieces (both specs), 2026-12-25.
 - [x] **Holy extras:** Regal Mantle of Healing, Sorcerer Slippers of Healing and Vanadium Loop of Concentration (all in bags 2026-12-22).
 - **Both specs (from Zul'Farrak, 2026-12-22):** Magister Cowl replaces Red Mageweave Headband.
 - **Holy set:** Magister Cowl, Regal Mantle of Healing, Jumanza Grips (+14.6 over Prisoner Handwraps), Briny Sash, Black Mageweave Leggings, Sorcerer Slippers of Healing, Vanadium Loop of Concentration, Electrocutioner Lagnut, Healer's Staff. **Shadow set:** Magister Cowl, Shadoweave Shoulders/Pants/Boots, Prisoner Handwraps, Sorcerer Sash of Magic, Purified Ring, Band of the Unicorn, Bloodspine Staff. Neck, back, chest, wrist and trinkets are shared.
-- [ ] Re-save both Equipment Manager sets with the Cowl (both) and Jumanza Grips (Holy). The snapshot doesn't record what the sets contain.
+- [x] Both Equipment Manager sets saved with the new gear (checked in the snapshot 2026-12-25; it records set contents now).
 - [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
 - Don't buy Green Lens [10504]: it needs Engineering.
 - Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
