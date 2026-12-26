@@ -60,6 +60,14 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
   - [ ] Action bars: each spec has its own. Leave EllesmereUI's "Sync Action Bars" off. Known Forever bug: bars can blank on a spec switch or relog (Blizzard said fixed ~2026-11-16, but players still reported it to 12-17). Test with a switch both ways and a relog before filling the Holy bars; Spec Keeper (CurseForge, not reviewed) backs bars up if it happens. **Happened 2026-12-22:** a spec switch messed up a bar and it was fixed by hand; spells moved and duplicated. The 19:14 Shadow snapshot had Silence in slots 61, 67 and 70 (61 was Greater Heal, 70 was Smite before dual spec), which fits the known bug of the game pushing talent spells onto bars. EllesmereUI's saved settings (17:52) had Sync Action Bars and Populate off; only its spell uprank option was on, and that only swaps a spell for a higher rank of itself. Both specs' bars are saved in SpecGear (copy in `data/backups/calliope-SpecGear-2026-12-22-2113.lua`). To do: `/reload`, `/specgear restore` in Shadow, then switch both ways to check that SpecGear 0.3.0 undoes the extra buttons by itself.
 
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
+**AH list, 2026-12-26 evening (136g; gains are ForeverLevelingBiS points against each spec's own set, before enchants):**
+- [ ] Devout Bracers [16697] ~2g 25s, both specs (Holy +22.5, Shadow +3.2). Recast Greater Spirit on them (1 Lesser Nether Essence + 1 Vision Dust, ~63s).
+- [ ] Eye of Adaegus [5266] ~2g, Holy: replaces Vanadium Loop (+4.5, +9.4 at 55). Unique.
+- [ ] Optional: Cassandra's Grace [13102] ~7g 25s, Holy head (+10.6, +18.8 at 55). Band of the Unicorn [7553], a second one with +13 spell power, ~1g 85s, Shadow (+3.1 over Purified Ring).
+- [ ] **At 53:** Ghostweave Pants [14144] ~5g (3g on 12-25), both specs (Shadow +13.4, Holy +9.7), and Dreadmist Belt [16702] ~2g 19s, both specs (Shadow +6.8, Holy +7.8). Mystic Thick Armor Kit for the pants (~48s).
+- Wait on Earthenweave Mantle [254119] for Holy (+17.7): 7g today, 2g 55s on 12-24 and 12-25.
+- Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
+
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
 - [x] **Shadow:** Shadoweave Shoulders and Shadoweave Boots (worn 2026-12-22). Holy uses Regal Mantle of Healing and Sorcerer Slippers of Healing instead (both bought).
@@ -102,7 +110,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
   - [ ] **Before the next BRD run, pick up (~30,000 XP, mostly Classic Era numbers):** Burning Steppes, Morgan's Vigil: *Overmaster Pyron* [4262] (85.4, 70.1; 5,100; he's outside the instance) then *Incendius!* [4263] (5,800), *The Good Stuff* [4286] (84.6, 68.7; 5,800). Flame Crest: *The Heart of the Mountain* [4123] (65.2, 23.9; 5,650), *Ribbly Screwspigot* [4136] (66.1, 21.9; 2,650; may need *Yuka Screwspigot* [4324] from Steamwheedle Port first). Kharanos: *Hurley Blackbreath* [4126] (46.8, 52.4; 5,650).
   - [ ] *Dark Iron Legacy* [3801] is complete: hand in to Franclorn Forgewright (Blackrock Mountain), take [3802] (Fineous Darkvire; 5,100 XP and the Shadowforge Key).
   - [ ] *The Love Potion* [4201] (10,900 XP per the quest log): 4 Gromsblood (AH ~26s each), 10 Giant Silver Vein (giants in Azshara, not on the AH), fill Nagmara's Vial, then back to Nagmara inside BRD.
-  - [ ] **Level 55: Emperor's Seal of the Owl replaces Vanadium Loop in the Holy set** (with level 55 weights: 23.4 against 17.8; Electrocutioner Lagnut stays at 24.5). Nothing for Shadow (10.2 against Purified Ring 9.8). Keep it, it's soulbound.
+  - Emperor's Seal of the Owl (needs 55): a Holy ring only if she skips Eye of Adaegus (at 55: Eye 27.2, Lagnut 24.5, Seal 23.4, Vanadium Loop 17.8). Nothing for Shadow.
   - [x] Kindling Stave is saved in the Shadow set (snapshot 2026-12-26).
   - [ ] Level 52: equip Wand of Eternal Light [22254], in the bank 2026-12-26: Holy 20.7 against Stonegaze Wand's 11.1, Shadow +1.2 over Neophyte's Wand. Save it into both sets. Don't vendor it.
 - [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
