@@ -44,6 +44,7 @@ tools/char.py tree [search]   # FULL talent tree incl. untaken nodes, with Forev
 tools/char.py abilities [search]  # my spellbook with Forever's spell descriptions + IDs
 tools/char.py rewards [quest] # reward choices for quests in my log (with CAN'T USE flags)
 tools/char.py macros | addons
+tools/char.py meter           # last dungeon: damage/healing/deaths per player, and per long fight
 tools/char.py api [search]    # every C_* namespace/function in Forever's client (find Legacy/Camping APIs)
 tools/char.py all
 tools/char.py json [section]  # raw data

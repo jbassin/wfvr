@@ -5,7 +5,8 @@ Usage:
   tools/char.py                  # summary (basics, location, stats, gear)
   tools/char.py binds [search]   # key bindings (defaults included), e.g. `binds pet`
   tools/char.py <section> ...    # gear, stats, bags, bank, talents, skills,
-                                 # rep, quests, spells, pet, buffs, location, cvars, sets, all
+                                 # rep, quests, spells, pet, buffs, location, cvars, sets, all,
+                                 # meter (damage/healing per player, last dungeon)
   tools/char.py json [section]   # raw JSON
   tools/char.py --char Name ...  # pick a character (default: last captured; or set WOW_CHAR=Name)
   tools/char.py chars            # list captured characters
@@ -660,6 +661,32 @@ def show_legacy(s, search=None):
             print(f"  - [{cm}] {x.get('desc')}{prog}")
 
 
+def show_meter(s):
+    m = s.get("dungeonMeter") or {}
+    if not m.get("overall"):
+        print("## Dungeon meter\n- nothing recorded yet (captured after each fight inside a dungeon or raid)")
+        return
+    secs = m.get("seconds") or 0
+    print(f"## Dungeon meter: {m.get('instance')} (captured {m.get('at')}; {secs / 60:.0f}m in combat since the meter was last reset)")
+
+    def rows(sources):
+        total = sum(c.get("total") or 0 for c in sources) or 1
+        for c in sorted(sources, key=lambda c: -(c.get("total") or 0)):
+            amount, me = c.get("total") or 0, " <- me" if c.get("me") else ""
+            yield f"{c.get('name')} ({c.get('class')}): {amount:,.0f} ({amount / total:.0%}, {c.get('perSecond') or 0:,.0f}/s){me}"
+
+    for kind in ("damage", "healing", "damageTaken", "interrupts", "dispels", "deaths"):
+        if m["overall"].get(kind):
+            print(f"### {kind}")
+            for r in rows(m["overall"][kind]):
+                print(f"- {r}")
+    for f in m.get("fights") or []:
+        print(f"### Fight: {f.get('name')} ({f.get('seconds') or 0:.0f}s)")
+        for kind in ("damage", "healing"):
+            if f.get(kind):
+                print(f"- {kind}: " + "; ".join(rows(f[kind])))
+
+
 SECTIONS = {
     "basics": show_basics, "location": show_location, "stats": show_stats, "gear": show_gear,
     "bags": show_bags, "bank": lambda s: show_bags(s, "bank"), "talents": show_talents,
@@ -667,7 +694,7 @@ SECTIONS = {
     "pet": show_pet, "buffs": show_buffs, "binds": show_binds,
     "prof": show_prof, "tradeskills": show_tradeskills, "bars": show_bars, "sets": show_sets, "misc": show_misc, "cvars": show_cvars,
     "tree": show_tree, "abilities": show_abilities, "rewards": show_rewards, "macros": show_macros, "addons": show_addons,
-    "legacy": show_legacy,
+    "legacy": show_legacy, "meter": show_meter,
 }
 JSON_KEYS = {"gear": "equipment", "rep": "reputation", "legacy": "legacyChallenges", "sets": "gearSets"}
 

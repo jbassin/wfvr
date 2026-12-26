@@ -1174,6 +1174,49 @@ local function captureNamespaces()
   return out
 end
 
+-- The game's own damage meter, per player, for the last dungeon/raid. Read only inside an instance
+-- and out of combat (Forever hides the numbers in combat); elsewhere this returns {} so the driver
+-- keeps the last run's numbers. "Overall" covers everything since the meter was last reset.
+local METER_TYPES = { damage = 0, healing = 2, interrupts = 5, dispels = 6, damageTaken = 7, deaths = 9 } -- Enum.DamageMeterType
+local METER_MIN_FIGHT, METER_MAX_FIGHTS = 30, 25 -- seconds; fights kept
+local function meterSources(session)
+  local out = {}
+  local function plain(v)
+    if issecretvalue and issecretvalue(v) then return nil end
+    return v
+  end
+  for _, c in ipairs(type(session) == "table" and session.combatSources or {}) do
+    table.insert(out, { name = plain(c.name), class = plain(c.classFilename), me = plain(c.isLocalPlayer) or nil,
+      total = plain(c.totalAmount), perSecond = plain(c.amountPerSecond) })
+  end
+  return out
+end
+local function captureDungeonMeter()
+  local D = C_DamageMeter
+  local inside, kind = try(IsInInstance)
+  if not D or not inside or (kind ~= "party" and kind ~= "raid") or InCombatLockdown() then return {} end
+  local out = { overall = {}, fights = {} }
+  for name, id in pairs(METER_TYPES) do
+    local list = meterSources(try(D.GetCombatSessionFromType, 0, id)) -- 0 = Overall
+    if #list > 0 then out.overall[name] = list end
+  end
+  if not next(out.overall) then return {} end
+  out.instance = try(GetInstanceInfo)
+  out.at = date("%Y-%m-%d %H:%M:%S")
+  out.seconds = try(D.GetSessionDurationSeconds, 0)
+  local long = {}
+  for _, a in ipairs(try(D.GetAvailableCombatSessions) or {}) do
+    if (a.durationSeconds or 0) >= METER_MIN_FIGHT then table.insert(long, a) end
+  end
+  for i = math.max(1, #long - METER_MAX_FIGHTS + 1), #long do
+    local a = long[i]
+    table.insert(out.fights, { name = a.name, seconds = a.durationSeconds,
+      damage = meterSources(try(D.GetCombatSessionFromID, a.sessionID, METER_TYPES.damage)),
+      healing = meterSources(try(D.GetCombatSessionFromID, a.sessionID, METER_TYPES.healing)) })
+  end
+  return out
+end
+
 ---------------------------------------------------------------- driver
 
 local function section(name, f)
@@ -1225,6 +1268,7 @@ local SECTIONS = {
   { "addons", captureAddons },
   { "bindings", captureBindings },
   { "legacyChallenges", captureLegacyChallenges },
+  { "dungeonMeter", captureDungeonMeter },
 }
 
 -- Some APIs return nothing during logout; keep the last good value instead of
@@ -1669,7 +1713,7 @@ end
 
 local f = CreateFrame("Frame")
 -- pcall each: registering an event this client doesn't know throws and would abort the file
-for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED", "BAG_UPDATE_DELAYED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE" }) do
+for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED", "BAG_UPDATE_DELAYED", "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "TRADE_SKILL_SHOW", "TAXIMAP_OPENED", "TRADE_SKILL_LIST_UPDATE", "TRADE_SKILL_UPDATE", "PLAYER_REGEN_ENABLED" }) do
   if not pcall(f.RegisterEvent, f, ev) then
     ClaudeSnapshotDB._badEvents = ClaudeSnapshotDB._badEvents or {}
     ClaudeSnapshotDB._badEvents[ev] = true
@@ -1711,6 +1755,15 @@ f:SetScript("OnEvent", function(_, event)
         if not InCombatLockdown() then capture("periodic") end
       end)
     end
+  elseif event == "PLAYER_REGEN_ENABLED" then
+    -- after each fight, so the last boss is recorded even when leaving straight away
+    C_Timer.After(2, function()
+      local snap, m = ClaudeSnapshotDB[charKey()], section("dungeonMeter", captureDungeonMeter)
+      if snap and not isEmpty(m) and not m._error then
+        snap.dungeonMeter = m
+        if snap.sectionAge then snap.sectionAge.dungeonMeter = m.at end
+      end
+    end)
   elseif event == "PLAYER_LEVEL_UP" then
     C_Timer.After(2, function() capture("levelup") end)
   elseif event == "PLAYER_LOGOUT" then

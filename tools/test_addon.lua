@@ -261,6 +261,32 @@ assert(#gs[1].items == 2 and gs[1].items[2].id == 18083, "gear set items")
 C_EquipmentSet.GetEquipmentSetIDs = function() return {} end
 SlashCmdList.CLAUDESNAP("noreload")
 assert(ClaudeSnapshotDB[ClaudeSnapshotDB._last].gearSets[1].name == "Holy", "lost gear sets kept")
+-- dungeon meter: read after a fight inside an instance, kept after leaving, skipped in combat
+local meterAmount, meterInside, meterCombat = 900, true, false
+local realCombat = InCombatLockdown
+InCombatLockdown = function() return meterCombat end
+IsInInstance = function() return meterInside, meterInside and "party" or "none" end
+GetInstanceInfo = function() return "Blackrock Depths", "party" end
+local function meterSession(_, kind)
+  if kind ~= 0 and kind ~= 2 then return { combatSources = {} } end
+  return { combatSources = { { name = "Calliope", classFilename = "PRIEST", isLocalPlayer = true, totalAmount = meterAmount, amountPerSecond = 9 } } }
+end
+C_DamageMeter = { GetCombatSessionFromType = meterSession, GetCombatSessionFromID = meterSession,
+  GetSessionDurationSeconds = function() return 100 end,
+  GetAvailableCombatSessions = function() return { { sessionID = 1, name = "Trash", durationSeconds = 5 }, { sessionID = 2, name = "Magmus", durationSeconds = 60 } } end }
+local function meter() return ClaudeSnapshotDB[ClaudeSnapshotDB._last].dungeonMeter end
+handlers(nil, "PLAYER_REGEN_ENABLED")
+assert(meter().instance == "Blackrock Depths" and meter().overall.damage[1].total == 900, "dungeon meter capture")
+assert(meter().overall.damage[1].me and not meter().overall.deaths, "dungeon meter sources")
+assert(#meter().fights == 1 and meter().fights[1].name == "Magmus" and #meter().fights[1].healing == 1, "dungeon meter fights")
+meterAmount, meterCombat = 5, true
+SlashCmdList.CLAUDESNAP("noreload")
+assert(meter().overall.damage[1].total == 900, "dungeon meter not read in combat")
+meterCombat, meterInside = false, false
+SlashCmdList.CLAUDESNAP("noreload")
+handlers(nil, "PLAYER_REGEN_ENABLED")
+assert(meter().overall.damage[1].total == 900, "dungeon meter kept after leaving")
+InCombatLockdown, C_DamageMeter = realCombat, nil
 -- /ah command: Syndicator cache + Auctionator posting history
 local realPrint = print
 local ahOut = {}
