@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import char  # noqa: E402
 import frdata  # noqa: E402
-from db import connect, money, SCAN_DAY_0  # noqa: E402, suffix_prices
+from db import connect, money, SCAN_DAY_0, suffix_prices  # noqa: E402
 
 FLBIS = os.path.join(build_db.ADDONS, "ForeverLevelingBiS")
 CACHE = os.path.join(build_db.ROOT, "data", "flbis.json")
