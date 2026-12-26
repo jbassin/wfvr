@@ -67,7 +67,9 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] **At 53:** wear Ghostweave Pants and Dreadmist Belt in both sets (both bought 12-26, in bags; Shadow +13.4 and +6.8, Holy +9.7 and +7.8). Put a Mystic Thick Armor Kit [252462] on the pants (buy 1).
 - Wait on Earthenweave Mantle [254119] for Holy (+17.7): 7g today, 2g 55s on 12-24 and 12-25.
 - [ ] **Save the sets again:** Shadow with Devout Bracers and both Bands of the Unicorn; Holy with Cassandra's Grace, Arachnidian Pauldrons, Devout Bracers and Eye of Adaegus (instead of Vanadium Loop).
-- [ ] Optional, Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow) until Revelation (+7, 45 Merchant's Favor from Alynsia in Redridge, 20 on 12-26; ~5g 42s of mats).
+- [ ] Optional, Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow).
+- **Skip Enchant Weapon - Revelation:** it only triggers from, and only helps, non-periodic spells. Under 1% of her damage at 52 is that (Mind Flay and Shadow Word: Pain do ~96%; no Mind Blast). The addon's +7 assumes a level 60 rotation. Worth another look only if she starts using Mind Blast. For Holy, Insight is better (71 against 41).
+- [ ] *You're Hired!* [100360] (1/3): two more filled crates to Marcy Baker, Redridge 9.7, 70.9. Cheapest on 12-26: Waylaid Crate: Expert Textiles (3s) + 20 Heavy Leather (54s), or Flowering Expert Herbs (~1c) + 10 Firebloom (60s). An Expert crate paid 15 Merchant's Favor on 12-25 (she has 20).
 - Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
 - Shadow Wrath belts (+26 to +29): 15-40g, only ~5 points over Dreadmist Belt (20.8, ~2g 19s at 53). Skip while leveling unless one shows up under ~8g. Celestial Belt of Magic (+21, both specs) is 8g.
 - [x] Holy shoulders: Arachnidian Pauldrons of Healing [14296] 3g 20s (1 up on 12-26; +37 healing, +8 over Regal Mantle).
