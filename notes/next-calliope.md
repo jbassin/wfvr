@@ -101,6 +101,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
   - [ ] Level 52: equip Wand of Eternal Light [22254] (+19.5 Holy, +1.2 Shadow over Neophyte's Wand). Don't vendor it.
 - [ ] **Quests she already holds the items for** (not in the log, no record of having done them): *Crystals of Power* [4284] (7 of each Power Crystal; J.D. Collie, Un'Goro 41.9, 2.7; 5,250 XP), *Troll Necklace Bounty* [2880] (5 necklaces; Fraggar Thundermantle, Aerie Peak 14.8, 44.6; 3,900 XP), *Sweet Amber* [48] (Holy Spring Water; Grimbooze Thunderbrew, Westfall 44.6, 80.2; 3,750 XP).
 - 14 Gorilla Fangs (10 in bags, 4 in bank) are for *Stranglethorn Fever* [349] (STV 35.3, 60.4); XP and amount needed unknown.
+- [ ] **Cloth donations in Ironforge, optional (RXP `52-52 Western Plaguelands` lists them because it starts in Ironforge; nothing in the Plaguelands needs them).** 60 each of Wool, Silk, Mageweave, Runecloth per faction: ~12,200 XP + reputation each (XP is Classic Era data). Mistina Steelshield (Ironforge, 43.2, 31.6) and Bubulo Acerbus (Gnomeregan, 74.1, 48.2). On 2026-12-26 she had 53 Mageweave, 25 Runecloth (bank), 2 Silk; buying the rest is ~3g 90s for one faction, ~12g for both.
 - [ ] **Camping 101: Fishing [97920]** (needs Fishing 20; Fishing Pole is in Bag 0).
 
 ## Nameplate colors
