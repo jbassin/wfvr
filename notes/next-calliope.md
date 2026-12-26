@@ -38,7 +38,7 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - *Timbermaw Ally* [8460] (Felwood), *Whiskey Slim's Lost Grog* [580], *Rhapsody's Kalimdor Kocktail* [1452], *Badlands Reagent Run* [2500] (only 1,500 XP now).
 
 ## Professions
-- [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 13:25** at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
+- [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 12:25** (the client's cooldown is 95 h, not 96) at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
   - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
 - **Fiery Weapon: learned.** ~1g 94s of mats per cast, a sure point until ~291. Casting it for people who bring their own mats gives free points.
 - [ ] **Enchanting 268 -> 300 with oils: ~39g up front, ~17g after selling them** (prices 2026-12-22 evening, Working Overtime counted; expected values). Replaces the Greater Stamina plan (now ~45g with nothing to sell; the Boots formula is up to 3g 40s).
