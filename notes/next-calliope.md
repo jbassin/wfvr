@@ -61,13 +61,13 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
 **AH list, 2026-12-26 evening (136g; gains are ForeverLevelingBiS points against each spec's own set, before enchants):**
-- [x] (bought 12-26, not enchanted yet) Devout Bracers [16697] ~2g 25s, both specs (Holy +22.5, Shadow +3.2). Recast Greater Spirit on them (1 Lesser Nether Essence + 1 Vision Dust; both in the bank, split a Greater Nether Essence).
+- [x] Devout Bracers [16697] ~2g 25s, both specs (Holy +22.5, Shadow +3.2). Recast Greater Spirit on them (1 Lesser Nether Essence + 1 Vision Dust; both in the bank, split a Greater Nether Essence).
 - [x] Eye of Adaegus [5266] ~2g, Holy: replaces Vanadium Loop (+4.5, +9.4 at 55). Unique.
 - [x] Cassandra's Grace [13102] ~7g 25s, Holy head (+10.6, +18.8 at 55). Band of the Unicorn [7553], a second one with +13 spell power, ~1g 85s, Shadow (+3.1 over Purified Ring).
-- [ ] **At 53:** wear Ghostweave Pants and Dreadmist Belt in both sets (both bought 12-26, in bags; Shadow +13.4 and +6.8, Holy +9.7 and +7.8). Put a Mystic Thick Armor Kit [252462] on the pants (buy 1).
+- [ ] **At 53:** wear Ghostweave Pants and Dreadmist Belt in both sets (both bought 12-26, in bags; Shadow +13.4 and +6.8, Holy +9.7 and +7.8). The pants already have their armor kit. Save both sets afterwards.
 - Wait on Earthenweave Mantle [254119] for Holy (+17.7): 7g today, 2g 55s on 12-24 and 12-25.
-- [ ] **Save the sets again:** Shadow with Devout Bracers and both Bands of the Unicorn; Holy with Cassandra's Grace, Arachnidian Pauldrons, Devout Bracers and Eye of Adaegus (instead of Vanadium Loop).
-- [ ] Optional, Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow).
+- [x] Sets saved again (checked 2026-12-26 18:50): Shadow with Devout Bracers and both Bands of the Unicorn; Holy with Cassandra's Grace, Arachnidian Pauldrons, Devout Bracers and Eye of Adaegus (instead of Vanadium Loop).
+- [x] Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow).
 - **Skip Enchant Weapon - Revelation:** it only triggers from, and only helps, non-periodic spells. Under 1% of her damage at 52 is that (Mind Flay and Shadow Word: Pain do ~96%; no Mind Blast). The addon's +7 assumes a level 60 rotation. Worth another look only if she starts using Mind Blast. For Holy, Insight is better (71 against 41).
 - [ ] *You're Hired!* [100360] (1/3): two more filled crates to Marcy Baker, Redridge 9.7, 70.9. Cheapest on 12-26: Waylaid Crate: Expert Textiles (3s) + 20 Heavy Leather (54s), or Flowering Expert Herbs (~1c) + 10 Firebloom (60s). An Expert crate paid 15 Merchant's Favor on 12-25 (she has 20).
 - Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
