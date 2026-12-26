@@ -10,6 +10,7 @@ Usage:
   tools/upgrades.py --item 4576        # score one item against what I wear
   tools/upgrades.py --trainable        # also weapons whose skill my class can still learn (crossbows, guns...),
                                        #   tagged with the weapon master and cost
+  tools/upgrades.py --enchants         # only the enchants: worn, best I can cast, best I could learn, per slot
 
 Slots: head neck shoulder chest waist legs feet wrist hands finger trinket back mainhand offhand ranged
 
@@ -21,16 +22,23 @@ Every usable candidate on the AH is scored, not a hand-picked subset. Data:
 - Prices come from my Auctionator scans (tools/db.py). Auctionator keys items by ID only, so a
   random-suffix item's price is its cheapest listing of ANY suffix; the tool shows the score range.
 - Current gear is scored from the snapshot (real stats incl. suffixes) over the item's base data.
+- Enchants: ForeverLevelingBiS's enchant list (procs at its wowsims-measured value for the spec, at 60).
+  Gains assume both pieces get the best enchant I can put on now: one I know, or a kit or scope for at
+  most 1g on the AH. So an enchant I can redo costs nothing to replace, and one I can't is lost with the
+  old item. Learnable enchants are listed per slot
+  (trainer/vendor from ForeverRecipes, formulas from my AH scans) but never counted in a gain.
 """
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import char  # noqa: E402
+import frdata  # noqa: E402
 from db import connect, money, SCAN_DAY_0  # noqa: E402
 
 FLBIS = os.path.join(build_db.ADDONS, "ForeverLevelingBiS")
@@ -70,9 +78,11 @@ def load_flbis():
     data_dir = os.path.join(FLBIS, "Data")
     if not os.path.isdir(data_dir):
         sys.exit(f"ForeverLevelingBiS not found at {FLBIS}")
-    newest = max(os.path.getmtime(os.path.join(data_dir, f)) for f in os.listdir(data_dir))
+    exporter = os.path.join(build_db.ROOT, "tools", "flbis_export.lua")
+    newest = max([os.path.getmtime(os.path.join(data_dir, f)) for f in os.listdir(data_dir)]
+                 + [os.path.getmtime(exporter)])
     if not os.path.exists(CACHE) or os.path.getmtime(CACHE) < newest:
-        out = subprocess.run([build_db.LUA, os.path.join(build_db.ROOT, "tools", "flbis_export.lua"), FLBIS],
+        out = subprocess.run([build_db.LUA, exporter, FLBIS],
                              capture_output=True, text=True, check=True)
         if out.stderr.strip():
             print(out.stderr.strip(), file=sys.stderr)
@@ -227,7 +237,6 @@ EFFECTS = [  # one tooltip line (matched from its start) -> stat key(s), one per
 
 def from_tooltip(iid):
     """A ForeverLevelingBiS-shaped record from Wowhead Forever's tooltip, or None if it isn't gear."""
-    import re
     import tooltip
     try:
         raw = tooltip.fetch(iid)
@@ -314,6 +323,248 @@ def current_item(fl, entry):
     return base
 
 
+# ---------------------------------------------------------------- enchants (mirrors ForeverLevelingBiS Enchants.lua)
+
+def enchant_kind(slot, item):
+    """What a hand or ranged slot holds, for the enchants that go by it; "" for other slots, None if none fit."""
+    if slot in ("mainhand", "offhand"):
+        inv = item.get("slot")
+        return {17: "twohand", 14: "shield", 23: "held"}.get(inv) or ("onehand" if item.get("class") == 2 else None)
+    if slot == "ranged":
+        return "scoped" if item.get("class") == 2 and item.get("subclass") in (2, 3, 18) else None
+    return ""
+
+
+def enchant_fits(e, slot, item, cls):
+    kind = enchant_kind(slot, item)
+    if kind is None or (e.get("classes") and cls not in e["classes"]):
+        return False
+    if (("weapon" if slot in ("mainhand", "offhand") else slot)) not in e["slots"]:
+        return False
+    if e["effect"] == 34 and item.get("subclass") == 10:
+        return False  # a Weapon Counterweight doesn't go on staves
+    if slot in ("mainhand", "offhand"):
+        return e["hand"] == kind if e.get("hand") else kind in ("onehand", "twohand")
+    return True
+
+
+FAVOR = "Merchant's Favor"
+KIT_MAX = 10000  # copper: an armor kit or scope at most this dear on the AH counts as one I can put on again
+STANDINGS = {5: "Friendly", 6: "Honored", 7: "Revered", 8: "Exalted"}
+
+
+class Enchants:
+    """Scores enchants for one character and says which they can cast or learn."""
+
+    def __init__(self, fl, snap, w, ref, spec, ah, latest, con):
+        self.w, self.ref, self.spec, self.ah, self.latest = w, ref, spec, ah, latest
+        b = snap.get("basics") or {}
+        self.cls, self.level = str(b.get("class")).upper(), b.get("level") or 0
+        self.list = {int(i): e for i, e in (fl.get("enchants") or {}).items()}
+        self.effects = {int(i): e for i, e in (fl.get("enchantEffects") or {}).items()}
+        self.by_effect = {}
+        for e in self.list.values():
+            self.by_effect.setdefault(e["effect"], e)
+        self.skill = next((s.get("rank") or 0 for s in snap.get("skills") or []
+                           if isinstance(s, dict) and s.get("name") == "Enchanting"), 0)
+        self.known = {r.get("id") for t in (snap.get("tradeskills") or {}).values() for r in t.get("recipes") or []}
+        self.no_capture = self.skill > 0 and not any(i in self.known for i in self.list)
+        self.fr = frdata.load() if self.skill else None
+        self.faction = frdata.faction_letter(snap)
+        self.stand = frdata.standings(snap)
+        self.bartering = frdata.talents(snap)["bartering"]
+        self._min_ilvl = {}
+        self.wallet = {c.get("name"): c.get("quantity") or 0 for c in snap.get("currencies") or []}
+        self.reps = {r["spell_id"]: json.loads(r["reputation"]) for r in con.execute(
+            "SELECT spell_id, reputation FROM recipes WHERE profession='Enchanting' AND reputation IS NOT NULL")}
+
+    def _stats(self, stats, slot, item):
+        """Weight points of an enchant's stats, including those that aren't item stats."""
+        w, total = self.w, 0.0
+        caster = not w.get("atkpwr") and not w.get("rgdatkpwr")
+        for k, v in stats.items():
+            if not isinstance(v, (int, float)):
+                continue
+            if k == "wpndmg":
+                if self.cls == "DRUID" and self.spec in ("feral", "bear"):
+                    continue  # forms don't swing the weapon
+                key, spd = {"ranged": ("rangedDps", "rangedSpeed"), "offhand": ("ohDps", "ohSpeed")}.get(slot, ("dps", "speed"))
+                dw = w.get(key, 0.5 * w.get("dps", 0) if slot == "offhand" else 0)
+                default = SPEED_REF["twoHand" if item.get("slot") == 17 else "ranged" if slot == "ranged" else "other"]
+                total += v * dw / ((item.get("weapon") or {}).get("speed") or self.ref.get(spd) or default)
+            elif k == "rcritPct":
+                total += v * w.get("critPct", 0) if w.get("rgdatkpwr") else 0
+            elif k == "health":
+                total += v * w.get("sta", 0) / (16.5 if self.level >= 60 else 15)
+            elif k in ("atkSpeedPct", "meleeSpeedPct"):
+                share = 0 if caster else 1
+                if k == "meleeSpeedPct" and self.cls == "HUNTER" and w.get("atkpwr"):
+                    share = max(0, w["atkpwr"] - w.get("rgdatkpwr", 0)) / w["atkpwr"]
+                total += v * w.get("hastePct", 0) * share
+            else:
+                total += v * w.get(k, 0)
+        return total
+
+    def score(self, e, slot, item):
+        """Points, or None for an effect nobody has priced (run speed, gathering gloves)."""
+        if e.get("stats"):
+            return self._stats(e["stats"], slot, item)
+        t = self.effects.get(e["effect"])
+        if t is None or e["effect"] in (911, 8737):  # run speed: only priced for builds that move in the sim
+            return None
+        if "all" in t:
+            return 0.0  # slaying enchants: only against their own creature type
+        specs = t.get(self.cls) or {}
+        row = (specs.get(self.spec + ":twohand") if item.get("slot") == 17 else None) or specs.get(self.spec)
+        if not row:
+            return 0.0
+        if row.get("below60") and self.level < 60:
+            bands = {int(k): v for k, v in row["below60"].items()}
+            row = bands[max([k for k in bands if k <= self.level] or [min(bands)])]
+        elif slot == "offhand" and row.get("offHand"):
+            row = row["offHand"]
+        val = self._stats(row, slot, item)
+        cap = t.get("cap")
+        if cap and ((self.effects.get(cap["effect"]) or {}).get(self.cls) or {}).get(self.spec):
+            val = min(val, self.score({"effect": cap["effect"]}, slot, item) * cap["share"])
+        return val
+
+    def worn(self, entry, slot, item):
+        """(text, points or None) of the enchant on a snapshot item, or (None, 0)."""
+        eid = entry.get("enchantId")
+        if not eid:
+            return None, 0.0
+        e = self.by_effect.get(eid)
+        text = (entry.get("enchant") or (e or {}).get("text") or f"enchant {eid}").replace("Enchanted: ", "")
+        return text, self.score(e, slot, item) if e else None
+
+    def options(self, slot, item):
+        """[(points, spell id, entry)] worth something here, best first: enchanters' enchants (if I have
+        Enchanting) and kits, scopes and the like that were on the AH in the last scan."""
+        if not item.get("slot"):
+            return []
+        out = [(self.score(e, slot, item) or 0, i, e) for i, e in self.list.items()
+               if (self.skill if e.get("skill") else self.kit_price(e)) and enchant_fits(e, slot, item, self.cls)]
+        out = [o for o in out if o[0] > 0.05 and (item.get("itemLevel") or 99) >= self.min_ilvl(o[2])]
+        return sorted(out, key=lambda o: (-o[0], o[2].get("skill", 0), o[1]))
+
+    def kit_price(self, e):
+        """AH price of an applied item I'm high enough to use, or None."""
+        r = self.ah.get(e.get("item"))
+        need = e.get("reqLevel") or max(0, (e.get("itemLevel") or 0) - 10)  # the addon's rule when none is given
+        return r["min_price"] if r and r["min_price"] and r["last_day"] == self.latest and need <= self.level else None
+
+    def min_ilvl(self, e):
+        """The lowest item level a kit goes on ("Only usable on items level 35 and above"), from its tooltip."""
+        if not e.get("item"):
+            return 0
+        if e["item"] not in self._min_ilvl:
+            import tooltip
+            try:
+                m = re.search(r"items level (\d+) and above", tooltip.get(e["item"])["text"])
+            except Exception:
+                m = None
+            self._min_ilvl[e["item"]] = int(m.group(1)) if m else 0
+        return self._min_ilvl[e["item"]]
+
+    def can_apply(self, sid, e):
+        return sid in self.known if e.get("skill") else (self.kit_price(e) or KIT_MAX + 1) <= KIT_MAX
+
+    def castable(self, slot, item):
+        """(points, spell id, entry) of the best enchant I can put on this item now: one I know, or a cheap kit."""
+        return next((o for o in self.options(slot, item) if self.can_apply(*o[1:])), (0.0, None, None))
+
+    def unit(self, iid):
+        """Cheapest known price each: my last AH scan or an unlimited-stock vendor."""
+        r = self.ah.get(iid)
+        opts = [r["min_price"]] if r and r["min_price"] else []
+        v = frdata.vendor_unit(self.fr, iid, self.faction, self.stand, self.bartering)[0]
+        return min(opts + ([v] if v is not None else []), default=None)
+
+    def mats(self, sid):
+        rs = (self.fr["recipes"].get(sid) or {}).get("reagents") or []
+        if not rs:
+            return "mats unknown"
+        costs = [(self.unit(i), q) for i, q in rs]
+        names = ", ".join(f"{q} {self.fr['itemNames'].get(i, i)}" for i, q in rs)
+        if any(c is None for c, _ in costs):
+            return f"mats {names} (no price)"
+        return f"mats {money(int(sum(c * q for c, q in costs)))}: {names}"
+
+    def rep_gap(self, sid):
+        """The reputation a vendor formula wants and I don't have yet, or None. Any one of them will do."""
+        req = self.reps.get(sid) or []
+        names, out = frdata.faction_names(), []
+        for fid, standing in zip(req[::3], req[1::3]):
+            name = names.get(fid) or f"faction {fid}"
+            if name == {"A": "Durotar Supply and Logistics", "H": "Azeroth Commerce Authority"}.get(self.faction):
+                continue  # the other side's trade company
+            if (self.stand.get(name) or 0) >= standing:
+                return None
+            out.append(f"{STANDINGS.get(standing, standing)} with {name}")
+        return " or ".join(out) or None
+
+    def source(self, sid, e):
+        """How to learn it: (text, reputation still missing), or (None, None) when no trainer, vendor or AH
+        listing is known."""
+        opts, gap = [], self.rep_gap(sid)
+        for o in frdata.learn_options(self.fr, sid, self.faction):
+            if o["kind"] == "automatic":
+                continue
+            cur = o["currency"]
+            cost = " + ".join(filter(None, [money(o["cost"]) if o["cost"] else None, cur])) or "cost unknown"
+            amount = int(cur.split(" ")[0]) if cur and cur.split(" ")[0].isdigit() else 0
+            if cur and cur.endswith(FAVOR):
+                cost += f", you have {self.wallet.get(FAVOR, 0)}"
+            tag = ", limited stock" if o["limited"] else ""
+            need = gap if o["kind"] == "vendor" else None
+            opts.append((need is not None, cur is not None, amount or o["cost"] or 0,
+                         f"{o['kind']} {o['name'] or '?'}, {o['zone'] or '?'} ({cost}{tag})", need))
+        r = self.ah.get(e.get("formula"))
+        if r and r["min_price"] and r["last_day"] == self.latest:
+            opts.append((False, False, r["min_price"],
+                         f"formula [{e['formula']}] on the AH ({money(r['min_price'])})", None))
+        if not opts:
+            return ("trainer" if e.get("trainer") else None), None
+        return min(opts, key=lambda o: o[:4])[3:]
+
+    def report(self, slot, item, entry):
+        """Lines about the enchant on this piece: worn, best castable, best learnable now and later."""
+        text, pts = self.worn(entry, slot, item)
+        opts = self.options(slot, item)
+        now = "none" if not text else f"{text} ({'not priced' if pts is None else f'{pts:.1f}'})"
+        if not opts:
+            return [f"- enchant: {now}"] if text else []
+        best = pts or 0.0
+        lines = [f"- enchant: {now}"]
+        p, sid, e = self.castable(slot, item)
+        if e and p > best + 0.05:
+            how = f"**you can cast** {e['name']}" if e.get("skill") else f"**buy** {e['name']} [{e['item']}]"
+            cost = self.mats(sid) if e.get("skill") else f"{money(self.kit_price(e))} on the AH"
+            lines[0] += f"; {how}, {e['text']} ({p:.1f}, +{p - best:.1f}); {cost}"
+            best = p
+        elif e:
+            lines[0] += "; nothing you can put on now beats it"
+        found = {False: [], True: []}  # later than my skill? -> lines, best first
+        for p, sid, e in opts:  # best first
+            if self.can_apply(sid, e) or p <= best + 0.05:
+                continue
+            if not e.get("skill"):
+                found[False].append(f"  - on the AH: {e['name']} [{e['item']}], {e['text']} ({p:.1f}, +{p - best:.1f}); "
+                                    f"{money(self.kit_price(e))}")
+                continue
+            src, gap = self.source(sid, e)
+            if not src:
+                continue
+            later = e["skill"] > self.skill or gap is not None
+            if len(found[later]) >= 2:
+                continue
+            wants = ([f"at Enchanting {e['skill']}"] if e["skill"] > self.skill else []) + ([gap] if gap else [])
+            when = "later, " + " and ".join(wants) if later else "learnable now"
+            found[later].append(f"  - {when}: {e['name']}, {e['text']} ({p:.1f}, +{p - best:.1f}); {src}; {self.mats(sid)}")
+        return lines + found[False] + found[True]
+
+
 # ---------------------------------------------------------------- candidates
 
 def usable(item, known, level, ahead, dual_wield, skills=None):
@@ -359,6 +610,10 @@ def parse_money(s):
     return total
 
 
+ENCHANT_FOOTER = ("\nEnchant points use the same weights as gear. Procs (Insight, Revelation, Crusader...) are "
+                  "ForeverLevelingBiS's wowsims estimates at level 60; learn costs are ForeverRecipes data.")
+
+
 def main(argv):
     def opt(name, default=None):
         if name in argv:
@@ -382,6 +637,7 @@ def main(argv):
     one_item = opt("--item")
     stale = flag("--stale")
     trainable = flag("--trainable")
+    only_enchants = flag("--enchants")
     slots = [a.lower() for a in argv] or list(SLOTS)
     for s in slots:
         if s not in SLOTS:
@@ -435,18 +691,43 @@ def main(argv):
     print(f"AH data: your Auctionator scans, latest {SCAN_DAY_0.fromordinal(SCAN_DAY_0.toordinal() + latest)}"
           + ("" if stale else " (only items listed in that scan)"))
 
+    ench = Enchants(fl, snap, w, ref, spec, ah, latest, con)
+    if ench.no_capture:
+        print("(no Enchanting recipes captured: open the Enchanting window and /snap)")
+
+    cur_scores = {}  # equipment slot -> (item, points with the best enchant it has or I can give it)
+    enchant_tags, reports = {}, {}
+    slot_of = {e: s for s, (eqs, _) in SLOTS.items() for e in eqs}
+    for slot, entry in equip.items():
+        it = current_item(fl, entry)
+        base = score(it, w, ref, offhand=(slot == "OffHand" and it.get("class") == 2))
+        key = slot_of.get(slot)
+        bonus = 0.0
+        if key:
+            text, pts = ench.worn(entry, key, it)
+            bonus = max(pts or 0.0, ench.castable(key, it)[0])
+            reports[slot] = ench.report(key, it, entry)
+        enchant_tags[slot] = f"{base:.1f}" + (f" + {bonus:.1f} enchant" if bonus > 0.05 else "")
+        cur_scores[slot] = (it, base + bonus)
+    mh_two_hand = (cur_scores.get("MainHand", ({}, 0))[0].get("slot") == 17)
+
+    if only_enchants:
+        for slot in slots:
+            for eq in SLOTS[slot][0]:
+                if reports.get(eq):
+                    print(f"\n### {eq} — {cur_scores[eq][0].get('name')}")
+                    print("\n".join(reports[eq]))
+        if not ench.skill:
+            print("\n(no Enchanting skill: worn enchants, and kits from the AH)")
+        print(ENCHANT_FOOTER)
+        return
+
     listed = [i for i, r in ah.items() if i and r["min_price"] and (stale or r["last_day"] == latest)]
-    extra = wowhead_candidates(con, fl, listed, level, ahead)
+    extra = {} if one_item else wowhead_candidates(con, fl, listed, level, ahead)
     pool = dict(fl["items"])
     pool.update({str(i): r for i, r in extra.items()})
     if extra:
         print(f"(+{len(extra)} AH items ForeverLevelingBiS lacks, read from Wowhead Forever tooltips)")
-
-    cur_scores = {}
-    for slot, entry in equip.items():
-        it = current_item(fl, entry)
-        cur_scores[slot] = (it, score(it, w, ref, offhand=(slot == "OffHand" and it.get("class") == 2)))
-    mh_two_hand = (cur_scores.get("MainHand", ({}, 0))[0].get("slot") == 17)
 
     if one_item:
         it = fl["items"].get(str(int(one_item))) or from_tooltip(int(one_item))
@@ -459,7 +740,10 @@ def main(argv):
         ok = usable(it, known, level, 99, dual, skills)
         print(f"\n{it['name']} [{one_item}]: score {lo_s:.1f}" + (f"-{hi_s:.1f} (best: {best})" if best else "")
               + f", req {it.get('reqLevel')}, {fmt_stats(it)}" + ("" if ok else "  **CAN'T USE (proficiency or profession skill)**"))
-        print(f"vs worn {c_it.get('name')}: {c_sc:.1f} -> gain {hi_s - c_sc:+.1f}")
+        mine = ench.castable(slot, it)[0] if slot else 0.0
+        print(f"vs worn {c_it.get('name')}: {c_sc:.1f} -> gain {hi_s + mine - c_sc:+.1f}"
+              + (f" (new one with your best enchant, +{mine:.1f}; worn one with its best too)" if mine else
+                 " (worn one counted with its enchant)" if c_it.get("name") != "(empty)" else ""))
         return
 
     for slot in slots:
@@ -469,8 +753,11 @@ def main(argv):
         base_sc = worst_sc
         if slot == "mainhand":
             base_sc = worst_sc + (cur_scores.get("OffHand", ({}, 0.0))[1] if not mh_two_hand else 0)
-        label = " / ".join(f"{it.get('name')} ({sc:.1f})" for _, it, sc in worn)
+        label = " / ".join(f"{it.get('name')} ({enchant_tags.get(s, '0.0')})" for s, it, _ in worn)
         print(f"\n### {slot} — now: {label}")
+        for s in snap_slots:
+            for line in reports.get(s) or []:
+                print(line)
         if slot == "offhand" and mh_two_hand:
             print("- (two-hander equipped; off-hand items would need a one-hander too)")
             continue
@@ -494,6 +781,8 @@ def main(argv):
             off = slot == "offhand" and it.get("class") == 2
             lo_s, hi_s, best = score_range(fl, it, w, ref, offhand=off)
             compare = base_sc if not (slot == "mainhand" and it.get("slot") != 17) else worst_sc
+            mine = ench.castable(slot, it)[0]
+            lo_s, hi_s = lo_s + mine, hi_s + mine  # the new piece gets my best enchant too
             gain_hi = hi_s - compare
             if gain_hi <= 0.05:
                 continue
@@ -527,6 +816,7 @@ def main(argv):
                   f"req {req}{when}: {fmt_stats(it)}{two}")
     print("\nScores are ForeverLevelingBiS weight points (relative, not DPS). Random-suffix prices are the cheapest "
           "listing of any suffix: check the actual suffix on the AH before buying.")
+    print(ENCHANT_FOOTER.strip())
 
 
 if __name__ == "__main__":

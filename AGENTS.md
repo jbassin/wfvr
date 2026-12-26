@@ -98,7 +98,7 @@ tools/db.py sql "SELECT ..."           # ad-hoc; see docstring in tools/db.py fo
 
 Other tools (full mechanics, options, and data-source details are in **`notes/tools-and-sources.md`**):
 - **Item stats:** `tools/tooltip.py <item id> [...] [--json]` (Wowhead Forever tooltip API, cached 7 days). Compare AH prices against vendor sell price.
-- **Gear upgrades:** `tools/upgrades.py [slot ...] [--ahead N] [--budget 50s] [--item ID] [--trainable]`. **Use it for any "what should I buy / is X better" question instead of comparing a hand-picked few.**
+- **Gear upgrades:** `tools/upgrades.py [slot ...] [--ahead N] [--budget 50s] [--item ID] [--trainable] [--spec S] [--enchants]`. Counts enchants; `--enchants` lists only the best ones I have, can cast, or can learn. **Use it for any "what should I buy / is X better" question instead of comparing a hand-picked few.**
 - **Profession skill-ups:** `tools/craftplan.py <prof> [target] [<prof> [target] ...] [--vendor] [--known] [--gross] [--de] [--no-make]`. **Use it instead of a web leveling guide.** Name both professions to plan them jointly; user prefers `--no-make` over crafting bolts. Ask me to open the profession window and `/snap` if there's no recipe capture yet.
 - **Recipes / disenchant tables:** `tools/frdata.py recipe <id|name>` / `de <item id>` (ForeverRecipes addon data; see `notes/professions.md`).
 - **Travel times:** `tools/boats.py [dock]` (boat/zeppelin cycles) and **`tools/walk.py PLACE [PLACE ...] [--from PLACE]`** (directional navmesh walk times from Shortest Path Forever — **use it instead of straight-line sums**; see `notes/travel.md`).

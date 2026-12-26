@@ -85,7 +85,7 @@ Legacy Talented 1/5 (checked 2026-12-24) puts her one point ahead, so the levels
 - [ ] Travel Form: trainer at 30 (46s). Dire Bear Form: trainer at 40 (1g). Moonkin Form is a Balance talent, not in her build.
 
 ## Gear (bear weights, AH scan 2026-12-23, level 17)
-`upgrades.py` scores worn gear without its enchants. Add these to what it shows for her current pieces: chest +8 Sta = 77 points, cloak +60 armor = ~36-40, gloves +7 Agi = 14, bracers +5 Str = 10, boots minor speed = not scored. Weapon DPS counts in Bear Form in Forever (ForeverLevelingBiS `Weights.lua`).
+`upgrades.py` counts enchants since 2026-12-25 (minor speed isn't scored). Weapon DPS counts in Bear Form in Forever (ForeverLevelingBiS `Weights.lua`).
 - [x] 2026-12-23: Rakzur Club, Double-Stitched Woolen Shoulders, Light Leather Pants, and enchanted Inscribed Breastplate, Burnished Cloak, Metalworking Gloves, Stable Boots (+3 Sta) all equipped. Unshifted HP 856 -> 1,321, armor 429 -> 578.
 - [ ] Bracers: don't buy; take Ridgeback Bracers from *WANTED: Murkdeep!* [4740] (in her log).
 - Skip: Prospector's Sash (15s, usually 3s), Ring of the Moon (95s; First Mate Band from Deadmines is better).

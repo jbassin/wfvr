@@ -4,6 +4,7 @@
 -- Runs the addon's own data files against a stub `ns` namespace (like wt_export.lua).
 local root = assert(arg[1], "pass the ForeverLevelingBiS addon folder")
 
+GetLocale = function() return "enUS" end -- Data/Enchants.lua ends with a locale check
 local ns = { L = setmetatable({}, { __index = function(_, k) return k end }) }
 local function run(path)
   local chunk, err = loadfile(root .. "/" .. path)
@@ -15,6 +16,8 @@ run("Data/Items.lua")
 run("Data/Tables.lua")
 run("Data/ModelWeights.lua")
 run("Data/Overrides.lua")
+run("Data/Enchants.lua")
+run("Data/EnchantEffects.lua")
 
 -- apply Overrides the way the addon does: a table replaces the listed fields, false hides
 for id, o in pairs(ns.Overrides or {}) do
@@ -81,5 +84,7 @@ enc({
   suffixNames = ns.SuffixNames,
   statBudget = ns.StatBudget,
   weights = ns.ModelWeights,
+  enchants = ns.Enchants,
+  enchantEffects = ns.EnchantEffects,
 })
 io.write(table.concat(out))
