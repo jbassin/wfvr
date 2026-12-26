@@ -88,7 +88,13 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] Both Equipment Manager sets saved with the new gear (checked in the snapshot 2026-12-25; it records set contents now).
 - [x] Vendored Gigaflux Reactivator, Berylline Pads, Spidersilk Boots (gone from bags 2026-12-22).
 - Don't buy Green Lens [10504]: it needs Engineering.
-- Trinket 2 holds Carrot on a Stick (mount speed only); nothing on the AH for it within 5g.
+- **Trinkets (researched 2026-12-26; scores Shadow/Holy at 52, Roogug's Severed Head = 2.8/10.4).** Replace Roogug first and keep Carrot on a Stick (+3% mount speed) in the other slot.
+  - [ ] **Cleansed Vilebranch Icon** [270276] (12.7/11.3; +8 spell power, 0.5% crit; the spell power triples in Forest and Grassland): *Saving Sharpbeak* [2994]. Chain, ~22,250 XP: hand in *The Altar of Zul* (complete in log) to Talonaxe, Aerie Peak 9.8, 44.5 -> Thadius Grimshade, Blasted Lands 66.9, 19.5 -> Nekrum's Medallion from Nekrum in Zul'Farrak (only drops on the quest; warcraftdb 4 of 8 kills) -> Grimshade -> Talonaxe -> Vile Priestess Hexx, Jintha'Alor (59.5, 78.3; elites 47-51, bring a group).
+  - [ ] **Theka's Last Breath** [274641] (9.2/26.9; 6 Mp5): Theka the Martyr, Zul'Farrak, ~32%. Same run as the medallion.
+  - [ ] **Zarla's Snack Pouch** [276744] (11/11): Blazeroar, Alcaz Prison, ~33%. He also drops the journal for *The Dragon's Journal* (in log, 14,400 XP).
+  - [ ] **At 53: Burst of Knowledge** [11832] (12.3/35.8; 8 Mp5): Ambassador Flamelash, BRD, ~24%.
+  - Later: Briarwood Reed [12930] (15/15), Jed Runewatcher, UBRS, level 55, ~35%.
+  - AH: only Ankh of Life 31g (5.7/20.7) and Uther's Strength 69g (6/18). Skip.
 
 ## Shadow talents 49-60 (level 48 has 39 points; from our sim 2026-12-23, `notes/talents.md`)
 - [ ] 49: Twin Disciplines 5/5
