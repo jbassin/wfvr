@@ -19,8 +19,8 @@ Every usable candidate on the AH is scored, not a hand-picked subset. Data:
   scrape plus model-derived weights per level bracket), exported by tools/flbis_export.lua and cached
   in data/flbis.json. The spec defaults to the one picked in ForeverLevelingBiS.
 - Usability comes from the snapshot's proficiencies (Mail, Dual Wield, weapon types) and my level.
-- Prices come from my Auctionator scans (tools/db.py). Auctionator keys items by ID only, so a
-  random-suffix item's price is its cheapest listing of ANY suffix; the tool shows the score range.
+- Prices come from my Auctionator scans (tools/db.py). A
+  random-suffix item is listed once per suffix on the AH, at that suffix's price ("gr:" keys).
 - Current gear is scored from the snapshot (real stats incl. suffixes) over the item's base data.
 - Enchants: ForeverLevelingBiS's enchant list (procs at its wowsims-measured value for the spec, at 60).
   Gains assume both pieces get the best enchant I can put on now: one I know, or a kit or scope for at
@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402
 import char  # noqa: E402
 import frdata  # noqa: E402
-from db import connect, money, SCAN_DAY_0  # noqa: E402
+from db import connect, money, SCAN_DAY_0  # noqa: E402, suffix_prices
 
 FLBIS = os.path.join(build_db.ADDONS, "ForeverLevelingBiS")
 CACHE = os.path.join(build_db.ROOT, "data", "flbis.json")
@@ -697,7 +697,9 @@ def main(argv):
 
     con = connect()
     latest = con.execute("SELECT max(last_day) FROM ah_prices").fetchone()[0]
-    ah = {r["item_id"]: r for r in con.execute("SELECT item_id, min_price, available, last_day FROM ah_prices")}
+    ah = {r["item_id"]: r for r in con.execute(
+        "SELECT item_id, min_price, available, last_day FROM ah_prices WHERE item_key NOT LIKE 'gr:%'")}
+    ah_suffix = suffix_prices(con)
     print(f"AH data: your Auctionator scans, latest {SCAN_DAY_0.fromordinal(SCAN_DAY_0.toordinal() + latest)}"
           + ("" if stale else " (only items listed in that scan)"))
 
@@ -772,7 +774,16 @@ def main(argv):
             print("- (two-hander equipped; off-hand items would need a one-hander too)")
             continue
         cands = []
+        listed = []  # (item id, item, AH row); a random-suffix item once per suffix it's listed with
         for iid, it in pool.items():
+            rolls = ah_suffix.get(int(iid)) and suffixes(fl, it)
+            if not rolls:
+                listed.append((iid, it, ah.get(int(iid))))
+                continue
+            for name, st, caster in rolls:
+                listed.append((iid, dict(with_suffix(it, st, caster), name=f"{it['name']} {name}", rand=None),
+                               ah_suffix[int(iid)].get(name)))
+        for iid, it, row in listed:
             if it.get("slot") not in invs:
                 continue
             if slot == "offhand" and it.get("slot") in (13, 22) and not dual:
@@ -781,7 +792,6 @@ def main(argv):
                 continue
             if not usable(it, known_ext, level, ahead, dual, skills):
                 continue
-            row = ah.get(int(iid))
             if not row or not row["min_price"]:
                 continue
             if not stale and row["last_day"] != latest:
@@ -824,8 +834,8 @@ def main(argv):
             gain = f"+{gain_hi:.1f}" if not best else f"{gain_lo:+.1f} to +{gain_hi:.1f} (random suffix; best {best})"
             print(f"- {gain}  {it['name']} [{iid}]  {money(row['min_price'])} ({row['available']} up)  "
                   f"req {req}{when}: {fmt_stats(it)}{two}")
-    print("\nScores are ForeverLevelingBiS weight points (relative, not DPS). Random-suffix prices are the cheapest "
-          "listing of any suffix: check the actual suffix on the AH before buying.")
+    print("\nScores are ForeverLevelingBiS weight points (relative, not DPS). Random-suffix items are listed "
+          "once per suffix at that suffix's own price.")
     print(ENCHANT_FOOTER.strip())
 
 

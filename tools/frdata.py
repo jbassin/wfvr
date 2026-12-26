@@ -314,7 +314,7 @@ def main(argv):
         con = connect()
 
         def ah(i):
-            row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=?", (i,)).fetchone()
+            row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=? AND item_key NOT LIKE 'gr:%'", (i,)).fetchone()
             return row[0] if row and row[0] else None
         iid = int(arg)
         v, mats, state = de_value(fr, iid, ah)

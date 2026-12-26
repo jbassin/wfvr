@@ -204,7 +204,7 @@ def main(argv):
     umbral_hi = umbral.house_items(faction=me.get("faction"))
 
     def ah(iid):
-        row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
+        row = con.execute("SELECT min_price FROM ah_prices WHERE item_id=? AND item_key NOT LIKE 'gr:%'", (iid,)).fetchone()
         if row and row[0]:
             return row[0]
         if umbral_hi:
@@ -216,7 +216,7 @@ def main(argv):
     def ah_sell(iid):
         """AH price to value a product at: lower of last scan, 7-day median, and TSM US avg_sale;
         returns None for illiquid items (<5% sale rate or <0.5/day) so plans fall back to Vendor/DE."""
-        row = con.execute("SELECT min_price, history FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
+        row = con.execute("SELECT min_price, history FROM ah_prices WHERE item_id=? AND item_key NOT LIKE 'gr:%'", (iid,)).fetchone()
         base = None
         if row and row["min_price"]:
             hist = json.loads(row["history"] or "{}")
@@ -267,7 +267,7 @@ def main(argv):
         if wv:
             best = min(wv, key=lambda x: x["listed"])
             opts.append((best["listed"], f"vendor {best['name']}, {best['where']} (warcraftdb price, not visited)"))
-        a = con.execute("SELECT min_price, last_day FROM ah_prices WHERE item_id=?", (iid,)).fetchone()
+        a = con.execute("SELECT min_price, last_day FROM ah_prices WHERE item_id=? AND item_key NOT LIKE 'gr:%'", (iid,)).fetchone()
         if a and a["min_price"]:
             opts.append((a["min_price"], "AH" + ("" if a["last_day"] == latest else " (old scan)")))
         if opts:

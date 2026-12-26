@@ -67,6 +67,8 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] **At 53:** Ghostweave Pants [14144] ~5g (3g on 12-25), both specs (Shadow +13.4, Holy +9.7), and Dreadmist Belt [16702] ~2g 19s, both specs (Shadow +6.8, Holy +7.8). Mystic Thick Armor Kit for the pants (~48s).
 - Wait on Earthenweave Mantle [254119] for Holy (+17.7): 7g today, 2g 55s on 12-24 and 12-25.
 - Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
+- Shadow Wrath belts (+26 to +29): 15-40g, only ~5 points over Dreadmist Belt (20.8, ~2g 19s at 53). Skip while leveling unless one shows up under ~8g. Celestial Belt of Magic (+21, both specs) is 8g.
+- [ ] Optional, Holy shoulders: Arachnidian Pauldrons of Healing [14296] 3g 20s (1 up on 12-26; +37 healing, +8 over Regal Mantle).
 
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).

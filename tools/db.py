@@ -530,9 +530,29 @@ def cmd_quests_in(con, args, p, fac, show_all):
           " either tracked you may show as not done.)")
 
 
+def suffix_prices(con, item_id=None):
+    """{item id: {suffix name: its AH row}}. Auctionator prices each random suffix under "gr:<item>:<label>"."""
+    import re
+    path = os.path.join(build_db.ADDONS, "Auctionator", "Data_Forever", "Suffixes.lua")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8", errors="replace") as f:
+        names = dict(re.findall(r"\] = (\d+), *--(of [^\r\n]+)", f.read()))
+    out = {}
+    for r in con.execute("SELECT item_key, item_id, min_price, available, last_day FROM ah_prices "
+                         "WHERE item_key LIKE 'gr:%' AND item_id = coalesce(?, item_id)", (item_id,)):
+        name = names.get(r["item_key"].split(":")[2], "").strip()
+        rows = out.setdefault(r["item_id"], {})
+        # two labels can share a name ("of Intellect"): keep the fresher, then the cheaper
+        if name and r["min_price"] and (name not in rows or (-r["last_day"], r["min_price"])
+                                        < (-rows[name]["last_day"], rows[name]["min_price"])):
+            rows[name] = r
+    return out
+
+
 def ah_line(con, item_id, fac=None):
     parts = []
-    rows = con.execute("SELECT * FROM ah_prices WHERE item_id=?", (item_id,)).fetchall()
+    rows = con.execute("SELECT * FROM ah_prices WHERE item_id=? AND item_key NOT LIKE 'gr:%'", (item_id,)).fetchall()
     if rows:
         r = rows[0]
         day = SCAN_DAY_0 + timedelta(days=r["last_day"]) if r["last_day"] is not None else "?"
@@ -769,13 +789,13 @@ def cmd_item(con, q, p):
 def cmd_ah(con, q, p, fac=None):
     from datetime import datetime
     if str(q).isdigit():
-        rows = con.execute("SELECT a.*, i.name FROM ah_prices a LEFT JOIN items i ON i.id=a.item_id WHERE a.item_id=?", (int(q),)).fetchall()
+        rows = con.execute("SELECT a.*, i.name FROM ah_prices a LEFT JOIN items i ON i.id=a.item_id WHERE a.item_id=? AND a.item_key NOT LIKE 'gr:%'", (int(q),)).fetchall()
         u_items = [umbral.item_price(int(q), faction=fac, fallback_item_api=True)]
         u_items = [x for x in u_items if x]
     else:
         rows = con.execute("""SELECT a.*, coalesce(i.name, n.name) name FROM ah_prices a
                               LEFT JOIN items i ON i.id=a.item_id LEFT JOIN item_names n ON n.id=a.item_id
-                              WHERE coalesce(i.name, n.name) LIKE ?
+                              WHERE coalesce(i.name, n.name) LIKE ? AND a.item_key NOT LIKE 'gr:%'
                               ORDER BY (lower(coalesce(i.name, n.name))=lower(?)) DESC, length(coalesce(i.name, n.name)) LIMIT 20""",
                            (f"%{q}%", q)).fetchall()
         u_items = umbral.search_items(q, faction=fac, limit=20)
@@ -816,6 +836,11 @@ def cmd_ah(con, q, p, fac=None):
             h = ", ".join(f"{SCAN_DAY_0 + timedelta(days=int(d)):%m-%d} {money(v['low'] or v['high'])}"
                           for d, v in sorted(hist.items(), key=lambda kv: int(kv[0]))[-7:])
             print(f"  local scan: {money(r['min_price'])}, {r['available']} up" + (f"; history: {h}" if h else ""))
+            rolls = suffix_prices(con, iid).get(iid) or {}
+            if rolls:
+                print("  by suffix (last seen): " + ", ".join(
+                    f"{n} {money(x['min_price'])} ({SCAN_DAY_0 + timedelta(days=x['last_day']):%m-%d}, {x['available']} up)"
+                    for n, x in sorted(rolls.items(), key=lambda kv: -kv[1]["min_price"])))
         vn = iid and vendor_note(con, iid, p.get("faction"), p, cached_only=i >= 3)
         if vn:
             print(f"  ** {vn}")
