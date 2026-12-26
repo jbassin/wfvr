@@ -30,6 +30,7 @@ Usage:
 Options: --faction A|H (default: from character data), --all
 Character: the last one captured; set WOW_CHAR=Name to use another (also char.py, bio.py, upgrades.py, craftplan.py).
 """
+import fcntl
 import json
 import math
 import os
@@ -64,6 +65,15 @@ def money(c):
 
 
 def connect():
+    """The database, rebuilt first if its sources changed. The lock makes tools started at the same time take
+    turns: the first rebuilds, the others find it current."""
+    os.makedirs(os.path.dirname(build_db.DB_PATH), exist_ok=True)
+    with open(build_db.DB_PATH + ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _connect()
+
+
+def _connect():
     db = build_db.DB_PATH
     if (not os.path.exists(db) or not build_db.schema_current(db)
             or any(os.path.getmtime(s) > os.path.getmtime(db) for s in build_db.sources())):
