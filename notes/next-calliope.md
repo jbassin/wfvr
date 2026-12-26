@@ -61,14 +61,16 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 
 ## Gear (`tools/upgrades.py --spec shadow|holy`, prices 2026-12-22)
 **AH list, 2026-12-26 evening (136g; gains are ForeverLevelingBiS points against each spec's own set, before enchants):**
-- [ ] Devout Bracers [16697] ~2g 25s, both specs (Holy +22.5, Shadow +3.2). Recast Greater Spirit on them (1 Lesser Nether Essence + 1 Vision Dust, ~63s).
-- [ ] Eye of Adaegus [5266] ~2g, Holy: replaces Vanadium Loop (+4.5, +9.4 at 55). Unique.
-- [ ] Optional: Cassandra's Grace [13102] ~7g 25s, Holy head (+10.6, +18.8 at 55). Band of the Unicorn [7553], a second one with +13 spell power, ~1g 85s, Shadow (+3.1 over Purified Ring).
-- [ ] **At 53:** Ghostweave Pants [14144] ~5g (3g on 12-25), both specs (Shadow +13.4, Holy +9.7), and Dreadmist Belt [16702] ~2g 19s, both specs (Shadow +6.8, Holy +7.8). Mystic Thick Armor Kit for the pants (~48s).
+- [x] (bought 12-26, not enchanted yet) Devout Bracers [16697] ~2g 25s, both specs (Holy +22.5, Shadow +3.2). Recast Greater Spirit on them (1 Lesser Nether Essence + 1 Vision Dust; both in the bank, split a Greater Nether Essence).
+- [x] Eye of Adaegus [5266] ~2g, Holy: replaces Vanadium Loop (+4.5, +9.4 at 55). Unique.
+- [x] Cassandra's Grace [13102] ~7g 25s, Holy head (+10.6, +18.8 at 55). Band of the Unicorn [7553], a second one with +13 spell power, ~1g 85s, Shadow (+3.1 over Purified Ring).
+- [ ] **At 53:** wear Ghostweave Pants and Dreadmist Belt in both sets (both bought 12-26, in bags; Shadow +13.4 and +6.8, Holy +9.7 and +7.8). Put a Mystic Thick Armor Kit [252462] on the pants (buy 1).
 - Wait on Earthenweave Mantle [254119] for Holy (+17.7): 7g today, 2g 55s on 12-24 and 12-25.
+- [ ] **Save the sets again:** Shadow with Devout Bracers and both Bands of the Unicorn; Holy with Cassandra's Grace, Arachnidian Pauldrons, Devout Bracers and Eye of Adaegus (instead of Vanadium Loop).
+- [ ] Optional, Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow) until Revelation (+7, 45 Merchant's Favor from Alynsia in Redridge, 20 on 12-26; ~5g 42s of mats).
 - Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
 - Shadow Wrath belts (+26 to +29): 15-40g, only ~5 points over Dreadmist Belt (20.8, ~2g 19s at 53). Skip while leveling unless one shows up under ~8g. Celestial Belt of Magic (+21, both specs) is 8g.
-- [ ] Optional, Holy shoulders: Arachnidian Pauldrons of Healing [14296] 3g 20s (1 up on 12-26; +37 healing, +8 over Regal Mantle).
+- [x] Holy shoulders: Arachnidian Pauldrons of Healing [14296] 3g 20s (1 up on 12-26; +37 healing, +8 over Regal Mantle).
 
 Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn't help Holy.
 - [x] **Both specs:** Red Mageweave Headband and Band of the Unicorn (worn 2026-12-22).
