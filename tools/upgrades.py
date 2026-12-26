@@ -80,7 +80,7 @@ def load_flbis():
         sys.exit(f"ForeverLevelingBiS not found at {FLBIS}")
     exporter = os.path.join(build_db.ROOT, "tools", "flbis_export.lua")
     newest = max([os.path.getmtime(os.path.join(data_dir, f)) for f in os.listdir(data_dir)]
-                 + [os.path.getmtime(exporter)])
+                 + [os.path.getmtime(exporter), os.path.getmtime(os.path.join(FLBIS, "Racials.lua"))])
     if not os.path.exists(CACHE) or os.path.getmtime(CACHE) < newest:
         out = subprocess.run([build_db.LUA, exporter, FLBIS],
                              capture_output=True, text=True, check=True)
@@ -104,6 +104,15 @@ def flbis_spec(name):
                 if str(key).split(" ")[0].split("-")[0] == name and isinstance(c, dict) and c.get("spec"):
                     return c["spec"]
     return None
+
+
+RACE_ID = {"Human": 1, "Gnome": 7}  # the races whose racial multiplies an item stat (ForeverLevelingBiS Racials.lua)
+
+
+def with_racials(fl, race, w):
+    """Weights with the race's stat bonus counted (Human +10% Spirit, Gnome +5% Intellect), as the addon does."""
+    mult = ((fl.get("racials") or {}).get(f"r{RACE_ID.get(race)}") or {}).get("statMult") or {}
+    return {k: v * mult.get(k, 1) for k, v in w.items()}
 
 
 def weights_for(fl, cls, spec, level):
@@ -678,12 +687,13 @@ def main(argv):
     fl = load_flbis()
     spec = spec or flbis_spec(name) or next(iter(fl["weights"].get(cls) or {}), None)
     w, ref, (lo, hi) = weights_for(fl, cls, spec, level)
+    w = with_racials(fl, (snap.get("basics") or {}).get("race"), w)
     print(f"## Upgrades for {name}, level {level} {cls} — weights: ForeverLevelingBiS model, {spec}, "
           f"levels {lo}-{hi}; items scraped {fl['info'].get('generated')}")
     if known is None:
         print("(warning: snapshot has no proficiencies; not filtering by armor/weapon type. /snap with the updated addon)")
     top_w = sorted(((k, v) for k, v in w.items() if k in STAT_LABEL or k in ("rangedDps", "dps")), key=lambda kv: -kv[1])[:6]
-    print("Weights (points per 1): " + ", ".join(f"{STAT_LABEL.get(k, k)} {v:g}" for k, v in top_w))
+    print("Weights (points per 1): " + ", ".join(f"{STAT_LABEL.get(k, k)} {v:.4g}" for k, v in top_w))
 
     con = connect()
     latest = con.execute("SELECT max(last_day) FROM ah_prices").fetchone()[0]

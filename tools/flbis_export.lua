@@ -18,6 +18,7 @@ run("Data/ModelWeights.lua")
 run("Data/Overrides.lua")
 run("Data/Enchants.lua")
 run("Data/EnchantEffects.lua")
+run("Racials.lua")
 
 -- apply Overrides the way the addon does: a table replaces the listed fields, false hides
 for id, o in pairs(ns.Overrides or {}) do
@@ -84,6 +85,8 @@ enc({
   suffixNames = ns.SuffixNames,
   statBudget = ns.StatBudget,
   weights = ns.ModelWeights,
+  -- keyed "r<id>" so the encoder never sees a sparse array
+  racials = (function() local t = {}; for id, r in pairs(ns.Racials or {}) do t["r" .. id] = r end; return t end)(),
   enchants = ns.Enchants,
   enchantEffects = ns.EnchantEffects,
 })
