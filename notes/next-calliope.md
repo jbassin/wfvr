@@ -4,9 +4,18 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## Quest items in bags (2026-12-27 16:37 snapshot, level 53, RXP `53-54 Azshara/Alcaz Prison` step 17)
+- [ ] **Delete:** Gem of the Fourth Khan, Gem of the Fifth Khan, Holy Spring Water (only *Sweet Amber* [48], 750 XP, not in RXP), Wanted Notice (no quest found on warcraftdb or Questie).
+- [ ] **Azshara, not in RXP:** *Pay Dirt!* [90813], 6,550 XP: right-click the Humongous Crystal, hand in to Berdun Cliffbrew, Talrendis Point 12.6, 77.4 (same NPC as *Gettin' Buzzed*, RXP step 43).
+- [ ] **Azshara, not in this RXP guide:** *Legashi Horns* [86747], 5 Severed Legashi Horns (has 2) to Ekkal 42.0, 38.9 after *The Legashi Threat*. ~530 XP.
+- [ ] **Bank at Ratchet (62.6, 37.4; RXP step 101):** RXP's list (Drawing Kit, Eridan's Vial, Cenarion Beacon, both Ooze Jars) plus Silvermoon Shimmerwine (Dalaran, `57-58 Western Plaguelands`), Black Dragonflight Molt (*A Taste of Flame*, Burning Steppes), both Scourgestones, Relic Coffer Keys (RXP wants 12 for *The Heart of the Mountain*, so don't sell them), Scepter of Celebras.
+- [ ] **Tanaris, not in RXP:** *Find OOX-17/TN!* [351], 4,400 XP, 60.2, 64.7. Stone Circle and Violet Tragan are RXP steps there.
+- [ ] *The Love Potion* [4201], 10,900 XP, not in RXP: fill Nagmara's Vial at the Golakka crater in Un'Goro, 4 Gromsblood, 7 more Giant Silver Veins (Azshara cliff giants), then BRD.
+- [ ] *Tattered Journal* [93644]: down to 1,950 XP and off the route (Shen'dralas); abandon it unless passing.
+
 ## Maraudon (run done 2026-12-25; leftovers)
 - [x] *Legends of Maraudon*, *The Scepter of Celebras*, *Corruption of Earth and Seed* (Resurgence Rod taken), *Twisted Evils*: turned in 2026-12-25. Keep Bloodspine Staff for Shadow (46 spell power vs the Rod's 37).
-- [ ] *The Pariah's Instructions* [7067] (10,650 XP): has the Fourth and Fifth gems and the Amulet of Spirits. The other three are outside the instance: Kolk 29.7, 60.5; Gelk 29.4, 56.9; Magra 35.8, 60.4 (Desolace coords). Turn in to the Centaur Pariah 50.4, 86.7.
+- *The Pariah's Instructions* [7067]: abandoned (not in the log 2026-12-27; RXP drops it too). Delete the leftover Gems of the Fourth and Fifth Khan.
 - [ ] *Vyletongue Corruption* [7041] (10,250 XP): 2/8, vial still empty. Pool is outside the instance, orange side (33.2, 65.7); vines are inside, orange wing.
 - [ ] *Shadowshard Fragments* [7070]: 0/10, outer caves on the purple side (~28, 54); 3,350 XP, turn in at Theramore.
 
