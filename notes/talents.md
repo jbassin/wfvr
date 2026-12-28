@@ -93,6 +93,7 @@ Her level 48 gear at every level, no world buffs or potions. dps solo (same-leve
 | 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 410 | 526 | 370 |
 
 - **Rerun 2026-12-28 in her level 56 gear, at 60:** Improved Mind Blast 4 now beats Dark Inspiration 5: solo 442/442, pack 572/565, boss 485/479 (mana no longer runs out). Plan changed to Improved Mind Blast.
+- **Inner Focus is overstated in every short scene (found 2026-12-28).** Each simulated fight starts with it ready, but it has a 3 min cooldown (Wowhead Forever). It's ~215 damage per use on Mind Flay, ~165 on Mind Blast, so about 1 dps (0.3%) averaged over time. The sim lets it raise Mind Flay's crit (Mind Flay is in the client data's crit mask), but the tooltip says non-periodic spells only: untested in game.
 - Next point at 49: only Twin Disciplines adds damage (+0.8%). One point of Improved Mind Blast, Dark Inspiration or Mental Strength adds under 0.5%.
 - Not modelled: Blackout stuns, Spirit Tap across several pulls, casting pushback, drinking. Shadow Word: Death is only used as a finisher (30% of max health if it doesn't kill).
 
@@ -111,4 +112,5 @@ Raw healing at level 48 in her saved Holy gear with her real talents. No overhea
 
 - **Litany of Light refunds 10% of base cost at 2/2, not 20%** (game files: 5/10). Alternating Greater Heal and Heal gives 4.50 healing per mana against 4.04 for Greater Heal alone, but heals ~8% slower.
 - Healing per second, 90 s without a break: 48 now 195 | 54 Meditation 262, Mental Agility instead 240, Holy Specialization instead 231 | 60 plan `00500503103-33205103130121531-` 305, WoWSims' Holy preset 303, no Meditation 255.
+- Rerun 2026-12-28 at 60, Holy Specialization 3 vs Inner Focus + Holy Specialization 2: burst 896/896, party 770/766, steady 392/386, long 398/399, with Inner Focus ready at the start of every fight. Plan changed to Holy Specialization 3.
 - Not modelled: overhealing, Divine Grace, Inspiration's armor, Twilight Focus (casting pushback), Holy Binding's self-heal is counted in party healing only.
