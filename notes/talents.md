@@ -92,6 +92,7 @@ Her level 48 gear at every level, no world buffs or potions. dps solo (same-leve
 | 60 | WoWSims standard `00530200103-3-50042201251312051` | 422 | 542 | 450 |
 | 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 410 | 526 | 370 |
 
+- **Rerun 2026-12-28 in her level 56 gear, at 60:** Improved Mind Blast 4 now beats Dark Inspiration 5: solo 442/442, pack 572/565, boss 485/479 (mana no longer runs out). Plan changed to Improved Mind Blast.
 - Next point at 49: only Twin Disciplines adds damage (+0.8%). One point of Improved Mind Blast, Dark Inspiration or Mental Strength adds under 0.5%.
 - Not modelled: Blackout stuns, Spirit Tap across several pulls, casting pushback, drinking. Shadow Word: Death is only used as a finisher (30% of max health if it doesn't kill).
 

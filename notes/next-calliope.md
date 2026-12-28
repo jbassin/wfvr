@@ -116,16 +116,16 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
   - AH: only Ankh of Life 31g (5.7/20.7) and Uther's Strength 69g (6/18). Skip.
 
 ## Shadow talents 49-60 (level 48 has 39 points; from our sim 2026-12-23, `notes/talents.md`)
-- [ ] 49: Twin Disciplines 5/5
-- [ ] 50-52: Mental Strength 3/5 (also opens the row with Meditation)
-- [ ] 53: Inner Focus (use it on Mind Flay whenever it's ready)
-- [ ] 54-56: Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
-- [ ] 57-60: Dark Inspiration 5/5 (Improved Mind Blast 4/5 instead is ~1% better on packs, ~2% worse on long bosses)
+- [x] 49: Twin Disciplines 5/5
+- [x] 50-52: Mental Strength 3/5 (also opens the row with Meditation)
+- [ ] **56 (unspent 2026-12-28): Inner Focus** (use it on Mind Flay whenever it's ready; sim at 56: +6% solo, +2% packs, +0.6% long boss; every other point adds under 0.1%)
+- [x] Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
+- [ ] 57-60: Improved Mind Blast 4/5 (changed from Dark Inspiration 2026-12-28: in her level 56 gear mana no longer runs out, so it's ~1% better on packs and long bosses, same solo)
 
 ## Holy talents 49-60 (her real build, 39 points, read from the snapshot 2026-12-23: `005002-33005103130121531-`; plan from our sim, `notes/talents.md`)
 - [x] 49-51: Mental Strength 5/5
 - [x] 52-54: Meditation 3/3 (the big one: 9-15% more healing over a 90 s fight at 54 than the other choices)
-- [ ] 55-57: Mental Agility 3/3 (sim rerun 2026-12-28 with her 54 build: best next point, +1-2% in fights of 40 s or more)
+- [ ] 55-57: Mental Agility 3/3 (1/3 taken; **2/3 is the unspent level 56 point**: +1-3% in fights of 40 s or more, sim 2026-12-28)
 - [ ] 58: Inner Focus (use it on Greater Heal)
 - [ ] 59-60: Holy Specialization 2/5
 
