@@ -115,9 +115,9 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] 57-60: Dark Inspiration 5/5 (Improved Mind Blast 4/5 instead is ~1% better on packs, ~2% worse on long bosses)
 
 ## Holy talents 49-60 (her real build, 39 points, read from the snapshot 2026-12-23: `005002-33005103130121531-`; plan from our sim, `notes/talents.md`)
-- [ ] 49-51: Mental Strength 5/5
-- [ ] 52-54: Meditation 3/3 (the big one: 9-15% more healing over a 90 s fight at 54 than the other choices)
-- [ ] 55-57: Mental Agility 3/3
+- [x] 49-51: Mental Strength 5/5
+- [x] 52-54: Meditation 3/3 (the big one: 9-15% more healing over a 90 s fight at 54 than the other choices)
+- [ ] 55-57: Mental Agility 3/3 (sim rerun 2026-12-28 with her 54 build: best next point, +1-2% in fights of 40 s or more)
 - [ ] 58: Inner Focus (use it on Greater Heal)
 - [ ] 59-60: Holy Specialization 2/5
 
