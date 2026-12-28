@@ -17,7 +17,8 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] *Pusillin and the Elder Azj'Tordin* [7441]: complete, 20,750 XP + 1g 75s. Azj'Tordin, Feralas 76.9, 37.4: fly to Thalanaar (89.5, 45.9), 2.8 min walk. No reward is an upgrade; Sprinter's Sword vendors highest (4g 43s).
 - [ ] *Lethtendris's Web* [7488] (20,200 XP + 1g 70s, Latronicus, Feathermoon 30.4, 46.2): still 0/1 after killing her, and the web isn't in the bags. Next East run: loot it from her corpse. Lorespinner is no upgrade over Resurgence Rod for Holy (-6.1).
 - [ ] *Elven Legends* [7482]: Telmius Dreamseeker not found in East.
-- [ ] Vendor (~9g 97s): Lethtendris's Wand 3g 38s (Holy -8.9, Shadow +0.3 against Wand of Eternal Light), Merciful Greaves 2g 14s (mail), 8 Thorny Vine, 3 Lasher Root, Book: Gift of the Wild II 1g 47s 50c (= AH price). Vendoring the two blues beats disenchanting (a Large Brilliant Shard each, ~2g).
+- [ ] **Keep Lethtendris's Wand [18301] for Shadow** and save it into the Shadow set (+0.5-0.6% damage in our sim, 2026-12-28; she doesn't run out of mana there, so Eternal Light's Int/Mp5 add nothing). Holy keeps Wand of Eternal Light (-8.9 otherwise).
+- [ ] Vendor (~6g 58s): Merciful Greaves 2g 14s (mail), 8 Thorny Vine, 3 Lasher Root, Book: Gift of the Wild II 1g 47s 50c (= AH price). Vendoring the greaves beats disenchanting them (Large Brilliant Shard, ~2g).
 - Crescent Key looted (Pusillin).
 
 ## Maraudon (run done 2026-12-25; leftovers)
