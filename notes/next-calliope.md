@@ -13,6 +13,13 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 - [ ] *The Love Potion* [4201], 10,900 XP, not in RXP: fill Nagmara's Vial at the Golakka crater in Un'Goro, 4 Gromsblood, 7 more Giant Silver Veins (Azshara cliff giants), then BRD.
 - [ ] *Tattered Journal* [93644]: down to 1,950 XP and off the route (Shen'dralas); abandon it unless passing.
 
+## Dire Maul East (run done 2026-12-28, level 55: 43 min, 5/5 bosses, 0 deaths, 21,450 kill XP)
+- [ ] *Pusillin and the Elder Azj'Tordin* [7441]: complete, 20,750 XP + 1g 75s. Azj'Tordin, Feralas 76.9, 37.4: fly to Thalanaar (89.5, 45.9), 2.8 min walk. No reward is an upgrade; Sprinter's Sword vendors highest (4g 43s).
+- [ ] *Lethtendris's Web* [7488] (20,200 XP + 1g 70s, Latronicus, Feathermoon 30.4, 46.2): still 0/1 after killing her, and the web isn't in the bags. Next East run: loot it from her corpse. Lorespinner is no upgrade over Resurgence Rod for Holy (-6.1).
+- [ ] *Elven Legends* [7482]: Telmius Dreamseeker not found in East.
+- [ ] Vendor (~9g 97s): Lethtendris's Wand 3g 38s (Holy -8.9, Shadow +0.3 against Wand of Eternal Light), Merciful Greaves 2g 14s (mail), 8 Thorny Vine, 3 Lasher Root, Book: Gift of the Wild II 1g 47s 50c (= AH price). Vendoring the two blues beats disenchanting (a Large Brilliant Shard each, ~2g).
+- Crescent Key looted (Pusillin).
+
 ## Maraudon (run done 2026-12-25; leftovers)
 - [x] *Legends of Maraudon*, *The Scepter of Celebras*, *Corruption of Earth and Seed* (Resurgence Rod taken), *Twisted Evils*: turned in 2026-12-25. Keep Bloodspine Staff for Shadow (46 spell power vs the Rod's 37).
 - *The Pariah's Instructions* [7067]: abandoned (not in the log 2026-12-27; RXP drops it too). Delete the leftover Gems of the Fourth and Fifth Khan.
