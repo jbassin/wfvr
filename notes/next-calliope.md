@@ -4,6 +4,11 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
+- [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
+- [ ] Loot Essence of Eranikus from the Shade, start *The Essence of Eranikus* [3373], click the Essence Font in the same room.
+- Not held: *Into the Depths* [3446] and *Secret of the Circle* [3447] (Marvon, Tanaris 52.7, 45.9). *Into The Temple of Atal'Hakkar* [1475] is locked (needs *Rhapsody's Tale* [1469]).
+
 ## Inventory space (researched 2026-12-29; 46 of 76 bag slots and 27 bank slots used)
 Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot reagent bag. Bank: 48 built in, plus two purchased slots holding 10-slot bags.
 - [ ] Bank: swap Large Red Sack and Ooze-covered Bag for Runecloth Bags (+8 slots; ~2g each on the AH, or craft them for Tailoring points).

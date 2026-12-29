@@ -52,3 +52,12 @@ Group Finder doesn't teleport. No kill XP for anyone if a group member is 12+ le
 - Questie's Classic values are too low for some dungeon quests: Deadmines [166] paid 6,200 (Classic 2,600), [2040] 3,700 (Classic 1,550); [167] and [168] matched.
 - Time: ~20 min walking (Ashenvale border -> Ratchet 6.8, -> caverns 4.5, and back to Ratchet and up again 9) plus the run (Method 30-40 min; her Deadmines took ~46). Her questing pace at 22-23 is ~15k xp/h, so it's about even, before any waiting.
 - Bear gear: Deep Fathom Ring [6463] +3 Sta (Mutanus, 28.5%) over the statless Ancient Heirloom. Leggings/Footpads of the Fang gain little once the current enchant and armor kit are lost. Quest rewards: nothing.
+
+## Weekly dungeon quests ("In Demand", researched 2026-12-29)
+Pix Xizzix, Booty Bay (28.4, 75.8). Level 60 only, one of four active per week, removed from the log at weekly reset. Three items from three bosses for an Undermine Satchel (10-100g treasure). LFG groups marked "weekly" are after that one boss.
+- **Titan Relics** [96088]: Shade of Eranikus (Sunken Temple), Varrox Bleakhoof (Blackmaw Hold), Nanaya (Shaper's Terrace).
+- **Plague Records** [96087]: Gandling (Scholomance), Rivendare and Dathrohan (Stratholme).
+- **Blackrock Legal Records** [96075]: Drakkisath (UBRS), Wyrmthalak (LBRS), Thaurissan (BRD).
+- **Ancient Elven Curiosities** [96076]: Alzzin, Tortheldrin, King Gordok (Dire Maul).
+- Week of the 2026-12-29 US reset: Titan Relics, inferred from Sunken Temple "weekly" LFG listings. Before it: Plague Records (kami-labs.fr, EU until 12-30).
+- No source found says which Sunken Temple bosses weekly groups skip.
