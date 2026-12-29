@@ -134,7 +134,8 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [x] 50-52: Mental Strength 3/5 (also opens the row with Meditation)
 - [x] **56: Inner Focus** (taken, snapshot 2026-12-29) (3 min cooldown. About 160-215 extra damage per use, so ~0.3% averaged over time; the sim's +6% solo was one fight with it ready. Still the best point, every other adds under 0.1%. Use it on Mind Blast until a Mind Flay test: the tooltip says non-periodic spells only)
 - [x] Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
-- [ ] 57-60: Improved Mind Blast 4/5 (changed from Dark Inspiration 2026-12-28: in her level 56 gear mana no longer runs out, so it's ~1% better on packs and long bosses, same solo)
+- [ ] 57-60: Improved Mind Blast 4/5 (changed from Dark Inspiration 2026-12-28: in her level 56 gear mana no longer runs out, so it's ~1% better on packs and long bosses, same solo). **Only worth it if she casts Mind Blast**: AutoBiographer shows none at 55-56. Without it: Twilight Focus 3/3 (solo pushback, not in the sim) + 1 Mental Strength; nothing adds more than ~0.1% damage.
+- [ ] **Cast Mind Blast on cooldown** (after Shadow Word: Pain and Devouring Plague). Sim at 60 with her current talents: solo +11%, pack +6%, boss +7% over never casting it, more than any talent left. High threat, so in dungeons let the tank get hold first.
 
 ## Holy talents 49-60 (her real build, 39 points, read from the snapshot 2026-12-23: `005002-33005103130121531-`; plan from our sim, `notes/talents.md`)
 - [x] 49-51: Mental Strength 5/5

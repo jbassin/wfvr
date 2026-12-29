@@ -93,6 +93,7 @@ Her level 48 gear at every level, no world buffs or potions. dps solo (same-leve
 | 60 | no Meditation or Inner Focus (2 points unspent) `025005--50502201251312251` | 410 | 526 | 370 |
 
 - **Rerun 2026-12-28 in her level 56 gear, at 60:** Improved Mind Blast 4 now beats Dark Inspiration 5: solo 442/442, pack 572/565, boss 485/479 (mana no longer runs out). Plan changed to Improved Mind Blast.
+- **Mind Blast matters more than the last 4 points (2026-12-29, level 60, 47 points spent).** Removing `cast mind_blast` from the sim's rotation: solo 412 -> 373, pack 516 -> 488, boss 439 -> 410. Without Mind Blast no 57-60 choice adds over 0.1%; with it, Improved Mind Blast 4 adds 0/1.4/1.5% and Dark Inspiration 0.
 - **Inner Focus is overstated in every short scene (found 2026-12-28).** Each simulated fight starts with it ready, but it has a 3 min cooldown (Wowhead Forever). It's ~215 damage per use on Mind Flay, ~165 on Mind Blast, so about 1 dps (0.3%) averaged over time. The sim lets it raise Mind Flay's crit (Mind Flay is in the client data's crit mask), but the tooltip says non-periodic spells only: untested in game.
 - Next point at 49: only Twin Disciplines adds damage (+0.8%). One point of Improved Mind Blast, Dark Inspiration or Mental Strength adds under 0.5%.
 - Not modelled: Blackout stuns, Spirit Tap across several pulls, casting pushback, drinking. Shadow Word: Death is only used as a finisher (30% of max health if it doesn't kill).
