@@ -18,6 +18,7 @@
 --   /specgear off          unlink the spec you're in now
 --   /specgear save         save this spec's action bars
 --   /specgear restore      put this spec's action bars back as saved
+--   /specgear upgrade      put the highest rank of every spell on the bars now
 --   /specgear              show what's linked and saved
 
 local MAX_TRIES = 3
@@ -405,16 +406,24 @@ local function Rank(id)
 	return tonumber((C_Spell.GetSpellSubtext(id) or ""):match("%d+")) or 0
 end
 
--- Old ranks: only on buttons saved with what was then the highest rank. A lower
+-- After a switch: only buttons saved with what was then the highest rank. A lower
 -- rank than the saved one was put there on purpose since, so it stays too.
-local function UpgradeRanks(saved)
+local function IsOutdated(have, want)
+	return want and want.top and Same(have, want) and (have.id == want.id or Rank(have.id) > Rank(want.id))
+end
+
+-- With all (the command), every old rank except the ones saved as a lower rank.
+-- Out of combat with an empty cursor only. Returns how many buttons changed.
+local function UpgradeRanks(saved, all)
 	local byName, isTop = TopRanks()
 	local done = {}
 	for slot = 1, MAX_SLOT do
 		local want, have = saved[slot], ReadSlot(slot)
-		if want and want.top and have and have.kind == "spell" and have.name and Same(have, want) then
+		if have and have.kind == "spell" and have.name then
 			local best = byName[have.name]
-			if best and not isTop[have.id] and (have.id == want.id or Rank(have.id) > Rank(want.id)) then
+			local old
+			if all then old = not (Same(have, want) and not want.top) else old = IsOutdated(have, want) end
+			if best and not isTop[have.id] and old then
 				C_Spell.PickupSpell(best)
 				if GetCursorInfo() then PlaceAction(slot) end
 				ClearCursor()
@@ -426,6 +435,7 @@ local function UpgradeRanks(saved)
 	if #done > 0 then
 		Say("put your newest rank on the bars: " .. table.concat(done, ", ") .. ".")
 	end
+	return #done
 end
 
 local function CheckBars(token)
@@ -504,6 +514,16 @@ local function RestoreBars()
 	end
 end
 
+local function UpgradeNow()
+	if InCombatLockdown() then
+		Say("can't change action bars in combat. Try again afterwards.")
+	elseif GetCursorInfo() then
+		Say("put down what's on your cursor first.")
+	elseif UpgradeRanks(SavedBars() or {}, true) == 0 then
+		Say("no old ranks to upgrade. Lower ranks you saved with /specgear save stay as they are.")
+	end
+end
+
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
@@ -544,10 +564,13 @@ SlashCmdList.SPECGEAR = function(msg)
 		end
 		Say("/specgear <set name> links a set to your current spec, /specgear off unlinks it.")
 		Say("/specgear save saves this spec's action bars, /specgear restore puts them back.")
+		Say("/specgear upgrade puts the highest rank of every spell on the bars now.")
 	elseif msg:lower() == "save" then
 		SaveBars()
 	elseif msg:lower() == "restore" then
 		RestoreBars()
+	elseif msg:lower() == "upgrade" then
+		UpgradeNow()
 	elseif msg:lower() == "off" then
 		SpecGearDB[group] = nil
 		Say(("spec %d no longer changes your gear."):format(group))

@@ -207,6 +207,15 @@ reset({}) good() cmd("save") train(101) db = SpecGearDB reset(db) run() assert(s
 switch(2) run() combat = true switch(1) run() assert(slots[1][2] == 100)
 combat = false onEvent(nil, "PLAYER_REGEN_ENABLED") run() assert(slots[1][2] == 101)
 untrain()
+-- /specgear upgrade: works with nothing saved, and on buttons added since
+reset({}) good() train(101) cmd("upgrade") assert(slots[1][2] == 101 and said("newest rank on the bars: Flash Heal."))
+cmd("save") slots[6] = { "spell", 100 } cmd("Upgrade") assert(slots[6][2] == 101 and slots[2][2] == 200 and slots[4][3] == "Shoot")
+cmd("upgrade") assert(said("no old ranks"))
+-- a lower rank you saved stays; combat and a full cursor refuse
+slots[1] = { "spell", 100 } cmd("save") cmd("upgrade") assert(slots[1][2] == 100)
+slots[6], combat = { "spell", 100 }, true cmd("upgrade") assert(said("in combat") and slots[6][2] == 100)
+combat, cursor = false, { "item", 9 } cmd("upgrade") assert(said("cursor") and slots[6][2] == 100 and cursor) cursor = nil
+untrain()
 
 -- lost sets: gear goes on from SpecGear's copy and the set is saved again
 local H, S, neck = { 11, "h" }, { 10, "s" }, { 20, "n" }
