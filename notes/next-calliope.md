@@ -10,7 +10,7 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [ ] Next bank slot, only if needed: 10g, then 25g, 50g, 100g, 200g, 400g (client BankTab table, build 71619; the bank window shows the real price).
 - [ ] **Hyjal Postal Satchel** (18 slots, quest reward per warcraftdb): from Sebelia, Mount Hyjal 70.9, 51.5: *Mending Communications* [93197] (3,100 XP) -> Innkeeper Vizzie, Everlook 61.4, 38.8: *Unfrozen Deliveries* [93406] (4 Missing Mail north of Everlook; 4,350 XP) -> *Top of the Post* [93269] back to Sebelia. All need 56. In RXP's separate `Hyjal` guide, not in her `58-60 Mount Hyjal`, so pick it up by hand when she gets to Hyjal.
 - Later: Barkskin Satchel (18, Honored with Barkskin Burrow, Dala Fairmaw, Hyjal 21.1, 78.5), Supply Bag (18, level 60, Argent Dawn insignias, *Superior Armaments of Battle*), Demon Hide Sack (16, *You Are Rakh'likh, Demon* [3628], long Blasted Lands chain).
-- Poor value on the AH: Traveler's Backpack (16) ~20g for +2 slots, Mooncloth Bag (18) ~49g for +4.
+- [ ] **The goal is bigger carried bags (not bank).** Three free 18-slot bags are obtainable (Hyjal Postal Satchel, Barkskin Satchel, Supply Bag), so buy one Mooncloth Bag (18, ~49g, +4 slots) for the fourth slot. Traveler's Backpack (16, ~20g, +2) is a stopgap. Neither binds, so both can be resold. Don't craft Mooncloth Bags: the pattern is ~8g 80s and needs Tailoring 255 (she has 233), and materials come to ~47g counting the Mooncloth (2026-12-29).
 - [ ] Ironforge turn-ins that free 3 slots: *A Little Slime Goes a Long Way* (Laris Geardawdle 75.8, 23.4; 6,350 XP), *Return to Tymor* (Tymor 31.0, 4.8; 7,600 XP).
 
 ## Quest items in bags (2026-12-27 16:37 snapshot, level 53, RXP `53-54 Azshara/Alcaz Prison` step 17)
