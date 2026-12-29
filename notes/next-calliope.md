@@ -4,6 +4,15 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## Inventory space (researched 2026-12-29; 46 of 76 bag slots and 27 bank slots used)
+Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot reagent bag. Bank: 48 built in, plus two purchased slots holding 10-slot bags.
+- [ ] Bank: swap Large Red Sack and Ooze-covered Bag for Runecloth Bags (+8 slots; ~2g each on the AH, or craft them for Tailoring points).
+- [ ] Next bank slot, only if needed: 10g, then 25g, 50g, 100g, 200g, 400g (client BankTab table, build 71619; the bank window shows the real price).
+- [ ] **Hyjal Postal Satchel** (18 slots, quest reward per warcraftdb): from Sebelia, Mount Hyjal 70.9, 51.5: *Mending Communications* [93197] (3,100 XP) -> Innkeeper Vizzie, Everlook 61.4, 38.8: *Unfrozen Deliveries* [93406] (4 Missing Mail north of Everlook; 4,350 XP) -> *Top of the Post* [93269] back to Sebelia. All need 56. In RXP's separate `Hyjal` guide, not in her `58-60 Mount Hyjal`, so pick it up by hand when she gets to Hyjal.
+- Later: Barkskin Satchel (18, Honored with Barkskin Burrow, Dala Fairmaw, Hyjal 21.1, 78.5), Supply Bag (18, level 60, Argent Dawn insignias, *Superior Armaments of Battle*), Demon Hide Sack (16, *You Are Rakh'likh, Demon* [3628], long Blasted Lands chain).
+- Poor value on the AH: Traveler's Backpack (16) ~20g for +2 slots, Mooncloth Bag (18) ~49g for +4.
+- [ ] Ironforge turn-ins that free 3 slots: *A Little Slime Goes a Long Way* (Laris Geardawdle 75.8, 23.4; 6,350 XP), *Return to Tymor* (Tymor 31.0, 4.8; 7,600 XP).
+
 ## Quest items in bags (2026-12-27 16:37 snapshot, level 53, RXP `53-54 Azshara/Alcaz Prison` step 17)
 - [ ] **Delete:** Gem of the Fourth Khan, Gem of the Fifth Khan, Holy Spring Water (only *Sweet Amber* [48], 750 XP, not in RXP), Wanted Notice (no quest found on warcraftdb or Questie).
 - [ ] **Azshara, not in RXP:** *Pay Dirt!* [90813], 6,550 XP: right-click the Humongous Crystal, hand in to Berdun Cliffbrew, Talrendis Point 12.6, 77.4 (same NPC as *Gettin' Buzzed*, RXP step 43).
