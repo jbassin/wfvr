@@ -6,10 +6,20 @@ local sets
 local worn, bags, locked, ignore, creates
 -- action bar stub: a slot holds { kind, id, text }; pickups go to the cursor
 local slots, cursor, cantPlace = {}, nil, {}
-local RANKS = { [100] = "Flash Heal", [101] = "Flash Heal", [200] = "Silence", [300] = "Greater Heal" }
+local known
+local RANKS = { [100] = "Flash Heal", [101] = "Flash Heal", [102] = "Flash Heal", [200] = "Silence", [300] = "Greater Heal" }
 local top = { ["Flash Heal"] = 100, Silence = 200, ["Greater Heal"] = 300 }
+SUBTEXT = { [100] = "Rank 1", [101] = "Rank 2", [102] = "Rank 3" }
 local macros = { "Shoot", "Stop" }
-local known = { [100] = true, [200] = true, [300] = true }
+-- the spellbook lists every known rank
+local function book() local t = {} for _, id in ipairs({ 100, 101, 102, 200, 300 }) do if known[id] then t[#t + 1] = id end end return t end
+Enum = { SpellBookSpellBank = { Player = 0 }, SpellBookItemType = { Spell = 1 } }
+C_SpellBook = { GetNumSpellBookSkillLines = function() return 1 end,
+  GetSpellBookSkillLineInfo = function() return { itemIndexOffset = 0, numSpellBookItems = #book() } end,
+  GetSpellBookItemType = function() return 1 end, IsSpellBookItemPassive = function() return false end,
+  IsSpellBookItemLowRank = function(i) local id = book()[i] return top[RANKS[id]] ~= id end,
+  GetSpellBookItemInfo = function(i) local id = book()[i] return { spellID = id, name = RANKS[id] } end }
+known = { [100] = true, [200] = true, [300] = true }
 function GetActionInfo(s) local a = slots[s] if a then return a[1], a[2] end end
 function GetCursorInfo() return cursor and cursor[1] end
 function ClearCursor() cursor = nil end
@@ -21,6 +31,7 @@ C_ActionBar = { GetActionText = function(s) return slots[s][3] end,
   IsHighestSpellRank = function(id) return top[RANKS[id]] == id end }
 C_Spell = { GetSpellName = function(id) return RANKS[id] end,
   GetSpellIDForSpellIdentifier = function(n) return top[n] end,
+  GetSpellSubtext = function(id) return SUBTEXT[id] end,
   PickupSpell = function(id) if known[id] then cursor = { "spell", id } end end }
 local function at(loc) if loc[1] then return bags[loc[2]] end return worn[loc[2]] end
 C_Item = { PickupItem = function(id) cursor = { "item", id } end,
@@ -178,6 +189,24 @@ switch(2) run() combat = true switch(1) run() assert(slots[6])
 combat = false onEvent(nil, "PLAYER_REGEN_ENABLED") run() assert(isGood())
 -- a copy you saved yourself stays
 slots[6] = { "spell", 100 } cmd("save") switch(2) run() switch(1) run() assert(slots[6])
+
+-- ranks trained in the other spec reach this one's bars on the next switch
+local function train(id) top["Flash Heal"], known[id] = id, true end
+local function untrain() top["Flash Heal"], known[101], known[102] = 100, nil, nil end
+reset({}) good() cmd("save") switch(2) run() train(101) switch(1) run()
+assert(slots[1][2] == 101 and cursor == nil and said("newest rank on the bars: Flash Heal.") and not said("differ"))
+switch(2) run() train(102) switch(1) run() assert(slots[1][2] == 102) -- again, without a new save
+untrain()
+-- a lower rank stays, saved or placed since the save
+reset({}) good() train(101) cmd("save") slots[1] = { "spell", 100 } switch(2) run() train(102) switch(1) run()
+assert(slots[1][2] == 100 and not said("newest rank"))
+cmd("save") switch(2) run() switch(1) run() assert(slots[1][2] == 100)
+untrain()
+-- nothing moves at login; in combat it waits
+reset({}) good() cmd("save") train(101) db = SpecGearDB reset(db) run() assert(slots[1][2] == 100)
+switch(2) run() combat = true switch(1) run() assert(slots[1][2] == 100)
+combat = false onEvent(nil, "PLAYER_REGEN_ENABLED") run() assert(slots[1][2] == 101)
+untrain()
 
 -- lost sets: gear goes on from SpecGear's copy and the set is saved again
 local H, S, neck = { 11, "h" }, { 10, "s" }, { 20, "n" }

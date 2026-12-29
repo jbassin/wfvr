@@ -11,6 +11,9 @@
 -- button. After a switch those extra copies are undone. Any other difference is
 -- only reported, so a copy that's out of date can't undo your changes.
 --
+-- Ranks you train while in the other spec don't reach this spec's bars, so after
+-- a switch the buttons saved with the highest rank get the new highest rank.
+--
 --   /specgear <set name>   link a set to the spec you're in now
 --   /specgear off          unlink the spec you're in now
 --   /specgear save         save this spec's action bars
@@ -374,6 +377,57 @@ local function UndoExtraCopies(saved)
 	end
 end
 
+-- The highest rank of each spell in the spellbook, by name, and the same as a
+-- set of IDs (two different spells can share a name).
+local function TopRanks()
+	local byName, isTop = {}, {}
+	local bank = Enum.SpellBookSpellBank.Player
+	for line = 1, C_SpellBook.GetNumSpellBookSkillLines() or 0 do
+		local info = C_SpellBook.GetSpellBookSkillLineInfo(line)
+		if info and not info.offSpecID then
+			for i = info.itemIndexOffset + 1, info.itemIndexOffset + info.numSpellBookItems do
+				if C_SpellBook.GetSpellBookItemType(i, bank) == Enum.SpellBookItemType.Spell
+					and not C_SpellBook.IsSpellBookItemPassive(i, bank)
+					and not C_SpellBook.IsSpellBookItemLowRank(i, bank) then
+					local spell = C_SpellBook.GetSpellBookItemInfo(i, bank)
+					if spell and spell.name and spell.spellID then
+						byName[spell.name] = spell.spellID
+						isTop[spell.spellID] = true
+					end
+				end
+			end
+		end
+	end
+	return byName, isTop
+end
+
+local function Rank(id)
+	return tonumber((C_Spell.GetSpellSubtext(id) or ""):match("%d+")) or 0
+end
+
+-- Old ranks: only on buttons saved with what was then the highest rank. A lower
+-- rank than the saved one was put there on purpose since, so it stays too.
+local function UpgradeRanks(saved)
+	local byName, isTop = TopRanks()
+	local done = {}
+	for slot = 1, MAX_SLOT do
+		local want, have = saved[slot], ReadSlot(slot)
+		if want and want.top and have and have.kind == "spell" and have.name and Same(have, want) then
+			local best = byName[have.name]
+			if best and not isTop[have.id] and (have.id == want.id or Rank(have.id) > Rank(want.id)) then
+				C_Spell.PickupSpell(best)
+				if GetCursorInfo() then PlaceAction(slot) end
+				ClearCursor()
+				local now = ReadSlot(slot)
+				if now and now.id == best then done[#done + 1] = have.name end
+			end
+		end
+	end
+	if #done > 0 then
+		Say("put your newest rank on the bars: " .. table.concat(done, ", ") .. ".")
+	end
+end
+
 local function CheckBars(token)
 	if token ~= checkAttempt then return end
 	local saved = SavedBars()
@@ -385,6 +439,7 @@ local function CheckBars(token)
 	if afterSwitch and not GetCursorInfo() then
 		afterSwitch = false
 		UndoExtraCopies(saved)
+		UpgradeRanks(saved)
 	end
 	local n = CountDifferent(saved)
 	if n > 0 then
