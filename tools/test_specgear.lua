@@ -9,7 +9,6 @@ local slots, cursor, cantPlace = {}, nil, {}
 local known
 local RANKS = { [100] = "Flash Heal", [101] = "Flash Heal", [102] = "Flash Heal", [200] = "Silence", [300] = "Greater Heal" }
 local top = { ["Flash Heal"] = 100, Silence = 200, ["Greater Heal"] = 300 }
-SUBTEXT = { [100] = "Rank 1", [101] = "Rank 2", [102] = "Rank 3" }
 local macros = { "Shoot", "Stop" }
 -- the spellbook lists every known rank
 local function book() local t = {} for _, id in ipairs({ 100, 101, 102, 200, 300 }) do if known[id] then t[#t + 1] = id end end return t end
@@ -31,7 +30,6 @@ C_ActionBar = { GetActionText = function(s) return slots[s][3] end,
   IsHighestSpellRank = function(id) return top[RANKS[id]] == id end }
 C_Spell = { GetSpellName = function(id) return RANKS[id] end,
   GetSpellIDForSpellIdentifier = function(n) return top[n] end,
-  GetSpellSubtext = function(id) return SUBTEXT[id] end,
   PickupSpell = function(id) if known[id] then cursor = { "spell", id } end end }
 local function at(loc) if loc[1] then return bags[loc[2]] end return worn[loc[2]] end
 C_Item = { PickupItem = function(id) cursor = { "item", id } end,
@@ -165,8 +163,8 @@ top["Flash Heal"], known[101] = 101, true
 reset(db) slots[1] = { "spell", 101 } run() assert(not said("differ"))
 slots[1] = nil cmd("restore") assert(slots[1][2] == 101)
 top["Flash Heal"] = 100
--- a lower rank saved on purpose stays that rank
-reset({}) good() slots[1] = { "spell", 101 } cmd("save") slots[1] = nil cmd("restore") assert(slots[1][2] == 101)
+-- a lower rank that got saved still comes back as the highest
+reset({}) good() slots[1] = { "spell", 101 } cmd("save") slots[1] = nil cmd("restore") assert(slots[1][2] == 100)
 -- combat: the check waits, restore refuses; a full cursor refuses too
 reset({}) good() cmd("save") slots[1], combat = nil, true switch(2) switch(1) run() assert(not said("differ"))
 cmd("restore") assert(said("in combat") and slots[1] == nil)
@@ -197,10 +195,10 @@ reset({}) good() cmd("save") switch(2) run() train(101) switch(1) run()
 assert(slots[1][2] == 101 and cursor == nil and said("newest rank on the bars: Flash Heal.") and not said("differ"))
 switch(2) run() train(102) switch(1) run() assert(slots[1][2] == 102) -- again, without a new save
 untrain()
--- a lower rank stays, saved or placed since the save
+-- a lower rank placed or saved since is upgraded too
 reset({}) good() train(101) cmd("save") slots[1] = { "spell", 100 } switch(2) run() train(102) switch(1) run()
-assert(slots[1][2] == 100 and not said("newest rank"))
-cmd("save") switch(2) run() switch(1) run() assert(slots[1][2] == 100)
+assert(slots[1][2] == 102)
+slots[1] = { "spell", 100 } cmd("save") switch(2) run() switch(1) run() assert(slots[1][2] == 102)
 untrain()
 -- nothing moves at login; in combat it waits
 reset({}) good() cmd("save") train(101) db = SpecGearDB reset(db) run() assert(slots[1][2] == 100)
@@ -211,8 +209,8 @@ untrain()
 reset({}) good() train(101) cmd("upgrade") assert(slots[1][2] == 101 and said("newest rank on the bars: Flash Heal."))
 cmd("save") slots[6] = { "spell", 100 } cmd("Upgrade") assert(slots[6][2] == 101 and slots[2][2] == 200 and slots[4][3] == "Shoot")
 cmd("upgrade") assert(said("no old ranks"))
--- a lower rank you saved stays; combat and a full cursor refuse
-slots[1] = { "spell", 100 } cmd("save") cmd("upgrade") assert(slots[1][2] == 100)
+-- a saved lower rank is upgraded too; combat and a full cursor refuse
+slots[1] = { "spell", 100 } cmd("save") cmd("upgrade") assert(slots[1][2] == 101)
 slots[6], combat = { "spell", 100 }, true cmd("upgrade") assert(said("in combat") and slots[6][2] == 100)
 combat, cursor = false, { "item", 9 } cmd("upgrade") assert(said("cursor") and slots[6][2] == 100 and cursor) cursor = nil
 untrain()

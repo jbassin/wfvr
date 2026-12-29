@@ -12,7 +12,7 @@
 -- only reported, so a copy that's out of date can't undo your changes.
 --
 -- Ranks you train while in the other spec don't reach this spec's bars, so after
--- a switch the buttons saved with the highest rank get the new highest rank.
+-- a switch every old rank on the bars is replaced with the highest one.
 --
 --   /specgear <set name>   link a set to the spec you're in now
 --   /specgear off          unlink the spec you're in now
@@ -290,7 +290,6 @@ local function ReadSlot(slot)
 	local entry = { kind = kind, id = id }
 	if kind == "spell" then
 		entry.name = C_Spell.GetSpellName(id)
-		entry.top = C_ActionBar.IsHighestSpellRank(id) or nil
 	elseif kind == "macro" then
 		entry.name = C_ActionBar.GetActionText(slot)
 	end
@@ -308,8 +307,8 @@ end
 local PICKUP = {
 	spell = function(e)
 		local id = e.id
-		-- saved as the highest rank: use whatever the highest rank is now
-		if e.top and not C_ActionBar.IsHighestSpellRank(id) and e.name then
+		-- whatever rank was saved, use the highest one now
+		if not C_ActionBar.IsHighestSpellRank(id) and e.name then
 			id = C_Spell.GetSpellIDForSpellIdentifier(e.name) or id
 		end
 		C_Spell.PickupSpell(id)
@@ -402,28 +401,16 @@ local function TopRanks()
 	return byName, isTop
 end
 
-local function Rank(id)
-	return tonumber((C_Spell.GetSpellSubtext(id) or ""):match("%d+")) or 0
-end
-
--- After a switch: only buttons saved with what was then the highest rank. A lower
--- rank than the saved one was put there on purpose since, so it stays too.
-local function IsOutdated(have, want)
-	return want and want.top and Same(have, want) and (have.id == want.id or Rank(have.id) > Rank(want.id))
-end
-
--- With all (the command), every old rank except the ones saved as a lower rank.
--- Out of combat with an empty cursor only. Returns how many buttons changed.
-local function UpgradeRanks(saved, all)
+-- Every old rank on the bars, whatever was saved: low ranks are never kept on
+-- purpose. Out of combat with an empty cursor only. Returns how many changed.
+local function UpgradeRanks()
 	local byName, isTop = TopRanks()
 	local done = {}
 	for slot = 1, MAX_SLOT do
-		local want, have = saved[slot], ReadSlot(slot)
+		local have = ReadSlot(slot)
 		if have and have.kind == "spell" and have.name then
 			local best = byName[have.name]
-			local old
-			if all then old = not (Same(have, want) and not want.top) else old = IsOutdated(have, want) end
-			if best and not isTop[have.id] and old then
+			if best and not isTop[have.id] then
 				C_Spell.PickupSpell(best)
 				if GetCursorInfo() then PlaceAction(slot) end
 				ClearCursor()
@@ -449,7 +436,7 @@ local function CheckBars(token)
 	if afterSwitch and not GetCursorInfo() then
 		afterSwitch = false
 		UndoExtraCopies(saved)
-		UpgradeRanks(saved)
+		UpgradeRanks()
 	end
 	local n = CountDifferent(saved)
 	if n > 0 then
@@ -519,8 +506,8 @@ local function UpgradeNow()
 		Say("can't change action bars in combat. Try again afterwards.")
 	elseif GetCursorInfo() then
 		Say("put down what's on your cursor first.")
-	elseif UpgradeRanks(SavedBars() or {}, true) == 0 then
-		Say("no old ranks to upgrade. Lower ranks you saved with /specgear save stay as they are.")
+	elseif UpgradeRanks() == 0 then
+		Say("no old ranks to upgrade.")
 	end
 end
 

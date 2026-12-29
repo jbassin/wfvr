@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: SpecGear
 ## Notes: Equips a gear set from the game's Equipment Manager when you switch talent spec. /specgear <set name> links a set to your current spec, and SpecGear keeps a copy in case the game loses it; /specgear save and restore keep a copy of its action bars; /specgear upgrade replaces old spell ranks.
-## Version: 0.6.0
+## Version: 0.6.1
 ## SavedVariablesPerCharacter: SpecGearDB
 
 SpecGear.lua
