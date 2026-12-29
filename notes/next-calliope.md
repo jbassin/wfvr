@@ -18,6 +18,14 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [ ] **The goal is bigger carried bags (not bank).** Three free 18-slot bags are obtainable (Hyjal Postal Satchel, Barkskin Satchel, Supply Bag), so buy one Mooncloth Bag (18, ~49g, +4 slots) for the fourth slot. Traveler's Backpack (16, ~20g, +2) is a stopgap. Neither binds, so both can be resold. Don't craft Mooncloth Bags: the pattern is ~8g 80s and needs Tailoring 255 (she has 233), and materials come to ~47g counting the Mooncloth (2026-12-29).
 - [ ] Ironforge turn-ins that free 3 slots: *A Little Slime Goes a Long Way* (Laris Geardawdle 75.8, 23.4; 6,350 XP), *Return to Tymor* (Tymor 31.0, 4.8; 7,600 XP).
 
+## Bag cleanup (2026-12-29 17:44 snapshot, level 57, Stormwind; 57 of 76 normal slots used)
+- [ ] **Vendor:** Document Box 25g (or *State Secrets* [96377], Renzik, Stormwind 78.3, 71.1: 6,550 XP per warcraftdb + Fractured Insignia, ~14g 80s after the AH cut), Chained Essence of Eranikus, Atal'ai Girdle, Troll Sweat, Rockscale Cod, 2 Flasks of Big Mojo, 12 Corrupted Soul Shards, 2 Deadwood Feathers.
+- [ ] **Delete:** Draco-Incarcinatrix 900, Mason's Note, Crystal Pylon User's Manual, Ritual Candle, 2 Cenarion Plant Salves, Cenarion Beacon (repeat *Salve via Hunting* gives 0 XP per warcraftdb), Tattered Journal (abandon the quest), Waylaid Crate: Earthly Artisan Herbs.
+- [ ] **AH:** 39 Moonberry Juice, 20 Packets of Tharlendris Seeds.
+- [ ] **Stormwind cloth donations (RXP step 196, can be done now):** Clavicus Knavingham 53.9, 81.7; buy 60 Wool, 60 Silk, 29 Mageweave (~5g); 60 of the 69 Runecloth (21 in the bank). ~12,200 XP (Classic Era data).
+- [ ] **Bank, take out at RXP step 202 (Ironforge, before Western Plaguelands):** Everlook Report, Good Luck Half-Charm, Zarla's Journal, 10 Silvermoon Shimmerwine, Argent Dawn Commission, both Scourgestones (turn-ins take 20 Minion's or 10 Invader's).
+- [ ] **Bank, no RXP stop soon:** Blood of Morphaz (Felwood 51.2, 82.1; 12,400 XP), Flute of the Ancients (*Ancient Spirit* [4261], 7,300 XP, not done: Arei, Felwood 49.6, 29.6; same trip), 10 Moontouched Feathers (Rut'theran), OOX-17/TN beacon, Nagmara's Vial + 12 Giant Silver Veins, Scepter of Celebras, Fishing Pole, Runed Truesilver Rod.
+
 ## Quest items in bags (2026-12-27 16:37 snapshot, level 53, RXP `53-54 Azshara/Alcaz Prison` step 17)
 - [ ] **Delete:** Gem of the Fourth Khan, Gem of the Fifth Khan, Holy Spring Water (only *Sweet Amber* [48], 750 XP, not in RXP), Wanted Notice (no quest found on warcraftdb or Questie).
 - [ ] **Azshara, not in RXP:** *Pay Dirt!* [90813], 6,550 XP: right-click the Humongous Crystal, hand in to Berdun Cliffbrew, Talrendis Point 12.6, 77.4 (same NPC as *Gettin' Buzzed*, RXP step 43).
