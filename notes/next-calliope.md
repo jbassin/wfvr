@@ -127,7 +127,7 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 ## Shadow talents 49-60 (level 48 has 39 points; from our sim 2026-12-23, `notes/talents.md`)
 - [x] 49: Twin Disciplines 5/5
 - [x] 50-52: Mental Strength 3/5 (also opens the row with Meditation)
-- [ ] **56 (unspent 2026-12-28): Inner Focus** (3 min cooldown. About 160-215 extra damage per use, so ~0.3% averaged over time; the sim's +6% solo was one fight with it ready. Still the best point, every other adds under 0.1%. Use it on Mind Blast until a Mind Flay test: the tooltip says non-periodic spells only)
+- [x] **56: Inner Focus** (taken, snapshot 2026-12-29) (3 min cooldown. About 160-215 extra damage per use, so ~0.3% averaged over time; the sim's +6% solo was one fight with it ready. Still the best point, every other adds under 0.1%. Use it on Mind Blast until a Mind Flay test: the tooltip says non-periodic spells only)
 - [x] Meditation 3/3 (the big one: at 60 +23% damage in a 90 s boss fight, because mana lasts)
 - [ ] 57-60: Improved Mind Blast 4/5 (changed from Dark Inspiration 2026-12-28: in her level 56 gear mana no longer runs out, so it's ~1% better on packs and long bosses, same solo)
 
