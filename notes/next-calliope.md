@@ -7,12 +7,20 @@ Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hea
 ## After BRD (2026-12-30 19:14 snapshot, level 58, Kharanos; 56,606/202,300 XP, 366g)
 Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party kept changing), 18:43-19:09 (Emperor, no deaths). 92,262 mob XP, 129,642 quest XP.
 - [ ] **Turn in 7 finished quests, 77,100 XP (quest log figures):**
-  - Kharanos: *Hurley Blackbreath* [4126] (Ragnar Thunderbrew 46.8, 52.4; 14,800).
+  - [x] Kharanos: *Hurley Blackbreath* [4126] (Ragnar Thunderbrew 46.8, 52.4; 14,800).
   - Burning Steppes, Morgan's Vigil: *Jail Break!* [4322] (Marshal Maxwell 84.7, 69.0; 13,950; next is *Stormwind Rendezvous* [6402]), *Incendius!* [4263] (Jalinda Sprig 85.4, 70.1; 10,450), *The Good Stuff* [4286] (Oralius 84.6, 68.7; 10,450).
   - Burning Steppes, elsewhere: *A Taste of Flame* [4024] (Cyrus Therepentous 95.1, 31.6; 11,450), *The Heart of the Mountain* [4123] (Maxwort Uberglint 65.2, 23.9; 10,450), *Ribbly Screwspigot* [4136] (Yuka Screwspigot 66.1, 21.9; 5,550).
 - [ ] **Train for Holy:** Greater Heal R4 (2g 70s), Prayer of Mending R2 (2g; she still casts R1), Divine Grace (2g 70s), Resurrection R5 (2g 70s). For Shadow: Shadow Word: Pain R8, Mind Blast R9 (2g 70s each).
 - [ ] **Shadow has 1 unspent point** (level 58): Improved Mind Blast 2/5.
 - [ ] **Songstone of Ironforge** [12543] (reward from *The Princess's Surprise*): wear it in Shadow for one Band of the Unicorn (+18 spell power against +13), then save the Shadow set. Not for Holy (-9.2 against Choking Band).
+
+## AH upgrades (2026-12-30 19:22 scan, level 58; about 15g, she has 363g)
+Holy gains are against the saved Holy set (scored by hand with the tool's weights, because she was wearing Shadow).
+- [ ] **Devout Gloves [16692] 7g 40s + Devout Belt [16696] 3g 20s, both specs.** With Devout Bracers that is the 3-piece bonus: +18 damage and healing. Net Holy +34 (replaces Jumanza Grips and Dreadmist Belt), Shadow +10.5 (replaces Prisoner Handwraps and Dreadmist Belt). Only worth it as a pair: `tools/upgrades.py` doesn't count set bonuses. Put a Mystic Thick Armor Kit (50s) on the gloves.
+- [ ] **Holy:** Earthenweave Mantle [254119] 1g 70s (+16.7), Lady Alizabeth's Pendant [13002] 2g 38s (+11.3).
+- [ ] Optional, Holy boots: Enchant Boots - Lesser Spirit (formula [11167] 37s, 2 Lesser Mystic Essence 23s) over the armor kit (+4.2).
+- [ ] Save both gear sets afterwards.
+- Skip: Earthenweave Crown (-1.5 against Bad Hat) and Cuffs (break the Devout bonus), all Shadow Wrath pieces (20g+ for +6 to +9).
 
 ## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
 - [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
