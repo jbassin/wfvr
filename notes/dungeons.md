@@ -67,3 +67,9 @@ Currency 3469, hold at most 165 (snapshot). Spent at Pix Xizzix, Booty Bay (28.5
 - **Source:** non-rare dungeon bosses, mostly level 55+, each once per day. Method (16 Dec 2026, marked work in progress), Reals per clear: Scholomance 13, Shaper's Terrace 10, LBRS 10, Stratholme Living 8, Undead 7, Blackmaw Hold 7, UBRS 6, Sunken Temple 6, Dire Maul East 5, West 5, North 3; BRD total unconfirmed (Emperor 2, most others 1, some 0). Per hour: Scholomance, Shaper's Terrace, Stratholme Living ~11; LBRS/UBRS 9. Also the weekly "In Demand" quest's Undermine Satchel.
 - **Shop (recorded 2026-12-25), gear needs level 60:** belts 100, cloaks 75, rings 75, trinkets 125 (only one Undermine trinket worn at a time), relics 50, Damaged Undermine Supply Crate 5 (materials; timesaver.gg estimates ~4.5g average, not checked).
 - **Priest, Shadow:** Weakness Analyzer [272438] (+18 spell power, crit use), Magician's Cord [272393] (+13.0 over Devout Belt), Arcanoweave Cloak [272411] (+5.0 over Priestess Cloak), rings +2-3. **Holy:** Penitent's Cinch [272394] (90.3 against Devout Belt's 43.2).
+
+## Level 58-60 dungeon entrances (Method, Nov 2026; fetched 2026-12-31)
+- **Blackmaw Hold** (55-60): northern Azshara, just west of Timbermaw Hold. Fly to Talrendis Point, travel northeast.
+- **Shaper's Terrace** (58-60): Un'Goro, path north of the Northern Crystal Pylon, near Marshal's Refuge. Four bosses are summoned with Power Crystals (15 per summon); bring at least 10 of each colour.
+- **UBRS:** one party member needs the Seal of Ascension. Onyxia is the only launch raid with an attunement (guides); Barrow Deeps and Hyjal Summit have none. Raids opened 2026-12-09.
+- mobalytics.gg and conquestcapped.com refuse automated fetches (403).

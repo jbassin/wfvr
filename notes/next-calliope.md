@@ -4,22 +4,26 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
-## Skip `57-58 Western Plaguelands`, go to `58-60 Mount Hyjal` (decided from the 2026-12-30 20:47 snapshot, level 58, 156,506/202,300)
-Nothing in RXP's Hyjal guide needs a Plaguelands quest. Its Alliance quests are worth ~480k XP (Questie/QuestieTrace), against ~256k needed for 60 (level 59's 209,800 is Classic Era's number). On the way to Everlook, hand in what's finished (39,600 XP with Two Halves; all quest items are in her bags):
-- [ ] Fly to Southshore. *The Sovereign Imperative* [7261] (Haggerdin, Alterac 39.5, 81.2; 6,600), *The Dragon's Journal* [96772] (Lan'dalock 15.3, 73.9; 14,400), *A Taste of Home* [96609] (Arille 18.5, 65.7; 4,100). Don't move the hearthstone to Southshore; the Hyjal guide sets it to Everlook.
-- [ ] Fly to Chillwind Camp. *The Everlook Report* [6028] (Pureheart 43.0, 83.5; 2,050; also accept *A Cousin Abroad* [92842] for Hyjal), *Flint Shadowmore* [6184] (43.6, 84.5; 4,950), *Good Luck Charm* [5050] (Janice 38.4, 54.0; 2,050), then *Two Halves Become One* [5051] (Jabbering Ghoul beside her; 5,450).
-- [ ] Fly to Southshore, boat to Auberdine, fly to Everlook, load `58-60 Mount Hyjal` in RXP.
-- Skipped, still doable at 60: cauldrons 5219-5237 (35,500), Unfinished Business 6004-6025 (18,000), Eastern Plagues + Blightcaller 6185-6186 (14,900), *Locked Away* [5060], *All Along the Watchtowers* [5097] (leads to the Scholomance quests), *The Wildlife Suffers Too* [4984].
+## LEVEL 60 (reached 2026-12-31 14:14; plan from the 14:20 snapshot, Mount Hyjal 15.3, 54.2; 384g 63s, hearth Everlook)
+Quests pay no XP at 60, and guides say the XP isn't turned into gold either, so only do quests for gold, items, attunement or reputation.
+- [ ] *Feathers in Flight* [95027]: Hnaz, Hyjal 15.6, 50.0 (108 yd away). Bow vendors for 2g 74s.
+- [ ] Hearth to Everlook. *Enraged Wildkin* [4864] to Jaron 52.1, 30.4 (2g 27s).
+- [ ] *The Dragon's Eye* [6501] to Haleh (54.5, 51.2; 1g 98s), then accept **Drakefire Amulet** [6502] (Onyxia attunement; needs Drakkisath, UBRS). Method: Mazthoril cave entrance ~57.2, 50.5, blue rune in the bottom chamber ~52.8, 55.8 teleports up to her; cave is full of elites. She has 2 Potions of Winterspring Shrouding.
+- [ ] Fly to Rut'theran: *Moontouched Wildkin* [978] (55.5, 92.0; 1g 68s).
+- [ ] Darnassus: train level 60 ranks (Astarii 38.3, 81.0; 2g 80s each). Shadow: Devouring Plague, Mind Flay, Fade, Inner Fire, Power Word: Fortitude, Power Word: Shield (16g 80s). Holy: Divine Spirit, Prayer of Healing, Prayer of Mending 2g + 2g 80s (10g 40s). Skip Feedback, Holy Fire, Shackle Undead.
+- [ ] **AH: sell Krol Blade [2244]** (~90g list, US average sale 103g, 44% sale rate).
+- [ ] AH, Shadow (12-30 prices): Elegant Robes of Shadow Wrath [10215] 17g 52s (+30), Celestial Handwraps of Shadow Wrath [14314] 15g (+19.3), Mystical Headwrap of Shadow Wrath [10175] 13g 9s (+16). Felcloth Shoulders [14112] (+9) only at ~5g (10g on 12-31). Don't buy a belt: Magician's Cord costs 100 Reals.
+- [ ] Vendor: Rusty Propeller Blade 4g 30s, Ward of the Elements 1g 66s.
+- [ ] Fly to Ratchet, boat to Booty Bay (2 min). Pix Xizzix 28.5, 75.8: *Show Me the Money!* [83934], then this week's *In Demand* quest (level 60; inferred Titan Relics [96088]: Sunken Temple, Blackmaw Hold, Shaper's Terrace). Weekly reset assumed Tuesday, 2027-01-05.
+- [ ] Run those three: ~23 Reals per set of clears (Method); has 31, Magician's Cord costs 100, Weakness Analyzer 125. Blackmaw Hold also has *Claws That Rend, Tusks that Gore* [92069] (she has it).
+- [ ] LBRS: *Put Her Down* [4701] (1g 80s, Halycon), 10 Reals.
+- [ ] **Epic riding:** Journeyman Riding 1,000g + ~200g mount (community guides; Gamepur says 900 + 100, unconfirmed; warcraftdb lists Swift Palomino at 200g).
+- Optional: *Blood of Morphaz* [8257], Greta Mosshoof, Felwood 51.2, 82.1, 8.5 min walk each way from Talonbranch: gives Blessed Prayer Beads (Holy +11, Shadow +4), Woestave (Shadow +2) and 1g 55s.
+- Skip: *Rabine Saturna*, *Heading Up the Mountain*, *Taking to New Heights* (XP only, unless wanting the chains).
+- [ ] Mooncloth cooldown: last confirmed cast 12-22, so check the tailoring window for it.
 
-## After BRD (2026-12-30 19:14 snapshot, level 58, Kharanos; 56,606/202,300 XP, 366g)
-Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party kept changing), 18:43-19:09 (Emperor, no deaths). 92,262 mob XP, 129,642 quest XP.
-- [ ] **Turn in 7 finished quests, 77,100 XP (quest log figures):**
-  - [x] Kharanos: *Hurley Blackbreath* [4126] (Ragnar Thunderbrew 46.8, 52.4; 14,800).
-  - Burning Steppes, Morgan's Vigil: *Jail Break!* [4322] (Marshal Maxwell 84.7, 69.0; 13,950; next is *Stormwind Rendezvous* [6402]), *Incendius!* [4263] (Jalinda Sprig 85.4, 70.1; 10,450), *The Good Stuff* [4286] (Oralius 84.6, 68.7; 10,450).
-  - Burning Steppes, elsewhere: *A Taste of Flame* [4024] (Cyrus Therepentous 95.1, 31.6; 11,450), *The Heart of the Mountain* [4123] (Maxwort Uberglint 65.2, 23.9; 10,450), *Ribbly Screwspigot* [4136] (Yuka Screwspigot 66.1, 21.9; 5,550).
-- [ ] **Train Prayer of Mending R2** (2g): the only one still missing. Greater Heal R4, Divine Grace R7, Resurrection R5, Shadow Word: Pain R8 and Mind Blast R9 are done (2026-12-30).
-- [x] Shadow point spent: Improved Mind Blast 2/5.
-- [x] Songstone of Ironforge is saved in the Shadow set.
+## Plaguelands skip and BRD turn-ins (done, checked 2026-12-31 in AutoBiographer)
+- Skipped, still doable: cauldrons 5219-5237, Unfinished Business 6004-6025, Eastern Plagues + Blightcaller 6185-6186, *Locked Away* [5060], *All Along the Watchtowers* [5097] (leads to the Scholomance quests), *The Wildlife Suffers Too* [4984].
 
 ## AH upgrades and enchants (done, checked in the 2026-12-30 20:04 snapshot)
 - [x] Devout Gloves, Belt and a second pair of Bracers, Earthenweave Mantle, Lady Alizabeth's Pendant; Healing Power on the pendant, Lesser Spirit on the Holy boots, armor kit on the gloves. Holy's bracers have +9 Spirit, Shadow's have +16 Spell Power (different items in SpecGear's saved copies). Both sets saved.
