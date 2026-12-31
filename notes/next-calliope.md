@@ -38,7 +38,7 @@ RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever v
 - [x] Devout Gloves, Belt and a second pair of Bracers, Earthenweave Mantle, Lady Alizabeth's Pendant; Healing Power on the pendant, Lesser Spirit on the Holy boots, armor kit on the gloves. Holy's bracers have +9 Spirit, Shadow's have +16 Spell Power (different items in SpecGear's saved copies). Both sets saved.
 - [ ] **Weapon oils, not in bags or bank:** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power). 5 charges, 30 min each. Buy, don't craft.
 - [x] Her own Enchanting recipes recaptured 2026-12-31 15:00 (269/300).
-- Don't level Enchanting for her own gear: even at 300 (~13g net with oils, see Professions), the good formulas need Honored with Azeroth Commerce Authority (Neutral 2000/3000) and 240 Merchant's Favor each (has 20).
+- [x] Enchanting 300 (2026-12-31). The 2H weapon formulas are in the Azeroth Commerce Authority entry below.
 
 ## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
 - [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
@@ -118,13 +118,7 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 12:25** (the client's cooldown is 95 h, not 96) at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
   - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
 - **Fiery Weapon: learned.** ~1g 94s of mats per cast, a sure point until ~291. Casting it for people who bring their own mats gives free points.
-- [ ] **Enchanting 269 -> 300 with oils (optional): ~39g up front, ~13g net after selling them** (AH 2026-12-31 14:57, Working Overtime counted; ~22g net if Wizard Oil falls back to 50s). The user asked about it 2026-12-31. The trainer route (Minor Haste, Annora, Uldaman) is ~49g with nothing to sell.
-  - Buy both formulas on the AH: Lesser Mana Oil [20754] 98s, Wizard Oil [20755] 1g 98s (Kania in Silithus charges 1g / 2g).
-  - 269 -> 275: ~12 Lesser Mana Oils (+/- 4) at ~33s: 1 Dream Dust, 1 Purple Lotus, 1 Crystal Vial.
-  - 275 -> 289: 14 Wizard Oils at ~97s, a sure point each: 3 Illusion Dust, 2 Firebloom, 1 Crystal Vial.
-  - 289 -> 300: ~18 more (+/- 4); the last 5 points take ~11 of them.
-  - Illusion Dust was 20-24s 12-25 to 12-29, 26s on 12-31: waiting for a dip saves ~5g.
-  - Keep a few: Lesser Mana Oil for Holy (10 mana per 5 sec, +20 healing), Wizard Oil for Shadow (+24 spell damage and healing).
+- [x] Enchanting 300 (snapshot 2026-12-31 15:38), via Lesser Mana Oil and Wizard Oil.
 - [ ] **Tailoring 232 -> 250 with Runecloth Bags:** ~25 bags, ~1g 89s of mats each, sell for ~2g, so about break-even. 232 -> 236 are sure points. Post a few at a time.
 - [ ] **Tailoring 250 -> 255:** Pattern: Red Winter Clothes (50s, Khole Jinglepocket, Stormwind 62.2, 70.3; needs 250), ~10 crafts at ~1g 57s, sell ~1g 90s-2g. Only while Winter Veil lasts (to 2027-01-02 per a guide).
 - **Tailoring past ~255:** Mooncloth only. Buying points to 300 loses ~80g at best and ties up far more.
@@ -150,11 +144,13 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [x] Sets saved again (checked 2026-12-26 18:50): Shadow with Devout Bracers and both Bands of the Unicorn; Holy with Cassandra's Grace, Arachnidian Pauldrons, Devout Bracers and Eye of Adaegus (instead of Vanadium Loop).
 - [x] Kindling Stave: Enchant 2H Weapon - Lesser Spirit (+5 Spirit; formula [11038], 1 Lesser Astral Essence, 3 Strange Dust, ~25s in all; +2.4 Shadow).
 - **Skip Enchant Weapon - Revelation:** it only triggers from, and only helps, non-periodic spells. Under 1% of her damage at 52 is that (Mind Flay and Shadow Word: Pain do ~96%; no Mind Blast). The addon's +7 assumes a level 60 rotation. Worth another look only if she starts using Mind Blast. For Holy, Insight is better (71 against 41).
-- [ ] **Azeroth Commerce Authority: Neutral 2000/3000 -> Honored, and 20 -> 240+ Merchant's Favor** (researched 2026-12-31; ~8g; only worth it with Enchanting 300 and ~315g of mats for Mighty Healing Power [249526], Alynsia, Redridge 11.2, 71.6). Quest rewards are from Blizzard's 2026-12-08 hotfix notes.
-  - Crates pay Favor, no rep (guides disagree, but her 2,000 rep is exactly what Shipping Label pays, with one crate turned in the same day). Expert herb/ore/textile/curiosity crates 15 (seen), Artisan 20, Fabrics/Ingots/Parts double.
-  - 9x Waylaid Crate: Flowering Artisan Herbs (~1c each) + 180 Mountain Silversage (~3s each), ~6g -> 180 Favor. Cheapest per Favor of every crate on the 12-31 scan.
-  - *You're Hired!* [100360], Marcy Baker, Redridge 9.7, 70.9: 3 stocked crates -> 3,000 rep, 25 Favor, a Sealed Journeyman's Writ. Was 1/3 on 12-26 but not in the 12-31 quest log: pick it up before handing in crates.
-  - *Special Deliveries* [100362], same NPC: 3 Craftsman's Writs -> 4,000 rep, 30 Favor, a sealed writ. Writs also pay 175/225/300 rep (Journeyman/Expert/Artisan), once each. Three at Thorium Point (flight path known): Solid Sharpening Stone, Red Mageweave Pants, Nightscape Shoulders, ~1g 90s with the items if each asks for one.
+- [x] **Azeroth Commerce Authority Honored (982/12000), 255 Merchant's Favor, Enchanting 300** (snapshot 2026-12-31 15:38). Confirmed: Artisan herb crates pay 20 Favor each. Has 2 Sealed Journeyman's Writs.
+- [ ] **Pick one 240-Favor formula from Alynsia (Redridge 11.2, 71.6); all are bind on pickup.** Every one needs a **Runed Arcanite Rod** in bags (Wowhead Forever spell tooltips; she has the Truesilver one). Prices 2026-12-31 (she has 313g):
+  - Rod: ~107g. Formula 2g 20s, Lorelae Wintersong, Moonglade 48.2, 40.1; Arcanite Rod 80g 69s, 4 Greater Eternal Essence, 2 Large + 4 Small Brilliant Shards, 10 Illusion Dust, Golden Pearl.
+  - Spellblasting [274394], +65 spell power: ~144g + 1 Blood of Heroes (bind on pickup, not on the AH; ground pickup in the Plaguelands, 171 spawn points in QuestieDB, e.g. WPL 35.9, 57.4; how many are up at once is unverified). Best for Shadow (Kindling Stave has only +5 Spirit); +27 over Insight for Holy.
+  - Mighty Spell Power [249525], +55 spell power: ~175g, everything on the AH.
+  - Mighty Healing Power [249526], +100 healing / +34 damage: ~314g, Holy only, +62 over Insight.
+  - The enchant is lost when the staff is replaced, so better on a staff she'll keep.
 - Don't buy Felcloth Pants or Ghostweave Cord: the level 53 pieces are better.
 - Shadow Wrath belts (+26 to +29): 15-40g, only ~5 points over Dreadmist Belt (20.8, ~2g 19s at 53). Skip while leveling unless one shows up under ~8g. Celestial Belt of Magic (+21, both specs) is 8g.
 - [x] Holy shoulders: Arachnidian Pauldrons of Healing [14296] 3g 20s (1 up on 12-26; +37 healing, +8 over Regal Mantle).
