@@ -4,6 +4,13 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## Skip `57-58 Western Plaguelands`, go to `58-60 Mount Hyjal` (decided from the 2026-12-30 20:47 snapshot, level 58, 156,506/202,300)
+Nothing in RXP's Hyjal guide needs a Plaguelands quest. Its Alliance quests are worth ~480k XP (Questie/QuestieTrace), against ~256k needed for 60 (level 59's 209,800 is Classic Era's number). On the way to Everlook, hand in what's finished (39,600 XP with Two Halves; all quest items are in her bags):
+- [ ] Fly to Southshore. *The Sovereign Imperative* [7261] (Haggerdin, Alterac 39.5, 81.2; 6,600), *The Dragon's Journal* [96772] (Lan'dalock 15.3, 73.9; 14,400), *A Taste of Home* [96609] (Arille 18.5, 65.7; 4,100). Don't move the hearthstone to Southshore; the Hyjal guide sets it to Everlook.
+- [ ] Fly to Chillwind Camp. *The Everlook Report* [6028] (Pureheart 43.0, 83.5; 2,050; also accept *A Cousin Abroad* [92842] for Hyjal), *Flint Shadowmore* [6184] (43.6, 84.5; 4,950), *Good Luck Charm* [5050] (Janice 38.4, 54.0; 2,050), then *Two Halves Become One* [5051] (Jabbering Ghoul beside her; 5,450).
+- [ ] Fly to Southshore, boat to Auberdine, fly to Everlook, load `58-60 Mount Hyjal` in RXP.
+- Skipped, still doable at 60: cauldrons 5219-5237 (35,500), Unfinished Business 6004-6025 (18,000), Eastern Plagues + Blightcaller 6185-6186 (14,900), *Locked Away* [5060], *All Along the Watchtowers* [5097] (leads to the Scholomance quests), *The Wildlife Suffers Too* [4984].
+
 ## After BRD (2026-12-30 19:14 snapshot, level 58, Kharanos; 56,606/202,300 XP, 366g)
 Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party kept changing), 18:43-19:09 (Emperor, no deaths). 92,262 mob XP, 129,642 quest XP.
 - [ ] **Turn in 7 finished quests, 77,100 XP (quest log figures):**
