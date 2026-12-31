@@ -37,8 +37,8 @@ RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever v
 ## AH upgrades and enchants (done, checked in the 2026-12-30 20:04 snapshot)
 - [x] Devout Gloves, Belt and a second pair of Bracers, Earthenweave Mantle, Lady Alizabeth's Pendant; Healing Power on the pendant, Lesser Spirit on the Holy boots, armor kit on the gloves. Holy's bracers have +9 Spirit, Shadow's have +16 Spell Power (different items in SpecGear's saved copies). Both sets saved.
 - [ ] **Weapon oils, not in bags or bank:** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power). 5 charges, 30 min each. Buy, don't craft.
-- [ ] **Open her own Enchanting window and `/snap`:** at 19:58 the snapshot recorded another enchanter's linked window (300/300) as hers. Until then `upgrades.py --enchants` and `craftplan.py enchanting` are wrong for her (she's at 269).
-- Don't level Enchanting for her own gear: 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (Neutral 2000/3000) and 240 Merchant's Favor each (has 20).
+- [x] Her own Enchanting recipes recaptured 2026-12-31 15:00 (269/300).
+- Don't level Enchanting for her own gear: even at 300 (~13g net with oils, see Professions), the good formulas need Honored with Azeroth Commerce Authority (Neutral 2000/3000) and 240 Merchant's Favor each (has 20).
 
 ## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
 - [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
@@ -118,10 +118,12 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 12:25** (the client's cooldown is 95 h, not 96) at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
   - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
 - **Fiery Weapon: learned.** ~1g 94s of mats per cast, a sure point until ~291. Casting it for people who bring their own mats gives free points.
-- [ ] **Enchanting 268 -> 300 with oils: ~39g up front, ~17g after selling them** (prices 2026-12-22 evening, Working Overtime counted; expected values). Replaces the Greater Stamina plan (now ~45g with nothing to sell; the Boots formula is up to 3g 40s).
-  - 268 -> 275: Formula: Lesser Mana Oil [20754] (~1g, AH), ~14 oils at ~35s (Dream Dust, Purple Lotus, Crystal Vial).
-  - 275 -> 289: Formula: Wizard Oil [20755] (~2g, AH), ~14 oils at ~97s (3 Illusion Dust, 2 Firebloom, Crystal Vial), a sure point each.
-  - 289 -> 300: ~18 more Wizard Oils, paid for by selling the first ones.
+- [ ] **Enchanting 269 -> 300 with oils (optional): ~39g up front, ~13g net after selling them** (AH 2026-12-31 14:57, Working Overtime counted; ~22g net if Wizard Oil falls back to 50s). The user asked about it 2026-12-31. The trainer route (Minor Haste, Annora, Uldaman) is ~49g with nothing to sell.
+  - Buy both formulas on the AH: Lesser Mana Oil [20754] 98s, Wizard Oil [20755] 1g 98s (Kania in Silithus charges 1g / 2g).
+  - 269 -> 275: ~12 Lesser Mana Oils (+/- 4) at ~33s: 1 Dream Dust, 1 Purple Lotus, 1 Crystal Vial.
+  - 275 -> 289: 14 Wizard Oils at ~97s, a sure point each: 3 Illusion Dust, 2 Firebloom, 1 Crystal Vial.
+  - 289 -> 300: ~18 more (+/- 4); the last 5 points take ~11 of them.
+  - Illusion Dust was 20-24s 12-25 to 12-29, 26s on 12-31: waiting for a dip saves ~5g.
   - Keep a few: Lesser Mana Oil for Holy (10 mana per 5 sec, +20 healing), Wizard Oil for Shadow (+24 spell damage and healing).
 - [ ] **Tailoring 232 -> 250 with Runecloth Bags:** ~25 bags, ~1g 89s of mats each, sell for ~2g, so about break-even. 232 -> 236 are sure points. Post a few at a time.
 - [ ] **Tailoring 250 -> 255:** Pattern: Red Winter Clothes (50s, Khole Jinglepocket, Stormwind 62.2, 70.3; needs 250), ~10 crafts at ~1g 57s, sell ~1g 90s-2g. Only while Winter Veil lasts (to 2027-01-02 per a guide).
