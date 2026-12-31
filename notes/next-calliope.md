@@ -10,24 +10,15 @@ Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party k
   - [x] Kharanos: *Hurley Blackbreath* [4126] (Ragnar Thunderbrew 46.8, 52.4; 14,800).
   - Burning Steppes, Morgan's Vigil: *Jail Break!* [4322] (Marshal Maxwell 84.7, 69.0; 13,950; next is *Stormwind Rendezvous* [6402]), *Incendius!* [4263] (Jalinda Sprig 85.4, 70.1; 10,450), *The Good Stuff* [4286] (Oralius 84.6, 68.7; 10,450).
   - Burning Steppes, elsewhere: *A Taste of Flame* [4024] (Cyrus Therepentous 95.1, 31.6; 11,450), *The Heart of the Mountain* [4123] (Maxwort Uberglint 65.2, 23.9; 10,450), *Ribbly Screwspigot* [4136] (Yuka Screwspigot 66.1, 21.9; 5,550).
-- [ ] **Train for Holy:** Greater Heal R4 (2g 70s), Prayer of Mending R2 (2g; she still casts R1), Divine Grace (2g 70s), Resurrection R5 (2g 70s). For Shadow: Shadow Word: Pain R8, Mind Blast R9 (2g 70s each).
-- [ ] **Shadow has 1 unspent point** (level 58): Improved Mind Blast 2/5.
-- [ ] **Songstone of Ironforge** [12543] (reward from *The Princess's Surprise*): wear it in Shadow for one Band of the Unicorn (+18 spell power against +13), then save the Shadow set. Not for Holy (-9.2 against Choking Band).
+- [ ] **Train Prayer of Mending R2** (2g): the only one still missing. Greater Heal R4, Divine Grace R7, Resurrection R5, Shadow Word: Pain R8 and Mind Blast R9 are done (2026-12-30).
+- [x] Shadow point spent: Improved Mind Blast 2/5.
+- [x] Songstone of Ironforge is saved in the Shadow set.
 
-## AH upgrades (2026-12-30 19:22 scan, level 58; about 15g, she has 363g)
-Holy gains are against the saved Holy set (scored by hand with the tool's weights, because she was wearing Shadow).
-- [ ] **Devout Gloves [16692] 7g 40s + Devout Belt [16696] 3g 20s, both specs.** With Devout Bracers that is the 3-piece bonus: +18 damage and healing. Net Holy +34 (replaces Jumanza Grips and Dreadmist Belt), Shadow +10.5 (replaces Prisoner Handwraps and Dreadmist Belt). Only worth it as a pair: `tools/upgrades.py` doesn't count set bonuses. Put a Mystic Thick Armor Kit (50s) on the gloves.
-- [ ] **Holy:** Earthenweave Mantle [254119] 1g 70s (+16.7), Lady Alizabeth's Pendant [13002] 2g 38s (+11.3).
-- [ ] **Weapon oils (temporary, stack with the enchant; 5 charges, 30 min each):** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power; Wizard Oil [20750] +24 is 1g 17s, usually 50-80s). Buy, don't craft: Mana Oil materials cost ~30s.
-- [ ] **Holy boots:** Enchant Boots - Lesser Spirit, castable now (formula [11167] 37s, 2 Lesser Mystic Essence 23s) over the armor kit (+4.2).
-- [ ] **Considering bought casts for the neck and both bracer enchants (2026-12-30).** Shopping list with the boots, after the bank's 4 Greater Nether Essence and 5 Dream Dust, ~23g 50s: 2 Large Radiant Shard, 4 Pyrite, 4 Rosecap, 6 Dream Dust, 2 Lesser Mystic Essence, 2 Lesser Eternal Essence, 3 Greater Eternal Essence, 9 Illusion Dust, 12 Essence of Undeath, 2 Purple Lotus.
-  - Neck Healing Power +11 (Holy, on Lady Alizabeth's Pendant): 3 Greater Nether Essence, 2 Large Radiant Shard, 4 Dream Dust, 4 Pyrite, 4 Rosecap. Learning it herself needs Friendly with Azeroth Commerce Authority (1,000 away) and 120 Merchant's Favor (has 20).
-  - Bracers Greater Spellpower +16 (Shadow pair): 3 Greater Eternal Essence, 9 Illusion Dust, 12 Essence of Undeath, 2 Purple Lotus.
-  - Two bracer enchants need a second pair of Devout Bracers (~4g, average sale 2g 16s). One pair with Greater Spellpower in both sets costs Holy only ~5 points.
-- [ ] **Bracers, Holy pair: Superior Spirit (+9):** 2 Lesser Eternal Essence, 7 Dream Dust. To cast it herself: Enchanting 270 (has 269; Superior Stamina gives a point ~1 in 4 casts, Fiery Weapon is sure at ~2g 23s) and formula [16218] 1g.
-- **Don't level Enchanting for her own gear:** 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (she's Neutral 2000/3000) and 240 Merchant's Favor each (she has 20).
-- [ ] Save both gear sets afterwards.
-- Skip: Earthenweave Crown (-1.5 against Bad Hat) and Cuffs (break the Devout bonus), all Shadow Wrath pieces (20g+ for +6 to +9).
+## AH upgrades and enchants (done, checked in the 2026-12-30 20:04 snapshot)
+- [x] Devout Gloves, Belt and a second pair of Bracers, Earthenweave Mantle, Lady Alizabeth's Pendant; Healing Power on the pendant, Lesser Spirit on the Holy boots, armor kit on the gloves. Holy's bracers have +9 Spirit, Shadow's have +16 Spell Power (different items in SpecGear's saved copies). Both sets saved.
+- [ ] **Weapon oils, not in bags or bank:** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power). 5 charges, 30 min each. Buy, don't craft.
+- [ ] **Open her own Enchanting window and `/snap`:** at 19:58 the snapshot recorded another enchanter's linked window (300/300) as hers. Until then `upgrades.py --enchants` and `craftplan.py enchanting` are wrong for her (she's at 269).
+- Don't level Enchanting for her own gear: 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (Neutral 2000/3000) and 240 Merchant's Favor each (has 20).
 
 ## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
 - [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
