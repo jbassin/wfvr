@@ -27,7 +27,7 @@ RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever v
 - Two versions, picked in the reward window, both counting toward one set (Kami). Healing: Bracers, Belt, Mitts, Sandals, Skirt, Mantle, Crown, Robe. Shadow: Wraps, Cord, Hands, Slippers, Leggings, Epaulets, Cowl, Gown. Unknown whether the choice can be changed; Tavern says Deliana sells the class's pieces after the chain is finished.
 - Fixed gold 220: 20 (part 1), 40 + 40 (part 2), 120 (Hallowed Brazier, needs Honored with Argent Dawn; she's Neutral 1,060/3,000). Kami quotes a community estimate of 600-700g with everything.
 - Kami's calculation: worth it for Discipline/Holy only, not Shadow.
-- [ ] Accept *An Earnest Proposition* [84151] from Deliana, Ironforge 43.6, 52.6, then 15 Winterspring Blood Samples (bears, frostsabers), 20g and one Devout Bracers (she has two pairs).
+- [ ] Accept *An Earnest Proposition* [84151] from Deliana, Ironforge 43.6, 52.6, then 15 Winterspring Blood Samples (bears, frostsabers), 20g and one Devout Bracers. Neither of her two pairs is spare (Shadow wears the +16 Spell Power pair, Holy the +9 Spirit pair, and both sets need theirs for the 3-piece +18), so buy a third (~2g 11s, 110 listed 12-31).
 - [ ] Before *Just Compensation* [84167] (hands in Devout Belt + Gloves): that breaks the Devout 3-piece +18, and Virtuous only gives its +23 at six pieces. Buy spare Devout Belt and Gloves first.
 - Still needed: Sandals (Maleki, Stratholme), Skirt (Rivendare, Stratholme), Mantle (Solakar, Blackrock Spire), Crown (Gandling, Scholomance), Robe (Drakkisath, UBRS).
 
