@@ -1510,6 +1510,8 @@ local function captureTradeSkill()
       if type(r) == "table" and r.learned then
         local e = { name = r.name, id = id, difficulty = DIFF[r.relativeDifficulty] or r.relativeDifficulty,
                     available = r.numAvailable, reagents = {} }
+        local cd = T.GetRecipeCooldown and try(T.GetRecipeCooldown, id) -- seconds left, e.g. Mooncloth
+        if type(cd) == "number" and cd > 60 then e.readyAt = date("%Y-%m-%d %H:%M", time() + cd) end
         local sch = T.GetRecipeSchematic and try(T.GetRecipeSchematic, id, false)
         if type(sch) == "table" then
           e.creates = sch.outputItemID

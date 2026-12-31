@@ -474,7 +474,8 @@ def show_tradeskills(s, search=None):
         for r in sorted(p.get("recipes") or [], key=lambda r: (order.get(r.get("difficulty"), 9), r.get("name") or "")):
             rg = ", ".join(f"{x.get('count')}x {x.get('name')}" for x in r.get("reagents") or [])
             avail = f", can make {r['available']}" if r.get("available") else ""
-            print(f"- [{r.get('difficulty')}] {r.get('name')} (creates {r.get('creates')}): {rg}{avail}")
+            ready = f", ON COOLDOWN until {r['readyAt']}" if r.get("readyAt") else ""
+            print(f"- [{r.get('difficulty')}] {r.get('name')} (creates {r.get('creates')}): {rg}{avail}{ready}")
 
 
 def show_bars(s):

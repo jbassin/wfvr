@@ -137,6 +137,13 @@ do
   C_TradeSkillUI = { IsTradeSkillLinked = function() return false end }
   handlers(nil, "TRADE_SKILL_SHOW")
   assert(ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking.rank == 300, "own tradeskill captured")
+  C_TradeSkillUI = { GetBaseProfessionInfo = function() return { professionName = "Tailoring", skillLevel = 234, maxSkillLevel = 300 } end,
+    GetAllRecipeIDs = function() return { 1, 2 } end,
+    GetRecipeInfo = function(id) return { learned = true, name = id == 1 and "Mooncloth" or "Linen Bag", relativeDifficulty = 0 } end,
+    GetRecipeCooldown = function(id) if id == 1 then return 342000, false, 0, 0 end end }
+  handlers(nil, "TRADE_SKILL_SHOW")
+  local rs = ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Tailoring.recipes
+  assert(rs[1].readyAt and not rs[2].readyAt, "recipe cooldown captured")
   C_TradeSkillUI, GetTradeSkillLine = old, line
 end
 function GetActionInfo(slot) if slot == 1 then return "spell", 75 end end
