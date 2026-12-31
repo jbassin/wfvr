@@ -1494,6 +1494,10 @@ local DIFF = { [0] = "optimal", [1] = "medium", [2] = "easy", [3] = "trivial" }
 local function captureTradeSkill()
   local prof = { recipes = {}, capturedAt = date("%Y-%m-%d %H:%M:%S") }
   local T = C_TradeSkillUI
+  -- Someone else's window (a chat link, a guild view, an NPC crafter) isn't what this character knows.
+  for _, fn in ipairs({ "IsTradeSkillLinked", "IsTradeSkillGuild", "IsTradeSkillGuildMember", "IsNPCCrafting" }) do
+    if T and T[fn] and try(T[fn]) then return end
+  end
   if T and T.GetAllRecipeIDs and T.GetRecipeInfo then
     local line = T.GetBaseProfessionInfo and try(T.GetBaseProfessionInfo)
       or (T.GetChildProfessionInfo and try(T.GetChildProfessionInfo))

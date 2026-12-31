@@ -127,6 +127,18 @@ local lw = ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking
 print("tradeskill:", lw.rank, lw.max, #lw.recipes, lw.recipes[1].name, lw.recipes[1].difficulty, lw.recipes[1].creates, lw.recipes[1].reagents[1].count)
 SlashCmdList.CLAUDESNAP("noreload")
 print("tradeskills kept after capture:", ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking ~= nil)
+-- another player's linked window must not overwrite this character's own recipes
+do
+  local old, line = C_TradeSkillUI, GetTradeSkillLine
+  C_TradeSkillUI = { IsTradeSkillLinked = function() return true, "Someone" end }
+  GetTradeSkillLine = function() return "Leatherworking", 300, 300 end
+  handlers(nil, "TRADE_SKILL_SHOW")
+  assert(ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking.rank == 45, "linked tradeskill ignored")
+  C_TradeSkillUI = { IsTradeSkillLinked = function() return false end }
+  handlers(nil, "TRADE_SKILL_SHOW")
+  assert(ClaudeSnapshotDB[ClaudeSnapshotDB._last].tradeskills.Leatherworking.rank == 300, "own tradeskill captured")
+  C_TradeSkillUI, GetTradeSkillLine = old, line
+end
 function GetActionInfo(slot) if slot == 1 then return "spell", 75 end end
 function GetMacroIcons(t) t[1] = 132369; t[2] = "Ability_Hunter_AimedShot" end
 function GetMacroItemIcons(t) t[1] = 133916 end
