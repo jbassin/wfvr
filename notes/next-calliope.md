@@ -12,7 +12,7 @@ Quests pay no XP at 60, and guides say the XP isn't turned into gold either, so 
 - [ ] Fly to Rut'theran: *Moontouched Wildkin* [978] (55.5, 92.0; 1g 68s).
 - [ ] Darnassus: train level 60 ranks (Astarii 38.3, 81.0; 2g 80s each). Shadow: Devouring Plague, Mind Flay, Fade, Inner Fire, Power Word: Fortitude, Power Word: Shield (16g 80s). Holy: Divine Spirit, Prayer of Healing, Prayer of Mending 2g + 2g 80s (10g 40s). Skip Feedback, Holy Fire, Shackle Undead.
 - [ ] **AH: sell Krol Blade [2244]** (~90g list, US average sale 103g, 44% sale rate).
-- [ ] AH, Shadow (12-30 prices): Elegant Robes of Shadow Wrath [10215] 17g 52s (+30), Celestial Handwraps of Shadow Wrath [14314] 15g (+19.3), Mystical Headwrap of Shadow Wrath [10175] 13g 9s (+16). Felcloth Shoulders [14112] (+9) only at ~5g (10g on 12-31). Don't buy a belt: Magician's Cord costs 100 Reals.
+- [ ] AH, Shadow (12-30 prices): Elegant Robes of Shadow Wrath [10215] 17g 52s (+30), Mystical Headwrap of Shadow Wrath [10175] 13g 9s (+16). Felcloth Shoulders [14112] (+9) only at ~5g (10g on 12-31). **Don't replace the Devout Belt, Gloves or Bracers one at a time:** wearing three gives +18 damage and healing (set bonus, confirmed active: her gear sums to 232 spell power only with it). Celestial Handwraps (+19.3) would net +1.3, Magician's Cord (+13.0) would net -5.
 - [ ] Vendor: Rusty Propeller Blade 4g 30s, Ward of the Elements 1g 66s.
 - [ ] Fly to Ratchet, boat to Booty Bay (2 min). Pix Xizzix 28.5, 75.8: *Show Me the Money!* [83934], then this week's *In Demand* quest (level 60; inferred Titan Relics [96088]: Sunken Temple, Blackmaw Hold, Shaper's Terrace). Weekly reset assumed Tuesday, 2027-01-05.
 - [ ] Run those three: ~23 Reals per set of clears (Method); has 31, Magician's Cord costs 100, Weakness Analyzer 125. Blackmaw Hold also has *Claws That Rend, Tusks that Gore* [92069] (she has it).
@@ -21,6 +21,15 @@ Quests pay no XP at 60, and guides say the XP isn't turned into gold either, so 
 - Optional: *Blood of Morphaz* [8257], Greta Mosshoof, Felwood 51.2, 82.1, 8.5 min walk each way from Talonbranch: gives Blessed Prayer Beads (Holy +11, Shadow +4), Woestave (Shadow +2) and 1g 55s.
 - Skip: *Rabine Saturna*, *Heading Up the Mountain*, *Taking to New Heights* (XP only, unless wanting the chains).
 - [ ] Mooncloth cooldown: last confirmed cast 12-22, so check the tailoring window for it.
+
+## Tier 0.5: Vestments of the Virtuous (researched 2026-12-31)
+RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever version, `RXPGuides/Guides/forever/Forever-0.5.lua`). Guides: Warcraft Tavern `/forever/guides/dungeon-set-2-quests/`, kami-labs.fr.
+- Two versions, picked in the reward window, both counting toward one set (Kami). Healing: Bracers, Belt, Mitts, Sandals, Skirt, Mantle, Crown, Robe. Shadow: Wraps, Cord, Hands, Slippers, Leggings, Epaulets, Cowl, Gown. Unknown whether the choice can be changed; Tavern says Deliana sells the class's pieces after the chain is finished.
+- Fixed gold 220: 20 (part 1), 40 + 40 (part 2), 120 (Hallowed Brazier, needs Honored with Argent Dawn; she's Neutral 1,060/3,000). Kami quotes a community estimate of 600-700g with everything.
+- Kami's calculation: worth it for Discipline/Holy only, not Shadow.
+- [ ] Accept *An Earnest Proposition* [84151] from Deliana, Ironforge 43.6, 52.6, then 15 Winterspring Blood Samples (bears, frostsabers), 20g and one Devout Bracers (she has two pairs).
+- [ ] Before *Just Compensation* [84167] (hands in Devout Belt + Gloves): that breaks the Devout 3-piece +18, and Virtuous only gives its +23 at six pieces. Buy spare Devout Belt and Gloves first.
+- Still needed: Sandals (Maleki, Stratholme), Skirt (Rivendare, Stratholme), Mantle (Solakar, Blackrock Spire), Crown (Gandling, Scholomance), Robe (Drakkisath, UBRS).
 
 ## Plaguelands skip and BRD turn-ins (done, checked 2026-12-31 in AutoBiographer)
 - Skipped, still doable: cauldrons 5219-5237, Unfinished Business 6004-6025, Eastern Plagues + Blightcaller 6185-6186, *Locked Away* [5060], *All Along the Watchtowers* [5097] (leads to the Scholomance quests), *The Wildlife Suffers Too* [4984].
