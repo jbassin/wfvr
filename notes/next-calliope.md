@@ -4,6 +4,16 @@ Jubal's list is `notes/next.md`, Sylvie's is `notes/next-sylvie.md`. Run the too
 
 Updated 2026-12-22 from the 2026-12-21 01:01 snapshot (Ironforge 32.6, 64.8; hearth Stormwind). Level 47 (10,254/129,100, 22,324 rested), 29g 10s (12-22 13:19). Shadow, 38 points spent. Tailoring 231/300, Enchanting 268/300, Cooking 53/75, Fishing 3/75, First Aid 1/75, Riding 75.
 
+## After BRD (2026-12-30 19:14 snapshot, level 58, Kharanos; 56,606/202,300 XP, 366g)
+Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party kept changing), 18:43-19:09 (Emperor, no deaths). 92,262 mob XP, 129,642 quest XP.
+- [ ] **Turn in 7 finished quests, 77,100 XP (quest log figures):**
+  - Kharanos: *Hurley Blackbreath* [4126] (Ragnar Thunderbrew 46.8, 52.4; 14,800).
+  - Burning Steppes, Morgan's Vigil: *Jail Break!* [4322] (Marshal Maxwell 84.7, 69.0; 13,950; next is *Stormwind Rendezvous* [6402]), *Incendius!* [4263] (Jalinda Sprig 85.4, 70.1; 10,450), *The Good Stuff* [4286] (Oralius 84.6, 68.7; 10,450).
+  - Burning Steppes, elsewhere: *A Taste of Flame* [4024] (Cyrus Therepentous 95.1, 31.6; 11,450), *The Heart of the Mountain* [4123] (Maxwort Uberglint 65.2, 23.9; 10,450), *Ribbly Screwspigot* [4136] (Yuka Screwspigot 66.1, 21.9; 5,550).
+- [ ] **Train for Holy:** Greater Heal R4 (2g 70s), Prayer of Mending R2 (2g; she still casts R1), Divine Grace (2g 70s), Resurrection R5 (2g 70s). For Shadow: Shadow Word: Pain R8, Mind Blast R9 (2g 70s each).
+- [ ] **Shadow has 1 unspent point** (level 58): Improved Mind Blast 2/5.
+- [ ] **Songstone of Ironforge** [12543] (reward from *The Princess's Surprise*): wear it in Shadow for one Band of the Unicorn (+18 spell power against +13), then save the Shadow set. Not for Holy (-9.2 against Choking Band).
+
 ## Sunken Temple (2026-12-29, level 56, RXP `56-57 Burning Steppes/Blackrock Depths` step 68+)
 - [ ] Kill **Morphaz** for *Blood of Morphaz* [8257] (12,400 XP, 1g 55s; Greta Mosshoof, Felwood 51.2, 82.1; RXP hands it in during `59-59 Winterspring/Silithus part 1`). Weekly groups only need the Shade of Eranikus, so ask before joining.
 - [ ] Loot Essence of Eranikus from the Shade, start *The Essence of Eranikus* [3373], click the Essence Font in the same room.
@@ -32,7 +42,7 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [ ] **Azshara, not in this RXP guide:** *Legashi Horns* [86747], 5 Severed Legashi Horns (has 2) to Ekkal 42.0, 38.9 after *The Legashi Threat*. ~530 XP.
 - [ ] **Bank at Ratchet (62.6, 37.4; RXP step 101):** RXP's list (Drawing Kit, Eridan's Vial, Cenarion Beacon, both Ooze Jars) plus Silvermoon Shimmerwine (Dalaran, `57-58 Western Plaguelands`), Black Dragonflight Molt (*A Taste of Flame*, Burning Steppes), both Scourgestones, Relic Coffer Keys (RXP wants 12 for *The Heart of the Mountain*, so don't sell them), Scepter of Celebras.
 - [ ] **Tanaris, not in RXP:** *Find OOX-17/TN!* [351], 4,400 XP, 60.2, 64.7. Stone Circle and Violet Tragan are RXP steps there.
-- [ ] *The Love Potion* [4201], 10,900 XP, not in RXP: fill Nagmara's Vial at the Golakka crater in Un'Goro, 4 Gromsblood, 7 more Giant Silver Veins (Azshara cliff giants), then BRD.
+- [x] *The Love Potion* [4201] (done 2026-12-30, 11,227 XP).
 - [ ] *Tattered Journal* [93644]: down to 1,950 XP and off the route (Shen'dralas); abandon it unless passing.
 
 ## Dire Maul East (run done 2026-12-28, level 55: 43 min, 5/5 bosses, 0 deaths, 21,450 kill XP)
@@ -163,9 +173,9 @@ Plan: dual spec Shadow + Holy. Spell Power counts for both; Shadow damage doesn'
 - [ ] **Salve via Disenchanting** [5886]: take 1 Lesser Nether Essence from the bank (2 there 2026-12-28) to Arathandris Silversky, Felwood 54.1, 86.8. No Beacon needed; 4,200 XP (Classic Era figure). Salve via Hunting [5882] there takes 6 Corrupted Soul Shards: soulbound drops from Felwood mobs, only with the Cenarion Beacon in bags (she has it), so not on the AH.
 - **BRD, first partial run (2026-12-23, level 48-49):** Gerstahn, Roccor, Grebmar, Ring of Law, Loregrain, Stilgiss, Fineous and Incendius down (encounter IDs matched to names by loot and order). She went in with no BRD quests in her log.
 - **BRD, full clear (2026-12-26, level 52):** all the way through the Emperor in 1h53m, one death (the Lyceum), 55,711 mob XP. Got Kindling Stave (worn; replaces Bloodspine Staff for Shadow) and Emperor's Seal of the Owl. Only *The Love Potion* was picked up; the quests below weren't in her log.
-  - [ ] **Before the next BRD run, pick up (~30,000 XP, mostly Classic Era numbers):** Burning Steppes, Morgan's Vigil: *Overmaster Pyron* [4262] (85.4, 70.1; 5,100; he's outside the instance) then *Incendius!* [4263] (5,800), *The Good Stuff* [4286] (84.6, 68.7; 5,800). Flame Crest: *The Heart of the Mountain* [4123] (65.2, 23.9; 5,650), *Ribbly Screwspigot* [4136] (66.1, 21.9; 2,650; may need *Yuka Screwspigot* [4324] from Steamwheedle Port first). Kharanos: *Hurley Blackbreath* [4126] (46.8, 52.4; 5,650).
-  - [ ] *Dark Iron Legacy* [3801] is complete: hand in to Franclorn Forgewright (Blackrock Mountain), take [3802] (Fineous Darkvire; 5,100 XP and the Shadowforge Key).
-  - [ ] *The Love Potion* [4201] (10,900 XP per the quest log): 4 Gromsblood (AH ~26s each), 10 Giant Silver Vein (giants in Azshara, not on the AH), fill Nagmara's Vial, then back to Nagmara inside BRD.
+  - [x] BRD quests picked up and completed 2026-12-30; turn-ins are in the BRD section at the top.
+  - [x] *Dark Iron Legacy* [3801] and [3802] (done 2026-12-30; has the Shadowforge Key).
+  - [x] *The Love Potion* [4201] (done 2026-12-30).
   - Emperor's Seal of the Owl (needs 55): a Holy ring only if she skips Eye of Adaegus (at 55: Eye 27.2, Lagnut 24.5, Seal 23.4, Vanadium Loop 17.8). Nothing for Shadow.
   - [x] Kindling Stave is saved in the Shadow set (snapshot 2026-12-26).
   - [ ] Level 52: equip Wand of Eternal Light [22254], in the bank 2026-12-26: Holy 20.7 against Stonegaze Wand's 11.1, Shadow +1.2 over Neophyte's Wand. Save it into both sets. Don't vendor it.
