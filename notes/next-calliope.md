@@ -20,9 +20,9 @@ Holy gains are against the saved Holy set (scored by hand with the tool's weight
 - [ ] **Holy:** Earthenweave Mantle [254119] 1g 70s (+16.7), Lady Alizabeth's Pendant [13002] 2g 38s (+11.3).
 - [ ] **Weapon oils (temporary, stack with the enchant; 5 charges, 30 min each):** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power; Wizard Oil [20750] +24 is 1g 17s, usually 50-80s). Buy, don't craft: Mana Oil materials cost ~30s.
 - [ ] **Holy boots:** Enchant Boots - Lesser Spirit, castable now (formula [11167] 37s, 2 Lesser Mystic Essence 23s) over the armor kit (+4.2).
-- [ ] **Holy neck, on Lady Alizabeth's Pendant:** Enchant Necklace - Healing Power (+11) from another enchanter (Avelynn Rae advertised all neck enchants in Ironforge 12-30). 3 Greater Nether Essence and 4 Dream Dust are in the bank; buy 2 Large Radiant Shard, 4 Pyrite, 4 Rosecap (~2g 65s).
-- [ ] Optional, both sets: Enchant Bracer - Greater Spellpower (+16) from another enchanter, ~17g of mats: Shadow +12.3, Holy even with the current +7 Spirit.
-- **Don't level Enchanting for her own gear:** 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (she's Neutral 2000/3000) and 240 Merchant's Favor each (she has 20). At 270, Superior Spirit (+9) is ~5g for Holy +4.6.
+- Neck (Healing Power +11 [249503] or Spell Power +6 [249502]): the user only wants enchants they cast themselves (2026-12-30). The formula needs Friendly with Azeroth Commerce Authority (1,000 reputation away) and 120 Merchant's Favor (has 20; an Expert crate pays 15, so ~7 crates). Reputation per crate unknown.
+- [ ] **Bracers, both sets: Enchant Bracer - Superior Spirit (+9 instead of +7; Holy +4.6, Shadow +1.1).** Needs Enchanting 270 (has 269): cast Superior Stamina for the point (3 Vision Dust, ~1 in 4; 4 dust in the bank) or Fiery Weapon (sure point, ~2g 23s). Formula [16218] 1g, 2 Lesser Eternal Essence 2g 19s, 7 Dream Dust (5 in the bank).
+- **Don't level Enchanting for her own gear:** 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (she's Neutral 2000/3000) and 240 Merchant's Favor each (she has 20).
 - [ ] Save both gear sets afterwards.
 - Skip: Earthenweave Crown (-1.5 against Bad Hat) and Cuffs (break the Devout bonus), all Shadow Wrath pieces (20g+ for +6 to +9).
 
