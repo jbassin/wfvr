@@ -18,7 +18,11 @@ Three BRD runs that day: 14:31-16:07 (no deaths), 16:56-18:36 (2 deaths, party k
 Holy gains are against the saved Holy set (scored by hand with the tool's weights, because she was wearing Shadow).
 - [ ] **Devout Gloves [16692] 7g 40s + Devout Belt [16696] 3g 20s, both specs.** With Devout Bracers that is the 3-piece bonus: +18 damage and healing. Net Holy +34 (replaces Jumanza Grips and Dreadmist Belt), Shadow +10.5 (replaces Prisoner Handwraps and Dreadmist Belt). Only worth it as a pair: `tools/upgrades.py` doesn't count set bonuses. Put a Mystic Thick Armor Kit (50s) on the gloves.
 - [ ] **Holy:** Earthenweave Mantle [254119] 1g 70s (+16.7), Lady Alizabeth's Pendant [13002] 2g 38s (+11.3).
-- [ ] Optional, Holy boots: Enchant Boots - Lesser Spirit (formula [11167] 37s, 2 Lesser Mystic Essence 23s) over the armor kit (+4.2).
+- [ ] **Weapon oils (temporary, stack with the enchant; 5 charges, 30 min each):** Lesser Mana Oil [20747] ~15s for Holy (10 Mp5, +20 healing), Lesser Wizard Oil [20746] ~11s for Shadow (+16 spell power; Wizard Oil [20750] +24 is 1g 17s, usually 50-80s). Buy, don't craft: Mana Oil materials cost ~30s.
+- [ ] **Holy boots:** Enchant Boots - Lesser Spirit, castable now (formula [11167] 37s, 2 Lesser Mystic Essence 23s) over the armor kit (+4.2).
+- [ ] **Holy neck, on Lady Alizabeth's Pendant:** Enchant Necklace - Healing Power (+11) from another enchanter (Avelynn Rae advertised all neck enchants in Ironforge 12-30). 3 Greater Nether Essence and 4 Dream Dust are in the bank; buy 2 Large Radiant Shard, 4 Pyrite, 4 Rosecap (~2g 65s).
+- [ ] Optional, both sets: Enchant Bracer - Greater Spellpower (+16) from another enchanter, ~17g of mats: Shadow +12.3, Holy even with the current +7 Spirit.
+- **Don't level Enchanting for her own gear:** 269 -> 300 is ~49g, and the good formulas also need Honored with Azeroth Commerce Authority (she's Neutral 2000/3000) and 240 Merchant's Favor each (she has 20). At 270, Superior Spirit (+9) is ~5g for Holy +4.6.
 - [ ] Save both gear sets afterwards.
 - Skip: Earthenweave Crown (-1.5 against Bad Hat) and Cuffs (break the Devout bonus), all Shadow Wrath pieces (20g+ for +6 to +9).
 
