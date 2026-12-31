@@ -20,7 +20,7 @@ Quests pay no XP at 60, and guides say the XP isn't turned into gold either, so 
 - [ ] **Epic riding:** Journeyman Riding 1,000g + ~200g mount (community guides; Gamepur says 900 + 100, unconfirmed; warcraftdb lists Swift Palomino at 200g).
 - Optional: *Blood of Morphaz* [8257], Greta Mosshoof, Felwood 51.2, 82.1, 8.5 min walk each way from Talonbranch: gives Blessed Prayer Beads (Holy +11, Shadow +4), Woestave (Shadow +2) and 1g 55s.
 - Skip: *Rabine Saturna*, *Heading Up the Mountain*, *Taking to New Heights* (XP only, unless wanting the chains).
-- [ ] Mooncloth cooldown: last confirmed cast 12-22, so check the tailoring window for it.
+- [ ] Mooncloth: next ready ~2027-01-03 11:20 (see Gold, below).
 
 ## Tier 0.5: Vestments of the Virtuous (researched 2026-12-31)
 RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever version, `RXPGuides/Guides/forever/Forever-0.5.lua`). Guides: Warcraft Tavern `/forever/guides/dungeon-set-2-quests/`, kami-labs.fr.
@@ -115,7 +115,7 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - *Timbermaw Ally* [8460] (Felwood), *Whiskey Slim's Lost Grog* [580], *Rhapsody's Kalimdor Kocktail* [1452], *Badlands Reagent Run* [2500] (only 1,500 XP now).
 
 ## Professions
-- [ ] **Mooncloth every 4 days.** Last made 2026-12-22 ~13:25 (listed 13:29; the user confirmed), so the next is **ready ~2026-12-26 12:25** (the client's cooldown is 95 h, not 96) at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~37g 50s, about 33g profit. A sure Tailoring point to ~275.
+- [ ] **Mooncloth every 4 days.** Last made ~2026-12-30 12:20 (inferred: 2 Felcloth bought 12:20, the bar sold 16:10), so the next is **ready ~2027-01-03 11:20** (95 h) at the Stormwind Park moonwell (35.5, 65.7). 2x Felcloth (1g each on 12-22, ~55-80s the week before) -> ~35g, about 30g profit (12-31 prices; Felcloth 1g 49s). A sure Tailoring point to ~275.
   - `tools/craftplan.py` ignores this cooldown (it suggests Mooncloth in bulk, which isn't possible) and doesn't consider formulas/patterns bought on the AH. The plans below were priced with both fixed.
 - **Fiery Weapon: learned.** ~1g 94s of mats per cast, a sure point until ~291. Casting it for people who bring their own mats gives free points.
 - [x] Enchanting 300 (snapshot 2026-12-31 15:38), via Lesser Mana Oil and Wizard Oil.
@@ -125,6 +125,13 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [x] AH mail collected 2026-12-23. `tools/db.py sales` now lists what sold (TSM ledger, from 2026-12-23).
 
 ## Gold
+- **Fast gold, researched 2026-12-31 (she has 313g; epic riding ~1,200g). No priest farm has been timed by us yet.**
+  - [ ] **Solo Maraudon as Shadow:** Scepter of Celebras in bags, Luffa in the bank (Everlook bank 61.5, 37.0). Nijel's Point to Desolace 29.2, 62.5 is 6.7 min running. Scepter in, jump off the falls: Tinkerer Gizlock, then Princess Theradras (Fear Ward first), ~6g 70s; Landslide and Rotgrip (Luffa in water) bring it to ~10g. RankedBoost estimates 10-15 min a run, ~42g/h; one player report 45g/h (Nov 23, before the Dec 1 damage change). Mostly vendor loot. 5 entries per hour.
+  - Zul'Farrak solo: ~48g/h estimate, player reports 50-65g/h with better gear. Needs a Holy wand (Wand of Eternal Light) or Smite for Theka and Zum'rah's Dead Heroes; Mallet of Zul'Farrak (she has none) only for Gahz'rilla. Players asked Blizzard on Dec 20 to weaken it.
+  - Outdoor farm figures disagree by 4-5x between sites (Zul'Mashar trolls 20-94g/h, Dust Stormers 19-82g/h); Essence of Air is only ~29s here.
+  - Closed around Dec 21-22: Shaper's Terrace (mages), Cho'Rush sap (rogues). Blackmaw Hold farmers had gold removed.
+  - Don't craft more Wizard Oil to sell: mats ~97s, 87s listed.
+  - Vendor now, ~8g 70s: Rusty Propeller Blade, Blunderflame Bone Bow, Ward of the Elements.
 - [x] **Dual spec (50g).** Bought 2026-12-22: Primary = Shadow, Secondary = Holy. Switches with EllesmereUI's Dual Spec block (Shift + left/right click).
   - [ ] After buying it: save a Shadow and a Holy gear set in the game's Equipment Manager. In Shadow type `/specgear Shadow`, in Holy `/specgear Holy`, then switch once somewhere safe to check the gear changes.
   - [x] **Sets missing 2026-12-23:** the game had deleted both (count 0). Saved again and snapped 11:21; `tools/char.py sets` has the contents.
