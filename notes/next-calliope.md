@@ -150,7 +150,7 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
   - Half the hand-ins: 25x Artisan Fabrics (~1g 51s) + 50 Cured Thick Hide (~12s), ~44g; guides say 40 Favor each, not seen by her yet.
 - **If she wants more ACA rep (she meant Favor):** 4 Artisan writs in Deadwind Pass, ~4g 50s for 1,200 rep. Fly to Darkshire, ~4.6 min run (less mounted). Hastings 47.0, 75.3: Draught of Detect Demon (item: Elixir of Detect Demon), Runic Leather Headband, Tuxedo Jacket. Calliard 48.4, 68.7: Mithril Spurs. Level 58-60 undead around them. Each writ takes one item.
   - Alternative: 4 Expert writs in Gadgetzan by the flight path, ~1g 78s for 900 rep: Gyromatic Micro-Adjuster, Goblin Rocket Fuel, White Bandit Mask, Truesilver Rod.
-  - Her first two quests, 9 crates and 3 Expert writs added 7,982 rep, 307 more than the listed 7,675; the source of the extra is unknown (crates or a bigger writ reward).
+  - Her first two quests, 9 crates and 3 Expert writs added 7,982 rep, exactly 4% over the listed 7,675 (Legacy talent Diplomat 2/5). So crates pay no rep and Expert writs pay 225 before the bonus.
   - Forged Delivery Receipts: 15 Favor for 50 rep (beta-era guides), a poor rate.
 - [ ] **Pick one 240-Favor formula from Alynsia (Redridge 11.2, 71.6); all are bind on pickup.** Every one needs a **Runed Arcanite Rod** in bags (Wowhead Forever spell tooltips; she has the Truesilver one). Prices 2026-12-31 (she has 313g):
   - Rod: ~107g. Formula 2g 20s, Lorelae Wintersong, Moonglade 48.2, 40.1; Arcanite Rod 80g 69s, 4 Greater Eternal Essence, 2 Large + 4 Small Brilliant Shards, 10 Illusion Dust, Golden Pearl.
