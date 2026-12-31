@@ -131,6 +131,9 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
   - Outdoor farm figures disagree by 4-5x between sites (Zul'Mashar trolls 20-94g/h, Dust Stormers 19-82g/h); Essence of Air is only ~29s here.
   - Closed around Dec 21-22: Shaper's Terrace (mages), Cho'Rush sap (rogues). Blackmaw Hold farmers had gold removed.
   - Don't craft more Wizard Oil to sell: mats ~97s, 87s listed.
+  - **She wants thousands of gold (2026-12-31).** Needs ~800g more for epic riding (313g + ~85g if Krol Blade sells): 20-25 hours at an unproven 35-40g/h. Big optional sinks to hold off on: the 2H enchant (144-314g with the rod) and Tier 0.5 (600-700g).
+  - **Trap: don't buy Ironfeather Leggings / Warbear Helm to disenchant.** Our ForeverRecipes table says 1-2 Nexus Crystals for ilvl 61+ epics (Classic data); the Forever Anvil addon changelog (file 2.9.202612271204) says one. One crystal is ~43g 70s after the cut against 50-54g to buy.
+  - Unproven: level 58+ green shields (Imbued Shield ~3g, Demon Guard ~3g 50s) are ~6g if they disenchant like weapons, ~1g 40s if like armor. ForeverRecipes says weapon-like; web guides suggest armor-like.
   - Vendor now, ~8g 70s: Rusty Propeller Blade, Blunderflame Bone Bow, Ward of the Elements.
 - [x] **Dual spec (50g).** Bought 2026-12-22: Primary = Shadow, Secondary = Holy. Switches with EllesmereUI's Dual Spec block (Shift + left/right click).
   - [ ] After buying it: save a Shadow and a Holy gear set in the game's Equipment Manager. In Shadow type `/specgear Shadow`, in Holy `/specgear Holy`, then switch once somewhere safe to check the gear changes.
