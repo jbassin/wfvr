@@ -86,6 +86,8 @@ Bags: 20-slot backpack, 3 Runecloth Bags and Thawpelt Sack (14 each), 12-slot re
 - [x] Tanaris: *Tran'rek*, *Stoley's Debt*, *Shipping and Handling* (done, 2026-12-25).
 - [ ] Feathermoon, Feralas: *From Port to Port* [95219] (31.0, 43.1).
 - [ ] Shen'dralas: *Tattered Journal* [93644], 3,900 XP (Mordent Evenshade 35.2, 46.6).
+- [ ] Booty Bay: *Show Me the Money!* [83934] from Pix Xizzix (28.5, 75.8): 8,300 XP for 1 Tarnished Undermine Real (she had 31 on 2026-12-30).
+- [ ] At 60, spend Reals there: Shadow Weakness Analyzer (125) then Magician's Cord (100); Holy Penitent's Cinch (100). Details in `notes/dungeons.md`.
 - [ ] Booty Bay: *I Know a Guy* [95295] (27.4, 74.1; follow-up *Get the Goods*).
 - [ ] Elwynn: *Learning to Ride* [97170] (Katie Hunter 84.2, 65.5).
 
