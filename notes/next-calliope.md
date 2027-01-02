@@ -12,8 +12,10 @@ Quests pay no XP at 60, and guides say the XP isn't turned into gold either, so 
 - [ ] Fly to Rut'theran: *Moontouched Wildkin* [978] (55.5, 92.0; 1g 68s).
 - [ ] Darnassus: train level 60 ranks (Astarii 38.3, 81.0; 2g 80s each). Shadow: Devouring Plague, Mind Flay, Fade, Inner Fire, Power Word: Fortitude, Power Word: Shield (16g 80s). Holy: Divine Spirit, Prayer of Healing, Prayer of Mending 2g + 2g 80s (10g 40s). Skip Feedback, Holy Fire, Shackle Undead.
 - [ ] **AH: sell Krol Blade [2244]** (~90g list, US average sale 103g, 44% sale rate).
-- [ ] **AH, Shadow (2027-01-01 21:23 scan; 321g on hand). Belt + gloves, so the Devout pair can go to *Just Compensation* [84167]:** Elegant Gloves of Magic [10214] 2g + Elegant Belt of Magic [10216] 3g 90s = 44 points against 35.1 for the worn Devout pair (9 spell damage + 30 Int + the 3-piece +18), so +8.9 for 5g 90s. A new Devout pair costs 5g 8s. Better gloves: High Councillor's Gloves of Shadow Wrath [10140] 15g 64s (+15.9 with the same belt). Put a Rugged Armor Kit (~52s) on the gloves, then save the Shadow set.
-- [ ] Same scan, other Shadow slots, best value first: Felcloth Shoulders [14112] 4g 99s (+9); Grove Subjugator's Blade [287034] 8g + Umbral Crystal [13029] 4g 64s (+21.7 over Kindling Stave; Daggers skill is 1/300, only matters for melee); Councillor's Robes of Shadow Wrath [10102] 12g 79s (+21.6); Councillor's Circlet of Shadow Wrath [10097] 13g (+18); Mighty Cloak of Shadow Wrath [10148] 18g 15s (+13.6). ~62g, costs ~41 Int on top of the Devout pair's 30.
+- [x] Shadow AH set bought 2027-01-01 (21:35 snapshot): High Councillor's Gloves of Shadow Wrath, Elegant Belt of Magic, Felcloth Shoulders, Grove Subjugator's Blade + Umbral Crystal, Councillor's Robes and Circlet, Mighty Cloak. Both sets saved.
+- [ ] **Kits and enchants (2027-01-01):** Mystic Thick Armor Kit [252462], 47s 50c (+5 spell power; NOT Rugged Armor Kit, which is +5 Stamina): Councillor's Robes and High Councillor's Gloves (Shadow), Virtuous Mitts (Holy). Cast Greater Spirit on the Virtuous Bracers (1 Lesser Nether Essence + 1 Vision Dust, both in the bank).
+- [ ] **Holy AH upgrades (same scan; each needs its own kit except shoulders):** Earthenweave Vest [254121] 1g 79s (+14), High Councillor's Boots of Healing [10137] 9g 31s (+22.8), High Councillor's Pants of Healing [10141] 9g 85s (+18.2; keep Ghostweave Pants for Shadow), High Councillor's Mantle of Healing [10142] 7g 63s (+7.3).
+- [ ] Favor went 255 -> 15 after 12-31 15:38, so she probably learned a 240-Favor formula; the recipe capture (12-31 15:13) is older. Open the Enchanting window and `/snap` to see which.
 - [ ] Vendor: Rusty Propeller Blade 4g 30s, Ward of the Elements 1g 66s.
 - [ ] Fly to Ratchet, boat to Booty Bay (2 min). Pix Xizzix 28.5, 75.8: *Show Me the Money!* [83934], then this week's *In Demand* quest (level 60; inferred Titan Relics [96088]: Sunken Temple, Blackmaw Hold, Shaper's Terrace). Weekly reset assumed Tuesday, 2027-01-05.
 - [ ] Run those three: ~23 Reals per set of clears (Method); has 31, Magician's Cord costs 100, Weakness Analyzer 125. Blackmaw Hold also has *Claws That Rend, Tusks that Gore* [92069] (she has it).
@@ -29,8 +31,7 @@ RXP: `RestedXP Endgame Guides` > `Virtuous Set Guide`, Part 1 Bracers (Forever v
 - Fixed gold 220: 20 (part 1), 40 + 40 (part 2), 120 (Hallowed Brazier, needs Honored with Argent Dawn; she's Neutral 1,060/3,000). Kami quotes a community estimate of 600-700g with everything.
 - Kami's calculation: worth it for Discipline/Holy only, not Shadow.
 - [x] *An Earnest Proposition* [84151] (turned in 2027-01-01; Virtuous Bracers in bags).
-- [ ] *Just Compensation* [84167] (in the log): take the Devout Belt + Gloves out of the bank, hand them to Deliana, Ironforge 43.6, 52.6. **Pick the Dawn set** for Holy: the Twilight set's tooltip says it holds the Shadow versions (Dawn = healing Mitts + Belt is inferred from that).
-  - Then wear Virtuous Mitts, Belt and Bracers together in the Holy set: 62 healing + 8 Mp5 (3-piece) against 55 for the three Devout pieces with their +18. Save the Holy set.
+- [x] *Just Compensation* [84167]: done 2027-01-01, Dawn set = Virtuous Mitts + Belt (healing). Holy set saved with all three Virtuous pieces.
 - Still needed: Sandals (Maleki, Stratholme), Skirt (Rivendare, Stratholme), Mantle (Solakar, Blackrock Spire), Crown (Gandling, Scholomance), Robe (Drakkisath, UBRS).
 
 ## Plaguelands skip and BRD turn-ins (done, checked 2026-12-31 in AutoBiographer)
